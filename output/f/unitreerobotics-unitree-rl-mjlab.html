@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_rl_mjlab — Minerva</title>
-<meta name="description" content="Provide a lightweight, modular reinforcement learning framework for training and deploying locomotion policies on Unitree quadruped and humanoid robots using MuJoCo physics simulation, with direct si…">
+<meta name="description" content="This is a repository for reinforcement learning implementation for Unitree robots, based on Mujoco.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-rl-mjlab.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-rl-mjlab.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-rl-mjlab.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_rl_mjlab — Minerva">
-<meta property="og:description" content="Provide a lightweight, modular reinforcement learning framework for training and deploying locomotion policies on Unitree quadruped and humanoid robots using MuJoCo physics simulation, with direct si…">
+<meta property="og:description" content="This is a repository for reinforcement learning implementation for Unitree robots, based on Mujoco.">
 <meta property="og:url" content="/f/unitreerobotics-unitree-rl-mjlab.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_rl_mjlab — Minerva">
-<meta name="twitter:description" content="Provide a lightweight, modular reinforcement learning framework for training and deploying locomotion policies on Unitree quadruped and humanoid robots using MuJoCo physics simulation, with direct si…">
+<meta name="twitter:description" content="This is a repository for reinforcement learning implementation for Unitree robots, based on Mujoco.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-11-23</span>
-  <span class="seg">103 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-11-30</span>
+  <span class="seg">101 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,47 +183,47 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>unitree_rl_mjlab</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-rl-mjlab.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">74<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
-    <div class="rmeta">Framework · Stable</div>
+  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">77<span class="unit">/100</span></span></div>
+    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
+    <div class="rmeta">Library · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_rl_mjlab</h1>
-    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a lightweight, modular reinforcement learning framework for training and deploying locomotion policies on Unitree quadruped and humanoid robots using MuJoCo physics simulation, with direct sim-to-real transfer via ONNX export.</p>
+      <p class="lede">This is a repository for reinforcement learning implementation for Unitree robots, based on Mujoco.</p>
       <h2>How it works</h2>
-      <p>Built on mjlab (which combines Isaac Lab&#x27;s API with MuJoCo physics), the framework implements RL training loops in Python using reward-based policy optimization. Supports multi-GPU training via PyTorch, exports trained policies as ONNX models for deployment. Targets Unitree Go2, A2, As2, G1, R1, H1_2, and H2 robots. Deployment requires cyclonedds and unitree_sdk2 for robot communication.</p>
+      <p># Unitree RL Mjlab</p>
       <h2>Chinese specificity</h2>
-      <p>Hosted by unitreerobotics (Unitree Robotics, a Chinese quadruped/humanoid robot manufacturer); no particular Chinese chipset vendor or standard integration beyond the author&#x27;s commercial robot platform.</p>
+      <p>Chinese open-source project</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Isaac Lab (NVIDIA), Legged Gym (ETH Zurich), rsl_rl (ETH Zurich)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
+      <div class="r"><dt>Type</dt><dd>Library</dd></div>
       <div class="r"><dt>Language</dt><dd>English</dd></div>
-      <div class="r"><dt>Stars</dt><dd>558 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>157</dd></div>
-      <div class="r"><dt>Last push</dt><dd>2026-04</dd></div>
+      <div class="r"><dt>Stars</dt><dd>744 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>248</dd></div>
+      <div class="r"><dt>Last push</dt><dd>2026-11</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree_rl_mjlab" target="_blank" rel="noopener">View on GitHub →</a>
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Robotics</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-rl-lab.html"><div class="t"><span class="s tnum">★ 75</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_rl_lab</h4><p>Provide reinforcement learning training environments for Unitree quadruped and humanoid robots (Go2, H1, G1-29dof) integrated with NVIDIA&#x27;s IsaacLab simulator, enabling sim-to-sim and sim-to-real policy transfer without proprietary training frameworks.</p></a>
-<a class="rc" href="espressifsystems-esp-drone.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>EspressifSystems/esp-drone</h4><p>基于乐鑫 ESP32-S2/ESP32 开发的小型无人机解决方案。</p></a>
-<a class="rc" href="unitreerobotics-unitree-rl-gym.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_rl_gym</h4><p>Provides a reinforcement learning training pipeline and sim-to-real deployment framework for legged robot locomotion control, bridging the gap between policy training in Isaac Gym simulation and execution on physical Unitree quadruped and humanoid robots (Go2, G1, H1).</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Edge AI</div>
+    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-insights.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>EspressifSystems/esp-insights</h4><p>Capture and remotely transmit device diagnostics (error/warning logs, crashes, metrics, reset reasons) from ESP32/ESP8266 devices in the field to a cloud dashboard, enabling developers to diagnose issues that only occur in specific deployment environments without physical access.</p></a>
+<a class="rc" href="unitreerobotics-unitree-lerobot.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>unitreerobotics/unitree_lerobot</h4><p>Enable training and deployment of imitation learning policies on Unitree G1 dual-arm robots using the LeRobot framework, with data conversion utilities for proprietary Unitree hand formats (Dex1, Dex3, BrainCo, Inspire1) into LeRobot-compatible datasets.</p></a>
+<a class="rc" href="espressifsystems-esp-skainet.html"><div class="t"><span class="s tnum">★ 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>EspressifSystems/esp-skainet</h4><p>ESP-Skainet 是乐鑫推出的智能语音助手，目前支持唤醒词识别和命令词识别。</p></a></div></section>
 
   <div class="nlbox">
     <h3>Enjoyed this fiche?</h3>

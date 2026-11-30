@@ -9,10 +9,10 @@
   <a href="https://www.unitree.com/" target="_blank">
     <img src="https://www.unitree.com/images/0079f8938336436e955ea3a98c4e1e59.svg" alt="Unitree LOGO" width="15%">
   </a>
-  <p align="center"><b>Unitree Robots · GPT‑6 Astra · Gen
+  <p align="center"><b>Unitree Robots · General Skills fo
 **Spécificité chinoise :** Chinese open-source project
 **Équivalent occidental :** Not identified
-**Maturité :** Actif (★ 22, 1 forks, mis à jour 2026-11)
+**Maturité :** Actif (★ 33, 2 forks, mis à jour 2026-11)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/unitree_robotskills
 ---
