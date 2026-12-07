@@ -13,7 +13,7 @@
   <a href="https://discord.gg/ZwcVwxv5rq" target="_blank"><img src="https://img.shields.io/badge/-Dis
 **Spécificité chinoise :** Chinese open-source project
 **Équivalent occidental :** Not identified
-**Maturité :** Stable (★ 572, 167 forks, mis à jour 2026-11)
+**Maturité :** Stable (★ 581, 170 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/unitree_sim_isaaclab
 ---

@@ -1,13 +1,17 @@
 ---
-## unitreerobotics/unitree_rl_lab
-**Type:** Framework
-**Domain:** Robotics / Edge AI
-**Relevance score:** 75/100
-**Problem solved:** Provide reinforcement learning training environments for Unitree quadruped and humanoid robots (Go2, H1, G1-29dof) integrated with NVIDIA's IsaacLab simulator, enabling sim-to-sim and sim-to-real policy transfer without proprietary training frameworks.
-**How it works:** Built on IsaacLab (NVIDIA's physics simulation framework) and MuJoCo for environment definition; Python-based RL training with support for policy deployment via C++ robot controllers compiled against unitree_sdk2. Includes standalone IsaacLab environments installable via pip, MuJoCo simulation for validation, and C++ deployment binaries (g1_ctrl, etc.) that communicate with robots over Ethernet using Unitree's proprietary protocol. Dependencies: YAML-cpp, Boost, Eigen3, spdlog, fmt for the control layer.
-**Chinese specificity:** Hosted by Unitree Robotics, a Chinese manufacturer of quadruped and humanoid robots; no integration with Chinese cloud platforms or chipset vendors (uses NVIDIA GPUs for training, standard x86/ARM for deployment). The project is specific to Unitree hardware but otherwise follows Western open-source conventions.
-**Western equivalent:** NVIDIA IsaacGym (proprietary baseline), OpenAI Gym with MuJoCo backend, Gazebo with ROS 2 for robot simulation and RL training
-**Maturity:** Stable (★ 1245, 301 forks, updated 2026-05)
+## unitreerobotics/unitree_rl_lab [MODIFIÉ]
+**Type:** Library
+**Domain:** Edge AI
+**Relevance score:** 76/100
+**Problem solved:** This is a repository for reinforcement learning implementation for Unitree robots, based on IsaacLab.
+**How it works:** # Unitree RL Lab
+
+[![IsaacSim](https://img.shields.io/badge/IsaacSim-5.1.0-silver.svg)](https://docs.omniverse.nvidia.com/isaacsim/latest/overview.html)
+[![Isaac Lab](https://img.shields.io/badge/IsaacLab-2.3.0-silver)](https://isaac-sim.github.io/IsaacLab)
+[![License](https://img.shields.io/badge/l
+**Chinese specificity:** Chinese open-source project
+**Western equivalent:** Not identified
+**Maturity:** Stable (★ 1484, 362 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/unitree_rl_lab
 ---

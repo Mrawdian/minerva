@@ -12,7 +12,7 @@
 [![Download Total Count](https://img.shields.io/github/downloads/Tencent/ncnn/total.svg?style=for-the-
 **Chinese specificity:** Chinese open-source project
 **Western equivalent:** Not identified
-**Maturity:** Active (★ 308, 3 forks, updated 2026-11)
+**Maturity:** Active (★ 308, 3 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/Tencent/ncnn
 ---

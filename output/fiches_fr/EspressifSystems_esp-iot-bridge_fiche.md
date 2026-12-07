@@ -13,7 +13,7 @@ The ESP-IoT-Bridge solution framework is a complete project directory structure 
 The ESP-IoT-Bridge solution connects network interfaces used in IoT applicat
 **Spécificité chinoise :** Espressif Systems (乐鑫, Shanghai) — fabricant des SoCs ESP8266/ESP32 ; miroir Gitee officiel synchronisé depuis GitHub.
 **Équivalent occidental :** Not identified
-**Maturité :** Actif (★ 10, mis à jour 2026-11)
+**Maturité :** Actif (★ 10, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **Gitee :** https://gitee.com/EspressifSystems/esp-iot-bridge
 ---

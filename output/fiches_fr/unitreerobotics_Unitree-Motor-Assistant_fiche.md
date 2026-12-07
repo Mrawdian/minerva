@@ -24,7 +24,7 @@
 &emsp;&emsp;For detailed usage instructions, please refer to:  [Unitree Mo
 **Spécificité chinoise :** Chinese open-source project
 **Équivalent occidental :** Not identified
-**Maturité :** Actif (★ 2, 3 forks, mis à jour 2026-11)
+**Maturité :** Actif (★ 2, 3 forks, mis à jour 2026-12)
 **Langue :** Anglais
 **GitHub :** https://github.com/unitreerobotics/Unitree-Motor-Assistant
 ---

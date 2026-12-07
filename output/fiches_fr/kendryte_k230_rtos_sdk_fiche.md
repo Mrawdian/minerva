@@ -13,10 +13,10 @@ K230 RTOS Only SDK 是基于K230芯片和RT-Smart实时操作系统的软件开�
 ## 获取镜像
 
 ### 每日构建版本
-- **下载地址**: [Daily Build镜像](https://kendryte-download.canaan-creative.com/developer/releases/canmv_k230_micro
+- **下载地址**: [Daily Build镜像](https://download.kendryte.com/developer/releases/canmv_k230_micropython/daily_bui
 **Spécificité chinoise :** Chinese open-source project
 **Équivalent occidental :** Not identified
-**Maturité :** Actif (★ 19, 21 forks, mis à jour 2026-11)
+**Maturité :** Actif (★ 19, 21 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/kendryte/k230_rtos_sdk
 ---

@@ -15,7 +15,7 @@ physics simulation backend, currently supporting Unitree GO2, A2, AS2, G1, R1, H
 Mjlab combines [Isaac Lab](h
 **Chinese specificity:** Chinese open-source project
 **Western equivalent:** Not identified
-**Maturity:** Stable (★ 744, 248 forks, updated 2026-11)
+**Maturity:** Stable (★ 751, 255 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/unitree_rl_mjlab
 ---

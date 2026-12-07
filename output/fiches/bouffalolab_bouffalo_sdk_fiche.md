@@ -16,7 +16,7 @@ Wi-Fi 4 / Wi-Fi 6 · Bluetooth LE · Zigbee · Thread · Matter
 [![Release](https://img.shields.io/github/v/tag/
 **Chinese specificity:** Chinese open-source project
 **Western equivalent:** Not identified
-**Maturity:** Active (★ 147, 72 forks, updated 2026-11)
+**Maturity:** Active (★ 147, 72 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/bouffalolab/bouffalo_sdk
 ---

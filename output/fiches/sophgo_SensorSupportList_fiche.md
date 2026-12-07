@@ -7,7 +7,7 @@
 **How it works:** See the project README
 **Chinese specificity:** Chinese open-source project
 **Western equivalent:** Not identified
-**Maturity:** Active (★ 6, 10 forks, updated 2026-11)
+**Maturity:** Active (★ 8, 10 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/sophgo/SensorSupportList
 ---
