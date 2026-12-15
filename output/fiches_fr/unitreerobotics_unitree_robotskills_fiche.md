@@ -2,7 +2,7 @@
 ## unitreerobotics/unitree_robotskills [MODIFIÉ]
 **Type :** Framework
 **Domaine :** Edge AI
-**Score de pertinence :** 67/100
+**Score de pertinence :** 77/100
 **Problème résolu :** Unitree RobotSkills is an out-of-the-box robot skill framework that lets Unitree robots (G1-D, R1-D, R1-7a) autonomously complete tasks in open, complex physical environments, powered by frontier AI m
 **Comment ça marche :** <div align="center">
   <h1 align="center">Unitree RobotSkills</h1>
@@ -12,7 +12,7 @@
   <p align="center"><b>The official skill library for Uni
 **Spécificité chinoise :** Chinese open-source project
 **Équivalent occidental :** Not identified
-**Maturité :** Actif (★ 40, 4 forks, mis à jour 2026-12)
+**Maturité :** Actif (★ 258, 27 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/unitree_robotskills
 ---
