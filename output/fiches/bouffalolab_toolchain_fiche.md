@@ -13,7 +13,7 @@
 > **后续版本说明**：后续版本需要使用 **GCC 14.3**。玄铁 GCC（XuanTie GCC）和 Zephyr 
 **Chinese specificity:** Chinese open-source project
 **Western equivalent:** Not identified
-**Maturity:** Active (★ 1, updated 2026-11)
+**Maturity:** Active (★ 1, updated 2026-12)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/bouffalolab/toolchain
 ---

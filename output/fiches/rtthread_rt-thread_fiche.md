@@ -13,7 +13,7 @@
 [![GitHubStars](https://img.shields.io/github/stars/RT-Thread/rt-thread?style=flat-square&logo=GitHub)](https://github.com/RT-Thread/
 **Chinese specificity:** Chinese open-source project
 **Western equivalent:** Not identified
-**Maturity:** Stable (★ 5597, 2278 forks, updated 2026-12)
+**Maturity:** Stable (★ 5600, 2278 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/rtthread/rt-thread
 ---

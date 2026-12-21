@@ -12,7 +12,7 @@
   <p align="center"><b>The official skill library for Uni
 **Spécificité chinoise :** Chinese open-source project
 **Équivalent occidental :** Not identified
-**Maturité :** Actif (★ 258, 27 forks, mis à jour 2026-12)
+**Maturité :** Actif (★ 364, 47 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/unitree_robotskills
 ---

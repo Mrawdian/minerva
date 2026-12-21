@@ -11,7 +11,7 @@
 It is designed to interface with Bouffalo Lab Zigbee (BLZ) radios, enabling users to communicate with Zigbee devices using zigp
 **Spécificité chinoise :** Chinese open-source project
 **Équivalent occidental :** Not identified
-**Maturité :** Actif (★ 8, 5 forks, mis à jour 2026-11)
+**Maturité :** Actif (★ 8, 5 forks, mis à jour 2026-12)
 **Langue :** Anglais
 **GitHub :** https://github.com/bouffalolab/zigpy-blz
 ---

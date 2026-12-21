@@ -3,7 +3,7 @@
 **Type :** Framework
 **Domaine :** Embarqué / Edge AI
 **Score de pertinence :** 66/100
-**Problème résolu :** BouffaloSDK is the IOT and MCU software development kit provided by the Bouffalo Lab Team, supports all the series of Bouffalo chips. Also it is the combination of bl_mcu_sdk and bl_iot_sdk
+**Problème résolu :** BouffaloSDK is the IOT and MCU software development kit provided by the Bouffalo Lab Team, supports all the series of Bouffalo chips. Also it is the combination of bl_mcu_sdk and bl_iot_sdk 
 **Comment ça marche :** <div align="center">
 
 # Bouffalo SDK
@@ -16,7 +16,7 @@ Wi-Fi 4 / Wi-Fi 6 · Bluetooth LE · Zigbee · Thread · Matter
 [![Release](https://img.shields.io/github/v/tag/
 **Spécificité chinoise :** Chinese open-source project
 **Équivalent occidental :** Not identified
-**Maturité :** Actif (★ 147, 72 forks, mis à jour 2026-12)
+**Maturité :** Stable (★ 519, 191 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
-**Gitee :** https://gitee.com/bouffalolab/bouffalo_sdk
+**GitHub :** https://github.com/bouffalolab/bouffalo_sdk
 ---
