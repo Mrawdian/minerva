@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge — Minerva (FR)</title>
-<meta name="description" content="Permettre à Arduino UNO R4 WiFi (MCU RA4M1 associé à un coprocesseur sans fil BL616CL) de communiquer avec le BL616CL via série USB et d&#x27;exposer une interface compatible WiFiS3, tout en prenant en ch…">
+<meta name="description" content="Établir une communication entre le microcontrôleur applicatif RA4M1 sur Arduino UNO R4 WiFi et un coprocesseur sans fil BL616CL, exposant une interface compatible WiFiS3 pour la connectivité Wi-Fi, B…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html"><link rel="alternate" hreflang="en" href="/f/bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.html"><link rel="alternate" hreflang="fr" href="/f/bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge — Minerva (FR)">
-<meta property="og:description" content="Permettre à Arduino UNO R4 WiFi (MCU RA4M1 associé à un coprocesseur sans fil BL616CL) de communiquer avec le BL616CL via série USB et d&#x27;exposer une interface compatible WiFiS3, tout en prenant en ch…">
-<meta property="og:url" content="/f/bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Établir une communication entre le microcontrôleur applicatif RA4M1 sur Arduino UNO R4 WiFi et un coprocesseur sans fil BL616CL, exposant une interface compatible WiFiS3 pour la connectivité Wi-Fi, B…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge — Minerva (FR)">
-<meta name="twitter:description" content="Permettre à Arduino UNO R4 WiFi (MCU RA4M1 associé à un coprocesseur sans fil BL616CL) de communiquer avec le BL616CL via série USB et d&#x27;exposer une interface compatible WiFiS3, tout en prenant en ch…">
+<meta name="twitter:description" content="Établir une communication entre le microcontrôleur applicatif RA4M1 sur Arduino UNO R4 WiFi et un coprocesseur sans fil BL616CL, exposant une interface compatible WiFiS3 pour la connectivité Wi-Fi, B…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Permettre à Arduino UNO R4 WiFi (MCU RA4M1 associé à un coprocesseur sans fil BL616CL) de communiquer avec le BL616CL via série USB et d&#x27;exposer une interface compatible WiFiS3, tout en prenant en charge BLE via ArduinoBLE et le débogage CMSIS-DAP sur une seule connexion USB.</p>
+      <p class="lede">Établir une communication entre le microcontrôleur applicatif RA4M1 sur Arduino UNO R4 WiFi et un coprocesseur sans fil BL616CL, exposant une interface compatible WiFiS3 pour la connectivité Wi-Fi, BLE et USB sur une seule carte.</p>
       <h2>Comment ça marche</h2>
-      <p>L&#x27;application pont s&#x27;exécute sur le BL616CL (MCU sans fil RISC-V Bouffalo Lab avec Wi-Fi 6 + BLE + Zigbee) et communique avec le RA4M1 (MCU d&#x27;application ARM Cortex-M4 Renesas) via série. Elle multiplexe le trafic USB pour les E/S série de l&#x27;hôte, le transport HCI BLE via des commandes AT, le HID USB propriétaire et le protocole de débogage CMSIS-DAP. Le croquis utilisateur RA4M1 est lié aux bibliothèques WiFiS3 et ArduinoBLE, qui invoquent le micrologiciel pont pour gérer les opérations réseau et Bluetooth. Écrit en C/C++ ; dépend de l&#x27;IDE Arduino/CLI, de la plateforme UNO R4 Renesas et des versions correspondantes des paquets de plateforme arduino-bl.</p>
+      <p>L&#x27;application bridge s&#x27;exécute sur le BL616CL (MCU sans fil RISC-V) et communique avec le RA4M1 (ARM Cortex-M4) via des commandes série/AT. Elle expose les modes station/AP Wi-Fi (TCP, UDP, TLS, DNS, IPv6, multicast), le transport HCI BLE sur AT, le stockage de fichiers LittleFS, les Préférences, les requêtes de temps SNTP, DHCP, USB HID et la prise en charge du débogage CMSIS-DAP. L&#x27;implémentation est en C/C++ et s&#x27;intègre à Arduino IDE et Arduino CLI via le package de plateforme arduino-bl.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Bouffalo Lab (fabless indépendant à Nankin) fabrique le MCU sans fil BL616CL utilisé dans ce pont. Le projet intègre un SoC sans fil RISC-V Bouffalo avec une carte Renesas compatible Arduino pour fournir des piles Wi-Fi et BLE ouvertes à l&#x27;écosystème Arduino.</p>
+      <p>Bouffalo Lab (société fabless indépendante à Nanjing) conçoit le BL616CL, un MCU sans fil Wi-Fi 6 + BLE + Zigbee avec des cœurs RISC-V, qui sert de coprocesseur sur la carte Arduino UNO R4 WiFi. Le firmware bridge cible cette famille de puces spécifique de Bouffalo Lab.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Micrologiciel pont Arduino MKR WiFi 1010 (Arduino), interface de coprocesseur Nordic nRF5340 DK (Nordic Semiconductor)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor) pour le bridging sans fil multi-cœur (Nordic Semiconductor), STM32Cube (STMicroelectronics) pour le bridging de MCU ARM (STMicroelectronics), firmware Arduino MKR WiFi 1010 (Arduino) — bien que ce soient des piles monolithiques plutôt que des bridges de coprocesseur</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en IoT</div>
-    <div class="rel-grid"><a class="rc" href="openluat-luatos.fr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>openLuat/LuatOS</h4><p>Activer les scripts Lua pour le prototypage rapide et le développement sur les modules IoT cellulaires (Air780E, série Air8000) et MCUs, réduisant le time-to-market du firmware via un scripting haut niveau au lieu du C.</p></a>
-<a class="rc" href="espressifsystems-esp-at.fr.html"><div class="t"><span class="s tnum">score 73</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-at</h4><p>Fournir une interface de commandes AT standardisée pour les SoCs ESP32 et ESP8266 d&#x27;Espressif afin de permettre aux plates-formes hôtes à ressources limitées (microcontrôleurs, systèmes embarqués) de contrôler la connectivité Wi-Fi et Bluetooth sans implémenter de piles TCP/IP complètes sur l&#x27;hôte.</p></a>
-<a class="rc" href="espressifsystems-esp-insights.fr.html"><div class="t"><span class="s tnum">score 78</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-insights</h4><p>Activer les diagnostics à distance et l&#x27;observabilité des appareils ESP déployés sur le terrain en capturant et téléchargeant les journaux d&#x27;erreurs, avertissements, métriques, coredumps et raisons de réinitialisation vers un tableau de bord cloud, permettant aux développeurs d&#x27;identifier les problèmes spécifiques au terrain qui ne peuvent pas être reproduits en laboratoire.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-box.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>EspressifSystems/esp-box</h4><p>Fournir un cadre unifié de microprogramme et d&#x27;application pour le prototypage de cas d&#x27;usage AIoT et AI embarquée sur la famille ESP32-S3, en regroupant les pilotes matériel, les intergiciels (voix/vision/connectivité) et les applications d&#x27;exemple pour réduire le délai de mise sur le marché des assistants vocaux hors ligne, des contrôleurs Matter et des passerelles de capteurs.</p></a>
+<a class="rc" href="bouffalolab-bl-iot-sdk.fr.html"><div class="t"><span class="s tnum">score 67</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>bouffalolab/bl_iot_sdk</h4><p>Fournir un SDK léger pour le développement BLE et Zigbee sur les MCU sans fil à ressources limitées de Bouffalo Lab (série BL702/BL706), ciblant les appareils IoT avec une empreinte RAM réduite.</p></a>
+<a class="rc" href="openluat-luatos.fr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>openLuat/LuatOS</h4><p>Fournir un environnement d&#x27;exécution et un framework de développement pour scripts Lua destinés aux modules IoT cellulaires, permettant aux développeurs d&#x27;écrire la logique métier en Lua au lieu de C, avec des bibliothèques préconstruites pour la mise en réseau, les capteurs et la commande d&#x27;appareils.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

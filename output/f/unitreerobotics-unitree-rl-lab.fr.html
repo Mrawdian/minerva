@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_rl_lab — Minerva (FR)</title>
-<meta name="description" content="Fournit des environnements d&#x27;entraînement en apprentissage par renforcement et des outils de déploiement sim-to-real pour les robots humanoïdes et quadrupèdes Unitree (Go2, H1, G1). Relie la simulati…">
+<meta name="description" content="Fournit des environnements d&#x27;entraînement par apprentissage par renforcement pour les robots humanoides et quadrupèdes Unitree (Go2, H1, G1) construits sur le simulateur IsaacLab de NVIDIA, avec supp…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-unitree-rl-lab.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-rl-lab.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-rl-lab.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-lab.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-lab.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-lab.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_rl_lab — Minerva (FR)">
-<meta property="og:description" content="Fournit des environnements d&#x27;entraînement en apprentissage par renforcement et des outils de déploiement sim-to-real pour les robots humanoïdes et quadrupèdes Unitree (Go2, H1, G1). Relie la simulati…">
-<meta property="og:url" content="/f/unitreerobotics-unitree-rl-lab.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournit des environnements d&#x27;entraînement par apprentissage par renforcement pour les robots humanoides et quadrupèdes Unitree (Go2, H1, G1) construits sur le simulateur IsaacLab de NVIDIA, avec supp…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-lab.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_rl_lab — Minerva (FR)">
-<meta name="twitter:description" content="Fournit des environnements d&#x27;entraînement en apprentissage par renforcement et des outils de déploiement sim-to-real pour les robots humanoïdes et quadrupèdes Unitree (Go2, H1, G1). Relie la simulati…">
+<meta name="twitter:description" content="Fournit des environnements d&#x27;entraînement par apprentissage par renforcement pour les robots humanoides et quadrupèdes Unitree (Go2, H1, G1) construits sur le simulateur IsaacLab de NVIDIA, avec supp…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit des environnements d&#x27;entraînement en apprentissage par renforcement et des outils de déploiement sim-to-real pour les robots humanoïdes et quadrupèdes Unitree (Go2, H1, G1). Relie la simulation IsaacLab au contrôle du robot réel via la communication DDS unitree_sdk2.</p>
+      <p class="lede">Fournit des environnements d&#x27;entraînement par apprentissage par renforcement pour les robots humanoides et quadrupèdes Unitree (Go2, H1, G1) construits sur le simulateur IsaacLab de NVIDIA, avec support de la validation sim-vers-sim via MuJoCo et du déploiement sim-vers-réel via unitree_sdk2.</p>
       <h2>Comment ça marche</h2>
-      <p>Construit sur IsaacLab (framework de simulation physique et RL d&#x27;NVIDIA) pour l&#x27;entraînement de politiques en simulation. Inclut des environnements Python pour les robots Go2, H1 et G1-29dof. Sim2Sim utilise le moteur physique MuJoCo via unitree_mujoco. Sim2Real déploie les politiques entraînées via des contrôleurs de robot C++ compilés contre unitree_sdk2, communiquant avec le firmware embarqué du robot via DDS et Ethernet. Nécessite un environnement conda avec Isaac Lab et Python installés.</p>
+      <p>Environnements RL basés sur Python construits sur IsaacLab (qui encapsule Isaac Sim) ; inclut des modèles de robots pour Go2, H1 et G1-29dof ; entraîne les politiques en utilisant l&#x27;apprentissage par renforcement ; valide sur le simulateur MuJoCo ; déploie via des contrôleurs de robots C++ (compilés avec CMake) qui communiquent avec le matériel via DDS par unitree_sdk2. Dépendances : libyaml-cpp, libboost, Eigen, libspdlog, libfmt, unitree_sdk2, unitree_mujoco.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (Hangzhou) fabrique les robots humanoïdes Go2, H1 et G1 qui utilisent leur unitree_sdk2 propriétaire basé sur DDS pour la communication du firmware, ce qui distingue cette solution des SDK de robots occidentaux qui s&#x27;appuient généralement sur ROS ou des middlewares propriétaires.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) est le fabricant des robots humanoides Go2, H1 et G1 ; ce dépôt fournit le cadre officiel d&#x27;entraînement RL pour les plateformes bipèdes et humanoides propriétaires d&#x27;Unitree via leur unitree_sdk2 open-source.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">SDK Boston Dynamics (Boston Dynamics), Apprentissage par démonstration (LfD) dans Gazebo (Open Robotics), exemples RL Isaac Sim (NVIDIA)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">legged_gym (ETH Zurich), Isaac Gym / Isaac Lab (NVIDIA)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-lerobot.fr.html"><div class="t"><span class="s tnum">score 76</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_lerobot</h4><p>Activer l&#x27;entraînement et le déploiement de politiques d&#x27;apprentissage par imitation pour les robots bimanuels Unitree (G1, Dex1, Dex3) en utilisant le framework LeRobot ; convertir les formats de jeux de données propriétaires Unitree au standard LeRobot v3.0 et valider les modèles sur du matériel physique.</p></a>
+  <h4>unitreerobotics/unitree_lerobot</h4><p>Activer l&#x27;entraînement et l&#x27;inférence de politiques d&#x27;apprentissage par imitation sur les robots humanoides Unitree et les robots à main dextère en utilisant le framework LeRobot, avec des utilitaires de conversion de datasets et une validation de déploiement en monde réel pour G1, Dex1, Dex3 et autres effecteurs Unitree.</p></a>
 <a class="rc" href="unitreerobotics-unitree-robotskills.fr.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_robotskills</h4><p>Permettre aux robots humanoïdes et quadrupèdes Unitree d&#x27;effectuer des tâches de manipulation et de navigation complexes en intégrant des agents basés sur des modèles de langage avec des API de contrôle de robot en temps réel, éliminant le besoin de collecte de données par tâche ou d&#x27;ajustement de modèle.</p></a>
+  <h4>unitreerobotics/unitree_robotskills</h4><p>Permettre aux robots humanoïdes et mobiles Unitree (R1-D, R1-7a, G1-D) d&#x27;exécuter de manière autonome des tâches complexes de manipulation et de navigation en composant des agents basés sur LLM avec des primitives de contrôle robotique de bas niveau, sans nécessiter d&#x27;entraînement de modèle spécifique à la tâche ou de collecte de données.</p></a>
 <a class="rc" href="unitreerobotics-unitree-rl-mjlab.fr.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Entraîner et déployer des politiques d&#x27;apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree en utilisant la simulation physique MuJoCo, avec transfert sim-to-real intégré via mjlab (combinant l&#x27;API d&#x27;Isaac Lab avec MuJoCo). Supporte le suivi de mouvement corps entier pour les humanoïdes comme H2X via SuperMimic.</p></a></div></section>
+  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Entraîner des politiques d&#x27;apprentissage par renforcement pour les robots quadrupèdes Unitree (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) en simulation MuJoCo et les déployer sur du matériel réel via transfert sim-vers-réel. Fournit une alternative légère à NVIDIA Isaac Gym en combinant les abstractions RL modulaires de mjlab avec la physique MuJoCo-Warp.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

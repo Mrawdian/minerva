@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/sophpi — Minerva</title>
-<meta name="description" content="Provide a unified BSP and SDK for the Sophgo CV18xx/SG200x vision SoC family, bundling Linux kernel, U-Boot bootloader, RT-Thread RTOS ports, sensor/panel drivers, and AI inference libraries (tdl_sdk…">
+<meta name="description" content="Provide a unified BSP (bootloader, kernel, drivers, build system) for Sophgo&#x27;s CV180x/CV181x/SG200x vision SoCs across multiple storage backends (SPI-NOR, SPI-NAND, eMMC) and OS choices (Linux, RT-Th…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/sophgo-sophpi.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-sophpi.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-sophpi.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-sophpi.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-sophpi.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-sophpi.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/sophpi — Minerva">
-<meta property="og:description" content="Provide a unified BSP and SDK for the Sophgo CV18xx/SG200x vision SoC family, bundling Linux kernel, U-Boot bootloader, RT-Thread RTOS ports, sensor/panel drivers, and AI inference libraries (tdl_sdk…">
-<meta property="og:url" content="/f/sophgo-sophpi.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provide a unified BSP (bootloader, kernel, drivers, build system) for Sophgo&#x27;s CV180x/CV181x/SG200x vision SoCs across multiple storage backends (SPI-NOR, SPI-NAND, eMMC) and OS choices (Linux, RT-Th…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-sophpi.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/sophpi — Minerva">
-<meta name="twitter:description" content="Provide a unified BSP and SDK for the Sophgo CV18xx/SG200x vision SoC family, bundling Linux kernel, U-Boot bootloader, RT-Thread RTOS ports, sensor/panel drivers, and AI inference libraries (tdl_sdk…">
+<meta name="twitter:description" content="Provide a unified BSP (bootloader, kernel, drivers, build system) for Sophgo&#x27;s CV180x/CV181x/SG200x vision SoCs across multiple storage backends (SPI-NOR, SPI-NAND, eMMC) and OS choices (Linux, RT-Th…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a unified BSP and SDK for the Sophgo CV18xx/SG200x vision SoC family, bundling Linux kernel, U-Boot bootloader, RT-Thread RTOS ports, sensor/panel drivers, and AI inference libraries (tdl_sdk) to accelerate development of embedded vision applications.</p>
+      <p class="lede">Provide a unified BSP (bootloader, kernel, drivers, build system) for Sophgo&#x27;s CV180x/CV181x/SG200x vision SoCs across multiple storage backends (SPI-NOR, SPI-NAND, eMMC) and OS choices (Linux, RT-Thread, AliOS).</p>
       <h2>How it works</h2>
-      <p>The repository integrates a Linux 5.10 kernel port, U-Boot, RT-Thread RTOS (via cvi_rtt branch), and Sophgo&#x27;s TDL (inference) SDK. It supports multiple board configurations (cv180zb, cv1900b, cv1842cp, cv1811ha, cv1815j, cv1815k) with different storage backends (SPI-NOR, SPI-NAND, eMMC). Build system uses shell scripts (envsetup_soc.sh, defconfig) and includes sensor drivers (GC2053, GC2093, SC035HGS, SC231HAI, OV OS08C10, etc.), panel drivers, and USB/Wi-Fi modules (AIC8800). Primary languages are C and shell; it also references AliOS (cvi_alios) build paths.</p>
+      <p>The SDK bundles U-Boot bootloader, Linux 5.10 kernel, RT-Thread RTOS kernel, and AliOS (Aliyun IoT OS) alongside device drivers for sensors (camera inputs: GC2093, SC035HGS, OV OS08C10, etc.), storage (flash controllers, DDR3 configuration), display panels (BT656, RGB protocols), and Wi-Fi modules (AIC8800). Build system uses shell-based configuration (defconfig, envsetup_soc.sh) and supports both glibc and musl libc. Target CPUs are RISC-V (T-Head C906 cores in CV180x/CV181x/SG200x) with optional ARM Cortex-A53 in SG2000/SG2002.</p>
       <h2>Chinese specificity</h2>
-      <p>Sophgo (算能科技) is a Chinese fabless chip company providing SDKs for its CV180x/CV181x/SG200x family of RISC-V-based vision SoCs (which contain T-Head C906 cores and optionally ARM Cortex-A53 cores). The repository targets embedded vision use cases common in Chinese IoT markets (smart doorbells, surveillance cameras) and integrates Chinese sensor manufacturers (CVSENS, Etron, GigaDevice for memory).</p>
+      <p>Sophgo (算能科技), a Beijing-based fabless chip company, designs the CV180x/CV181x/SG200x SoC families. This repository is the official SDKfor these vision processors; it integrates with Alibaba&#x27;s AliOS and supports Chinese sensors and components (Etron, GigaDevice NAND, XinCun SPI-NAND).</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Xilinx Vitis Embedded Platform (Xilinx), ARM Ecosystem FVP (Arm Holdings), Yocto/OpenEmbedded (Linux Foundation)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Xilinx Vitis Embedded Platform (Xilinx/AMD), TI Processor SDK (Texas Instruments), Altera Quartus Platform (Intel Altera)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-adf.html"><div class="t"><span class="s tnum">score 74</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-adf</h4><p>Provide a high-level application framework for audio, video, and IoT product development on ESP32 and ESP32-S2, abstracting away low-level ESP-IDF driver complexity. ADF v3.0 redesigns the architecture around modular services and a multimedia pipeline (ESP-GMF) to reduce resource consumption and improve code reuse.</p></a>
+  <h4>EspressifSystems/esp-adf</h4><p>Provide a high-level application framework for audio, video, and IoT products built on ESP32/ESP32-S2, abstracting away low-level ESP-IDF details with modular services, media pipelines, and product-oriented functionality.</p></a>
 <a class="rc" href="espressifsystems-esp-iot-solution.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-iot-solution</h4><p>Provides reusable device drivers and middleware components (sensors, displays, audio, power management, security) that extend ESP-IDF capabilities and reduce boilerplate code for ESP32-series IoT applications.</p></a>
+  <h4>EspressifSystems/esp-iot-solution</h4><p>Provides a collection of device drivers and application frameworks that extend ESP-IDF&#x27;s capabilities for IoT systems, including sensor interfaces, display control, audio, low-power management, and storage without requiring developers to write these components from scratch.</p></a>
 <a class="rc" href="sophgo-libsophon.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/libsophon</h4><p>Provides Linux drivers and runtime libraries for Sophgo AI inference SoCs (BM1684/BM1684X/BM1688 TPU, CV180x/CV181x vision processors), enabling third-party applications to offload compute to the TPU and access video/image processing accelerators.</p></a></div></section>
+  <h4>sophgo/libsophon</h4><p>Provide Linux drivers and runtime libraries (kernel modules, TPU/VPU/JPU/VPP runtime, image/video codec libraries) to enable inference and media processing workloads on Sophgo BM168x and SG200x AI acceleration SoCs.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

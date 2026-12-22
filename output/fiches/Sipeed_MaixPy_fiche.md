@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Edge AI
 **Relevance score:** 47/100
-**Problem solved:** Provide Python bindings and an integrated IDE for rapid development of AI vision and audio applications on compact edge hardware (MaixCAM boards) without requiring deep expertise in C/C++ or embedded systems; includes online training and model deployment pipeline.
-**How it works:** MaixPy v4 is a Python framework layered on top of hardware abstractions for Sophgo SG2002 (MaixCAM) and legacy Kendryte K210. It exposes camera capture, display output, neural network inference (via nn.Classifier and other operators), UART/I2C/SPI peripherals, and audio processing through high-level Python APIs. The runtime is paired with MaixVision (a development workstation) and MaixHub (cloud-based model training and optimization service). Underlying inference likely uses a custom or Sophgo-provided engine; the README references .mud model format and MobileNetV2 compatibility.
-**Chinese specificity:** Sipeed (矽速科技, Shenzhen) manufactures the MaixCAM hardware family built on Sophgo SG2002 SoC; MaixPy targets this board exclusively and integrates with Sipeed's MaixHub cloud training platform for on-device deployment workflows.
-**Western equivalent:** MicroPython (Damien George), CircuitPython (Adafruit), OpenMV IDE (OpenMV)
+**Problem solved:** Provide a Python-based SDK for rapid prototyping of edge AI and multimedia applications on low-cost SoC platforms (MaixCAM with Sophgo SG2002), combining on-device inference, camera/display I/O, and audio/vision preprocessing without requiring C/C++ compilation.
+**How it works:** MaixPy is a Python framework built on top of a C/C++ backend (and companion C/C++ SDK with identical API) that wraps hardware peripherals (UART, I2C, camera, display), inference engines, and digital signal processing. It targets the MaixCAM series (Sophgo SG2002, containing T-Head CPU cores and NPU). The framework includes a MaixVision IDE for interactive development and integrates with MaixHub, an online platform for model training and deployment. The runtime supports on-device neural network inference (MobileNetV2 and other architectures) and video streaming.
+**Chinese specificity:** Sipeed (矽速科技), a Shenzhen maker of low-cost AI camera boards and modules, designs the MaixCAM hardware that MaixPy targets; the MaixCAM2 and MaixCAM-Pro use Sophgo SG2002, a chip designed by Beijing Sophgo around T-Head RISC-V cores. MaixHub provides a free cloud training service native to Chinese developers.
+**Western equivalent:** OpenMV (OpenMV Cam), TensorFlow Lite for Microcontrollers (Google), Jetson Nano SDK (NVIDIA)
 **Maturity:** Active (★ 2 on Gitee, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/Sipeed/MaixPy

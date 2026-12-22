@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_sdk2_rs — Minerva (FR)</title>
-<meta name="description" content="Fournir des liaisons de langage Rust pour le SDK C++ officiel unitree_sdk2 d&#x27;Unitree, permettant aux développeurs d&#x27;écrire du code de contrôle de robots en Rust tout en maintenant la compatibilité du…">
+<meta name="description" content="Fournir des liaisons de langage Rust pour la bibliothèque C++ du SDK2 Unitree, permettant aux développeurs Rust d&#x27;écrire des logiciels de contrôle pour les robots Unitree (Go2, B2, H1, G1) en utilisa…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-unitree-sdk2-rs.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-sdk2-rs.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-sdk2-rs.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2-rs.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2-rs.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2-rs.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_sdk2_rs — Minerva (FR)">
-<meta property="og:description" content="Fournir des liaisons de langage Rust pour le SDK C++ officiel unitree_sdk2 d&#x27;Unitree, permettant aux développeurs d&#x27;écrire du code de contrôle de robots en Rust tout en maintenant la compatibilité du…">
-<meta property="og:url" content="/f/unitreerobotics-unitree-sdk2-rs.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournir des liaisons de langage Rust pour la bibliothèque C++ du SDK2 Unitree, permettant aux développeurs Rust d&#x27;écrire des logiciels de contrôle pour les robots Unitree (Go2, B2, H1, G1) en utilisa…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2-rs.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_sdk2_rs — Minerva (FR)">
-<meta name="twitter:description" content="Fournir des liaisons de langage Rust pour le SDK C++ officiel unitree_sdk2 d&#x27;Unitree, permettant aux développeurs d&#x27;écrire du code de contrôle de robots en Rust tout en maintenant la compatibilité du…">
+<meta name="twitter:description" content="Fournir des liaisons de langage Rust pour la bibliothèque C++ du SDK2 Unitree, permettant aux développeurs Rust d&#x27;écrire des logiciels de contrôle pour les robots Unitree (Go2, B2, H1, G1) en utilisa…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir des liaisons de langage Rust pour le SDK C++ officiel unitree_sdk2 d&#x27;Unitree, permettant aux développeurs d&#x27;écrire du code de contrôle de robots en Rust tout en maintenant la compatibilité du protocole filaire avec le système de messagerie basé sur DDS utilisé sur les robots Unitree actuels (Go2, B2, H1, G1).</p>
+      <p class="lede">Fournir des liaisons de langage Rust pour la bibliothèque C++ du SDK2 Unitree, permettant aux développeurs Rust d&#x27;écrire des logiciels de contrôle pour les robots Unitree (Go2, B2, H1, G1) en utilisant les mêmes types de messages DDS et mécanismes RPC que le SDK C++ officiel.</p>
       <h2>Comment ça marche</h2>
-      <p>La crate encapsule la bibliothèque unitree_sdk2 C++ via un pont FFI cxx, exposant des APIs idiomatiques Rust pour les types de messages DDS (générés à partir des fichiers .msg), les canaux pub/sub et les clients/serveurs RPC. La configuration de compilation permet aux utilisateurs de pointer vers une copie locale du SDK, une URL Git personnalisée ou de récupérer le référentiel officiel ; la crate est livrée avec des bibliothèques C++ précompilées. Le transport sous-jacent et la sérialisation des messages (format filaire CDR) restent identiques au SDK C++, garantissant l&#x27;interopérabilité avec d&#x27;autres programmes basés sur le SDK sur le robot.</p>
+      <p>La crate encapsule unitree_sdk2 (le SDK C++ officiel) via un pont cxx pour exposer les API Rust pour les types de messages DDS, la publication/souscription et les appels RPC. Les types de messages sont générés par code à partir de fichiers .msg et utilisent le format de fil CDR pour l&#x27;interopérabilité avec d&#x27;autres programmes unitree_sdk2. La compilation récupère les bibliothèques unitree_sdk2 précompilées ; elle peut utiliser un chemin SDK local, une URL git personnalisée, ou cloner à partir de GitHub par défaut. Aucun drapeau de fonctionnalité ; toutes les fonctionnalités sont activées par défaut.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1) qui communiquent exclusivement via le framework DDS unitree_sdk2 ; cette liaison Rust permet aux développeurs de cibler la plateforme actuelle de robots Unitree dans un langage compilé alternatif.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) est un fournisseur de robotique chinois qui fabrique des quadrupèdes (Go2, B2, A1, Go1, B1) et des humanoïdes (H1, G1) programmés via unitree_sdk2 sur DDS. Cette liaison Rust cible les robots de génération actuelle d&#x27;Unitree et maintient la compatibilité du format de fil avec leur écosystème C++.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Bibliothèques clientes ROS 2 (Open Robotics), liaisons LCM pour les langages non-C++ (MIT), Spot SDK (Boston Dynamics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">legged_gym (ETH Zurich) pour l&#x27;entraînement (ETH Zurich), Isaac Gym (NVIDIA) pour la simulation de robots à pattes ; pour les SDK de robots généraux : ROS (NVIDIA), Drake (MIT), Webots (Cyberbotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-slam.fr.html"><div class="t"><span class="s tnum">score 53</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_slam</h4><p>Fournir une interface logicielle pour l&#x27;intégration SLAM (Simultaneous Localization and Mapping) sur les robots quadrupèdes et humanoïdes Unitree (H1, Go2, B2). Encapsule la communication perception-contrôle sur la couche de messagerie DDS standard du robot.</p></a>
+  <h4>unitreerobotics/unitree_slam</h4><p>Fournit une interface C++ et un code d&#x27;exemple pour intégrer la fonctionnalité SLAM (Simultaneous Localization and Mapping) avec les robots Unitree (humanoid H1 présenté en démo). Abstrait la communication via le protocole réseau d&#x27;Unitree pour activer l&#x27;estimation de pose en temps réel et la cartographie sur la plateforme robotique.</p></a>
 <a class="rc" href="unitreerobotics-dex1-1-service.fr.html"><div class="t"><span class="s tnum">score 57</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/dex1_1_service</h4><p>Expose la communication série avec la pince parallèle Unitree Dex1-1 (deux moteurs M4010 duaux) sur des sujets DDS pour l&#x27;intégration dans des applications robotiques. Fournit les interfaces d&#x27;étalonnage, de rétroaction d&#x27;état et de commande correspondant à l&#x27;écosystème Unitree SDK2.</p></a>
+  <h4>unitreerobotics/dex1_1_service</h4><p>Fournit un service de passerelle série-DDS pour la pince parallèle deux doigts Unitree Dex1-1, permettant le contrôle et la rétroaction d&#x27;état des moteurs M4010 duels sur le middleware ROS 2. Abstrait la communication moteur bas niveau en sujets DDS pour la téléopération multi-bras ou les systèmes de préhension autonomes.</p></a>
 <a class="rc" href="unitreerobotics-z1-ros.fr.html"><div class="t"><span class="s tnum">score 57</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/z1_ros</h4><p>Fournit un pilote ROS et une couche d&#x27;abstraction matérielle pour le bras robotique Unitree Z1, permettant la commande via la planification de mouvement MoveIt et l&#x27;actionnement du préhenseur par communication UDP avec le micrologiciel du robot.</p></a></div></section>
+  <h4>unitreerobotics/z1_ros</h4><p>Fournit une pile de pilotes ROS 1 pour le bras manipulateur Unitree Z1, permettant l&#x27;intégration avec MoveIt pour la planification des mouvements et le contrôle via la communication UDP avec le SDK du robot.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

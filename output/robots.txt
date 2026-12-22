@@ -4,4 +4,4 @@ Disallow: /fiches/
 Disallow: /fiches_fr/
 Disallow: /logs/
 
-Sitemap: /sitemap.xml
+Sitemap: https://mrawdian.github.io/minerva/sitemap.xml

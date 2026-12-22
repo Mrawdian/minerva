@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/D2-Arm — Minerva (FR)</title>
-<meta name="description" content="Fournir une interface de contrôle unifiée et l&#x27;intégration ROS pour le bras robotique D2. Le SDK abstrait la planification de mouvement articulaire, le contrôle de la pince, les mises à jour du micro…">
+<meta name="description" content="Fournir une interface de contrôle unifiée (SDK Python, conteneur Docker upper-machine, modèle URDF ROS) pour le bras robotique Unitree D2, supportant à la fois la connectivité réseau UDP et série USB…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-d2-arm.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-d2-arm.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-d2-arm.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-d2-arm.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-d2-arm.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-d2-arm.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/D2-Arm — Minerva (FR)">
-<meta property="og:description" content="Fournir une interface de contrôle unifiée et l&#x27;intégration ROS pour le bras robotique D2. Le SDK abstrait la planification de mouvement articulaire, le contrôle de la pince, les mises à jour du micro…">
-<meta property="og:url" content="/f/unitreerobotics-d2-arm.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournir une interface de contrôle unifiée (SDK Python, conteneur Docker upper-machine, modèle URDF ROS) pour le bras robotique Unitree D2, supportant à la fois la connectivité réseau UDP et série USB…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-d2-arm.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/D2-Arm — Minerva (FR)">
-<meta name="twitter:description" content="Fournir une interface de contrôle unifiée et l&#x27;intégration ROS pour le bras robotique D2. Le SDK abstrait la planification de mouvement articulaire, le contrôle de la pince, les mises à jour du micro…">
+<meta name="twitter:description" content="Fournir une interface de contrôle unifiée (SDK Python, conteneur Docker upper-machine, modèle URDF ROS) pour le bras robotique Unitree D2, supportant à la fois la connectivité réseau UDP et série USB…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir une interface de contrôle unifiée et l&#x27;intégration ROS pour le bras robotique D2. Le SDK abstrait la planification de mouvement articulaire, le contrôle de la pince, les mises à jour du micrologiciel et l&#x27;identification de charge utile dans une API Python ; ArmEcho est une interface de supervision basée sur le web ; le package URDF permet la simulation et la planification dans les écosystèmes ROS.</p>
+      <p class="lede">Fournir une interface de contrôle unifiée (SDK Python, conteneur Docker upper-machine, modèle URDF ROS) pour le bras robotique Unitree D2, supportant à la fois la connectivité réseau UDP et série USB avec primitives de mouvement, souscription d&#x27;état, contrôle de pince et mise à niveau du micrologiciel.</p>
       <h2>Comment ça marche</h2>
-      <p>Le package de livraison contient quatre composants principaux : (1) SDK Python distribué sous forme de wheels cp310-abi3 spécifiques à l&#x27;architecture pour x86_64 et aarch64 (couvrant Python 3.10–3.12), communiquant via UDP (par défaut) ou série USB ; (2) ArmEcho, une application de contrôle de supervision basée sur le web livrée sous forme d&#x27;images Docker (archives tar x86_64/aarch64) écoutant sur le port 8000 ; (3) package de modèle URDF pour ROS (catkin) avec maillages et fichiers de lancement ; (4) documentation API et 13 exemples exécutables (configuration minimale, souscription d&#x27;état, contrôle de la pince, mise à niveau du micrologiciel, contrôle brut MIT, mouvement cartésien, contrôle servo, apprentissage/replay, identification de charge utile, modes de mouvement, lecture TCP, gestion des erreurs). Le bras se connecte à un hôte de contrôle Linux (Ubuntu 22.04 recommandé) et supporte le contrôle articulaire 7 DOF avec pince parallèle.</p>
+      <p>Le dépôt fournit quatre composants : (1) logiciel upper-machine ArmEcho en tant qu&#x27;images Docker spécifiques à l&#x27;architecture (x86_64, aarch64) servies via HTTP sur le port 8000 pour la configuration du bras et la télémétrie ; (2) SDK Python en tant que roues `cp310-abi3` pour CPython 3.10–3.12 sur manylinux2014 (x86_64 et aarch64), exposant un gestionnaire de contexte `connect()` et des méthodes de mouvement (`movej`, `movejp`, `servoj`) via UDP (192.168.123.2:2000 par défaut) ou série USB ; (3) paquet catkin ROS `D2_URDF` avec URDF, maillages et configurations de lancement ; (4) documentation API et 13 scripts d&#x27;exemple couvrant le mouvement, la pince, la mise à niveau du micrologiciel, l&#x27;apprentissage et la lecture, et le contrôle MIT expert. Un seul client peut contrôler le bras à la fois.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique ce bras D2 dans le cadre de son écosystème de robots humanoïdes et quadrupèdes. La livraison du SDK cible les hôtes Linux x86_64/ARM64 standards sans dépendance envers les services cloud propriétaires chinois ou les chipsets propriétaires.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique des bras robotiques, des quadrupèdes, des humanoïdes et des actionneurs ; le D2 est leur produit de bras robotique collaboratif. Le paquet de livraison cible Ubuntu 22.04 (x86_64/ARM64) en tant que hôte upper-machine.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">MoveIt (Open Robotics), SDK Universal Robots (Universal Robots), SDK Baxter/Sawyer de Rethink Robotics (archivé), API RobotStudio d&#x27;ABB (ABB)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">ROS MoveIt (Open Robotics), SDK URScript de Universal Robots (Universal Robots), ROBOGUIDE FANUC / SDK Contrôleur CRX (FANUC)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-actuator-sdk.fr.html"><div class="t"><span class="s tnum">score 62</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_actuator_sdk</h4><p>Fournit un SDK C++ et Python pour communiquer avec et piloter les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via protocole série. Abstrait les structures de commande moteur, les conversions de rapport de réduction et les paramètres du mode FOC pour simplifier l&#x27;intégration dans les applications robotiques.</p></a>
-<a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit un contrôleur middleware pour la main dextère RH56DFX d&#x27;Unitree (12 moteurs par main) sur les robots humanoïdes H1 et G1, traduisant les messages de commande moteur de haut niveau en contrôle matériel basé sur série via l&#x27;interface DDS du unitree_sdk2.</p></a>
+  <h4>unitreerobotics/unitree_actuator_sdk</h4><p>Fournit un SDK C++ et Python pour la communication série directe et la commande des moteurs GO-M8010-6, A1 et B1 d&#x27;Unitree via UART/USB, avec des exemples pour les commandes de position/vitesse/couple et les transformations de coordonnées côté rotor vers sortie.</p></a>
 <a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/R1-7A</h4><p>Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour le bras robotique R1-7A de Unitree en utilisant des contrôleurs VR manuels (PICO) avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou en temps réel.</p></a></div></section>
+  <h4>unitreerobotics/R1-7A</h4><p>Fournit un cadre de téléopération pour les bras monoaxe et biaxe Unitree R1-7A équipés de préhenseurs Dex1, commandés via des contrôleurs VR PICO, avec enregistrement multi-caméra synchronisé et relecture de trajectoire en simulation ou sur matériel réel.</p></a>
+<a class="rc" href="unitreerobotics-uni-calib.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/uni_calib</h4><p>Rationalisez l&#x27;étalonnage intrinsèque, extrinsèque et main-caméra pour les robots Unitree via un établi basé sur un navigateur qui automatise la capture d&#x27;images, exécute les algorithmes d&#x27;étalonnage et déploie les résultats directement sur le robot sans transfert de fichier manuel.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 61/100
-**Problem solved:** Provides a reinforcement learning training and deployment framework for Unitree legged and humanoid robots (Go2, G1, H1). Enables training locomotion policies in a physics simulator (MuJoCo-based Gym environment) and deploying them to physical hardware via a sim-to-real workflow.
-**How it works:** Built on legged_gym (ETH Zurich quadruped simulation), rsl_rl (reinforcement learning algorithms), and MuJoCo physics engine. Training pipeline runs Python scripts to optimize neural-network policies with reward shaping; trained models are exported and deployed to robots via unitree_sdk2_python over DDS. Deployment supports both Python inference and C++ binaries for real-time control. No specific CPU architecture mentioned; deployment targets Unitree's proprietary robot hardware with network-based communication.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) is a Chinese quadruped and humanoid robot manufacturer. The framework is tailored to train and deploy policies on Unitree's current-generation robots (Go2, B2, H1, G1) through its unitree_sdk2_python interface and communicates with robots via DDS middleware.
-**Western equivalent:** legged_gym (ETH Zurich Robotics / Leggedrobotics), Isaac Sim + Isaac Manipulator (NVIDIA), MoveIt (Open Robotics)
+**Problem solved:** Train locomotion policies for Unitree quadruped and humanoid robots (Go2, G1, H1) using reinforcement learning in NVIDIA Isaac Gym, then deploy to physical hardware via sim-to-real transfer or sim-to-sim validation using MuJoCo.
+**How it works:** The framework extends ETH Zurich's legged_gym simulator with Unitree robot models (Go2, G1, H1, H1_2). Training uses PPO-based RL in NVIDIA Isaac Gym (Python). Deployment targets real robots via unitree_sdk2_python (DDS/CycloneDDS for current robots) or legacy unitree_legged_sdk (UDP for older platforms). Validation can route policies through MuJoCo for sim-to-sim checks. Deployment also includes C++ bindings for direct hardware control on robots with onboard compute.
+**Chinese specificity:** Unitree Robotics (Hangzhou) develops the Go2, B2, H1, and G1 robots. The repository provides training and deployment infrastructure specifically for Unitree's proprietary actuators, sensor interfaces, and DDS-based communication stack (unitree_sdk2).
+**Western equivalent:** Isaac Lab (NVIDIA), legged_gym (ETH Zurich), DeepMimic training infrastructure (OpenAI/Google DeepMind)
 **Maturity:** Experimental (★ 3722, 627 forks, updated 2025-07)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/unitree_rl_gym

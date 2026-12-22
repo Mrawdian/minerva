@@ -5,54 +5,54 @@ Subject: Minerva — Open Source China Intelligence — 2026-12-22
   Open source China intelligence: embedded / IoT / robotics / edge-AI
 ========================================================================
 
-Last pipeline run: 2026-12-22T15:33:21+00:00
+Last pipeline run: 2026-12-22T15:52:33+00:00
 
 ------------------------------------------------------------------------
 TOP 5 FINDINGS (by relevance score)
 ------------------------------------------------------------------------
 
 1. [100/100] rtthread/rt-thread  (★5600)
-   Provide a scalable, open-source RTOS for microcontrollers and IoT devices with minimal resource requirements (1.2 KB RAM, 3 KB Flash in Nano mode), supporting a wide range of mainstream MCU architect…
+   Provide a scalable, open-source real-time operating system for resource-constrained MCUs (ARM Cortex-M0 with 3 KB Flash, 1.2 KB RAM) up to multi-core 64-bit ARM Cortex-A and RISC-V systems, with unif…
    https://gitee.com/rtthread/rt-thread
 
 2. [ 89/100] EspressifSystems/esp-idf  (★900)
-   Provides a development framework for building firmware on Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table, and peripheral drivers, eliminating the need to implement low-level…
+   Provides a unified development framework and SDK for programming Espressif ESP32 family SoCs (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) across Windows, Linux, and macOS, repl…
    https://gitee.com/EspressifSystems/esp-idf
 
 3. [ 88/100] paddlepaddle/paddle-lite  (★171)
-   Deploy deep-learning inference models trained in PaddlePaddle to mobile, embedded, and edge devices with optimized performance. Provides model quantization, kernel fusion, and cross-platform runtime…
+   Deploy deep-learning inference models from PaddlePaddle framework onto mobile, embedded, and edge devices with optimized performance. Provides model quantization, kernel fusion, and cross-platform ru…
    https://gitee.com/paddlepaddle/paddle-lite
 
 4. [ 87/100] EspressifSystems/ESP8266_RTOS_SDK  (★101)
-   Provides an RTOS-based SDK for the ESP8266 Wi-Fi SoC, offering FreeRTOS kernel, lwIP network stack, and peripheral drivers as an alternative to the simpler non-RTOS ESP8266 SDK. The project is transi…
+   Provides an RTOS-based SDK for the ESP8266 single-core Xtensa Wi-Fi MCU, enabling firmware development with FreeRTOS scheduler, Wi-Fi stack (lwIP), and hardware drivers. The SDK is legacy; Espressif…
    https://gitee.com/EspressifSystems/ESP8266_RTOS_SDK
 
 5. [ 82/100] Tencent/ncnn  (★308)
-   Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with model conversion from PyTorch, ONNX, and…
+   Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with minimal memory footprint and tools to co…
    https://gitee.com/Tencent/ncnn
 
 ------------------------------------------------------------------------
 KEY STATS
 ------------------------------------------------------------------------
 
-  Active fiches         : 76
-  Monitored accounts    : 12
-  Edge AI repos         : 18
-  Big tech repos (8 orgs): 7
+  Active fiches         : 73
+  Monitored accounts    : 11
+  Edge AI repos         : 15
+  Big tech repos (8 orgs): 5
 
   Distribution by domain:
-    - Robotics                 32  (42.1%)
-    - Embedded                 19  (25.0%)
-    - Edge AI                  18  (23.7%)
-    - IoT                       7  (9.2%)
+    - Robotics                 32  (43.8%)
+    - Embedded                 17  (23.3%)
+    - Edge AI                  15  (20.5%)
+    - IoT                       9  (12.3%)
 
   Distribution by type:
-    - Framework                48  (63.2%)
-    - Library                   8  (10.5%)
-    - Board Support Package     7  (9.2%)
-    - Tool                      6  (7.9%)
-    - Application               3  (3.9%)
-    - Driver                    2  (2.6%)
+    - Framework                49  (67.1%)
+    - Board Support Package     7  (9.6%)
+    - Library                   6  (8.2%)
+    - Tool                      5  (6.8%)
+    - Application               2  (2.7%)
+    - Driver                    2  (2.7%)
 
 ------------------------------------------------------------------------
 See the interactive dashboard: output/dashboard.html

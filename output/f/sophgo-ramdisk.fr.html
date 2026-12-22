@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/ramdisk — Minerva (FR)</title>
-<meta name="description" content="Fournir une configuration rootfs standard et des outils de compilation pour les SoCs de vision CV18xx de Sophgo, permettant l&#x27;assemblage rapide du système de fichiers et le déploiement pour les appli…">
+<meta name="description" content="Fournit un framework de configuration rootfs personnalisable pour les SoCs de vision CV18xx, permettant la compilation croisée et l&#x27;assemblage de système de fichiers spécifique au périphérique par fu…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/sophgo-ramdisk.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-ramdisk.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-ramdisk.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-ramdisk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-ramdisk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-ramdisk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/ramdisk — Minerva (FR)">
-<meta property="og:description" content="Fournir une configuration rootfs standard et des outils de compilation pour les SoCs de vision CV18xx de Sophgo, permettant l&#x27;assemblage rapide du système de fichiers et le déploiement pour les appli…">
-<meta property="og:url" content="/f/sophgo-ramdisk.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournit un framework de configuration rootfs personnalisable pour les SoCs de vision CV18xx, permettant la compilation croisée et l&#x27;assemblage de système de fichiers spécifique au périphérique par fu…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-ramdisk.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/ramdisk — Minerva (FR)">
-<meta name="twitter:description" content="Fournir une configuration rootfs standard et des outils de compilation pour les SoCs de vision CV18xx de Sophgo, permettant l&#x27;assemblage rapide du système de fichiers et le déploiement pour les appli…">
+<meta name="twitter:description" content="Fournit un framework de configuration rootfs personnalisable pour les SoCs de vision CV18xx, permettant la compilation croisée et l&#x27;assemblage de système de fichiers spécifique au périphérique par fu…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir une configuration rootfs standard et des outils de compilation pour les SoCs de vision CV18xx de Sophgo, permettant l&#x27;assemblage rapide du système de fichiers et le déploiement pour les applications de vision embarquée.</p>
+      <p class="lede">Fournit un framework de configuration rootfs personnalisable pour les SoCs de vision CV18xx, permettant la compilation croisée et l&#x27;assemblage de système de fichiers spécifique au périphérique par fusion de fichiers dépendant de la plateforme basée sur des superpositions.</p>
       <h2>Comment ça marche</h2>
-      <p>Le dépôt contient une structure de répertoires pour construire des systèmes de fichiers racine : un dossier &#x27;prebuild&#x27; avec des en-têtes de compilation croisée et des bibliothèques, un dossier &#x27;target&#x27; divisé en configurations indépendantes de la plateforme (common) et dépendantes de la plateforme (overlay) qui fusionnent pendant la compilation, un dossier &#x27;tools&#x27; avec des scripts et utilitaires pour la génération de rootfs, et un dossier &#x27;configs&#x27; contenant des manifestes de liste de fichiers (.txt) et des configurations d&#x27;image device-tree (.its). Les langages sont principalement des scripts shell et des fichiers de configuration. Il cible les SoCs de la série CV18xx construits sur des cœurs RISC-V T-Head C906.</p>
+      <p>Le dépôt contient des en-têtes et des bibliothèques de précompilation pour la compilation croisée, un répertoire cible avec des sous-dossiers communs et de superposition pour la configuration du système de fichiers, des outils (scripts et binaires) pour la génération rootfs, et des fichiers de configuration au format txt (listes de fichiers) et au format ITS (génération d&#x27;image ITB). Il cible les SoCs de vision CV180x et CV181x de Sophgo construits sur des cœurs RISC-V T-Head C906, avec Cortex-A53 ARM présent également dans certaines variantes. Aucun langage de programmation spécifique n&#x27;est mis en évidence ; la configuration est basée sur du texte.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Sophgo (算能科技) est une fabless company chinoise qui fabrique les SoCs de vision CV18xx (dotés de cœurs RISC-V T-Head C906) pour lesquels cette configuration rootfs est conçue, ciblant particulièrement les cartes de vision embarquée telles que Milk-V Duo.</p>
+      <p>Sophgo (Beijing, fabless) a conçu les SoCs de vision CV180x/CV181x que cette configuration rootfs cible ; ces puces intègrent des cœurs RISC-V T-Head et sont utilisées dans des cartes de production telles que Milk-V Duo.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Buildroot (Free Electrons / Communauté Buildroot), OpenEmbedded / meta-layers (Projet OpenEmbedded), Yocto Project (Fondation Linux)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Buildroot (Linux Foundation), Yocto Project (Linux Foundation), OpenEmbedded (communauté indépendante)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="sophgo-bootloader-arm64.fr.html"><div class="t"><span class="s tnum">score 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/bootloader-arm64</h4><p>Fournit une implémentation de bootloader pour les puces IA Sophon de Sophgo (famille BM1684). Active l&#x27;initialisation de la séquence de démarrage et le chargement du noyau sur les SoCs d&#x27;inférence basés sur ARM64.</p></a>
+  <h4>sophgo/bootloader-arm64</h4><p>Fournit le bootloader et le Board Support Package (BSP) pour les puces IA Sophon de Sophgo (BM1684/BM1684X/BM1688), permettant le démarrage bare-metal et le chargement du noyau sur les cœurs ARM Cortex-A. Automatise la compilation croisée et l&#x27;empaquetage d&#x27;image pour la plateforme SoC ciblant Ubuntu sur ARM64.</p></a>
 <a class="rc" href="kendryte-k230-rtos-sdk.fr.html"><div class="t"><span class="s tnum">score 50</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>kendryte/k230_rtos_sdk</h4><p>Fournir un SDK complet basé sur RTOS et un environnement de développement pour le SoC RISC-V K230, regroupant le noyau temps réel RT-Smart, la chaîne d&#x27;outils et l&#x27;infrastructure de compilation du micrologiciel pour accélérer le développement d&#x27;applications embarquées sur le processeur edge-AI de Canaan.</p></a>
-<a class="rc" href="bytedance-tangollvm.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>ByteDance/tangollvm</h4><p>Activer les optimisations basées sur LLVM (LTO, PGO) pour la compilation Go en fournissant un fork LLVM avec les conventions d&#x27;appel ABIInternal spécifiques à Go, le support GC/statepoint et les modèles d&#x27;appels d&#x27;exécution. Cela établit un pont entre la distribution Tango Go de ByteDance et l&#x27;infrastructure du compilateur LLVM.</p></a></div></section>
+  <h4>kendryte/k230_rtos_sdk</h4><p>Fournit un SDK complet et un environnement de compilation pour les SoCs RISC-V K230 exécutant l&#x27;RTOS RT-Smart, éliminant le besoin d&#x27;assembler les outils et la documentation séparément. Permet le prototypage rapide de MicroPython sur les cartes K230 via l&#x27;intégration CanMV_K230.</p></a>
+<a class="rc" href="sophgo-fsbl.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/fsbl</h4><p>Fournir un First Stage Boot Loader (FSBL) pour les SoCs série CV18xx de Sophgo, agissant comme l&#x27;étape BL2 d&#x27;ARM Trusted Firmware (ATF) pour initialiser le processeur avant le chargement du système d&#x27;exploitation principal.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

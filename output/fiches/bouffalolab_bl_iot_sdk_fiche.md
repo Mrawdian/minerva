@@ -1,12 +1,12 @@
 ---
 ## bouffalolab/bl_iot_sdk
 **Type:** Framework
-**Domain:** Embedded
+**Domain:** IoT
 **Relevance score:** 67/100
-**Problem solved:** Provide a lightweight SDK for BLE and Zigbee application development on Bouffalo Lab's RISC-V wireless MCUs (BL702/BL706 series) with minimal RAM footprint for resource-constrained IoT devices.
-**How it works:** The SDK is built in C for Bouffalo Lab's BL702, BL706, BL702L, and BL704L RISC-V wireless MCUs. It includes a BLE stack, middleware components (VFS, device tree, logging), Ethernet support, and OTA firmware update mechanisms. Zigbee stack is available only under NDA. The repository provides API reference, getting-started guides, hardware setup documentation, and application examples (BLE, BLE Mesh, Ethernet).
-**Chinese specificity:** Bouffalo Lab (博流智能) is a Nanjing-based independent fabless semiconductor company manufacturing RISC-V wireless MCUs; this SDK targets its BL702/BL704/BL706 series which integrate BLE and Zigbee for Chinese IoT applications.
-**Western equivalent:** nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Zephyr RTOS (Linux Foundation)
+**Problem solved:** Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), targeting IoT devices with low RAM footprint.
+**How it works:** The SDK is built for Bouffalo Lab's RISC-V wireless MCUs (BL702, BL706, BL702L, BL704L) and includes a BLE stack, Zigbee support (NDA-restricted), middleware components (VFS, device tree, logging), and application examples. Written primarily in C with embedded focus. Documentation covers environment setup, firmware flashing, debugging, and QA; Zigbee materials require direct contact with Bouffalo Lab.
+**Chinese specificity:** Bouffalo Lab (Nanjing, independent fabless) designs RISC-V wireless MCUs; this SDK targets their BL702/BL706 family, which integrates BLE and Zigbee for Chinese IoT use-cases.
+**Western equivalent:** nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)
 **Maturity:** Active (★ 295, 183 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/bouffalolab/bl_iot_sdk

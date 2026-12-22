@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-rainmaker — Minerva</title>
-<meta name="description" content="Provides a firmware SDK and cloud-connected provisioning system for ESP32 devices to enable remote control and monitoring without manual cloud configuration. Abstracts device definition and parameter…">
+<meta name="description" content="Provide a firmware framework for ESP32 devices to enable remote control and monitoring via a cloud backend without requiring cloud-side configuration; the agent handles device definition, parameter m…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/espressifsystems-esp-rainmaker.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-rainmaker.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-rainmaker.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-rainmaker.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-rainmaker.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-rainmaker.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-rainmaker — Minerva">
-<meta property="og:description" content="Provides a firmware SDK and cloud-connected provisioning system for ESP32 devices to enable remote control and monitoring without manual cloud configuration. Abstracts device definition and parameter…">
-<meta property="og:url" content="/f/espressifsystems-esp-rainmaker.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provide a firmware framework for ESP32 devices to enable remote control and monitoring via a cloud backend without requiring cloud-side configuration; the agent handles device definition, parameter m…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-rainmaker.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-rainmaker — Minerva">
-<meta name="twitter:description" content="Provides a firmware SDK and cloud-connected provisioning system for ESP32 devices to enable remote control and monitoring without manual cloud configuration. Abstracts device definition and parameter…">
+<meta name="twitter:description" content="Provide a firmware framework for ESP32 devices to enable remote control and monitoring via a cloud backend without requiring cloud-side configuration; the agent handles device definition, parameter m…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a firmware SDK and cloud-connected provisioning system for ESP32 devices to enable remote control and monitoring without manual cloud configuration. Abstracts device definition and parameter management so that phone apps can dynamically render UI based on firmware-declared capabilities.</p>
+      <p class="lede">Provide a firmware framework for ESP32 devices to enable remote control and monitoring via a cloud backend without requiring cloud-side configuration; the agent handles device definition, parameter management, and cloud connectivity provisioning.</p>
       <h2>How it works</h2>
-      <p>ESP RainMaker is a firmware agent library (C language, built on ESP-IDF) that runs on ESP32-series SoCs (Xtensa cores and RISC-V cores on ESP32-C/H variants). It includes a claiming service for credential provisioning, communicates with an Espressif-hosted RainMaker Cloud backend, and works with Android/iOS companion apps. The repo uses git submodules to manage dependencies and requires ESP-IDF 4.1 or later; examples demonstrate integration patterns for device drivers and parameter definitions.</p>
+      <p>ESP RainMaker is a firmware agent library (C language, open-source Apache-2.0) that runs on ESP32-series SoCs (Xtensa LX6/LX7 and RISC-V variants: ESP32, ESP32-S2, ESP32-S3, ESP32-C2, ESP32-C3, ESP32-C6, ESP32-H2, etc.) and integrates with ESP-IDF. The agent exposes device metadata and parameters to a cloud backend (RainMaker Cloud), handles Wi-Fi/Bluetooth provisioning via a claiming service, and allows phone apps (iOS/Android) to dynamically render remote control UI. Dependencies are pulled via recursive Git submodules; the codebase requires ESP-IDF 4.1 or later.</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif Systems (Shanghai) designed the ESP32 and ESP32-C6/H2/C5 families around which this framework is built; the solution targets these Espressif SoCs and routes all device-cloud connectivity through Espressif&#x27;s RainMaker Cloud service.</p>
+      <p>Espressif (Shanghai, fabless) designs the ESP32 family and maintains this reference implementation; the agent targets all current ESP32 variants as the primary use case.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">AWS IoT Device SDK (Amazon), Azure IoT SDK (Microsoft), Google Cloud IoT Core libraries (Google)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Cloud SDK (Nordic Semiconductor), AWS IoT Embedded C SDK (Amazon), Azure IoT Embedded SDK (Microsoft)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in IoT</div>
     <div class="rel-grid"><a class="rc" href="bouffalolab-zigpy-blz.html"><div class="t"><span class="s tnum">score 51</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/zigpy-blz</h4><p>Integrate Bouffalo Lab&#x27;s Zigbee (BLZ) radios with zigpy, enabling these radios to work with Home Assistant&#x27;s ZHA (Zigbee Home Automation) integration and other zigpy-compatible platforms.</p></a>
+  <h4>bouffalolab/zigpy-blz</h4><p>Integrate Bouffalo Lab Zigbee radios into zigpy, an open-source Python Zigbee stack, enabling their use in Home Assistant ZHA and other Zigbee-based home automation systems.</p></a>
 <a class="rc" href="espressifsystems-esp-iot-bridge.html"><div class="t"><span class="s tnum">score 60</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-iot-bridge</h4><p>Provides a framework for ESP32 and ESP32-C/H/P series SoCs to function as network bridges, translating between multiple interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet) and enabling devices without native network connectivity to reach the Internet via the bridge&#x27;s connection.</p></a>
-<a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Enable Arduino UNO R4 WiFi (RA4M1 MCU paired with BL616CL wireless coprocessor) to communicate with the BL616CL over USB serial and expose a WiFiS3-compatible interface, while also supporting BLE via ArduinoBLE and CMSIS-DAP debugging on a single USB connection.</p></a></div></section>
+  <h4>EspressifSystems/esp-iot-bridge</h4><p>Enable Espressif microcontrollers (ESP32 series) to bridge multiple network interfaces—SPI, SDIO, USB, Wi-Fi, Ethernet, and cellular—so edge devices can act as network gateways or wireless/wired network adapters for downstream hosts (PCs, MCUs, mobile devices).</p></a>
+<a class="rc" href="bouffalolab-bl-iot-sdk.html"><div class="t"><span class="s tnum">score 67</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>bouffalolab/bl_iot_sdk</h4><p>Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), targeting IoT devices with low RAM footprint.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

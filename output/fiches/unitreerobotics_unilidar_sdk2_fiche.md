@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 66/100
-**Problem solved:** Acquire point cloud and IMU data from the Unitree L2 LiDAR, configure its parameters, and publish sensor streams to ROS/ROS2 environments. Provides a unified interface across C++ native code, ROS 1, and ROS 2 middleware.
-**How it works:** Three-tier SDK: a core C++ library (unitree_lidar_sdk) communicates with the L2 LiDAR over UDP or serial port to retrieve raw point cloud (with per-point azimuth, elevation, distance, intensity) and 6-DOF IMU measurements; ROS 1 and ROS 2 wrapper packages (unitree_lidar_ros and unitree_lidar_ros2) parse the data and publish as standard sensor_msgs/PointCloud2 and sensor_msgs/Imu topics. The LiDAR supports runtime configuration of FOV (standard 180° or wide-angle 192°), rotation speed, and other parameters via bitfield control.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures the L2 LiDAR as part of its robotics platform ecosystem, which includes quadrupeds (Go2, B2) and humanoids (H1, G1) that integrate sensor data via the DDS-based unitree_sdk2 framework.
-**Western equivalent:** ROS sensor drivers (Open Robotics), Velodyne ROS driver (Velodyne Lidar), Ouster ROS2 driver (Ouster)
+**Problem solved:** Provide a unified C++ SDK and ROS/ROS2 integration packages to acquire point cloud and IMU data from the Unitree L2 LiDAR, including configuration parameter access via UDP and serial interfaces.
+**How it works:** The SDK comprises three main layers: a core C++ library (unitree_lidar_sdk) communicating with the LiDAR over UDP or serial port to retrieve raw point cloud and IMU measurements; a ROS1 package (unitree_lidar_ros) that wraps the SDK and publishes PointCloud2 and IMU topics; and a ROS2 package (unitree_lidar_ros2) with equivalent functionality for ROS2 environments. The LiDAR reports a 192° field-of-view, switchable to 180°, with configurable working modes via bit-mapped control parameters. No specific processor architecture is disclosed; communication is protocol-agnostic (UDP/serial abstraction).
+**Chinese specificity:** Unitree Robotics (Hangzhou) manufactures the L2 LiDAR as a sensor module for its own quadrupeds (Go2, B2) and humanoids (H1, G1). The SDK is provided open-source alongside Unitree's other robotic middleware, enabling integration into Unitree robot stacks that use unitree_sdk2 (DDS-based) or the older unitree_legged_sdk (UDP-based).
+**Western equivalent:** ROS sensor drivers and vendor LiDAR SDKs (e.g. Velodyne Lidar ROS drivers (Velodyne), SICK LiDAR ROS packages (SICK), Ouster SDK (Ouster)), ros_core (Open Robotics)
 **Maturity:** Experimental (★ 112, 65 forks, updated 2025-03)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/unilidar_sdk2

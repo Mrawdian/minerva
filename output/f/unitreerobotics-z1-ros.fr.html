@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/z1_ros — Minerva (FR)</title>
-<meta name="description" content="Fournit un pilote ROS et une couche d&#x27;abstraction matérielle pour le bras robotique Unitree Z1, permettant la commande via la planification de mouvement MoveIt et l&#x27;actionnement du préhenseur par com…">
+<meta name="description" content="Fournit une pile de pilotes ROS 1 pour le bras manipulateur Unitree Z1, permettant l&#x27;intégration avec MoveIt pour la planification des mouvements et le contrôle via la communication UDP avec le SDK d…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-z1-ros.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-z1-ros.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-z1-ros.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-z1-ros.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-z1-ros.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-z1-ros.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/z1_ros — Minerva (FR)">
-<meta property="og:description" content="Fournit un pilote ROS et une couche d&#x27;abstraction matérielle pour le bras robotique Unitree Z1, permettant la commande via la planification de mouvement MoveIt et l&#x27;actionnement du préhenseur par com…">
-<meta property="og:url" content="/f/unitreerobotics-z1-ros.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournit une pile de pilotes ROS 1 pour le bras manipulateur Unitree Z1, permettant l&#x27;intégration avec MoveIt pour la planification des mouvements et le contrôle via la communication UDP avec le SDK d…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-z1-ros.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/z1_ros — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un pilote ROS et une couche d&#x27;abstraction matérielle pour le bras robotique Unitree Z1, permettant la commande via la planification de mouvement MoveIt et l&#x27;actionnement du préhenseur par com…">
+<meta name="twitter:description" content="Fournit une pile de pilotes ROS 1 pour le bras manipulateur Unitree Z1, permettant l&#x27;intégration avec MoveIt pour la planification des mouvements et le contrôle via la communication UDP avec le SDK d…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un pilote ROS et une couche d&#x27;abstraction matérielle pour le bras robotique Unitree Z1, permettant la commande via la planification de mouvement MoveIt et l&#x27;actionnement du préhenseur par communication UDP avec le micrologiciel du robot.</p>
+      <p class="lede">Fournit une pile de pilotes ROS 1 pour le bras manipulateur Unitree Z1, permettant l&#x27;intégration avec MoveIt pour la planification des mouvements et le contrôle via la communication UDP avec le SDK du robot.</p>
       <h2>Comment ça marche</h2>
-      <p>La pile de paquets comprend : z1_controller (connexion au SDK Z1 sur UDP), z1_hw (interface matérielle MoveIt exposant joint_trajectory_controller et serveur d&#x27;action du préhenseur), z1_moveit_config (configuration MoveIt et cinématique), z1_rviz (visualisation), et z1_examples (exemples d&#x27;utilisation). Écrit en C++ (nœuds ROS) et Python. Nécessite ROS (version non spécifiée), MoveIt et le SDK Z1 d&#x27;Unitree ; communique avec le robot via UDP vers un bras de fabrication Unitree.</p>
+      <p>La collection de paquets comprend sept paquets ROS : z1_bingup pour le démarrage, z1_controller pour le contrôle du bras et la communication SDK (basée sur UDP), z1_hw comme interface matérielle MoveIt, z1_moveit_config pour la configuration MoveIt, z1_rviz pour la visualisation, z1_examples pour des exemples d&#x27;utilisation de MoveIt, et z1_sdk pour des exemples de communication UDP. Écrit en C++ et Python, il dépend de ROS, MoveIt et du SDK Unitree Z1. Le matériel cible est le bras Unitree Z1.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique le bras Z1 et ses actionneurs ; ce pilote permet l&#x27;intégration de ce bras dans l&#x27;écosystème ROS en encapsulant le protocole de commande UDP propriétaire d&#x27;Unitree.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique le bras manipulateur Z1 et conçoit le protocole de communication ; ce pilote permet aux utilisateurs de ROS de contrôler le matériel de bras propriétaire d&#x27;Unitree via son SDK basé sur UDP.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">MoveIt (Picknik Robotics / communauté ROS), écosystème URCap de Universal Robots (Universal Robots), abb-ros (ABB)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">MoveIt 2 avec interfaces matérielles personnalisées pour les bras manipulateurs universels (PickNik Robotics), Franka Control Interface pour le bras Panda (Franka Emika)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-dex1-1-service.fr.html"><div class="t"><span class="s tnum">score 57</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/dex1_1_service</h4><p>Expose la communication série avec la pince parallèle Unitree Dex1-1 (deux moteurs M4010 duaux) sur des sujets DDS pour l&#x27;intégration dans des applications robotiques. Fournit les interfaces d&#x27;étalonnage, de rétroaction d&#x27;état et de commande correspondant à l&#x27;écosystème Unitree SDK2.</p></a>
+  <h4>unitreerobotics/dex1_1_service</h4><p>Fournit un service de passerelle série-DDS pour la pince parallèle deux doigts Unitree Dex1-1, permettant le contrôle et la rétroaction d&#x27;état des moteurs M4010 duels sur le middleware ROS 2. Abstrait la communication moteur bas niveau en sujets DDS pour la téléopération multi-bras ou les systèmes de préhension autonomes.</p></a>
 <a class="rc" href="unitreerobotics-unitree-motor-assistant.fr.html"><div class="t"><span class="s tnum">score 59</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/Unitree-Motor-Assistant</h4><p>Fournit un assistant GUI basé sur Windows pour le débogage, la configuration et les tests des modèles de moteurs Unitree (J288, S288, IM6014) via communication série, éliminant le besoin d&#x27;implémentations de protocoles bas niveau personnalisées lors du développement.</p></a>
-<a class="rc" href="unitreerobotics-z1-sdk.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/z1_sdk</h4><p>Fournir un SDK logiciel pour contrôler le bras robotique Z1 de Unitree, incluant les protocoles de communication bas niveau, la cinématique et les interfaces de contrôle de mouvement pour les applications C++ et Python.</p></a></div></section>
+  <h4>unitreerobotics/Unitree-Motor-Assistant</h4><p>Fournir un outil de débogage et de configuration Windows pour les actionneurs moteurs J288/S288 et IM6014 d&#x27;Unitree, permettant aux ingénieurs de tester les paramètres moteur, les mises à jour du micrologiciel et la communication sans intégration dans une pile robotique complète.</p></a>
+<a class="rc" href="unitreerobotics-unitree-motor-debugging-assistant.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree-motor-debugging-assistant</h4><p>Fournir une interface graphique de bureau Windows pour l&#x27;accordage en temps réel, les diagnostics et les mises à jour de micrologiciel des actionneurs moteurs Unitree GO-M8010-6. Permet l&#x27;ajustement des paramètres moteur (couple, vitesse, position, gains de contrôle) et la surveillance de l&#x27;état sans outils en ligne de commande.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

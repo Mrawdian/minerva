@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/Qmini — Minerva</title>
-<meta name="description" content="Provide a fully open-source, low-cost, 3D-printable bipedal robot platform that can be assembled by hobbyists and researchers without custom fabrication, lowering barriers to entry for robotics devel…">
+<meta name="description" content="Provide a fully open-source, 3D-printable bipedal robot platform with complete hardware design (STEP files, BOM, assembly instructions), mechanical structure, and software stack (URDF, control softwa…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-qmini.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-qmini.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-qmini.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-qmini.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-qmini.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-qmini.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/Qmini — Minerva">
-<meta property="og:description" content="Provide a fully open-source, low-cost, 3D-printable bipedal robot platform that can be assembled by hobbyists and researchers without custom fabrication, lowering barriers to entry for robotics devel…">
-<meta property="og:url" content="/f/unitreerobotics-qmini.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provide a fully open-source, 3D-printable bipedal robot platform with complete hardware design (STEP files, BOM, assembly instructions), mechanical structure, and software stack (URDF, control softwa…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-qmini.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/Qmini — Minerva">
-<meta name="twitter:description" content="Provide a fully open-source, low-cost, 3D-printable bipedal robot platform that can be assembled by hobbyists and researchers without custom fabrication, lowering barriers to entry for robotics devel…">
+<meta name="twitter:description" content="Provide a fully open-source, 3D-printable bipedal robot platform with complete hardware design (STEP files, BOM, assembly instructions), mechanical structure, and software stack (URDF, control softwa…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -187,28 +187,28 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">73<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
-    <div class="rmeta">Application · Experimental</div>
+    <div class="rmeta">Framework · Experimental</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/Qmini</h1>
-    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Application</span><span class="tag plain">Experimental</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Framework</span><span class="tag plain">Experimental</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a fully open-source, low-cost, 3D-printable bipedal robot platform that can be assembled by hobbyists and researchers without custom fabrication, lowering barriers to entry for robotics development and experimentation.</p>
+      <p class="lede">Provide a fully open-source, 3D-printable bipedal robot platform with complete hardware design (STEP files, BOM, assembly instructions), mechanical structure, and software stack (URDF, control software) to lower the barrier to entry for hobbyists, educators, and researchers building bipedal locomotion systems.</p>
       <h2>How it works</h2>
-      <p>Qmini is a bipedal robot mechanical and electrical design with URDF models for simulation in ROS. The core software stack is a separate project (RoboTamer4Qmini) that handles robot control. The reference platform uses a Raspberry Pi 4 Model B as the compute board; it integrates 11 Unitree 8010 brushless motors (10 for locomotion, 1 for extensions). Mechanical components are 3D-printable; assembly requires standard fasteners and the motors. The project provides Bill of Materials, STEP files, assembly procedures, and electrical block diagrams.</p>
+      <p>Qmini is a bipedal robot integrating 11 Unitree 8010 servo motors (10 for locomotion, 1 at neck for extensions), powered by a Raspberry Pi 4 Model B as default controller. The mechanical structure is entirely 3D-printable. The software stack includes a URDF model and links to RoboTamer4Qmini (a separate repository) for the core control software. Assembly takes 3–5 hours and requires no custom machining beyond 3D printing and standard components (battery pack, fasteners).</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技) is a Hangzhou-based robotics company known for quadruped and humanoid robots (Go2, B2, H1, G1) and proprietary actuators. Qmini uses Unitree&#x27;s 8010 motors, which are the same actuators deployed in Unitree&#x27;s commercial platforms.</p>
+      <p>Unitree Robotics (Hangzhou) designs and manufactures actuators and robotic platforms, including quadrupeds (Go1, Go2, A1, B1, B2) and humanoids (H1, G1); Qmini uses Unitree&#x27;s proven 8010 motors, linking the platform into Unitree&#x27;s actuator ecosystem and control philosophies.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Boston Dynamics&#x27; Spot SDK (Boston Dynamics), MIT Cheetah/Mini Cheetah documentation (MIT), Ghost Robotics platform (Ghost Robotics)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Spot SDK (Boston Dynamics), quadruped/bipedal simulation in Isaac Gym (NVIDIA), legged_gym (ETH Zurich)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Application</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>English</dd></div>
       <div class="r"><dt>Stars</dt><dd>950 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>133</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-drone.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>EspressifSystems/esp-drone</h4><p>Provides a complete open-source flight-control firmware and hardware design for small quadrotor drones based on ESP32-S2/ESP32, controllable via Wi-Fi over mobile app or gamepad, targeting STEAM education and prototyping.</p></a>
+  <h4>EspressifSystems/esp-drone</h4><p>Provides a flight-control firmware and hardware design for miniature drones based on Espressif ESP32/ESP32-S2, with Wi-Fi teleoperation and mobile app control, derived from the open-source Crazyflie project.</p></a>
 <a class="rc" href="unitreerobotics-uniarml1.html"><div class="t"><span class="s tnum">score 74</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/UniArmL1</h4><p>Provides a lightweight teleoperation framework for a 6-DOF robotic arm with three control modes (VR controller, keyboard, leader-follower) and standardized data collection pipeline that integrates directly with imitation learning training via unitree_lerobot.</p></a>
+  <h4>unitreerobotics/UniArmL1</h4><p>Provide a lightweight 6-DOF robot arm teleoperation framework with standardized data collection for imitation learning; bridge real-world arm demonstrations to training pipelines via unified data formats compatible with LeRobot.</p></a>
 <a class="rc" href="unitreerobotics-televuer.html"><div class="t"><span class="s tnum">score 74</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/televuer</h4><p>Enable immersive teleoperation of Unitree quadruped and humanoid robots using XR devices (Apple Vision Pro, Meta Quest 3, Pico 4) with hand and controller tracking, integrating vision streaming and motion state feedback into a single XR interface.</p></a></div></section>
+  <h4>unitreerobotics/televuer</h4><p>Enable teleoperation of Unitree quadruped and humanoid robots from XR headsets (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) by bridging hand/controller tracking and camera feeds between the VR device and the robot via a WebSocket/WebRTC streaming interface.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

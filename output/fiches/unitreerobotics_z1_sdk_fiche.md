@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 60/100
-**Problem solved:** Provide a software SDK for controlling the Z1 robotic arm from Unitree, including low-level communication protocols, kinematics, and motion control interfaces for C++ and Python applications.
-**How it works:** The Z1 SDK is a framework for communicating with the Z1 arm over a network protocol (likely DDS-based, consistent with Unitree's newer robot architecture). It exposes APIs for joint control, end-effector positioning, and sensor feedback. The SDK is written in C++ with Python bindings. Hardware target is the Z1 arm itself, which runs Unitree's control stack on an embedded Linux-based compute module.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures the Z1 robotic arm and other legged and humanoid robots; this SDK is Unitree's official control interface, integrating with their proprietary actuator protocols and distributed control architecture used across their robot lineup.
-**Western equivalent:** ROS 2 (Open Robotics), Universal Robots+ SDK (Universal Robots), Franka Control Interface (Franka Emika)
+**Problem solved:** Provides C++ and Python APIs to control the Z1 robotic arm (Unitree's collaborative arm), handling kinematics, trajectory planning, inverse kinematics, and real-time motion control via UDP communication with the arm's onboard controller.
+**How it works:** The SDK exposes C++ classes for arm control (position, velocity, torque modes), inverse kinematics solvers, and trajectory generation. Python bindings are provided via ctypes wrapping of the C++ library. Communication uses UDP to the Z1 arm's controller. The codebase includes examples for pick-and-place, teleoperation, and motion planning. No specific MCU/SoC or RTOS is named in the README; the SDK targets the host controller communicating with the arm.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) designs and manufactures the Z1 arm and its actuators; this SDK is their official control interface for the Z1 arm product line.
+**Western equivalent:** MoveIt (PickNik Robotics), Universal Robots SDK (Universal Robots), Staubli VAL3 SDK (Stäubli)
 **Maturity:** Experimental (★ 48, 43 forks, updated 2025-09)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/z1_sdk

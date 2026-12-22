@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree-motor-debugging-assistant — Minerva (FR)</title>
-<meta name="description" content="Fournir une interface graphique Windows pour l&#x27;accordage en temps réel, les diagnostics et la gestion du micrologiciel des actionneurs moteurs Unitree GO-M8010-6 via communication série.">
+<meta name="description" content="Fournir une interface graphique de bureau Windows pour l&#x27;accordage en temps réel, les diagnostics et les mises à jour de micrologiciel des actionneurs moteurs Unitree GO-M8010-6. Permet l&#x27;ajustement…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-unitree-motor-debugging-assistant.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-motor-debugging-assistant.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-motor-debugging-assistant.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-motor-debugging-assistant.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-motor-debugging-assistant.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-motor-debugging-assistant.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree-motor-debugging-assistant — Minerva (FR)">
-<meta property="og:description" content="Fournir une interface graphique Windows pour l&#x27;accordage en temps réel, les diagnostics et la gestion du micrologiciel des actionneurs moteurs Unitree GO-M8010-6 via communication série.">
-<meta property="og:url" content="/f/unitreerobotics-unitree-motor-debugging-assistant.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournir une interface graphique de bureau Windows pour l&#x27;accordage en temps réel, les diagnostics et les mises à jour de micrologiciel des actionneurs moteurs Unitree GO-M8010-6. Permet l&#x27;ajustement…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-motor-debugging-assistant.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree-motor-debugging-assistant — Minerva (FR)">
-<meta name="twitter:description" content="Fournir une interface graphique Windows pour l&#x27;accordage en temps réel, les diagnostics et la gestion du micrologiciel des actionneurs moteurs Unitree GO-M8010-6 via communication série.">
+<meta name="twitter:description" content="Fournir une interface graphique de bureau Windows pour l&#x27;accordage en temps réel, les diagnostics et les mises à jour de micrologiciel des actionneurs moteurs Unitree GO-M8010-6. Permet l&#x27;ajustement…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir une interface graphique Windows pour l&#x27;accordage en temps réel, les diagnostics et la gestion du micrologiciel des actionneurs moteurs Unitree GO-M8010-6 via communication série.</p>
+      <p class="lede">Fournir une interface graphique de bureau Windows pour l&#x27;accordage en temps réel, les diagnostics et les mises à jour de micrologiciel des actionneurs moteurs Unitree GO-M8010-6. Permet l&#x27;ajustement des paramètres moteur (couple, vitesse, position, gains de contrôle) et la surveillance de l&#x27;état sans outils en ligne de commande.</p>
       <h2>Comment ça marche</h2>
-      <p>Application de bureau basée sur Electron (interface multilingue CN/EN) associée à un service backend local (server.exe) fonctionnant sous Windows. Le frontend communique avec le backend via HTTP et WebSocket sur localhost:26565. Prend en charge l&#x27;affichage de la télémétrie en temps réel (ID moteur, mode, couple, vitesse, position, température, état d&#x27;erreur), l&#x27;entrée de paramètres (couple/vitesse/position cible, gains de contrôle kp/kd, fréquence de communication) et les outils de configuration (requête/modification d&#x27;ID, mise à jour du micrologiciel à partir de fichiers .bin, contrôle de l&#x27;étalonnage automatique, effacement d&#x27;erreurs, journalisation). Journaux écrits dans %APPDATA%\unitree-motor-debugging-assistant\logs\.</p>
+      <p>Application de bureau basée sur Electron (Windows uniquement) avec un serveur backend HTTP/WebSocket local (server.exe) communiquant via port série avec le moteur. L&#x27;interface utilisateur du frontend écrite en JavaScript/HTML affiche la télémétrie en temps réel (couple du rotor, vitesse, position, température, drapeaux d&#x27;erreur) et accepte les entrées de l&#x27;opérateur pour les commandes de contrôle moteur. Les outils de configuration supportent les requêtes d&#x27;ID, la récupération de mode, le flashage de micrologiciel (fichiers .bin) et l&#x27;étalonnage automatique. Les journaux sont écrits dans %APPDATA%\unitree-motor-debugging-assistant\logs\.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1) et leurs propres actionneurs ; cet outil est un assistant de débogage propriétaire pour le moteur GO-M8010-6 intégré dans la plateforme robotique Unitree.</p>
+      <p>Unitree Robotics (Hangzhou) fabrique des actionneurs et des robots quadrupèdes/humanoïdes ; cet outil est conçu spécifiquement pour l&#x27;actionneur moteur GO-M8010-6, un composant central des systèmes de locomotion d&#x27;Unitree (robots Go2, B2, H1, G1).</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Interfaces graphiques de contrôle moteur ROS (par exemple, greffons rqt d&#x27;Open Robotics), outils d&#x27;accordage moteur du fabricant (par exemple, MAXON EPOS Studio, logiciel de mise en service Maxon motor)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Aucun — les outils d&#x27;interface graphique spécifiques au fournisseur de moteur sont rarement mis en open-source par les entreprises de robotique occidentales ; des outils fermés comparables existent auprès des fabricants de moteurs industriels (Maxon, Faulhaber), mais aucun équivalent open-source direct.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-z1-sdk.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/z1_sdk</h4><p>Fournir un SDK logiciel pour contrôler le bras robotique Z1 de Unitree, incluant les protocoles de communication bas niveau, la cinématique et les interfaces de contrôle de mouvement pour les applications C++ et Python.</p></a>
-<a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit un contrôleur middleware pour la main dextère RH56DFX d&#x27;Unitree (12 moteurs par main) sur les robots humanoïdes H1 et G1, traduisant les messages de commande moteur de haut niveau en contrôle matériel basé sur série via l&#x27;interface DDS du unitree_sdk2.</p></a>
+  <h4>unitreerobotics/z1_sdk</h4><p>Fournit des API C++ et Python pour contrôler le bras robotique Z1 (bras collaboratif d&#x27;Unitree), gérant la cinématique, la planification de trajectoires, la cinématique inverse, et le contrôle de mouvement en temps réel via communication UDP avec le contrôleur embarqué du bras.</p></a>
 <a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/R1-7A</h4><p>Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour le bras robotique R1-7A de Unitree en utilisant des contrôleurs VR manuels (PICO) avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou en temps réel.</p></a></div></section>
+  <h4>unitreerobotics/R1-7A</h4><p>Fournit un cadre de téléopération pour les bras monoaxe et biaxe Unitree R1-7A équipés de préhenseurs Dex1, commandés via des contrôleurs VR PICO, avec enregistrement multi-caméra synchronisé et relecture de trajectoire en simulation ou sur matériel réel.</p></a>
+<a class="rc" href="unitreerobotics-uni-calib.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/uni_calib</h4><p>Rationalisez l&#x27;étalonnage intrinsèque, extrinsèque et main-caméra pour les robots Unitree via un établi basé sur un navigateur qui automatise la capture d&#x27;images, exécute les algorithmes d&#x27;étalonnage et déploie les résultats directement sur le robot sans transfert de fichier manuel.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

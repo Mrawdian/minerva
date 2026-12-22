@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/point_lio_unilidar — Minerva</title>
-<meta name="description" content="Adapt the Point-LIO lidar-inertial odometry algorithm to work with Unitree&#x27;s L1 and L2 LiDAR sensors for low-speed mobile robots. Provides ROS integration and example launches for SLAM/mapping with U…">
+<meta name="description" content="Adapt the Point-LIO LiDAR–inertial odometry algorithm to Unitree&#x27;s L1 and L2 LiDAR sensors for trajectory estimation and mapping in low-speed mobile robots under vibration and aggressive motion.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-point-lio-unilidar.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-point-lio-unilidar.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-point-lio-unilidar.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-point-lio-unilidar.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-point-lio-unilidar.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-point-lio-unilidar.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/point_lio_unilidar — Minerva">
-<meta property="og:description" content="Adapt the Point-LIO lidar-inertial odometry algorithm to work with Unitree&#x27;s L1 and L2 LiDAR sensors for low-speed mobile robots. Provides ROS integration and example launches for SLAM/mapping with U…">
-<meta property="og:url" content="/f/unitreerobotics-point-lio-unilidar.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Adapt the Point-LIO LiDAR–inertial odometry algorithm to Unitree&#x27;s L1 and L2 LiDAR sensors for trajectory estimation and mapping in low-speed mobile robots under vibration and aggressive motion.">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-point-lio-unilidar.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/point_lio_unilidar — Minerva">
-<meta name="twitter:description" content="Adapt the Point-LIO lidar-inertial odometry algorithm to work with Unitree&#x27;s L1 and L2 LiDAR sensors for low-speed mobile robots. Provides ROS integration and example launches for SLAM/mapping with U…">
+<meta name="twitter:description" content="Adapt the Point-LIO LiDAR–inertial odometry algorithm to Unitree&#x27;s L1 and L2 LiDAR sensors for trajectory estimation and mapping in low-speed mobile robots under vibration and aggressive motion.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Adapt the Point-LIO lidar-inertial odometry algorithm to work with Unitree&#x27;s L1 and L2 LiDAR sensors for low-speed mobile robots. Provides ROS integration and example launches for SLAM/mapping with Unitree hardware.</p>
+      <p class="lede">Adapt the Point-LIO LiDAR–inertial odometry algorithm to Unitree&#x27;s L1 and L2 LiDAR sensors for trajectory estimation and mapping in low-speed mobile robots under vibration and aggressive motion.</p>
       <h2>How it works</h2>
-      <p>C++ implementation of Point-LIO wrapped as ROS nodes; depends on Point-LIO (from HKU-MARS), Eigen, PCL, and either unilidar_sdk (for L1) or unilidar_sdk2 (for L2). Runs on Ubuntu 20.04 with ROS Noetic. Accepts LiDAR point clouds and IMU data, produces odometry and point-cloud maps; includes rosbag playback capability for dataset-based testing.</p>
+      <p>ROS C++ package that wraps the Point-LIO algorithm for Unitree LiDAR L1 and L2 (360° × 90° FoV, non-repetitive scanning). Requires Ubuntu 20.04, ROS Noetic, Eigen, PCL, and either unilidar_sdk (L1) or unilidar_sdk2 (L2). Launches via roslaunch and outputs point clouds and odometry; tested with rosbag playback and live sensor streaming.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) develops and sells the L1 and L2 LiDARs targeted by this implementation; the project tightly integrates Unitree&#x27;s official lidar SDKs and is designed for Unitree&#x27;s low-speed mobile robots.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures quadrupeds (Go2, B2, A1, Go1, B1) and humanoids (H1, G1) equipped with proprietary LiDAR modules L1 and L2; this repository integrates those sensors with the Point-LIO algorithm for odometry on Unitree platforms.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">ROS2 Nav Stack with Cartographer (Google), Autoware Perception (Tier IV), Clearpath Robotics middleware (Clearpath)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">ROS navigation packages with lidar–inertial odometry backends (e.g, LOAM variants in ROS ecosystem, Clearpath Warthog SDK (Clearpath Robotics)), though no direct equivalent combines a specific vendor&#x27;s LiDAR with ROS-integrated Point-LIO for a given robot platform</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-mujoco.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_mujoco</h4><p>Provides a MuJoCo-based simulator that accepts Unitree SDK2 control programs (LowCmd, LowState, SportModeState, IMUState messages) without modification, enabling validation of motor controllers and state observers before deployment to physical Unitree robots.</p></a>
+  <h4>unitreerobotics/unitree_mujoco</h4><p>Enable seamless integration of Unitree SDK2 control programs (C++ and Python variants) into a MuJoCo-based simulator for sim-to-real verification of motor controllers, without rewriting application code.</p></a>
 <a class="rc" href="unitreerobotics-unitree-ros2.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_ros2</h4><p>Enable ROS2-native communication with Unitree quadruped and humanoid robots (Go2, B2, H1) by leveraging CycloneDDS middleware compatibility, eliminating the need to wrap the lower-level Unitree SDK2 interfaces for each ROS2 application.</p></a>
+  <h4>unitreerobotics/unitree_ros2</h4><p>Enable ROS2 developers to communicate directly with Unitree quadruped and humanoid robots (Go2, B2, H1) using native ROS2 messages over CycloneDDS, without wrapping the proprietary Unitree SDK2 interface.</p></a>
 <a class="rc" href="unitreerobotics-unitree-ros.html"><div class="t"><span class="s tnum">score 70</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_ros</h4><p>Provides ROS simulation and control interfaces for Unitree quadruped, humanoid, and manipulator robots in Gazebo, enabling low-level joint control (torque, position, velocity) across a diverse portfolio of robot morphologies without requiring access to real hardware.</p></a></div></section>
+  <h4>unitreerobotics/unitree_ros</h4><p>Provides ROS-based simulation and control interfaces for Unitree quadruped, humanoid, wheeled, and mobile manipulator robots in Gazebo, enabling low-level joint control (torque, position, angular velocity) and integration with high-level control frameworks.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

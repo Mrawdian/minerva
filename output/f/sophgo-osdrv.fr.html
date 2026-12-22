@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/osdrv — Minerva (FR)</title>
-<meta name="description" content="Fournit des pilotes en mode noyau pour les SoC de la série CV18xx, permettant la prise en charge du noyau Linux pour les processeurs de vision de Sophgo utilisés dans les applications embarquées et l…">
+<meta name="description" content="Fournir des pilotes en espace noyau pour les SoCs série CV18xx de Sophgo, permettant l&#x27;intégration du noyau Linux et l&#x27;abstraction matérielle pour les processeurs de vision basés sur les cœurs RISC-V…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/sophgo-osdrv.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-osdrv.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-osdrv.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-osdrv.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-osdrv.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-osdrv.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/osdrv — Minerva (FR)">
-<meta property="og:description" content="Fournit des pilotes en mode noyau pour les SoC de la série CV18xx, permettant la prise en charge du noyau Linux pour les processeurs de vision de Sophgo utilisés dans les applications embarquées et l…">
-<meta property="og:url" content="/f/sophgo-osdrv.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournir des pilotes en espace noyau pour les SoCs série CV18xx de Sophgo, permettant l&#x27;intégration du noyau Linux et l&#x27;abstraction matérielle pour les processeurs de vision basés sur les cœurs RISC-V…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-osdrv.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/osdrv — Minerva (FR)">
-<meta name="twitter:description" content="Fournit des pilotes en mode noyau pour les SoC de la série CV18xx, permettant la prise en charge du noyau Linux pour les processeurs de vision de Sophgo utilisés dans les applications embarquées et l…">
+<meta name="twitter:description" content="Fournir des pilotes en espace noyau pour les SoCs série CV18xx de Sophgo, permettant l&#x27;intégration du noyau Linux et l&#x27;abstraction matérielle pour les processeurs de vision basés sur les cœurs RISC-V…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit des pilotes en mode noyau pour les SoC de la série CV18xx, permettant la prise en charge du noyau Linux pour les processeurs de vision de Sophgo utilisés dans les applications embarquées et les cartes de développement.</p>
+      <p class="lede">Fournir des pilotes en espace noyau pour les SoCs série CV18xx de Sophgo, permettant l&#x27;intégration du noyau Linux et l&#x27;abstraction matérielle pour les processeurs de vision basés sur les cœurs RISC-V T-Head et ARM Cortex-A53.</p>
       <h2>Comment ça marche</h2>
-      <p>Pilotes de noyau Linux écrits en C ciblant les SoC de vision CV18xx de Sophgo (qui intègrent des cœurs RISC-V T-Head C906 et des processeurs ARM Cortex-A53). Le dépôt fournit l&#x27;abstraction matérielle au niveau du noyau pour les périphériques, la gestion de la mémoire et le contrôle des appareils sur ces plates-formes. Les dépendances probables incluent le système de compilation du noyau Linux et la chaîne d&#x27;outils de Sophgo.</p>
+      <p>Il s&#x27;agit d&#x27;un package de pilotes de noyau Linux ciblant les SoCs CV180x/CV181x et SG200x (SG2000/SG2002) de Sophgo. Les pilotes s&#x27;exécutent en espace noyau et interfacent avec les composants matériels de ces processeurs hétérogènes qui combinent des cœurs RISC-V C906 T-Head avec des cœurs ARM Cortex-A53. Le langage principal est C. Les dépendances incluent les en-têtes du noyau Linux et la pile firmware/bootloader de Sophgo.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Sophgo (算能科技) est une fabless de semiconducteurs chinoise qui conçoit des SoC de vision CV18xx, qui sont intégrés dans les cartes de développement Milk-V Duo et d&#x27;autres produits de vision embarquée.</p>
+      <p>Sophgo (算能科技), une fabless chinoise basée à Pékin, conçoit les SoCs vision CV18xx et SG200x que ce package de pilotes prend en charge. Ces SoCs sont utilisés dans des cartes comme Milk-V Duo et ciblent les applications d&#x27;IA en périphérie et de vision embarquée dans l&#x27;écosystème des fabricants et industriels chinois.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">BSP Xilinx Yocto (Xilinx), fork du noyau Linux Raspberry Pi (Raspberry Pi Foundation), noyau Linux TI (Texas Instruments)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Aucun — aucun équivalent non-chinois identifié</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Driver</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="bouffalolab-bouffalo-sdk.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>bouffalolab/bouffalo_sdk</h4><p>Unifier le développement du firmware sur plusieurs familles de MCU sans fil RISC-V (BL602, BL702, BL616, BL618) sous un seul SDK, une base de code unique et une couche d&#x27;abstraction périphérique (LHAL), éliminant le besoin de maintenir séparément les référentiels bl_mcu_sdk et bl_iot_sdk.</p></a>
-<a class="rc" href="bouffalolab-bl-iot-sdk.fr.html"><div class="t"><span class="s tnum">score 67</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>bouffalolab/bl_iot_sdk</h4><p>Fournir un SDK léger pour le développement d&#x27;applications BLE et Zigbee sur les MCU sans fil RISC-V de Bouffalo Lab (série BL702/BL706) avec une empreinte RAM minimale pour les appareils IoT avec ressources limitées.</p></a>
+  <h4>bouffalolab/bouffalo_sdk</h4><p>Unifier le développement du firmware sur quatre familles de MCU RISC-V Bouffalo Lab indépendantes (BL602, BL702, BL616, BL618) en fusionnant les bl_mcu_sdk et bl_iot_sdk séparés dans un arborescence source unique avec système de compilation commun, API de pilote périphérique (LHAL) et piles sans fil.</p></a>
 <a class="rc" href="espressifsystems-esp-dev-kits.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-dev-kits</h4><p>Fournit une documentation unifiée, des ressources matérielles, des firmwares et du code de démonstration pour les cartes de développement Espressif couvrant plusieurs familles de SoC (ESP32, ESP32-S2/S3, ESP32-C3/C5, ESP32-P4, ESP32-S31), permettant un prototypage rapide et une mise en service de cartes sans ressources fragmentées par carte.</p></a></div></section>
+  <h4>EspressifSystems/esp-dev-kits</h4><p>Fournit des ressources matérielles unifiées, des guides utilisateur, des micrologiciels et du code de démonstration pour les cartes de développement Espressif couvrant plusieurs familles de SoC (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), permettant le prototypage rapide et le déploiement d&#x27;applications sur ces plateformes.</p></a>
+<a class="rc" href="espressifsystems-esp-iot-solution.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>EspressifSystems/esp-iot-solution</h4><p>Fournit une collection de pilotes de périphériques et de cadres applicatifs qui étendent les capacités d&#x27;ESP-IDF pour les systèmes IoT, incluant les interfaces de capteurs, la commande d&#x27;affichage, l&#x27;audio, la gestion basse consommation et le stockage sans exiger des développeurs qu&#x27;ils écrivent ces composants à partir de zéro.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

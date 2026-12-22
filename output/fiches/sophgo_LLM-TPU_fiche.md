@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Edge AI
 **Relevance score:** 75/100
-**Problem solved:** Deploy mainstream generative AI models (LLMs, vision-language models, embeddings, TTS, reranking) on Sophgo BM1684X/BM1688 TPU inference SoCs via automated model compilation from HuggingFace weights to bmodel format, with support for quantization and multi-chip inference.
-**How it works:** LLM-TPU provides a Python-based compilation pipeline (`llm_convert.py`) that converts HuggingFace model weights directly to Sophgo bmodel format for TPU execution. The framework supports a wide range of generative models (Qwen, Llama, DeepSeek, InternVL, MiniCPM, etc.) with both Python and C++ reference implementations. Models are optimized via AWQ/GPTQ quantization, dynamic compilation, KV-cache management, and multi-chip parallelism. BM1684X and BM1688 are ARM Cortex-A based TPU SoCs with dedicated tensor acceleration for inference workloads.
-**Chinese specificity:** Sophgo (算能科技) is a Chinese fabless AI-chip company whose BM1684X/BM1688 TPU lines are the target inference accelerators; the repository is officially maintained by Sophgo as the primary deployment framework for their tensor processor cores.
-**Western equivalent:** TensorFlow Lite (Google), ONNX Runtime (Microsoft), MobileNet runtimes, Qualcomm SNPE
+**Problem solved:** Deploy mainstream generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo BM1684X/BM1688 TPU inference SoCs without manual kernel optimization. The toolkit automates model conversion from HuggingFace weights to bmodel format and provides reference inference code.
+**How it works:** LLM-TPU comprises a model compiler (llm_convert.py) that converts PyTorch/HuggingFace models to Sophgo's bmodel binary format, a TPU inference runtime for BM1684X/BM1688 (ARM Cortex-A cores), and dual-language (Python/C++) reference implementations for dozens of models. It supports quantization (AWQ, GPTQ), dynamic shape compilation, KV-Cache optimization, and multi-chip parallelism. The project includes pre-compiled model binaries for download, reducing compilation overhead.
+**Chinese specificity:** Sophgo is a Beijing-headquartered fabless chip company that designs the BM1684X and BM1688 TPU inference SoCs (featuring ARM Cortex-A processors) on which this toolkit runs; it also supports CV186X vision SoCs built on T-Head RISC-V cores. The project is officially maintained by Sophgo and targets deployment on these proprietary Sophgo accelerators.
+**Western equivalent:** ONNX Runtime (Microsoft), TensorFlow Lite / LiteRT (Google), TVM (Apache Software Foundation), MediaPipe (Google)
 **Maturity:** Active (★ 325, 61 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/sophgo/LLM-TPU

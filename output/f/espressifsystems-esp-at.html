@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-at — Minerva</title>
-<meta name="description" content="Provide a standardized AT command interface for Espressif ESP32 and ESP8266 SoCs to enable resource-constrained host platforms (microcontrollers, embedded systems) to control Wi-Fi and Bluetooth conn…">
+<meta name="description" content="Provide a standard AT command interface (Hayes protocol) over UART/SPI for Espressif Wi-Fi and Bluetooth SoCs, allowing resource-constrained host MCUs to offload wireless connectivity without running…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/espressifsystems-esp-at.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-at.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-at.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-at.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-at.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-at.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-at — Minerva">
-<meta property="og:description" content="Provide a standardized AT command interface for Espressif ESP32 and ESP8266 SoCs to enable resource-constrained host platforms (microcontrollers, embedded systems) to control Wi-Fi and Bluetooth conn…">
-<meta property="og:url" content="/f/espressifsystems-esp-at.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provide a standard AT command interface (Hayes protocol) over UART/SPI for Espressif Wi-Fi and Bluetooth SoCs, allowing resource-constrained host MCUs to offload wireless connectivity without running…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-at.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-at — Minerva">
-<meta name="twitter:description" content="Provide a standardized AT command interface for Espressif ESP32 and ESP8266 SoCs to enable resource-constrained host platforms (microcontrollers, embedded systems) to control Wi-Fi and Bluetooth conn…">
+<meta name="twitter:description" content="Provide a standard AT command interface (Hayes protocol) over UART/SPI for Espressif Wi-Fi and Bluetooth SoCs, allowing resource-constrained host MCUs to offload wireless connectivity without running…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a standardized AT command interface for Espressif ESP32 and ESP8266 SoCs to enable resource-constrained host platforms (microcontrollers, embedded systems) to control Wi-Fi and Bluetooth connectivity without implementing full TCP/IP stacks on the host.</p>
+      <p class="lede">Provide a standard AT command interface (Hayes protocol) over UART/SPI for Espressif Wi-Fi and Bluetooth SoCs, allowing resource-constrained host MCUs to offload wireless connectivity without running a full SDK. Enables integration of ESP32 family modules into existing embedded products via simple text commands.</p>
       <h2>How it works</h2>
-      <p>ESP-AT is an AT command firmware framework built on ESP-IDF and ESP8266-RTOS-SDK, running on-chip on ESP32-C2, ESP32-C3, ESP32-C5, ESP32-C6, ESP32-C61, ESP32, and ESP32-S2 SoCs (Xtensa and RISC-V cores). The framework exposes a large command set over UART/SPI and handles Wi-Fi, Bluetooth, TCP/IP, DNS, TLS, and custom user-defined commands; a host MCU sends ASCII AT commands and parses text responses. Written in C, it depends on the vendor&#x27;s ESP-IDF or ESP8266-RTOS-SDK, and supports Windows, Linux, and macOS build hosts.</p>
+      <p>ESP-AT is a firmware application framework built on top of ESP-IDF (for ESP32 variants) and ESP8266_RTOS_SDK. The firmware implements a Hayes-style AT command parser and protocol handler that runs on the Espressif SoC itself, exposing Wi-Fi, Bluetooth, and 802.15.4 capabilities (depending on chip) to a host processor over UART or SPI. Supported targets: ESP8266 (Xtensa L106), ESP32/ESP32-S2 (Xtensa LX6/LX7), ESP32-C2/C3/C5/C6/C61 (RISC-V). Releases v4.2.0.0, v5.0.1.0, v5.1.0.0 track SoC compatibility. Source code and build artifacts are hosted on GitHub/Gitee.</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif Systems (Shanghai) is the fabless designer of the ESP32 and ESP8266 SoC families. This project targets Espressif&#x27;s Wi-Fi and Bluetooth SoCs exclusively, which are widely deployed in Chinese IoT and smart-device markets.</p>
+      <p>Espressif Systems (Shanghai, fabless) designs the ESP32 family SoCs and maintains this official firmware framework. ESP-AT specifically targets Espressif&#x27;s Wi-Fi 4 (ESP32, ESP32-S2, ESP32-C2/C3) and Wi-Fi 6 (ESP32-C6) SoCs, as well as Bluetooth and 802.15.4 radio subsystems integrated into these chips.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Arduino AT Command Interpreter (Arduino), Mbed OS AT-command modem driver support (Arm Mbed), u-blox AT Command Set for cellular modules (u-blox)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK with AT command extension (Nordic Semiconductor), Arduino WiFi/Bluetooth libraries for host-to-module communication over serial (Arduino Project). None — ESP-AT is a vendor-specific firmware framework; Western equivalents typically embed the full SDK on the host MCU rather than delegate via AT commands</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in IoT</div>
     <div class="rel-grid"><a class="rc" href="openluat-luatos.html"><div class="t"><span class="s tnum">score 72</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>openLuat/LuatOS</h4><p>Enable Lua scripting for rapid prototyping and development on cellular IoT modules (Air780E, Air8000 series) and MCUs, reducing time-to-market for firmware via high-level scripting instead of C.</p></a>
+  <h4>openLuat/LuatOS</h4><p>Provide a Lua scripting runtime and development framework for cellular IoT modules, allowing developers to write business logic in Lua instead of C, with prebuilt libraries for networking, sensors, and device control.</p></a>
 <a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Enable Arduino UNO R4 WiFi (RA4M1 MCU paired with BL616CL wireless coprocessor) to communicate with the BL616CL over USB serial and expose a WiFiS3-compatible interface, while also supporting BLE via ArduinoBLE and CMSIS-DAP debugging on a single USB connection.</p></a>
+  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Bridge communication between the RA4M1 application MCU on Arduino UNO R4 WiFi and a BL616CL wireless coprocessor, exposing a WiFiS3-compatible interface for Wi-Fi, BLE, and USB connectivity over a single board.</p></a>
 <a class="rc" href="espressifsystems-esp-insights.html"><div class="t"><span class="s tnum">score 78</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-insights</h4><p>Enable remote diagnostics and observability for ESP devices deployed in the field by capturing and uploading error logs, warnings, metrics, coredumps, and reset reasons to a cloud dashboard, allowing developers to identify field-specific issues that cannot be reproduced in the lab.</p></a></div></section>
+  <h4>EspressifSystems/esp-insights</h4><p>Enable remote diagnostics and observability for ESP32 devices deployed in the field by capturing error/warning logs, coredumps, metrics, and custom events, then uploading them to a cloud dashboard for health monitoring without physical access.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

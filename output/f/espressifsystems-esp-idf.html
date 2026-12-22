@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-idf — Minerva</title>
-<meta name="description" content="Provides a development framework for building firmware on Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table, and peripheral drivers, eliminating the need to implement low-level…">
+<meta name="description" content="Provides a unified development framework and SDK for programming Espressif ESP32 family SoCs (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) across Windows, Linux, and macOS, repl…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/espressifsystems-esp-idf.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-idf.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-idf.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-idf.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-idf.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-idf.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-idf — Minerva">
-<meta property="og:description" content="Provides a development framework for building firmware on Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table, and peripheral drivers, eliminating the need to implement low-level…">
-<meta property="og:url" content="/f/espressifsystems-esp-idf.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provides a unified development framework and SDK for programming Espressif ESP32 family SoCs (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) across Windows, Linux, and macOS, repl…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-idf.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-idf — Minerva">
-<meta name="twitter:description" content="Provides a development framework for building firmware on Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table, and peripheral drivers, eliminating the need to implement low-level…">
+<meta name="twitter:description" content="Provides a unified development framework and SDK for programming Espressif ESP32 family SoCs (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) across Windows, Linux, and macOS, repl…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a development framework for building firmware on Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table, and peripheral drivers, eliminating the need to implement low-level SoC initialization from scratch.</p>
+      <p class="lede">Provides a unified development framework and SDK for programming Espressif ESP32 family SoCs (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) across Windows, Linux, and macOS, replacing the need for fragmented vendor documentation and low-level build procedures.</p>
       <h2>How it works</h2>
-      <p>ESP-IDF is a CMake-based build system (Python scripts for toolchain management and configuration) that bundles Xtensa/RISC-V compiler toolchains, FreeRTOS kernel, HAL abstractions, and example projects. It runs on Windows, Linux, and macOS, targeting ESP8266/ESP8285 (via RTOS SDK), ESP32 (Xtensa dual-core), ESP32-S2/S3 (Xtensa single/dual-core with Wi-Fi 4 + BLE), and ESP32-C/H/P series (RISC-V). Core components are written in C/C++; build output is ELF binaries flashed via UART or USB.</p>
+      <p>ESP-IDF is a C/C++-based SDK delivering build tools, component libraries, bootloader, partition tables, driver abstractions, FreeRTOS integration, and example projects. It uses Python-based idf.py CLI for configuration (menuconfig), compilation, and flashing. Supports dual-core Xtensa LX6/LX7 and single-core RISC-V CPU variants with optional Wi-Fi 4/6, Bluetooth 4.2/5 LE, and 802.15.4 radio peripherals depending on SoC. CMake-based build system; FreeRTOS kernel included.</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif Systems (Shanghai) is the fabless designer of the ESP32 family and maintains ESP-IDF as the official development framework. The framework supports Espressif&#x27;s proprietary Xtensa and RISC-V-based SoCs, which are widely deployed in Chinese IoT and edge applications.</p>
+      <p>Espressif Systems (乐鑫, Shanghai) designs and open-sources ESP-IDF under Apache-2.0 for its entire ESP32 chip portfolio, now spanning Xtensa and RISC-V microcontrollers with integrated Wi-Fi and Bluetooth used in IoT and embedded edge applications throughout the Chinese domestic market.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Pico SDK (Raspberry Pi), STM32Cube (STMicroelectronics), nRF Connect SDK (Nordic Semiconductor)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp8266-rtos-sdk.html"><div class="t"><span class="s tnum">score 87</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/ESP8266_RTOS_SDK</h4><p>Provides an RTOS-based SDK for the ESP8266 Wi-Fi SoC, offering FreeRTOS kernel, lwIP network stack, and peripheral drivers as an alternative to the simpler non-RTOS ESP8266 SDK. The project is transitioning toward an esp-idf-compatible framework to unify the ESP8266 and ESP32 development experience.</p></a>
+  <h4>EspressifSystems/ESP8266_RTOS_SDK</h4><p>Provides an RTOS-based SDK for the ESP8266 single-core Xtensa Wi-Fi MCU, enabling firmware development with FreeRTOS scheduler, Wi-Fi stack (lwIP), and hardware drivers. The SDK is legacy; Espressif is migrating users to the unified esp-idf framework with an intermediate v3.0 release planned to adopt esp-idf architecture.</p></a>
 <a class="rc" href="rtthread-rt-thread.html"><div class="t"><span class="s tnum">score 100</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>rtthread/rt-thread</h4><p>Provide a scalable, open-source RTOS for microcontrollers and IoT devices with minimal resource requirements (1.2 KB RAM, 3 KB Flash in Nano mode), supporting a wide range of mainstream MCU architectures from resource-constrained Cortex-M0 systems to multi-core 64-bit Cortex-A processors.</p></a>
+  <h4>rtthread/rt-thread</h4><p>Provide a scalable, open-source real-time operating system for resource-constrained MCUs (ARM Cortex-M0 with 3 KB Flash, 1.2 KB RAM) up to multi-core 64-bit ARM Cortex-A and RISC-V systems, with unified kernel design and standardized component layers (file system, networking, device framework).</p></a>
 <a class="rc" href="sophgo-sophpi.html"><div class="t"><span class="s tnum">score 78</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/sophpi</h4><p>Provide a unified BSP and SDK for the Sophgo CV18xx/SG200x vision SoC family, bundling Linux kernel, U-Boot bootloader, RT-Thread RTOS ports, sensor/panel drivers, and AI inference libraries (tdl_sdk) to accelerate development of embedded vision applications.</p></a></div></section>
+  <h4>sophgo/sophpi</h4><p>Provide a unified BSP (bootloader, kernel, drivers, build system) for Sophgo&#x27;s CV180x/CV181x/SG200x vision SoCs across multiple storage backends (SPI-NOR, SPI-NAND, eMMC) and OS choices (Linux, RT-Thread, AliOS).</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

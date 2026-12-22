@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Embedded
 **Relevance score:** 89/100
-**Problem solved:** Provides a development framework for building firmware on Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table, and peripheral drivers, eliminating the need to implement low-level SoC initialization from scratch.
-**How it works:** ESP-IDF is a CMake-based build system (Python scripts for toolchain management and configuration) that bundles Xtensa/RISC-V compiler toolchains, FreeRTOS kernel, HAL abstractions, and example projects. It runs on Windows, Linux, and macOS, targeting ESP8266/ESP8285 (via RTOS SDK), ESP32 (Xtensa dual-core), ESP32-S2/S3 (Xtensa single/dual-core with Wi-Fi 4 + BLE), and ESP32-C/H/P series (RISC-V). Core components are written in C/C++; build output is ELF binaries flashed via UART or USB.
-**Chinese specificity:** Espressif Systems (Shanghai) is the fabless designer of the ESP32 family and maintains ESP-IDF as the official development framework. The framework supports Espressif's proprietary Xtensa and RISC-V-based SoCs, which are widely deployed in Chinese IoT and edge applications.
-**Western equivalent:** nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)
+**Problem solved:** Provides a unified development framework and SDK for programming Espressif ESP32 family SoCs (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) across Windows, Linux, and macOS, replacing the need for fragmented vendor documentation and low-level build procedures.
+**How it works:** ESP-IDF is a C/C++-based SDK delivering build tools, component libraries, bootloader, partition tables, driver abstractions, FreeRTOS integration, and example projects. It uses Python-based idf.py CLI for configuration (menuconfig), compilation, and flashing. Supports dual-core Xtensa LX6/LX7 and single-core RISC-V CPU variants with optional Wi-Fi 4/6, Bluetooth 4.2/5 LE, and 802.15.4 radio peripherals depending on SoC. CMake-based build system; FreeRTOS kernel included.
+**Chinese specificity:** Espressif Systems (乐鑫, Shanghai) designs and open-sources ESP-IDF under Apache-2.0 for its entire ESP32 chip portfolio, now spanning Xtensa and RISC-V microcontrollers with integrated Wi-Fi and Bluetooth used in IoT and embedded edge applications throughout the Chinese domestic market.
+**Western equivalent:** Pico SDK (Raspberry Pi), STM32Cube (STMicroelectronics), nRF Connect SDK (Nordic Semiconductor)
 **Maturity:** Stable (★ 900 on Gitee, 397 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/EspressifSystems/esp-idf

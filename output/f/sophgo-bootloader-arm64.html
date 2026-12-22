@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/bootloader-arm64 — Minerva</title>
-<meta name="description" content="Provides a bootloader implementation for Sophgo&#x27;s Sophon AI chips (BM1684 family). Enables boot sequence initialization and kernel loading on ARM64-based inference SoCs.">
+<meta name="description" content="Provides bootloader and Board Support Package (BSP) for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688), enabling bare-metal boot and kernel loading on ARM Cortex-A cores. Automates cross-compilatio…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/sophgo-bootloader-arm64.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-bootloader-arm64.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-bootloader-arm64.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-bootloader-arm64.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-bootloader-arm64.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-bootloader-arm64.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/bootloader-arm64 — Minerva">
-<meta property="og:description" content="Provides a bootloader implementation for Sophgo&#x27;s Sophon AI chips (BM1684 family). Enables boot sequence initialization and kernel loading on ARM64-based inference SoCs.">
-<meta property="og:url" content="/f/sophgo-bootloader-arm64.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provides bootloader and Board Support Package (BSP) for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688), enabling bare-metal boot and kernel loading on ARM Cortex-A cores. Automates cross-compilatio…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-bootloader-arm64.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/bootloader-arm64 — Minerva">
-<meta name="twitter:description" content="Provides a bootloader implementation for Sophgo&#x27;s Sophon AI chips (BM1684 family). Enables boot sequence initialization and kernel loading on ARM64-based inference SoCs.">
+<meta name="twitter:description" content="Provides bootloader and Board Support Package (BSP) for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688), enabling bare-metal boot and kernel loading on ARM Cortex-A cores. Automates cross-compilatio…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a bootloader implementation for Sophgo&#x27;s Sophon AI chips (BM1684 family). Enables boot sequence initialization and kernel loading on ARM64-based inference SoCs.</p>
+      <p class="lede">Provides bootloader and Board Support Package (BSP) for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688), enabling bare-metal boot and kernel loading on ARM Cortex-A cores. Automates cross-compilation and image packaging for the SoC platform targeting Ubuntu on ARM64.</p>
       <h2>How it works</h2>
-      <p>Written in C with ARM64 architecture targeting Sophgo BM1684-class TPU SoCs. Build system uses shell scripts and makefiles, depending on gcc-linaro-6.3.1 (aarch64 cross-compiler), device-tree-compiler, and u-boot-tools. Integrates with a Linux kernel build (linux-arm64) and userspace distribution (Ubuntu focal). The build process generates bootloader binaries and packages kernel/driver/library .deb artifacts for deployment on the SoC.</p>
+      <p>Written in C and shell scripts, the bootloader uses Linaro GCC 6.3.1 (aarch64-linux-gnu) cross-toolchain and U-Boot tools for ARM64 build. It orchestrates kernel and rootfs assembly via envsetup.sh scripts, integrates with Sophon middleware (FFmpeg, OpenCV) and libsophon runtime libraries distributed as .deb packages, and builds against a prebuilt Ubuntu focal rootfs. The build system copies proprietary kernel and middleware binaries into a staged filesystem image.</p>
       <h2>Chinese specificity</h2>
-      <p>Sophgo (算能科技) is a Chinese fabless company that manufactures the BM1684/BM1684X/BM1688 family of ARM Cortex-A-based TPU inference SoCs; this bootloader is the official boot firmware for these chips.</p>
+      <p>Sophgo (Beijing, fabless) designs the Sophon BM1684/BM1684X/BM1688 TPU inference SoCs with ARM Cortex-A cores; this bootloader provides first-stage and second-stage boot along with kernel/module packaging for those chips, integrating Sophgo&#x27;s proprietary runtime (libsophon) and media libraries into the deployed system image.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">U-Boot (Denx), Das U-Boot customizations for ARM SoCs (ARM/Linaro)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">U-Boot SPL + mainline U-Boot (DENX / community), Yocto Project (Linux Foundation), ARM Trusted Firmware (Arm), or vendor BSPs such as Xilinx Petalinux (Xilinx/AMD)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="sophgo-ramdisk.html"><div class="t"><span class="s tnum">score 53</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/ramdisk</h4><p>Provide a standard rootfs configuration and build tooling for Sophgo&#x27;s CV18xx vision SoCs, enabling rapid filesystem assembly and deployment for embedded vision applications.</p></a>
-<a class="rc" href="bytedance-tangollvm.html"><div class="t"><span class="s tnum">score 60</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>ByteDance/tangollvm</h4><p>Enable LLVM-based optimizations (LTO, PGO) for Go compilation by providing an LLVM fork with Go-specific ABIInternal calling conventions, GC/statepoint support, and runtime call patterns. This bridges ByteDance&#x27;s Tango Go distribution with LLVM&#x27;s compiler infrastructure.</p></a>
+  <h4>sophgo/ramdisk</h4><p>Provides a customizable rootfs configuration framework for CV18xx vision SoCs, enabling cross-compilation and device-specific filesystem assembly through overlay-based platform-dependent file merging.</p></a>
 <a class="rc" href="sophgo-fsbl.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/fsbl</h4><p>Provide a First Stage Boot Loader (FSBL) that acts as ATF BL2 for Sophgo&#x27;s CV18xx series SoCs, enabling the boot sequence before higher-level firmware stages.</p></a></div></section>
+  <h4>sophgo/fsbl</h4><p>Provide a First Stage Boot Loader (FSBL) for Sophgo&#x27;s CV18xx series SoCs, acting as the ARM Trusted Firmware (ATF) BL2 stage to initialize the processor before the main operating system loads.</p></a>
+<a class="rc" href="rtthread-smart-build.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>rtthread/smart-build</h4><p>Provide a build framework (OpenEmbedded layer) to cross-compile the RT-Thread RTOS kernel, bootloader, and root filesystem (via Busybox) for multiple ARM and ARM64 target boards, using Bitbake as the build orchestrator.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

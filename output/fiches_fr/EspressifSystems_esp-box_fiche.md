@@ -1,12 +1,12 @@
 ---
 ## EspressifSystems/esp-box
 **Type :** Framework
-**Domaine :** Edge AI
+**Domaine :** IoT
 **Score de pertinence :** 68/100
-**Problème résolu :** Fournir une plateforme unifiée de développement du firmware et des applications pour les cartes ESP32-S3 d'Espressif afin d'accélérer le prototypage d'applications AIoT, y compris les assistants vocaux hors ligne, les chatbots IA en ligne, les dispositifs Matter et les systèmes IHM.
-**Comment ça marche :** ESP-BOX est un framework d'application et un bundle de firmware pour l'ESP32-S3 (SoC biprocesseur Xtensa avec Wi-Fi 4 et BLE 5) et ses cartes de développement (ESP32-S3-BOX, ESP32-S3-BOX-Lite, ESP32-S3-BOX-3). Le référentiel contient le firmware d'usine pré-compilé, des applications exemple, la documentation du matériel et l'intégration avec les chatbots basés sur OpenAI, la pile de protocoles Matter, l'USB hôte/périphérique et les applications de capteurs sans fil. Il est implémenté principalement en C et C++ et distribue les images de firmware d'usine via l'outil OTA ESP Launchpad d'Espressif.
-**Spécificité chinoise :** Espressif Systems est un concepteur de SoC fabless basé à Shanghai qui a créé la famille de puces ESP32-S3 ; la plateforme ESP-BOX ne cible que le matériel ESP32-S3 propre à Espressif et constitue l'écosystème de développement officiel du fournisseur pour cette ligne.
-**Équivalent occidental :** Arduino IDE avec support de carte officiel (Arduino), Pico SDK (Raspberry Pi Foundation), nRF Connect SDK (Nordic Semiconductor)
+**Problème résolu :** Fournir un cadre unifié de microprogramme et d'application pour le prototypage de cas d'usage AIoT et AI embarquée sur la famille ESP32-S3, en regroupant les pilotes matériel, les intergiciels (voix/vision/connectivité) et les applications d'exemple pour réduire le délai de mise sur le marché des assistants vocaux hors ligne, des contrôleurs Matter et des passerelles de capteurs.
+**Comment ça marche :** ESP-BOX est un SDK en couches construit sur l'ESP-IDF (SDK open-source d'Espressif). Il enveloppe les périphériques ESP32-S3 (double cœur Xtensa LX7, Wi-Fi 4 + Bluetooth 5 LE) (écran LCD, écran tactile, microphone, haut-parleur, boutons, IR, USB) via les pilotes C/C++ et les composants de haut niveau pour l'audio (I2S), l'affichage (LVGL), la mise en réseau (Wi-Fi, Matter). Les applications d'exemple démontrent la reconnaissance vocale hors ligne, l'inférence de modèles de langage locaux et les modèles d'interface homme-machine. Le référentiel comprend des images de microprogramme d'usine pré-compilées et la documentation matérielle pour trois variantes de carte (ESP32-S3-BOX, BOX-Lite, BOX-3).
+**Spécificité chinoise :** Espressif Systems (Shanghai, fabless) a conçu le SoC ESP32-S3 ; ce référentiel est la plateforme de référence officielle pour cette famille de puces. Les cibles matérielles sont exclusivement les cartes de développement Espressif, et la documentation couvre les flux de travail de configuration en langue chinoise via les outils en ligne d'Espressif.
+**Équivalent occidental :** Pico SDK (Raspberry Pi), STM32Cube (STMicroelectronics), Arduino core + libraries
 **Maturité :** Expérimental (★ 62 sur Gitee, 4 forks, mis à jour 2026-06)
 **Langue :** Bilingue CN-EN
 **Gitee :** https://gitee.com/EspressifSystems/esp-box

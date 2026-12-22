@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>paddlepaddle/PaddleOCR — Minerva (FR)</title>
-<meta name="description" content="Extraire du texte et des données structurées de fichiers PDF et images avec OCR multilingue et analyse de mise en page de documents, convertissant les documents visuels en sortie JSON/Markdown prête…">
+<meta name="description" content="Extraire le texte et la structure des documents à partir de fichiers PDF et d&#x27;images dans des formats structurés (JSON, Markdown) adaptés aux pipelines LLM et aux systèmes RAG, supportant plus de 100…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/paddlepaddle-paddleocr.fr.html"><link rel="alternate" hreflang="en" href="/f/paddlepaddle-paddleocr.html"><link rel="alternate" hreflang="fr" href="/f/paddlepaddle-paddleocr.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/paddlepaddle-paddleocr.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/paddlepaddle-paddleocr.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/paddlepaddle-paddleocr.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="paddlepaddle/PaddleOCR — Minerva (FR)">
-<meta property="og:description" content="Extraire du texte et des données structurées de fichiers PDF et images avec OCR multilingue et analyse de mise en page de documents, convertissant les documents visuels en sortie JSON/Markdown prête…">
-<meta property="og:url" content="/f/paddlepaddle-paddleocr.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Extraire le texte et la structure des documents à partir de fichiers PDF et d&#x27;images dans des formats structurés (JSON, Markdown) adaptés aux pipelines LLM et aux systèmes RAG, supportant plus de 100…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/paddlepaddle-paddleocr.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="paddlepaddle/PaddleOCR — Minerva (FR)">
-<meta name="twitter:description" content="Extraire du texte et des données structurées de fichiers PDF et images avec OCR multilingue et analyse de mise en page de documents, convertissant les documents visuels en sortie JSON/Markdown prête…">
+<meta name="twitter:description" content="Extraire le texte et la structure des documents à partir de fichiers PDF et d&#x27;images dans des formats structurés (JSON, Markdown) adaptés aux pipelines LLM et aux systèmes RAG, supportant plus de 100…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Extraire du texte et des données structurées de fichiers PDF et images avec OCR multilingue et analyse de mise en page de documents, convertissant les documents visuels en sortie JSON/Markdown prête pour LLM au moment de l&#x27;inférence sur du matériel edge/cloud.</p>
+      <p class="lede">Extraire le texte et la structure des documents à partir de fichiers PDF et d&#x27;images dans des formats structurés (JSON, Markdown) adaptés aux pipelines LLM et aux systèmes RAG, supportant plus de 100 langues et scripts rares avec une empreinte modèle minimale.</p>
       <h2>Comment ça marche</h2>
-      <p>PaddleOCR comprend PP-OCRv6 (détection et reconnaissance de texte de scène, 50 langues dans un modèle unifié), PP-StructureV3 (analyse de tableau/mise en page avec coordonnées de cellules), et PaddleOCR-VL-1.8 (VLM de documents 0.9B combinant l&#x27;analyse de mise en page PP-DocLayoutV4 avec reconnaissance au niveau des régions). Construit sur le framework d&#x27;apprentissage profond PaddlePaddle de Baidu; les backends d&#x27;inférence ciblent GPU NVIDIA, CPU Intel, XPU Kunlunxin, et accélérateurs IA non spécifiés; le langage d&#x27;implémentation principal est Python avec noyaux d&#x27;inférence C++.</p>
+      <p>PaddleOCR comprend PP-OCRv6 (détection et reconnaissance de texte en scène, 50 langues dans un seul modèle), PP-StructureV3 (analyse de mise en page PDF/image avec coordonnées de cellules), PaddleOCR-VL-1.8 (un modèle VLM de document de 0,9B combinant l&#x27;analyse de mise en page PP-DocLayoutV4 avec reconnaissance au niveau régional), et PP-ChatOCR (extraction d&#x27;informations clés). Construit sur PaddlePaddle (framework de deep-learning Python de Baidu), écrit principalement en Python, avec support d&#x27;inférence sur les GPU NVIDIA, les CPU Intel, Kunlunxin XPU et autres accélérateurs.</p>
       <h2>Spécificité chinoise</h2>
-      <p>PaddleOCR fait partie de l&#x27;écosystème PaddlePaddle de Baidu. VL-1.8 ajoute un support natif pour huit écritures de minorités ethniques (tibétain, ouïghour, kazakh, mongol, zhuang, bai, yi et coréen), ciblant les benchmarks d&#x27;analyse de documents et les cas d&#x27;usage courants en Chine et régions voisines.</p>
+      <p>PaddleOCR est la suite OCR et d&#x27;analyse de documents de qualité production de Baidu, faisant partie de l&#x27;écosystème PaddlePaddle. Elle vise le déploiement sur Kunlunxin (un accélérateur domestique chinois) aux côtés du matériel cloud et edge standard.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">EasyOCR (Jaided AI), Tesseract OCR (Google), Surya (AI2)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Tesseract (open source), EasyOCR (académique), Surya OCR (Datalab)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="sophgo-tpu-mlir.fr.html"><div class="t"><span class="s tnum">score 70</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/tpu-mlir</h4><p>Convertir des réseaux de neurones pré-entraînés de PyTorch, ONNX, TFLite et Caffe en binaires bmodel optimisés pour l&#x27;exécution sur les SoCs d&#x27;inférence Sophgo TPU (BM1684/BM1684X/BM1688), avec quantification intégrée (INT8, BF16, F16), calibrage et pipelines de compilation spécifiques aux LLM.</p></a>
+  <h4>sophgo/tpu-mlir</h4><p>Convertir les réseaux de neurones entraînés (PyTorch, ONNX, TFLite, Caffe) en binaires bmodel optimisés pour l&#x27;exécution sur les SoC TPU d&#x27;inférence Sophgo. Fournir un pipeline de compilateur unifié basé sur MLIR avec quantification intégrée (INT8, BF16, F16, F32), calibration, pass-through AWQ/GPTQ et outils de déploiement spécifiques aux LLM.</p></a>
 <a class="rc" href="sophgo-llm-tpu.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative courants (LLMs, modèles vision-langage, embeddings, TTS, reranking) sur les SoCs TPU d&#x27;inférence Sophgo BM1684X/BM1688 via une compilation de modèle automatisée à partir des poids HuggingFace vers le format bmodel, avec support de la quantification et de l&#x27;inférence multi-puce.</p></a>
+  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative courants (LLM, VLM, synthèse vocale, embedding) sur les SoCs TPU d&#x27;inférence Sophgo BM1684X/BM1688 sans optimisation manuelle du noyau. La boîte à outils automatise la conversion de modèles à partir des poids HuggingFace au format bmodel et fournit du code d&#x27;inférence de référence.</p></a>
 <a class="rc" href="espressifsystems-esp-skainet.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-skainet</h4><p>Activer la détection de mot de réveil et la reconnaissance de commandes vocales hors ligne sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit WakeNet (moteur de mot de réveil à faible consommation mémoire) et MultiNet (reconnaissance de commandes prenant en charge jusqu&#x27;à 200 commandes en chinois/anglais sans réentraînement du modèle).</p></a></div></section>
+  <h4>EspressifSystems/esp-skainet</h4><p>Fournir la détection de mot d&#x27;activation et la reconnaissance de commandes vocales sur appareil pour ESP32/ESP32-S3 sans nécessiter de connectivité cloud. Activer des assistants vocaux toujours à l&#x27;écoute avec une empreinte mémoire faible sur les microcontrôleurs d&#x27;Espressif.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

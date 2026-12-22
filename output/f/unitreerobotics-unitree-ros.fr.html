@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_ros — Minerva (FR)</title>
-<meta name="description" content="Fournit les interfaces de simulation ROS et de contrôle pour robots quadrupèdes, humanoïdes et manipulateurs Unitree dans Gazebo, permettant le contrôle articulaire bas niveau (couple, position, vite…">
+<meta name="description" content="Fournit des interfaces de simulation et de contrôle basées sur ROS pour les robots quadrupèdes, humanoïdes, à roues et manipulateurs mobiles Unitree dans Gazebo, permettant le contrôle articulaire ba…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-unitree-ros.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-ros.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-ros.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-ros.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-ros.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-ros.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_ros — Minerva (FR)">
-<meta property="og:description" content="Fournit les interfaces de simulation ROS et de contrôle pour robots quadrupèdes, humanoïdes et manipulateurs Unitree dans Gazebo, permettant le contrôle articulaire bas niveau (couple, position, vite…">
-<meta property="og:url" content="/f/unitreerobotics-unitree-ros.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournit des interfaces de simulation et de contrôle basées sur ROS pour les robots quadrupèdes, humanoïdes, à roues et manipulateurs mobiles Unitree dans Gazebo, permettant le contrôle articulaire ba…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-ros.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_ros — Minerva (FR)">
-<meta name="twitter:description" content="Fournit les interfaces de simulation ROS et de contrôle pour robots quadrupèdes, humanoïdes et manipulateurs Unitree dans Gazebo, permettant le contrôle articulaire bas niveau (couple, position, vite…">
+<meta name="twitter:description" content="Fournit des interfaces de simulation et de contrôle basées sur ROS pour les robots quadrupèdes, humanoïdes, à roues et manipulateurs mobiles Unitree dans Gazebo, permettant le contrôle articulaire ba…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit les interfaces de simulation ROS et de contrôle pour robots quadrupèdes, humanoïdes et manipulateurs Unitree dans Gazebo, permettant le contrôle articulaire bas niveau (couple, position, vitesse) sur un portefeuille diversifié de morphologies de robot sans nécessiter l&#x27;accès à du matériel réel.</p>
+      <p class="lede">Fournit des interfaces de simulation et de contrôle basées sur ROS pour les robots quadrupèdes, humanoïdes, à roues et manipulateurs mobiles Unitree dans Gazebo, permettant le contrôle articulaire bas niveau (couple, position, vitesse angulaire) et l&#x27;intégration avec les frameworks de contrôle haut niveau.</p>
       <h2>Comment ça marche</h2>
-      <p>Le dépôt contient des descriptions de robot URDF/SDF et des fichiers de lancement pour plus de 30 modèles de robots Unitree organisés dans le répertoire `robots/`. Chaque modèle définit la cinématique (les comptages DDL vont de 6 à 75 selon la configuration), les contrôleurs articulaires et les paramètres de simulation Gazebo. Il s&#x27;intègre à ROS via les contrôleurs articulaires standard; il est complémentaire à `unitree_ros_to_real` pour contrôler les robots réels via DDS (CycloneDDS sur les unités plus récentes) ou UDP (Go1/A1/B1 plus anciens). Écrit en Python et XML (URDF), il n&#x27;a pas de contraintes CPU/RTOS spécifiques car il s&#x27;exécute sur tout hôte compatible ROS (généralement Linux sur x86-64 ou ARM).</p>
+      <p>Le dépôt contient des paquets de description de robot URDF/SDF organisés sous robots/ pour chaque plateforme Unitree (Go1, Go2, A1, B1, B2, H1, G1, bras Z1, mains Dex, etc.), l&#x27;intégration de simulation Gazebo via les greffons gazebo_ros pour le contrôle articulaire, et des fichiers de lancement pour le déploiement de modèles. Écrit en XML (URDF), Python et CMake ; construit sur ROS (Noetic/Humble), Gazebo et la pile gazebo_ros_control standard. Cible x86 Linux pour la simulation ; le contrôle du robot réel utilise soit unitree_sdk2 (basé sur DDS pour les robots plus récents) soit unitree_legged_sdk (basé sur UDP pour les quadrupèdes plus anciens).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique les plates-formes robotiques (Go1, Go2, A1, B1, B2, H1, G1, Z1, etc.) dont ce dépôt fournit les modèles et interfaces de contrôle; le dépôt est la couche d&#x27;intégration ROS officielle pour l&#x27;écosystème Unitree.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) conçoit et fabrique des robots quadrupèdes (Go1, Go2, A1, B1, B2), des humanoïdes (H1, G1), le bras robotique Z1 et des mains dextères ; ce dépôt est la couche de simulation open-source pour leur firmware de robot propriétaire et leur SDK.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Boston Dynamics SDK, paquets ANYmal ROS (ANYbotics), paquets de simulation HyQ (IIT)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Isaac Lab (NVIDIA), Webots (Cyberbotics), CoppeliaSim (Coppelia Robotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sim-isaaclab.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_sim_isaaclab</h4><p>Fournir un environnement de simulation pour les robots humanoïdes et de manipulation mobile Unitree (G1, H2-D, série R1) qui reproduit la communication DDS et les interfaces de contrôle des robots réels, permettant la réutilisation du code entre la simulation et le matériel lors du développement d&#x27;algorithmes et de la collecte de données basée sur la téléopération.</p></a>
+  <h4>unitreerobotics/unitree_sim_isaaclab</h4><p>Fournit un environnement de simulation pour les robots humanoïdes et mobiles Unitree (H2-D, R1, G1) utilisant NVIDIA Isaac Lab, avec une communication basée sur DDS correspondant aux interfaces des robots réels pour permettre la téleopération, la collecte de données et la validation des algorithmes de contrôle sans nécessiter de matériel physique.</p></a>
 <a class="rc" href="unitreerobotics-unitree-mujoco.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_mujoco</h4><p>Fournit un simulateur basé sur MuJoCo qui accepte les programmes de contrôle Unitree SDK2 (messages LowCmd, LowState, SportModeState, IMUState) sans modification, permettant la validation des contrôleurs moteurs et des observateurs d&#x27;état avant le déploiement sur des robots Unitree physiques.</p></a>
+  <h4>unitreerobotics/unitree_mujoco</h4><p>Permettre l&#x27;intégration transparente des programmes de contrôle Unitree SDK2 (variantes C++ et Python) dans un simulateur basé sur MuJoCo pour la vérification sim-to-real des contrôleurs moteur, sans réécriture du code applicatif.</p></a>
 <a class="rc" href="unitreerobotics-unitree-ros2.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_ros2</h4><p>Activer la communication native ROS2 avec les robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1) en tirant parti de la compatibilité du middleware CycloneDDS, éliminant le besoin d&#x27;encapsuler les interfaces Unitree SDK2 de bas niveau pour chaque application ROS2.</p></a></div></section>
+  <h4>unitreerobotics/unitree_ros2</h4><p>Permettre aux développeurs ROS2 de communiquer directement avec les robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1) en utilisant des messages ROS2 natifs sur CycloneDDS, sans encapsuler l&#x27;interface propriétaire du SDK2 Unitree.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

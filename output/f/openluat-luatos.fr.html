@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>openLuat/LuatOS — Minerva (FR)</title>
-<meta name="description" content="Activer les scripts Lua pour le prototypage rapide et le développement sur les modules IoT cellulaires (Air780E, série Air8000) et MCUs, réduisant le time-to-market du firmware via un scripting haut…">
+<meta name="description" content="Fournir un environnement d&#x27;exécution et un framework de développement pour scripts Lua destinés aux modules IoT cellulaires, permettant aux développeurs d&#x27;écrire la logique métier en Lua au lieu de C…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/openluat-luatos.fr.html"><link rel="alternate" hreflang="en" href="/f/openluat-luatos.html"><link rel="alternate" hreflang="fr" href="/f/openluat-luatos.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/openluat-luatos.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/openluat-luatos.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/openluat-luatos.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="openLuat/LuatOS — Minerva (FR)">
-<meta property="og:description" content="Activer les scripts Lua pour le prototypage rapide et le développement sur les modules IoT cellulaires (Air780E, série Air8000) et MCUs, réduisant le time-to-market du firmware via un scripting haut…">
-<meta property="og:url" content="/f/openluat-luatos.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournir un environnement d&#x27;exécution et un framework de développement pour scripts Lua destinés aux modules IoT cellulaires, permettant aux développeurs d&#x27;écrire la logique métier en Lua au lieu de C…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/openluat-luatos.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="openLuat/LuatOS — Minerva (FR)">
-<meta name="twitter:description" content="Activer les scripts Lua pour le prototypage rapide et le développement sur les modules IoT cellulaires (Air780E, série Air8000) et MCUs, réduisant le time-to-market du firmware via un scripting haut…">
+<meta name="twitter:description" content="Fournir un environnement d&#x27;exécution et un framework de développement pour scripts Lua destinés aux modules IoT cellulaires, permettant aux développeurs d&#x27;écrire la logique métier en Lua au lieu de C…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -185,7 +185,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-iot);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">72<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">IoT</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Activer les scripts Lua pour le prototypage rapide et le développement sur les modules IoT cellulaires (Air780E, série Air8000) et MCUs, réduisant le time-to-market du firmware via un scripting haut niveau au lieu du C.</p>
+      <p class="lede">Fournir un environnement d&#x27;exécution et un framework de développement pour scripts Lua destinés aux modules IoT cellulaires, permettant aux développeurs d&#x27;écrire la logique métier en Lua au lieu de C, avec des bibliothèques préconstruites pour la mise en réseau, les capteurs et la commande d&#x27;appareils.</p>
       <h2>Comment ça marche</h2>
-      <p>LuatOS encapsule la VM Lua 5.3 avec 74 bibliothèques principales et 55 bibliothèques d&#x27;extension (1000+ APIs au total) ciblant les modules cellulaires de Hezhou (Air780E, Air8000, série Air8101) et des SoCs tiers sélectionnés (p.ex. ESP32-C3/S3). Le runtime est écrit en C ; les scripts utilisateur sont en Lua. Le référentiel inclut les composants (extensions C), la source de la VM Lua, le code du framework principal, les images firmware des modules et un simulateur PC. Le système de compilation utilise GitHub Actions ; les développeurs flashent les modules via luatos-cli et programment en Lua.</p>
+      <p>LuatOS est une machine virtuelle (VM) basée sur Lua 5.3 (source du code Lua dans le dossier `lua`) étendue avec 74 bibliothèques principales et 55 bibliothèques d&#x27;extension (sources dans les dossiers `components` et `script`). Le framework principal (dossier `luat`) gère l&#x27;abstraction matérielle ; les modules ciblent les séries Air800x et Air810x de Hezhou (modules cellulaires et MCU avec ARM Cortex-M ou cœurs similaires, détails à confirmer). L&#x27;environnement d&#x27;exécution compile les scripts Lua en bytecode et les exécute sur la cible ; un simulateur PC permet le développement sans matériel. Les outils comprennent luatos-cli pour la gestion en ligne de commande multiplateforme, et des images de firmware sont fournies par variante de module.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Hezhou (合宙通信, Shanghai) fabrique la série de modules cellulaires Air780E (LTE Cat-1, retour 2G) et les lignes MCU Air8000/Air8101 qui constituent les cibles principales ; LuatOS est le runtime de scripting officiel de Hezhou pour ces produits.</p>
+      <p>LuatOS est l&#x27;environnement d&#x27;exécution de Hezhou (合宙通信, Shanghai) pour ses modules cellulaires Air78x et la série MCU Air800x/Air810x ; le framework est étroitement intégré à l&#x27;écosystème des modules Hezhou et à la documentation sur docs.openluat.com.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">MicroPython (Damien George), CircuitPython (Adafruit), Mongoose OS (Cesanta)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">MicroPython (open source), Espruino (Gordon Williams), Johnny-Five (Node.js Foundation)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en IoT</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-at.fr.html"><div class="t"><span class="s tnum">score 73</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-at</h4><p>Fournir une interface de commandes AT standardisée pour les SoCs ESP32 et ESP8266 d&#x27;Espressif afin de permettre aux plates-formes hôtes à ressources limitées (microcontrôleurs, systèmes embarqués) de contrôler la connectivité Wi-Fi et Bluetooth sans implémenter de piles TCP/IP complètes sur l&#x27;hôte.</p></a>
+  <h4>EspressifSystems/esp-at</h4><p>Fournir une interface de commandes AT standard (protocole Hayes) sur UART/SPI pour les SoC Wi-Fi et Bluetooth d&#x27;Espressif, permettant aux microcontrôleurs hôtes aux ressources limitées de déléguer la connectivité sans fil sans exécuter un SDK complet. Permet l&#x27;intégration de modules de la famille ESP32 dans les produits embarqués existants via des commandes texte simples.</p></a>
 <a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Permettre à Arduino UNO R4 WiFi (MCU RA4M1 associé à un coprocesseur sans fil BL616CL) de communiquer avec le BL616CL via série USB et d&#x27;exposer une interface compatible WiFiS3, tout en prenant en charge BLE via ArduinoBLE et le débogage CMSIS-DAP sur une seule connexion USB.</p></a>
-<a class="rc" href="espressifsystems-esp-insights.fr.html"><div class="t"><span class="s tnum">score 78</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-insights</h4><p>Activer les diagnostics à distance et l&#x27;observabilité des appareils ESP déployés sur le terrain en capturant et téléchargeant les journaux d&#x27;erreurs, avertissements, métriques, coredumps et raisons de réinitialisation vers un tableau de bord cloud, permettant aux développeurs d&#x27;identifier les problèmes spécifiques au terrain qui ne peuvent pas être reproduits en laboratoire.</p></a></div></section>
+  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Établir une communication entre le microcontrôleur applicatif RA4M1 sur Arduino UNO R4 WiFi et un coprocesseur sans fil BL616CL, exposant une interface compatible WiFiS3 pour la connectivité Wi-Fi, BLE et USB sur une seule carte.</p></a>
+<a class="rc" href="espressifsystems-esp-box.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>EspressifSystems/esp-box</h4><p>Fournir un cadre unifié de microprogramme et d&#x27;application pour le prototypage de cas d&#x27;usage AIoT et AI embarquée sur la famille ESP32-S3, en regroupant les pilotes matériel, les intergiciels (voix/vision/connectivité) et les applications d&#x27;exemple pour réduire le délai de mise sur le marché des assistants vocaux hors ligne, des contrôleurs Matter et des passerelles de capteurs.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

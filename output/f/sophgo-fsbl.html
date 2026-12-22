@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/fsbl — Minerva</title>
-<meta name="description" content="Provide a First Stage Boot Loader (FSBL) that acts as ATF BL2 for Sophgo&#x27;s CV18xx series SoCs, enabling the boot sequence before higher-level firmware stages.">
+<meta name="description" content="Provide a First Stage Boot Loader (FSBL) for Sophgo&#x27;s CV18xx series SoCs, acting as the ARM Trusted Firmware (ATF) BL2 stage to initialize the processor before the main operating system loads.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/sophgo-fsbl.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-fsbl.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-fsbl.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-fsbl.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-fsbl.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-fsbl.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/fsbl — Minerva">
-<meta property="og:description" content="Provide a First Stage Boot Loader (FSBL) that acts as ATF BL2 for Sophgo&#x27;s CV18xx series SoCs, enabling the boot sequence before higher-level firmware stages.">
-<meta property="og:url" content="/f/sophgo-fsbl.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provide a First Stage Boot Loader (FSBL) for Sophgo&#x27;s CV18xx series SoCs, acting as the ARM Trusted Firmware (ATF) BL2 stage to initialize the processor before the main operating system loads.">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-fsbl.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/fsbl — Minerva">
-<meta name="twitter:description" content="Provide a First Stage Boot Loader (FSBL) that acts as ATF BL2 for Sophgo&#x27;s CV18xx series SoCs, enabling the boot sequence before higher-level firmware stages.">
+<meta name="twitter:description" content="Provide a First Stage Boot Loader (FSBL) for Sophgo&#x27;s CV18xx series SoCs, acting as the ARM Trusted Firmware (ATF) BL2 stage to initialize the processor before the main operating system loads.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a First Stage Boot Loader (FSBL) that acts as ATF BL2 for Sophgo&#x27;s CV18xx series SoCs, enabling the boot sequence before higher-level firmware stages.</p>
+      <p class="lede">Provide a First Stage Boot Loader (FSBL) for Sophgo&#x27;s CV18xx series SoCs, acting as the ARM Trusted Firmware (ATF) BL2 stage to initialize the processor before the main operating system loads.</p>
       <h2>How it works</h2>
-      <p>FSBL is a minimal bootloader written in C/assembly for the CV18xx SoCs (which use T-Head C906 RISC-V cores and ARM Cortex-A53). It initializes hardware, loads and executes the next boot stage (BL3), and manages early clocking and memory setup. The repository contains the bootloader source, build scripts, and integration with Sophgo&#x27;s firmware ecosystem.</p>
+      <p>FSBL is a low-level bootloader written in C and assembly that initializes Sophgo CV18xx (CV180x/CV181x) vision SoCs. It performs early hardware setup and handoff to the next boot stage. The CV18xx series uses T-Head C906 RISC-V cores (and ARM Cortex-A53 on SG2000/SG2002 variants). The project integrates with the ATF/BL2 boot sequence, requiring familiarity with Sophgo&#x27;s SoC memory maps and peripheral initialization.</p>
       <h2>Chinese specificity</h2>
-      <p>Sophgo (算能科技), a Shanghai-based fabless chip company, designs the CV18xx / SG200x vision SoCs that this bootloader targets; these SoCs are built on T-Head C906 RISC-V architecture and are used in open-source boards such as Milk-V Duo.</p>
+      <p>Sophgo (Beijing-based fabless chip company) designs the CV18xx/SG200x vision SoCs that this bootloader targets. These RISC-V–based processors are used in Milk-V Duo boards and other Sophgo-based embedded vision applications in the Chinese maker ecosystem.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">U-Boot (Denx), Das U-Boot community, Arm Trusted Firmware (Arm Holdings)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">ARM Trusted Firmware (Arm Holdings), U-Boot (DENX / community), Coreboot (coreboot.org community)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="rtthread-smart-build.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>rtthread/smart-build</h4><p>Build system to compile RT-Thread kernel, rootfs (via Busybox), and bootloader for RT-Thread &#x27;smart&#x27; using OpenEmbedded/Bitbake as the meta-layer, targeting emulated and real ARM64 platforms.</p></a>
-<a class="rc" href="bytedance-tangollvm.html"><div class="t"><span class="s tnum">score 60</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>ByteDance/tangollvm</h4><p>Enable LLVM-based optimizations (LTO, PGO) for Go compilation by providing an LLVM fork with Go-specific ABIInternal calling conventions, GC/statepoint support, and runtime call patterns. This bridges ByteDance&#x27;s Tango Go distribution with LLVM&#x27;s compiler infrastructure.</p></a>
+  <h4>rtthread/smart-build</h4><p>Provide a build framework (OpenEmbedded layer) to cross-compile the RT-Thread RTOS kernel, bootloader, and root filesystem (via Busybox) for multiple ARM and ARM64 target boards, using Bitbake as the build orchestrator.</p></a>
+<a class="rc" href="sophgo-osdrv.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/osdrv</h4><p>Provide kernel-space drivers for Sophgo&#x27;s CV18xx series SoCs, enabling Linux kernel integration and hardware abstraction for vision processors built on T-Head RISC-V cores and ARM Cortex-A53.</p></a>
 <a class="rc" href="bouffalolab-bouffalo-sdk.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>bouffalolab/bouffalo_sdk</h4><p>Unify firmware development across multiple RISC-V wireless MCU families (BL602, BL702, BL616, BL618) under a single SDK, codebase, and peripheral abstraction layer (LHAL), eliminating the need to maintain separate bl_mcu_sdk and bl_iot_sdk repositories.</p></a></div></section>
+  <h4>bouffalolab/bouffalo_sdk</h4><p>Unify firmware development across four independent Bouffalo Lab RISC-V MCU families (BL602, BL702, BL616, BL618) by merging separate bl_mcu_sdk and bl_iot_sdk into a single source tree with common build system, peripheral driver API (LHAL), and wireless stacks.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

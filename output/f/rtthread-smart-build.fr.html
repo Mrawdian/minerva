@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rtthread/smart-build — Minerva (FR)</title>
-<meta name="description" content="Système de compilation pour compiler le noyau RT-Thread, rootfs (via Busybox) et bootloader pour RT-Thread &#x27;smart&#x27; en utilisant OpenEmbedded/Bitbake comme couche meta, ciblant les plates-formes ARM64…">
+<meta name="description" content="Fournir un framework de compilation (couche OpenEmbedded) pour cross-compiler le noyau RT-Thread RTOS, le bootloader et le système de fichiers racine (via Busybox) pour plusieurs cartes cibles ARM et…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/rtthread-smart-build.fr.html"><link rel="alternate" hreflang="en" href="/f/rtthread-smart-build.html"><link rel="alternate" hreflang="fr" href="/f/rtthread-smart-build.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/rtthread-smart-build.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/rtthread-smart-build.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/rtthread-smart-build.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="rtthread/smart-build — Minerva (FR)">
-<meta property="og:description" content="Système de compilation pour compiler le noyau RT-Thread, rootfs (via Busybox) et bootloader pour RT-Thread &#x27;smart&#x27; en utilisant OpenEmbedded/Bitbake comme couche meta, ciblant les plates-formes ARM64…">
-<meta property="og:url" content="/f/rtthread-smart-build.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournir un framework de compilation (couche OpenEmbedded) pour cross-compiler le noyau RT-Thread RTOS, le bootloader et le système de fichiers racine (via Busybox) pour plusieurs cartes cibles ARM et…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/rtthread-smart-build.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="rtthread/smart-build — Minerva (FR)">
-<meta name="twitter:description" content="Système de compilation pour compiler le noyau RT-Thread, rootfs (via Busybox) et bootloader pour RT-Thread &#x27;smart&#x27; en utilisant OpenEmbedded/Bitbake comme couche meta, ciblant les plates-formes ARM64…">
+<meta name="twitter:description" content="Fournir un framework de compilation (couche OpenEmbedded) pour cross-compiler le noyau RT-Thread RTOS, le bootloader et le système de fichiers racine (via Busybox) pour plusieurs cartes cibles ARM et…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Système de compilation pour compiler le noyau RT-Thread, rootfs (via Busybox) et bootloader pour RT-Thread &#x27;smart&#x27; en utilisant OpenEmbedded/Bitbake comme couche meta, ciblant les plates-formes ARM64 émulées et réelles.</p>
+      <p class="lede">Fournir un framework de compilation (couche OpenEmbedded) pour cross-compiler le noyau RT-Thread RTOS, le bootloader et le système de fichiers racine (via Busybox) pour plusieurs cartes cibles ARM et ARM64, en utilisant Bitbake comme orchestrateur de compilation.</p>
       <h2>Comment ça marche</h2>
-      <p>meta-smart est une couche OpenEmbedded qui dépend d&#x27;openembedded-core et bitbake. Le flux de compilation télécharge une chaîne d&#x27;outils croisée smart-gcc (déployée dans build/toolchain/), compile Busybox en rootfs ext4.img, puis compile le noyau RT-Thread en produisant rtthread.bin. Configuration de l&#x27;environnement via source smart-env ; compilation des cibles qemuarm64 et autres machines ARM64. Des conteneurs Docker (Ubuntu 24.04) sont fournis pour isoler l&#x27;environnement de compilation. Langages : scripts shell, Python (kconfiglib, scons) ; les recettes Bitbake pilotent la compilation.</p>
+      <p>meta-smart est une couche OpenEmbedded qui dépend de openembedded-core et bitbake. Le flux de compilation télécharge une chaîne d&#x27;outils de cross-compilation smart-gcc, compile busybox pour générer l&#x27;image rootfs ext4.img, puis compile le noyau RT-Thread pour produire rtthread.bin. Les cibles supportées incluent qemuarm64 et autres cartes ARM/ARM64. La configuration de compilation est gérée via des scripts d&#x27;environnement shell et des recettes bitbake. Un conteneur Docker (Ubuntu 24.04) est fourni pour standardiser l&#x27;environnement de compilation hôte.</p>
       <h2>Spécificité chinoise</h2>
-      <p>RT-Thread (睿赛德科技, Shanghai) est le RTOS en cours de compilation ; ce dépôt est l&#x27;infrastructure officielle de compilation de RT-Thread, hébergée sur le miroir de l&#x27;organisation Gitee de RT-Thread.</p>
+      <p>RT-Thread (睿赛德科技, Shanghai Real-Thread) est un RTOS open-source chinois ; ce dépôt est la couche de compilation officielle pour compiler les noyaux RT-Thread pour les cibles embarquées. Le projet intègre le noyau RT-Thread avec les outils Open Embedded standards pour supporter les flux de work de cross-compilation rapides.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Yocto/OpenEmbedded (Linux Foundation) avec couches BSP fournisseur, Buildroot (open-source, utilisé par de nombreux fournisseurs d&#x27;appareils embarqués)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Couches Yocto/OpenEmbedded pour d&#x27;autres RTOS (p. ex., couche Zephyr dans Zephyr SDK (Linux Foundation)), Poky (Yocto Project), buildroot pour les systèmes Linux embarqués (communauté du noyau Linux)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="sophgo-fsbl.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/fsbl</h4><p>Fournir un First Stage Boot Loader (FSBL) qui agit comme ATF BL2 pour les SoCs de la série CV18xx de Sophgo, permettant la séquence de démarrage avant les étapes de firmware de niveau supérieur.</p></a>
-<a class="rc" href="bytedance-tangollvm.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>ByteDance/tangollvm</h4><p>Activer les optimisations basées sur LLVM (LTO, PGO) pour la compilation Go en fournissant un fork LLVM avec les conventions d&#x27;appel ABIInternal spécifiques à Go, le support GC/statepoint et les modèles d&#x27;appels d&#x27;exécution. Cela établit un pont entre la distribution Tango Go de ByteDance et l&#x27;infrastructure du compilateur LLVM.</p></a>
+  <h4>sophgo/fsbl</h4><p>Fournir un First Stage Boot Loader (FSBL) pour les SoCs série CV18xx de Sophgo, agissant comme l&#x27;étape BL2 d&#x27;ARM Trusted Firmware (ATF) pour initialiser le processeur avant le chargement du système d&#x27;exploitation principal.</p></a>
+<a class="rc" href="sophgo-osdrv.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/osdrv</h4><p>Fournir des pilotes en espace noyau pour les SoCs série CV18xx de Sophgo, permettant l&#x27;intégration du noyau Linux et l&#x27;abstraction matérielle pour les processeurs de vision basés sur les cœurs RISC-V T-Head et ARM Cortex-A53.</p></a>
 <a class="rc" href="bouffalolab-bouffalo-sdk.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>bouffalolab/bouffalo_sdk</h4><p>Unifier le développement du firmware sur plusieurs familles de MCU sans fil RISC-V (BL602, BL702, BL616, BL618) sous un seul SDK, une base de code unique et une couche d&#x27;abstraction périphérique (LHAL), éliminant le besoin de maintenir séparément les référentiels bl_mcu_sdk et bl_iot_sdk.</p></a></div></section>
+  <h4>bouffalolab/bouffalo_sdk</h4><p>Unifier le développement du firmware sur quatre familles de MCU RISC-V Bouffalo Lab indépendantes (BL602, BL702, BL616, BL618) en fusionnant les bl_mcu_sdk et bl_iot_sdk séparés dans un arborescence source unique avec système de compilation commun, API de pilote périphérique (LHAL) et piles sans fil.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

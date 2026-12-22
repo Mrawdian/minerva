@@ -3,10 +3,10 @@
 **Type :** Framework
 **Domaine :** Robotique
 **Score de pertinence :** 66/100
-**Problème résolu :** Fournir des implémentations de référence (firmware Python et STM32) pour contrôler les servomoteurs articulaires sans balais Unitree J288/S288 via un bus série TTL half-duplex, éliminant la nécessité de rétro-ingénierie du protocole de communication propriétaire.
-**Comment ça marche :** Le dépôt contient deux implémentations indépendantes du même protocole de contrôle de servomoteur : un module Python avec terminal série pour les tests et le débogage basés sur PC, et un projet de firmware basé sur HAL STM32F413RGT6 (Keil MDK) pour l'intégration embarquée. Les deux partagent une spécification de protocole (8N1, 6 Mbps half-duplex TTL, paquets de contrôle de 20 octets avec CRC32) documentée dans specs/protocol.md. Le protocole définit les en-têtes de paquets, les champs de mode, l'encodage des paramètres avec conversion virgule fixe, et un rapport de réduction de 288,35:1.
-**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) fabrique des robots quadrupèdes (Go1, Go2, B1, B2), des humanoïdes (H1, G1) et le bras Z1 avec des servomoteurs articulaires sans balais propriétaires ; ce dépôt fournit des exemples de communication officiels pour l'intégration avec leurs actionneurs numériques de servos J288/S288.
-**Équivalent occidental :** Bibliothèque de protocole Dynamixel (ROBOTIS), exemples de pilotes de moteurs pas à pas/servomoteurs Arduino (Arduino), pile de contrôle ROS avec abstractions hardware_interface (Open Robotics)
+**Problème résolu :** Fournir des implémentations de référence pour le protocole de communication du servo numérique Unitree J288/S288, permettant les tests basés sur PC via Python et l'intégration STM32 embarquée sans outils propriétaires du fournisseur.
+**Comment ça marche :** Le référentiel contient deux implémentations indépendantes : un terminal série Python (basé sur PC) pour le débogage et les tests, et un projet Keil MDK STM32F413RGT6 pour l'intégration embarquée. Les deux suivent le protocole TTL semi-duplex partagé (8N1, 6 Mbps) avec des paquets de contrôle de 20 octets et des paquets de rétroaction de 26 octets, documentés dans protocol.md. La cible STM32 utilise ARM Cortex-M4 avec intégration du pilote HAL.
+**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) conçoit des actionneurs articulaires sans balais ; les servos numériques J288 et S288 sont des actionneurs propriétaires Unitree utilisés dans leurs plates-formes robotiques (quadrupèdes, humanoïdes et bras robotiques).
+**Équivalent occidental :** Aucun — aucun équivalent non-chinois identifié
 **Maturité :** Actif (★ 9, 3 forks, mis à jour 2026-07)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/digital_servo

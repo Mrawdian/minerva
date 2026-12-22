@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/bouffalo_sdk — Minerva (FR)</title>
-<meta name="description" content="Unifier le développement du firmware sur plusieurs familles de MCU sans fil RISC-V (BL602, BL702, BL616, BL618) sous un seul SDK, une base de code unique et une couche d&#x27;abstraction périphérique (LHA…">
+<meta name="description" content="Unifier le développement du firmware sur quatre familles de MCU RISC-V Bouffalo Lab indépendantes (BL602, BL702, BL616, BL618) en fusionnant les bl_mcu_sdk et bl_iot_sdk séparés dans un arborescence…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/bouffalolab-bouffalo-sdk.fr.html"><link rel="alternate" hreflang="en" href="/f/bouffalolab-bouffalo-sdk.html"><link rel="alternate" hreflang="fr" href="/f/bouffalolab-bouffalo-sdk.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/bouffalolab-bouffalo-sdk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/bouffalolab-bouffalo-sdk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/bouffalolab-bouffalo-sdk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/bouffalo_sdk — Minerva (FR)">
-<meta property="og:description" content="Unifier le développement du firmware sur plusieurs familles de MCU sans fil RISC-V (BL602, BL702, BL616, BL618) sous un seul SDK, une base de code unique et une couche d&#x27;abstraction périphérique (LHA…">
-<meta property="og:url" content="/f/bouffalolab-bouffalo-sdk.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Unifier le développement du firmware sur quatre familles de MCU RISC-V Bouffalo Lab indépendantes (BL602, BL702, BL616, BL618) en fusionnant les bl_mcu_sdk et bl_iot_sdk séparés dans un arborescence…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/bouffalolab-bouffalo-sdk.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/bouffalo_sdk — Minerva (FR)">
-<meta name="twitter:description" content="Unifier le développement du firmware sur plusieurs familles de MCU sans fil RISC-V (BL602, BL702, BL616, BL618) sous un seul SDK, une base de code unique et une couche d&#x27;abstraction périphérique (LHA…">
+<meta name="twitter:description" content="Unifier le développement du firmware sur quatre familles de MCU RISC-V Bouffalo Lab indépendantes (BL602, BL702, BL616, BL618) en fusionnant les bl_mcu_sdk et bl_iot_sdk séparés dans un arborescence…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Unifier le développement du firmware sur plusieurs familles de MCU sans fil RISC-V (BL602, BL702, BL616, BL618) sous un seul SDK, une base de code unique et une couche d&#x27;abstraction périphérique (LHAL), éliminant le besoin de maintenir séparément les référentiels bl_mcu_sdk et bl_iot_sdk.</p>
+      <p class="lede">Unifier le développement du firmware sur quatre familles de MCU RISC-V Bouffalo Lab indépendantes (BL602, BL702, BL616, BL618) en fusionnant les bl_mcu_sdk et bl_iot_sdk séparés dans un arborescence source unique avec système de compilation commun, API de pilote périphérique (LHAL) et piles sans fil.</p>
       <h2>Comment ça marche</h2>
-      <p>Bouffalo SDK fournit un système de build unifié basé sur CMake avec menuconfig Kconfig, la chaîne d&#x27;outils GCC 14.3, et une couche d&#x27;abstraction matérielle (LHAL) qui expose GPIO, UART, SPI, I2C, DMA, ADC, USB, crypto AES/SHA/PKA et autres périphériques avec des API cohérentes sur tous les puces supportées. Il intègre FreeRTOS, lwIP, mbedTLS, LVGL 8/9, CherryUSB, FatFS, LittleFS, OpenAMP et WAMR ; les piles sans fil (Wi-Fi 4/6, Bluetooth/BLE, Zigbee, Thread, Matter) sont intégrées par puce. Toutes les cibles sont des MCU RISC-V (familles BL602, BL702, BL616, BL618 de Bouffalo Lab). Le flashage utilise Flash Cube (interface graphique et CLI) et le support du débogueur CKLink.</p>
+      <p>Système de compilation basé sur CMake (backend Make ou Ninja) avec menuconfig Kconfig, chaîne d&#x27;outils GCC 14.3 ciblant les MCU RISC-V. Fournit une couche d&#x27;abstraction matérielle (LHAL) unifiant GPIO, UART, SPI, I2C, DMA, ADC, USB, crypto AES/SHA/PKA et médias (MJPEG/caméra) sur les variantes de puces. Inclut FreeRTOS, lwIP, mbedTLS, LVGL 8/9, CherryUSB, FatFS, LittleFS, OpenAMP et WAMR (WebAssembly) comme intergiciels ; les piles sans fil (Wi-Fi 4/6, BLE, Zigbee, Thread, Matter) sont intégrées ou sélectionnables par puce. Chaîne d&#x27;outils unique supportant Windows, Linux, macOS.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Bouffalo Lab (博流智能, Nanjing) est une entreprise chinoise fabless indépendante concevant des MCU sans fil RISC-V ; ce SDK cible sa gamme de produits complète (familles BL602/BL704/BL616/BL618) qui offrent Wi-Fi 4/6, BLE, Zigbee et Thread pour les applications IoT en Chine continentale et mondialement.</p>
+      <p>Bouffalo Lab (Nanjing, fabless indépendant) conçoit des MCU sans fil RISC-V ; ce SDK couvre les familles BL602/BL702/BL616/BL618 avec support natif des protocoles Matter, Zigbee et Thread. BL618M/BL618DG est un SoC multi-cœur ; le SDK inclut la sélection de noyau T-Head RISC-V via le paramètre CPU_ID.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Zephyr (Linux Foundation)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Zephyr (Linux Foundation), nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="sophgo-osdrv.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/osdrv</h4><p>Fournit des pilotes en mode noyau pour les SoC de la série CV18xx, permettant la prise en charge du noyau Linux pour les processeurs de vision de Sophgo utilisés dans les applications embarquées et les cartes de développement.</p></a>
-<a class="rc" href="bouffalolab-bl-iot-sdk.fr.html"><div class="t"><span class="s tnum">score 67</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>bouffalolab/bl_iot_sdk</h4><p>Fournir un SDK léger pour le développement d&#x27;applications BLE et Zigbee sur les MCU sans fil RISC-V de Bouffalo Lab (série BL702/BL706) avec une empreinte RAM minimale pour les appareils IoT avec ressources limitées.</p></a>
+  <h4>sophgo/osdrv</h4><p>Fournir des pilotes en espace noyau pour les SoCs série CV18xx de Sophgo, permettant l&#x27;intégration du noyau Linux et l&#x27;abstraction matérielle pour les processeurs de vision basés sur les cœurs RISC-V T-Head et ARM Cortex-A53.</p></a>
 <a class="rc" href="espressifsystems-esp-dev-kits.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-dev-kits</h4><p>Fournit une documentation unifiée, des ressources matérielles, des firmwares et du code de démonstration pour les cartes de développement Espressif couvrant plusieurs familles de SoC (ESP32, ESP32-S2/S3, ESP32-C3/C5, ESP32-P4, ESP32-S31), permettant un prototypage rapide et une mise en service de cartes sans ressources fragmentées par carte.</p></a></div></section>
+  <h4>EspressifSystems/esp-dev-kits</h4><p>Fournit des ressources matérielles unifiées, des guides utilisateur, des micrologiciels et du code de démonstration pour les cartes de développement Espressif couvrant plusieurs familles de SoC (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), permettant le prototypage rapide et le déploiement d&#x27;applications sur ces plateformes.</p></a>
+<a class="rc" href="espressifsystems-esp-iot-solution.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>EspressifSystems/esp-iot-solution</h4><p>Fournit une collection de pilotes de périphériques et de cadres applicatifs qui étendent les capacités d&#x27;ESP-IDF pour les systèmes IoT, incluant les interfaces de capteurs, la commande d&#x27;affichage, l&#x27;audio, la gestion basse consommation et le stockage sans exiger des développeurs qu&#x27;ils écrivent ces composants à partir de zéro.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

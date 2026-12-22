@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alibaba/MNN — Minerva (FR)</title>
-<meta name="description" content="Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence sur appareils mobiles et matériel périphérique avec haut débit et faible empreinte mémoire. Fournir un runtime unifié qui compile les mod…">
+<meta name="description" content="Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence et l&#x27;entraînement sur des appareils mobiles, des systèmes embarqués et des plateformes IoT avec une empreinte mémoire minimale et une lat…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/alibaba-mnn.fr.html"><link rel="alternate" hreflang="en" href="/f/alibaba-mnn.html"><link rel="alternate" hreflang="fr" href="/f/alibaba-mnn.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/alibaba-mnn.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/alibaba-mnn.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/alibaba-mnn.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="alibaba/MNN — Minerva (FR)">
-<meta property="og:description" content="Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence sur appareils mobiles et matériel périphérique avec haut débit et faible empreinte mémoire. Fournir un runtime unifié qui compile les mod…">
-<meta property="og:url" content="/f/alibaba-mnn.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence et l&#x27;entraînement sur des appareils mobiles, des systèmes embarqués et des plateformes IoT avec une empreinte mémoire minimale et une lat…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/alibaba-mnn.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="alibaba/MNN — Minerva (FR)">
-<meta name="twitter:description" content="Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence sur appareils mobiles et matériel périphérique avec haut débit et faible empreinte mémoire. Fournir un runtime unifié qui compile les mod…">
+<meta name="twitter:description" content="Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence et l&#x27;entraînement sur des appareils mobiles, des systèmes embarqués et des plateformes IoT avec une empreinte mémoire minimale et une lat…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence sur appareils mobiles et matériel périphérique avec haut débit et faible empreinte mémoire. Fournir un runtime unifié qui compile les modèles provenant de multiples frameworks (ONNX, TensorFlow, PyTorch) et les exécute sur appareil avec accélérateurs matériels.</p>
+      <p class="lede">Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence et l&#x27;entraînement sur des appareils mobiles, des systèmes embarqués et des plateformes IoT avec une empreinte mémoire minimale et une latence faible. MNN-LLM étend cela pour exécuter de grands modèles de langage localement sur les téléphones et les appareils de périphérie sans connectivité cloud.</p>
       <h2>Comment ça marche</h2>
-      <p>MNN est un moteur d&#x27;inférence basé sur C++ qui accepte des définitions de modèles au format ONNX, TensorFlow et PyTorch, les compile en une représentation intermédiaire optimisée, et exécute l&#x27;inférence via des backends enfichables. Les backends incluent CPU (ARM NEON, x86 SSE, Xtensa, RISC-V), GPU (Metal, OpenGL, OpenCL, Vulkan), accélérateurs NPU/DSP (Qualcomm Hexagon, Apple Neural Engine) et support de quantification (INT8, INT4 QAT). Le framework inclut MNN-LLM pour l&#x27;inférence de grands modèles de langage sur mobile et MNN-Diffusion pour le déploiement de stable diffusion. Le système de compilation est CMake ; liaisons fournies pour Android/iOS/Python.</p>
+      <p>MNN est un framework d&#x27;inférence et d&#x27;entraînement C++ avec support multi-backend (CPU, GPU, NPU, Hexagon DSP). Il inclut MNN-LLM pour le déploiement de LLM (supportant Qwen, Baichuan, Zhipu, LLAMA), MNN-Diffusion pour l&#x27;inférence de stable diffusion, et MNN-Pocket-0.3B, un modèle de langage avec 300M paramètres et quantification INT4 (173 MB taille on-device, 350 tok/s sur iPhone). L&#x27;abstraction backend inclut l&#x27;accélération Qualcomm Hexagon DSP. MNN-LLM supporte la quantification KV-cache, le batching continu et le décodage spéculatif. Aucune cible matérielle spécifique (architecture CPU) n&#x27;est nommée dans le README au-delà de « mobile » et « IoT ».</p>
       <h2>Spécificité chinoise</h2>
-      <p>Développé par l&#x27;équipe technologique Taobao d&#x27;Alibaba et déployé dans plus de 30 applications mobiles Alibaba (Taobao, Tmall, Youku, DingTalk). MNN-Pocket-0.3B est un modèle de langage co-conçu à 300 millions de paramètres pour le suivi d&#x27;instructions en chinois/anglais, optimisé pour l&#x27;inférence sur smartphone avec une empreinte INT4 de 173 MB.</p>
+      <p>MNN est le moteur d&#x27;inférence propriétaire d&#x27;Alibaba, développé par son équipe technologique Taobao et déployé dans plus de 30 applications Alibaba (Taobao, Tmall, Youku, DingTalk). MNN-Pocket-0.3B a été co-conçu par Alibaba pour le suivi d&#x27;instructions chinois/anglais et publié sous Apache 2.0.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), CoreML (Apple), MediaPipe (Google)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite/LiteRT (Google), ONNX Runtime (Microsoft), CoreML (Apple), MediaPipe (Google)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="sophgo-sophon-sail.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/sophon-sail</h4><p>Fournit une couche API unifiée C++ et Python pour déployer l&#x27;inférence d&#x27;apprentissage profond sur les TPU SOPHON, en abstraisant l&#x27;accélération matérielle pour le décodage vidéo, le prétraitement d&#x27;images et l&#x27;inférence de modèles.</p></a>
+  <h4>sophgo/sophon-sail</h4><p>Fournit une API C++ et Python unifiée pour déployer l&#x27;inférence d&#x27;apprentissage profond sur les TPU SOPHON, abstrayant l&#x27;accélération matérielle pour le décodage vidéo, le prétraitement d&#x27;images et l&#x27;inférence de modèles. Élimine le besoin d&#x27;appels directs à libsophon et simplifie l&#x27;intégration des pipelines de vision sur les processeurs de série BM et de série CV de Sophgo.</p></a>
 <a class="rc" href="sophgo-cvikernel.fr.html"><div class="t"><span class="s tnum">score 57</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/cvikernel</h4><p>Générer des instructions TPU pour les accélérateurs d&#x27;inférence de la série BM de Sophgo, par analogie avec la génération de code au niveau assembleur pour un jeu d&#x27;instructions de processeur. Fournit une API C/C++ pour émettre programmatiquement du microcode TPU sans encodage manuel d&#x27;instructions.</p></a>
+  <h4>sophgo/cvikernel</h4><p>Générer des séquences d&#x27;instructions TPU optimisées pour les accélérateurs d&#x27;inférence de la série BM de Sophgo, en éliminant l&#x27;assemblage manuel et en fournissant une interface programmatique pour coder les opérations tensorielles.</p></a>
 <a class="rc" href="sophgo-cviruntime.fr.html"><div class="t"><span class="s tnum">score 56</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/cviruntime</h4><p>Fournit une bibliothèque runtime C/C++ et des outils de test pour déployer des modèles de réseaux de neurones sur les SoCs d&#x27;inférence TPU de Sophgo (BM1684/BM1684X/BM1688 et CV180x/CV181x). Abstrait la complexité matérielle pour que les développeurs puissent charger et exécuter des graphes d&#x27;inférence compilés .bmodel sans programmation TPU directe.</p></a></div></section>
+  <h4>sophgo/cviruntime</h4><p>Exécuter des modèles TPU compilés (format BModel) sur des puces Sophgo (BM1880v2 et autres) via une bibliothèque de runtime C/C++. Fournit des outils d&#x27;exécution d&#x27;inférence, de profilage et de benchmarking pour les applications de vision et d&#x27;apprentissage profond basées sur TPU.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

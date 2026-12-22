@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_robotskills — Minerva</title>
-<meta name="description" content="Enable Unitree humanoid and quadruped robots to perform complex manipulation and navigation tasks by integrating language-model agents with real-time robot control APIs, eliminating the need for per-…">
+<meta name="description" content="Enable Unitree humanoid and mobile-base robots (R1-D, R1-7a, G1-D) to autonomously execute complex manipulation and navigation tasks by composing LLM-based agents with low-level robot control primiti…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-unitree-robotskills.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-robotskills.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-robotskills.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-robotskills.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-robotskills.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-robotskills.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_robotskills — Minerva">
-<meta property="og:description" content="Enable Unitree humanoid and quadruped robots to perform complex manipulation and navigation tasks by integrating language-model agents with real-time robot control APIs, eliminating the need for per-…">
-<meta property="og:url" content="/f/unitreerobotics-unitree-robotskills.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Enable Unitree humanoid and mobile-base robots (R1-D, R1-7a, G1-D) to autonomously execute complex manipulation and navigation tasks by composing LLM-based agents with low-level robot control primiti…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-robotskills.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_robotskills — Minerva">
-<meta name="twitter:description" content="Enable Unitree humanoid and quadruped robots to perform complex manipulation and navigation tasks by integrating language-model agents with real-time robot control APIs, eliminating the need for per-…">
+<meta name="twitter:description" content="Enable Unitree humanoid and mobile-base robots (R1-D, R1-7a, G1-D) to autonomously execute complex manipulation and navigation tasks by composing LLM-based agents with low-level robot control primiti…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Enable Unitree humanoid and quadruped robots to perform complex manipulation and navigation tasks by integrating language-model agents with real-time robot control APIs, eliminating the need for per-task data collection or model fine-tuning.</p>
+      <p class="lede">Enable Unitree humanoid and mobile-base robots (R1-D, R1-7a, G1-D) to autonomously execute complex manipulation and navigation tasks by composing LLM-based agents with low-level robot control primitives, without requiring task-specific model training or data collection.</p>
       <h2>How it works</h2>
-      <p>A skill consists of a task description file (SKILL.md) and Python code exposing tool functions that an LLM agent can call. Each skill wraps unitree_sdk2 (Unitree&#x27;s proprietary SDK using DDS/CycloneDDS for robot control) to send motion commands to R1-D, R1-7a, or G1-D humanoids and G1-D quadrupeds. The framework is model-agnostic: users connect any agent harness (Codex, Claude Code, DeepSeek-Harness) to the skills, and the agent orchestrates robot actions. Skills are written in Python and tested on physical robots.</p>
+      <p>A skill consists of a Markdown specification (SKILL.md) defining task semantics, tool signatures and expected LLM responses, plus Python code implementing those tools (gripper control, vision inference, motion planning). An external LLM agent (Claude, GPT, DeepSeek, Qwen) calls the skill&#x27;s tools; the skill modules interface with Unitree robots via the unitree_sdk2 DDS middleware. Sixteen released skills cover navigation, manipulation (painting, assembly, tidying, folding), and real-time arm control across R1-D dual-arm humanoid, R1-7a seven-DOF arm platform and G1-D mobile base.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) develops the R1-D, R1-7a and G1-D humanoid robots and B2 quadruped, all controlled via the company&#x27;s proprietary unitree_sdk2 and DDS middleware.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures humanoid robots (H1, G1), mobile bases (Go2, B2) and dexterous arms (Z1). This framework is a first-party skill library for Unitree&#x27;s own robots and does not target third-party platforms.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">PyRobot (Facebook/Meta), Stretch-ROS (Hello Robot), Mobile-Manipulation-Kit (CMU), None — most Western robot manipulation SDKs do not natively integrate LLM agents for zero-shot task execution at this level of integration.</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Isaac Lab (NVIDIA), LeRobot (Hugging Face)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-rl-mjlab.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Train and deploy reinforcement learning policies for Unitree quadruped and humanoid robots using MuJoCo physics simulation, with integrated sim-to-real transfer via mjlab (combining Isaac Lab&#x27;s API with MuJoCo). Supports whole-body motion tracking for humanoids like H2X via SuperMimic.</p></a>
+  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Train reinforcement learning policies for Unitree legged robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to real hardware via sim-to-real transfer. Provides a lightweight alternative to NVIDIA Isaac Gym by combining mjlab&#x27;s modular RL abstractions with MuJoCo-Warp physics.</p></a>
 <a class="rc" href="unitreerobotics-xr-teleoperate.html"><div class="t"><span class="s tnum">score 78</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/xr_teleoperate</h4><p>Enable remote teleoperation of Unitree humanoid robots (H1, G1, H2, R1) from XR devices (Apple Vision Pro, Meta Quest 3, PICO 4 Ultra Enterprise) over network, translating head pose and hand controller input into robot joint commands.</p></a>
+  <h4>unitreerobotics/xr_teleoperate</h4><p>Enable remote teleoperation of Unitree humanoid robots (H1, G1, H2, R1) using XR headsets (Apple Vision Pro, Meta Quest, PICO) as an input interface, transmitting operator motion capture and receiving first-person video feedback over network.</p></a>
 <a class="rc" href="unitreerobotics-unitree-rl-lab.html"><div class="t"><span class="s tnum">score 76</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_rl_lab</h4><p>Provides reinforcement learning training environments and sim-to-real deployment tools for Unitree humanoid and quadruped robots (Go2, H1, G1). Bridges IsaacLab simulation with real robot control via unitree_sdk2 DDS communication.</p></a></div></section>
+  <h4>unitreerobotics/unitree_rl_lab</h4><p>Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA&#x27;s IsaacLab simulator, with support for sim-to-sim validation via MuJoCo and sim-to-real deployment via unitree_sdk2.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

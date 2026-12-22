@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/UniArmL1 — Minerva</title>
-<meta name="description" content="Provides a lightweight teleoperation framework for a 6-DOF robotic arm with three control modes (VR controller, keyboard, leader-follower) and standardized data collection pipeline that integrates di…">
+<meta name="description" content="Provide a lightweight 6-DOF robot arm teleoperation framework with standardized data collection for imitation learning; bridge real-world arm demonstrations to training pipelines via unified data for…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-uniarml1.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-uniarml1.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-uniarml1.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uniarml1.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uniarml1.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uniarml1.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/UniArmL1 — Minerva">
-<meta property="og:description" content="Provides a lightweight teleoperation framework for a 6-DOF robotic arm with three control modes (VR controller, keyboard, leader-follower) and standardized data collection pipeline that integrates di…">
-<meta property="og:url" content="/f/unitreerobotics-uniarml1.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provide a lightweight 6-DOF robot arm teleoperation framework with standardized data collection for imitation learning; bridge real-world arm demonstrations to training pipelines via unified data for…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-uniarml1.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/UniArmL1 — Minerva">
-<meta name="twitter:description" content="Provides a lightweight teleoperation framework for a 6-DOF robotic arm with three control modes (VR controller, keyboard, leader-follower) and standardized data collection pipeline that integrates di…">
+<meta name="twitter:description" content="Provide a lightweight 6-DOF robot arm teleoperation framework with standardized data collection for imitation learning; bridge real-world arm demonstrations to training pipelines via unified data for…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a lightweight teleoperation framework for a 6-DOF robotic arm with three control modes (VR controller, keyboard, leader-follower) and standardized data collection pipeline that integrates directly with imitation learning training via unitree_lerobot.</p>
+      <p class="lede">Provide a lightweight 6-DOF robot arm teleoperation framework with standardized data collection for imitation learning; bridge real-world arm demonstrations to training pipelines via unified data formats compatible with LeRobot.</p>
       <h2>How it works</h2>
-      <p>Python-based teleoperation system supporting VR input (via XRoboToolkit on Pico VR headsets), keyboard input, and physical leader-arm mirroring. Data collection records joint angles and camera images at configurable frequency (default 50 Hz) to disk. Uses URDF models for arm kinematics and Meshcat for optional 3D visualization. Serial communication (RS-232/USB-to-serial) connects to UniArmL1 arm hardware; collected datasets are formatted for direct consumption by unitree_lerobot (HuggingFace LeRobot framework).</p>
+      <p>Python-based teleoperation system supporting three input modes (VR controller via XRoboToolkit, keyboard, leader–follower arm pairs) communicating over serial/USB with the UniArmL1 arm. Fixed-frequency data recording captures joint angles and camera images; outputs datasets in a format directly compatible with the companion unitree_lerobot repository for imitation learning. Visualization uses Meshcat; arm kinematics handled via URDF and MeshCat geometry.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) is a Chinese quadruped and humanoid robot manufacturer. The UniArmL1 is Unitree&#x27;s own open-source 6-DOF arm with 3D-printable components and integration into the Unitree ecosystem; datasets collected feed into unitree_lerobot, Unitree&#x27;s imitation learning pipeline.</p>
+      <p>Unitree Robotics (Hangzhou) manufactures quadrupeds, humanoids, and robotic arms; this project is the official teleoperation and data-collection framework for the UniArmL1 arm, designed to integrate with Unitree&#x27;s own imitation-learning fork (unitree_lerobot).</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">PyBullet with teleoperation extensions (CMU), Pybind11 robotics bindings (open-source), Mobile ALOHA teleoperation codebase (Stanford)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">ALOHA / Mobile ALOHA (Stanford)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-televuer.html"><div class="t"><span class="s tnum">score 74</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/televuer</h4><p>Enable immersive teleoperation of Unitree quadruped and humanoid robots using XR devices (Apple Vision Pro, Meta Quest 3, Pico 4) with hand and controller tracking, integrating vision streaming and motion state feedback into a single XR interface.</p></a>
+  <h4>unitreerobotics/televuer</h4><p>Enable teleoperation of Unitree quadruped and humanoid robots from XR headsets (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) by bridging hand/controller tracking and camera feeds between the VR device and the robot via a WebSocket/WebRTC streaming interface.</p></a>
 <a class="rc" href="espressifsystems-esp-drone.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>EspressifSystems/esp-drone</h4><p>Provides a complete open-source flight-control firmware and hardware design for small quadrotor drones based on ESP32-S2/ESP32, controllable via Wi-Fi over mobile app or gamepad, targeting STEAM education and prototyping.</p></a>
+  <h4>EspressifSystems/esp-drone</h4><p>Provides a flight-control firmware and hardware design for miniature drones based on Espressif ESP32/ESP32-S2, with Wi-Fi teleoperation and mobile app control, derived from the open-source Crazyflie project.</p></a>
 <a class="rc" href="unitreerobotics-qmini.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/Qmini</h4><p>Provide a fully open-source, low-cost, 3D-printable bipedal robot platform that can be assembled by hobbyists and researchers without custom fabrication, lowering barriers to entry for robotics development and experimentation.</p></a></div></section>
+  <h4>unitreerobotics/Qmini</h4><p>Provide a fully open-source, 3D-printable bipedal robot platform with complete hardware design (STEP files, BOM, assembly instructions), mechanical structure, and software stack (URDF, control software) to lower the barrier to entry for hobbyists, educators, and researchers building bipedal locomotion systems.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

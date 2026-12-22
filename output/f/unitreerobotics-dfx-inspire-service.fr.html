@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/dfx_inspire_service — Minerva (FR)</title>
-<meta name="description" content="Fournit un contrôleur middleware pour la main dextère RH56DFX d&#x27;Unitree (12 moteurs par main) sur les robots humanoïdes H1 et G1, traduisant les messages de commande moteur de haut niveau en contrôle…">
+<meta name="description" content="Fournit une interface de contrôleur C++ pour la main dextère RH56 de Unitree (fabriquée par Inspire Robots) via communication série, en abstrayant la messagerie de commande/état des moteurs via des s…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-dfx-inspire-service.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-dfx-inspire-service.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-dfx-inspire-service.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-dfx-inspire-service.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-dfx-inspire-service.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-dfx-inspire-service.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/dfx_inspire_service — Minerva (FR)">
-<meta property="og:description" content="Fournit un contrôleur middleware pour la main dextère RH56DFX d&#x27;Unitree (12 moteurs par main) sur les robots humanoïdes H1 et G1, traduisant les messages de commande moteur de haut niveau en contrôle…">
-<meta property="og:url" content="/f/unitreerobotics-dfx-inspire-service.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournit une interface de contrôleur C++ pour la main dextère RH56 de Unitree (fabriquée par Inspire Robots) via communication série, en abstrayant la messagerie de commande/état des moteurs via des s…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-dfx-inspire-service.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/dfx_inspire_service — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un contrôleur middleware pour la main dextère RH56DFX d&#x27;Unitree (12 moteurs par main) sur les robots humanoïdes H1 et G1, traduisant les messages de commande moteur de haut niveau en contrôle…">
+<meta name="twitter:description" content="Fournit une interface de contrôleur C++ pour la main dextère RH56 de Unitree (fabriquée par Inspire Robots) via communication série, en abstrayant la messagerie de commande/état des moteurs via des s…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un contrôleur middleware pour la main dextère RH56DFX d&#x27;Unitree (12 moteurs par main) sur les robots humanoïdes H1 et G1, traduisant les messages de commande moteur de haut niveau en contrôle matériel basé sur série via l&#x27;interface DDS du unitree_sdk2.</p>
+      <p class="lede">Fournit une interface de contrôleur C++ pour la main dextère RH56 de Unitree (fabriquée par Inspire Robots) via communication série, en abstrayant la messagerie de commande/état des moteurs via des sujets DDS compatibles avec les humanoïdes H1 et G1 de Unitree.</p>
       <h2>Comment ça marche</h2>
-      <p>Application C++ construite sur unitree_sdk2 (qui utilise CycloneDDS pour la transmission de messages) et communique avec la main dextère via série (USB/UART). Accepte les messages MotorCmds_ sur le sujet rt/inspire/cmd et publie l&#x27;état MotorStates_ sur le sujet rt/inspire/state. Dépendances : libboost, libspdlog. Supporte les robots humanoïdes Unitree H1 et G1 avec des chemins de construction séparés pour chaque plateforme.</p>
+      <p>Le service communique avec la main RH56 via un port série USB, en traduisant les commandes utilisateur du sujet DDS `rt/inspire/cmd` (messages MotorCmds_) en contrôle moteur de bas niveau et en publiant les retours d&#x27;état via `rt/inspire/state` (messages MotorStates_). Construit en C++ en utilisant CycloneDDS pour la messagerie, Boost et spdlog pour la journalisation. Prend en charge les plates-formes humanoïdes Unitree H1 et G1 ; le firmware de la main est contrôlé via protocole série avec 12 moteurs (les deux mains combinées). Nécessite unitree_sdk2 (qui inclut les liaisons CycloneDDS) comme dépendance de compilation.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique les robots humanoïdes H1 et G1 qui intègrent ce contrôleur ; la main fait partie de l&#x27;écosystème d&#x27;actionneurs intégré d&#x27;Unitree et communique via CycloneDDS, le middleware standard dans l&#x27;architecture actuelle du SDK2 des robots Unitree.</p>
+      <p>Unitree Robotics (Hangzhou) fabrique les humanoïdes H1 et G1 et intègre les mains dextères RH56 (un composant tiers d&#x27;Inspire Robots) dans leur plate-forme ; ce contrôleur fait le lien entre l&#x27;écosystème SDK basé sur DDS de Unitree et le matériel de la main.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Pile de contrôle ROS2 (Open Robotics), MoveIt (PickNik Robotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Pile de contrôle de main ROS 2 (Open Robotics), SDK NVIDIA Isaac pour la manipulation robotique (NVIDIA)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/R1-7A</h4><p>Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour le bras robotique R1-7A de Unitree en utilisant des contrôleurs VR manuels (PICO) avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou en temps réel.</p></a>
+  <h4>unitreerobotics/R1-7A</h4><p>Fournit un cadre de téléopération pour les bras monoaxe et biaxe Unitree R1-7A équipés de préhenseurs Dex1, commandés via des contrôleurs VR PICO, avec enregistrement multi-caméra synchronisé et relecture de trajectoire en simulation ou sur matériel réel.</p></a>
 <a class="rc" href="unitreerobotics-uni-calib.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/uni_calib</h4><p>Simplifier l&#x27;étalonnage de caméra (intrinsèque, extrinsèque, main-œil) pour robots Unitree en automatisant la capture d&#x27;images, la détection de tableau et le calcul de coefficients dans une interface basée sur navigateur, éliminant les workflows OpenCV manuels et permettant un déploiement en un clic des résultats d&#x27;étalonnage sur le robot.</p></a>
+  <h4>unitreerobotics/uni_calib</h4><p>Rationalisez l&#x27;étalonnage intrinsèque, extrinsèque et main-caméra pour les robots Unitree via un établi basé sur un navigateur qui automatise la capture d&#x27;images, exécute les algorithmes d&#x27;étalonnage et déploie les résultats directement sur le robot sans transfert de fichier manuel.</p></a>
 <a class="rc" href="unitreerobotics-unitree-rl-gym.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_rl_gym</h4><p>Fournit un framework d&#x27;entraînement et de déploiement d&#x27;apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree (Go2, G1, H1). Permet d&#x27;entraîner des politiques de locomotion dans un simulateur physique (environnement Gym basé sur MuJoCo) et de les déployer sur du matériel physique via un workflow sim-to-real.</p></a></div></section>
+  <h4>unitreerobotics/unitree_rl_gym</h4><p>Entraîner des politiques de locomotion pour les robots quadrupèdes et humanoïdes Unitree (Go2, G1, H1) en utilisant l&#x27;apprentissage par renforcement dans NVIDIA Isaac Gym, puis déployer sur du matériel physique via un transfert sim-to-real ou une validation sim-to-sim à l&#x27;aide de MuJoCo.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

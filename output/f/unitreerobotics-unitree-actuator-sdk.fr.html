@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_actuator_sdk — Minerva (FR)</title>
-<meta name="description" content="Fournit un SDK C++ et Python pour communiquer avec et piloter les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via protocole série. Abstrait les structures de commande moteur, les conversions de…">
+<meta name="description" content="Fournit un SDK C++ et Python pour la communication série directe et la commande des moteurs GO-M8010-6, A1 et B1 d&#x27;Unitree via UART/USB, avec des exemples pour les commandes de position/vitesse/coupl…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-unitree-actuator-sdk.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-actuator-sdk.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-actuator-sdk.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-actuator-sdk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-actuator-sdk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-actuator-sdk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_actuator_sdk — Minerva (FR)">
-<meta property="og:description" content="Fournit un SDK C++ et Python pour communiquer avec et piloter les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via protocole série. Abstrait les structures de commande moteur, les conversions de…">
-<meta property="og:url" content="/f/unitreerobotics-unitree-actuator-sdk.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournit un SDK C++ et Python pour la communication série directe et la commande des moteurs GO-M8010-6, A1 et B1 d&#x27;Unitree via UART/USB, avec des exemples pour les commandes de position/vitesse/coupl…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-actuator-sdk.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_actuator_sdk — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un SDK C++ et Python pour communiquer avec et piloter les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via protocole série. Abstrait les structures de commande moteur, les conversions de…">
+<meta name="twitter:description" content="Fournit un SDK C++ et Python pour la communication série directe et la commande des moteurs GO-M8010-6, A1 et B1 d&#x27;Unitree via UART/USB, avec des exemples pour les commandes de position/vitesse/coupl…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un SDK C++ et Python pour communiquer avec et piloter les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via protocole série. Abstrait les structures de commande moteur, les conversions de rapport de réduction et les paramètres du mode FOC pour simplifier l&#x27;intégration dans les applications robotiques.</p>
+      <p class="lede">Fournit un SDK C++ et Python pour la communication série directe et la commande des moteurs GO-M8010-6, A1 et B1 d&#x27;Unitree via UART/USB, avec des exemples pour les commandes de position/vitesse/couple et les transformations de coordonnées côté rotor vers sortie.</p>
       <h2>Comment ça marche</h2>
-      <p>Le SDK offre une couche de communication série (sendRecv) pour l&#x27;échange bidirectionnel de commandes moteur et de télémétrie. Les types de moteurs et les modes de commande sont énumérés ; les exemples démontrent les conversions de repère rotor par rapport au repère en sortie et la mise à l&#x27;échelle des gains PD selon le rapport de réduction. Construit avec CMake ; supporte les plateformes x86 (gcc ≥5.4.0) et ARM (gcc ≥7.5.0). Inclut les liaisons C++ et Python pour les structures de commande/données.</p>
+      <p>Le SDK est une bibliothèque de pilote série légère écrite en C++ (avec liaisons Python) qui encapsule les structures de commande et de rétroaction du moteur, gère la sérialisation des trames basée sur CRC, et abstrait le protocole pour les actionneurs de quadrupède A1/B1. Il requiert gcc 5.4+ (x86) ou 7.5+ (ARM), se construit via CMake, et s&#x27;exécute sur Linux. Les exemples démontrent le contrôle en mode FOC avec des paramètres de raideur/amortissement (kp, kd) et des commandes de vitesse, en tenant compte du facteur de réduction d&#x27;engrenage interne entre les arbres du rotor et de la sortie.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go1, Go2, A1, B1, B2, H1, G1) et sa propre gamme d&#x27;actionneurs ; ce SDK pilote les moteurs de marque Unitree intégrés à ces plateformes.</p>
+      <p>Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go1, Go2, A1, B1, B2, H1, G1) et ses propres actionneurs sans balais ; ce SDK cible les interfaces motrices propriétaires d&#x27;Unitree et fait partie de l&#x27;écosystème de logiciels de robotique open-source de l&#x27;entreprise.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">SDK Boston Dynamics (Boston Dynamics), SDK Ghost Robotics (Ghost Robotics), ROS Open Robotics (Open Robotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Paquets de contrôleur moteur ROS (Open Robotics), pilote de pince/bras PR2 (Willow Garage), SDK Spot de Boston Dynamics (Boston Dynamics)—bien que ce dernier soit propriétaire et fermé ; les solutions plus directement comparables sont les bibliothèques de pilote moteur ouvertes comme ODrive (ODrive Robotics), VESC (Benjamin Vedder)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-d2-arm.fr.html"><div class="t"><span class="s tnum">score 62</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/D2-Arm</h4><p>Fournir une interface de contrôle unifiée et l&#x27;intégration ROS pour le bras robotique D2. Le SDK abstrait la planification de mouvement articulaire, le contrôle de la pince, les mises à jour du micrologiciel et l&#x27;identification de charge utile dans une API Python ; ArmEcho est une interface de supervision basée sur le web ; le package URDF permet la simulation et la planification dans les écosystèmes ROS.</p></a>
-<a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit un contrôleur middleware pour la main dextère RH56DFX d&#x27;Unitree (12 moteurs par main) sur les robots humanoïdes H1 et G1, traduisant les messages de commande moteur de haut niveau en contrôle matériel basé sur série via l&#x27;interface DDS du unitree_sdk2.</p></a>
+  <h4>unitreerobotics/D2-Arm</h4><p>Fournir une interface de contrôle unifiée (SDK Python, conteneur Docker upper-machine, modèle URDF ROS) pour le bras robotique Unitree D2, supportant à la fois la connectivité réseau UDP et série USB avec primitives de mouvement, souscription d&#x27;état, contrôle de pince et mise à niveau du micrologiciel.</p></a>
 <a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/R1-7A</h4><p>Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour le bras robotique R1-7A de Unitree en utilisant des contrôleurs VR manuels (PICO) avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou en temps réel.</p></a></div></section>
+  <h4>unitreerobotics/R1-7A</h4><p>Fournit un cadre de téléopération pour les bras monoaxe et biaxe Unitree R1-7A équipés de préhenseurs Dex1, commandés via des contrôleurs VR PICO, avec enregistrement multi-caméra synchronisé et relecture de trajectoire en simulation ou sur matériel réel.</p></a>
+<a class="rc" href="unitreerobotics-uni-calib.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/uni_calib</h4><p>Rationalisez l&#x27;étalonnage intrinsèque, extrinsèque et main-caméra pour les robots Unitree via un établi basé sur un navigateur qui automatise la capture d&#x27;images, exécute les algorithmes d&#x27;étalonnage et déploie les résultats directement sur le robot sans transfert de fichier manuel.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

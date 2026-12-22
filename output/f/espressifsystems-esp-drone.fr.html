@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-drone — Minerva (FR)</title>
-<meta name="description" content="Fournit un firmware de contrôle de vol open-source complet et une conception matérielle pour petits drones quadrotor basés sur ESP32-S2/ESP32, contrôlables via Wi-Fi par application mobile ou manette…">
+<meta name="description" content="Fournit un firmware de contrôle de vol et une conception matérielle pour des drones miniatures basés sur Espressif ESP32/ESP32-S2, avec téléopération Wi-Fi et contrôle par application mobile, dérivé…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/espressifsystems-esp-drone.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-drone.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-drone.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-drone.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-drone.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-drone.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-drone — Minerva (FR)">
-<meta property="og:description" content="Fournit un firmware de contrôle de vol open-source complet et une conception matérielle pour petits drones quadrotor basés sur ESP32-S2/ESP32, contrôlables via Wi-Fi par application mobile ou manette…">
-<meta property="og:url" content="/f/espressifsystems-esp-drone.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournit un firmware de contrôle de vol et une conception matérielle pour des drones miniatures basés sur Espressif ESP32/ESP32-S2, avec téléopération Wi-Fi et contrôle par application mobile, dérivé…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-drone.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-drone — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un firmware de contrôle de vol open-source complet et une conception matérielle pour petits drones quadrotor basés sur ESP32-S2/ESP32, contrôlables via Wi-Fi par application mobile ou manette…">
+<meta name="twitter:description" content="Fournit un firmware de contrôle de vol et une conception matérielle pour des drones miniatures basés sur Espressif ESP32/ESP32-S2, avec téléopération Wi-Fi et contrôle par application mobile, dérivé…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un firmware de contrôle de vol open-source complet et une conception matérielle pour petits drones quadrotor basés sur ESP32-S2/ESP32, contrôlables via Wi-Fi par application mobile ou manette, destinés à l&#x27;éducation STEAM et au prototypage.</p>
+      <p class="lede">Fournit un firmware de contrôle de vol et une conception matérielle pour des drones miniatures basés sur Espressif ESP32/ESP32-S2, avec téléopération Wi-Fi et contrôle par application mobile, dérivé du projet open-source Crazyflie.</p>
       <h2>Comment ça marche</h2>
-      <p>Le firmware s&#x27;exécute sur les ESP32 et ESP32-S2 d&#x27;Espressif (cœurs Xtensa) avec un noyau de contrôle de vol dérivé du projet Crazyflie (GPL-3.0). Modes clés : stabilisation, maintien d&#x27;altitude (nécessite des cartes d&#x27;extension) et maintien de position. Supporte la téleopération Wi-Fi via applications iOS/Android et commande manette via ESP-NOW. Basé sur le SDK ESP-IDF ; requiert ESP-IDF v5.5 ou v6.1. Schéma matériel fourni ; utilise dsp_lib pour le traitement du signal.</p>
+      <p>Le contrôleur de vol principal est porté depuis Crazyflie (GPL-3.0) et s&#x27;exécute sur ESP32-S2 single-core (Xtensa LX7, Wi-Fi 4) ou ESP32 dual-core (Xtensa LX6, Wi-Fi 4 + Bluetooth 4.2). La commande est assurée via des applications iOS/Android ou manette de jeu sur Wi-Fi ; les cartes d&#x27;extension optionnelles ajoutent des capteurs baromètre/flux optique pour les modes de maintien d&#x27;altitude et de maintien de position. Les cibles de compilation visent ESP-IDF v5.5 et v6.1, avec support expérimental pour ESP32-S31 et ESP32-P4 (RISC-V).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (Shanghai) a conçu les ESP32 et ESP32-S2 (SoCs Wi-Fi 4 + BLE 5 basés sur Xtensa) qui forment le processeur principal du drone ; ce projet exerce leur famille de dispositifs dans les applications de robotique.</p>
+      <p>Espressif Systems (Shanghai) conçoit les MCU Xtensa ESP32/ESP32-S2 qui forment la plateforme de calcul centrale du drone. Le projet intègre le framework ESP-IDF open-source d&#x27;Espressif en tant que SDK de développement principal.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Crazyflie Firmware (Bitcraze), ArduCopter (ArduPilot), Betaflight (communauté open-source)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Crazyflie Firmware (Bitcraze), ArduCopter (ArduPilot Foundation)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Application</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-qmini.fr.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/Qmini</h4><p>Fournir une plateforme de robot bipède complètement open-source, peu coûteuse et imprimable en 3D, qui peut être assemblée par des amateurs et des chercheurs sans fabrication personnalisée, réduisant ainsi les barrières à l&#x27;entrée du développement et de l&#x27;expérimentation en robotique.</p></a>
+  <h4>unitreerobotics/Qmini</h4><p>Fournir une plateforme de robot bipède entièrement libre et imprimable en 3D avec une conception matérielle complète (fichiers STEP, nomenclature, instructions d&#x27;assemblage), une structure mécanique et une pile logicielle (URDF, logiciel de contrôle) pour réduire les barrières à l&#x27;entrée pour les amateurs, les éducateurs et les chercheurs construisant des systèmes de locomotion bipède.</p></a>
 <a class="rc" href="unitreerobotics-uniarml1.fr.html"><div class="t"><span class="s tnum">score 74</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/UniArmL1</h4><p>Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec trois modes de contrôle (contrôleur VR, clavier, maître-esclave) et un pipeline standardisé de collecte de données qui s&#x27;intègre directement à l&#x27;entraînement par apprentissage par imitation via unitree_lerobot.</p></a>
+  <h4>unitreerobotics/UniArmL1</h4><p>Fournir un framework de téléopération de bras robotisé 6-DDL léger avec collecte de données standardisée pour l&#x27;apprentissage par imitation ; relier les démonstrations de bras du monde réel aux pipelines d&#x27;entraînement via des formats de données unifiés compatibles avec LeRobot.</p></a>
 <a class="rc" href="unitreerobotics-televuer.fr.html"><div class="t"><span class="s tnum">score 74</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/televuer</h4><p>Activer la téléopération immersive des robots quadrupèdes et humanoïdes Unitree à l&#x27;aide de dispositifs XR (Apple Vision Pro, Meta Quest 3, Pico 4) avec suivi des mains et des contrôleurs, en intégrant la diffusion vidéo et les retours d&#x27;état du mouvement dans une interface XR unique.</p></a></div></section>
+  <h4>unitreerobotics/televuer</h4><p>Activer la téléopération des robots quadrupèdes et humanoïdes Unitree à partir de casques XR (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) en reliant le suivi des mains/contrôleurs et les flux vidéo entre l&#x27;appareil VR et le robot via une interface de streaming WebSocket/WebRTC.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

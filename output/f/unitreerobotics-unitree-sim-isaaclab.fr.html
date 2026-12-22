@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_sim_isaaclab — Minerva (FR)</title>
-<meta name="description" content="Fournir un environnement de simulation pour les robots humanoïdes et de manipulation mobile Unitree (G1, H2-D, série R1) qui reproduit la communication DDS et les interfaces de contrôle des robots ré…">
+<meta name="description" content="Fournit un environnement de simulation pour les robots humanoïdes et mobiles Unitree (H2-D, R1, G1) utilisant NVIDIA Isaac Lab, avec une communication basée sur DDS correspondant aux interfaces des r…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-unitree-sim-isaaclab.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-sim-isaaclab.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-sim-isaaclab.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sim-isaaclab.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sim-isaaclab.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sim-isaaclab.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_sim_isaaclab — Minerva (FR)">
-<meta property="og:description" content="Fournir un environnement de simulation pour les robots humanoïdes et de manipulation mobile Unitree (G1, H2-D, série R1) qui reproduit la communication DDS et les interfaces de contrôle des robots ré…">
-<meta property="og:url" content="/f/unitreerobotics-unitree-sim-isaaclab.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournit un environnement de simulation pour les robots humanoïdes et mobiles Unitree (H2-D, R1, G1) utilisant NVIDIA Isaac Lab, avec une communication basée sur DDS correspondant aux interfaces des r…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sim-isaaclab.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_sim_isaaclab — Minerva (FR)">
-<meta name="twitter:description" content="Fournir un environnement de simulation pour les robots humanoïdes et de manipulation mobile Unitree (G1, H2-D, série R1) qui reproduit la communication DDS et les interfaces de contrôle des robots ré…">
+<meta name="twitter:description" content="Fournit un environnement de simulation pour les robots humanoïdes et mobiles Unitree (H2-D, R1, G1) utilisant NVIDIA Isaac Lab, avec une communication basée sur DDS correspondant aux interfaces des r…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir un environnement de simulation pour les robots humanoïdes et de manipulation mobile Unitree (G1, H2-D, série R1) qui reproduit la communication DDS et les interfaces de contrôle des robots réels, permettant la réutilisation du code entre la simulation et le matériel lors du développement d&#x27;algorithmes et de la collecte de données basée sur la téléopération.</p>
+      <p class="lede">Fournit un environnement de simulation pour les robots humanoïdes et mobiles Unitree (H2-D, R1, G1) utilisant NVIDIA Isaac Lab, avec une communication basée sur DDS correspondant aux interfaces des robots réels pour permettre la téleopération, la collecte de données et la validation des algorithmes de contrôle sans nécessiter de matériel physique.</p>
       <h2>Comment ça marche</h2>
-      <p>Construit sur NVIDIA Isaac Lab 3.0 et Isaac Sim 6.2, le projet encapsule les robots Unitree (H2-D, R1-A7-D, R1-7A, G1-D, G1 29-DoF) en tant que tâches de simulation avec abonnements/publications de sujets DDS correspondants. Python 3.12, PyTorch 2.11.0 (CUDA 13.0) et CycloneDDS 0.10.x gèrent la communication. Supporte plusieurs effecteurs terminaux (pinces Dex1/Dex2-5/Dex3, LinkerHand) et variantes de scènes (maison, supermarché, usine) ; comprend la lecture de mouvement, la génération de données et des crochets d&#x27;intégration pour la téléopération via xr_teleoperate et des frameworks d&#x27;apprentissage basés sur les agents.</p>
+      <p>Construit sur NVIDIA Isaac Lab 3.0 avec Isaac Sim 6.2 ; simule les robots Unitree (G1 29-DoF, G1-D, R1-7A, R1-A7-D, H2-D) avec effecteurs finaux configurables (pinces Dex1, Dex3, LinkerHand). Implémente DDS (CycloneDDS 0.10.x) pour la commande/rétroaction des robots correspondant au protocole unitree_sdk2 ; Python 3.12 avec PyTorch 2.11.0 (CUDA 13.0) ; utilise teleimager (sous-module serveur d&#x27;images) pour la diffusion en continu des données de perception. Les définitions de tâches couvrent les scénarios de manipulation à domicile, en supermarché et en usine avec des modes de contrôle au niveau des articulations et du corps entier (manipulation mobile).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) produit le matériel cible : plates-formes à base de roues et humanoïdes (G1, série H2-D, R1) et leurs actionneurs personnalisés. Le simulateur utilise CycloneDDS, le même middleware déployé sur les robots Unitree actuels (Go2, B2, H1, G1) pour le contrôle en temps réel.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) développe les humanoïdes H2-D, R1 et G1, les manipulateurs mobiles G1-D et R1-A7-D, et les effecteurs finaux Dex1/Dex3 ; ce projet étend leur unitree_sdk2 open-source (qui utilise CycloneDDS et les protocoles UDP/DDS) dans un cadre de simulation unifié compatible à la fois avec la recherche (Isaac Lab) et la production (sujets DDS des robots réels).</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Spot Sim (Boston Dynamics), Gazebo (Open Robotics), PyBullet (Bullet Physics), MuJoCo (DeepMind)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Isaac Sim / Isaac Lab (NVIDIA), Gazebo (Open Robotics), PyBullet (Google DeepMind)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-ros.fr.html"><div class="t"><span class="s tnum">score 70</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_ros</h4><p>Fournit les interfaces de simulation ROS et de contrôle pour robots quadrupèdes, humanoïdes et manipulateurs Unitree dans Gazebo, permettant le contrôle articulaire bas niveau (couple, position, vitesse) sur un portefeuille diversifié de morphologies de robot sans nécessiter l&#x27;accès à du matériel réel.</p></a>
+  <h4>unitreerobotics/unitree_ros</h4><p>Fournit des interfaces de simulation et de contrôle basées sur ROS pour les robots quadrupèdes, humanoïdes, à roues et manipulateurs mobiles Unitree dans Gazebo, permettant le contrôle articulaire bas niveau (couple, position, vitesse angulaire) et l&#x27;intégration avec les frameworks de contrôle haut niveau.</p></a>
 <a class="rc" href="espressifsystems-esp-drone.fr.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>EspressifSystems/esp-drone</h4><p>Fournit un firmware de contrôle de vol open-source complet et une conception matérielle pour petits drones quadrotor basés sur ESP32-S2/ESP32, contrôlables via Wi-Fi par application mobile ou manette, destinés à l&#x27;éducation STEAM et au prototypage.</p></a>
+  <h4>EspressifSystems/esp-drone</h4><p>Fournit un firmware de contrôle de vol et une conception matérielle pour des drones miniatures basés sur Espressif ESP32/ESP32-S2, avec téléopération Wi-Fi et contrôle par application mobile, dérivé du projet open-source Crazyflie.</p></a>
 <a class="rc" href="unitreerobotics-qmini.fr.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/Qmini</h4><p>Fournir une plateforme de robot bipède complètement open-source, peu coûteuse et imprimable en 3D, qui peut être assemblée par des amateurs et des chercheurs sans fabrication personnalisée, réduisant ainsi les barrières à l&#x27;entrée du développement et de l&#x27;expérimentation en robotique.</p></a></div></section>
+  <h4>unitreerobotics/Qmini</h4><p>Fournir une plateforme de robot bipède entièrement libre et imprimable en 3D avec une conception matérielle complète (fichiers STEP, nomenclature, instructions d&#x27;assemblage), une structure mécanique et une pile logicielle (URDF, logiciel de contrôle) pour réduire les barrières à l&#x27;entrée pour les amateurs, les éducateurs et les chercheurs construisant des systèmes de locomotion bipède.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

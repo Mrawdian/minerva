@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-iot-bridge — Minerva</title>
-<meta name="description" content="Provides a framework for ESP32 and ESP32-C/H/P series SoCs to function as network bridges, translating between multiple interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet) and enabling devices without nativ…">
+<meta name="description" content="Enable Espressif microcontrollers (ESP32 series) to bridge multiple network interfaces—SPI, SDIO, USB, Wi-Fi, Ethernet, and cellular—so edge devices can act as network gateways or wireless/wired netw…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/espressifsystems-esp-iot-bridge.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-iot-bridge.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-iot-bridge.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-iot-bridge — Minerva">
-<meta property="og:description" content="Provides a framework for ESP32 and ESP32-C/H/P series SoCs to function as network bridges, translating between multiple interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet) and enabling devices without nativ…">
-<meta property="og:url" content="/f/espressifsystems-esp-iot-bridge.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Enable Espressif microcontrollers (ESP32 series) to bridge multiple network interfaces—SPI, SDIO, USB, Wi-Fi, Ethernet, and cellular—so edge devices can act as network gateways or wireless/wired netw…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-iot-bridge — Minerva">
-<meta name="twitter:description" content="Provides a framework for ESP32 and ESP32-C/H/P series SoCs to function as network bridges, translating between multiple interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet) and enabling devices without nativ…">
+<meta name="twitter:description" content="Enable Espressif microcontrollers (ESP32 series) to bridge multiple network interfaces—SPI, SDIO, USB, Wi-Fi, Ethernet, and cellular—so edge devices can act as network gateways or wireless/wired netw…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a framework for ESP32 and ESP32-C/H/P series SoCs to function as network bridges, translating between multiple interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet) and enabling devices without native network connectivity to reach the Internet via the bridge&#x27;s connection.</p>
+      <p class="lede">Enable Espressif microcontrollers (ESP32 series) to bridge multiple network interfaces—SPI, SDIO, USB, Wi-Fi, Ethernet, and cellular—so edge devices can act as network gateways or wireless/wired network adapters for downstream hosts (PCs, MCUs, mobile devices).</p>
       <h2>How it works</h2>
-      <p>The solution comprises reusable IoT-Bridge components (available in the components/ directory) and application examples demonstrating common scenarios: Wi-Fi router, wireless/wired NIC emulation over USB/SPI/SDIO, 4G hotspot, and MCU host configurations. Written in C, it leverages the ESP-IDF SDK and supports multiple ESP32 variants (ESP32, C2, C3, C5, C6, C61, S2, S3, S31, P4) with per-target sdkconfig defaults. The host-MCU mode allows one ESP32 to act as an SPI/SDIO master interfacing with another ESP32 (or similar slave) providing WAN connectivity.</p>
+      <p>ESP-IoT-Bridge is a component-based firmware framework running on Espressif&#x27;s dual-core Xtensa LX6/LX7 or RISC-V microcontrollers (ESP32, ESP32-S2/S3, ESP32-C2/C3/C5/C6, ESP32-P4). It implements protocol translation and bridging logic in C on top of ESP-IDF (the vendor SDK); examples include Wi-Fi router mode, USB/SPI/SDIO network interface emulation, and 4G modem aggregation. The framework provides per-target sdkconfig defaults and modular examples for rapid prototyping.</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif Systems (Shanghai) is the fabless designer of the ESP32 family (Xtensa and RISC-V cores); this repository provides reference implementations for ESP32 and ESP32-C/H/P series SoCs to serve as network bridges in IoT deployments.</p>
+      <p>Espressif Systems (Shanghai) designs the ESP32 family of Wi-Fi 4 and Bluetooth-enabled microcontrollers; this framework is the first-party bridge solution optimized for Espressif&#x27;s Xtensa and RISC-V MCUs and their Wi-Fi/Ethernet/USB peripherals.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Raspberry Pi Pico W projects with network bridge functionality (Raspberry Pi), Arduino MKR IoT connectivity examples (Arduino), nRF5340 DK network bridge demos (Nordic Semiconductor)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Zephyr with the networking subsystem (Linux Foundation), nRF Connect SDK (Nordic Semiconductor), STM32Cube with MCU Expansion Package (STMicroelectronics)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in IoT</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-rainmaker.html"><div class="t"><span class="s tnum">score 55</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-rainmaker</h4><p>Provides a firmware SDK and cloud-connected provisioning system for ESP32 devices to enable remote control and monitoring without manual cloud configuration. Abstracts device definition and parameter management so that phone apps can dynamically render UI based on firmware-declared capabilities.</p></a>
-<a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Enable Arduino UNO R4 WiFi (RA4M1 MCU paired with BL616CL wireless coprocessor) to communicate with the BL616CL over USB serial and expose a WiFiS3-compatible interface, while also supporting BLE via ArduinoBLE and CMSIS-DAP debugging on a single USB connection.</p></a>
-<a class="rc" href="bouffalolab-zigpy-blz.html"><div class="t"><span class="s tnum">score 51</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/zigpy-blz</h4><p>Integrate Bouffalo Lab&#x27;s Zigbee (BLZ) radios with zigpy, enabling these radios to work with Home Assistant&#x27;s ZHA (Zigbee Home Automation) integration and other zigpy-compatible platforms.</p></a></div></section>
+  <h4>EspressifSystems/esp-rainmaker</h4><p>Provide a firmware framework for ESP32 devices to enable remote control and monitoring via a cloud backend without requiring cloud-side configuration; the agent handles device definition, parameter management, and cloud connectivity provisioning.</p></a>
+<a class="rc" href="bouffalolab-bl-iot-sdk.html"><div class="t"><span class="s tnum">score 67</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>bouffalolab/bl_iot_sdk</h4><p>Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), targeting IoT devices with low RAM footprint.</p></a>
+<a class="rc" href="espressifsystems-esp-box.html"><div class="t"><span class="s tnum">score 68</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>EspressifSystems/esp-box</h4><p>Provide a unified firmware and application framework for prototyping AIoT and edge AI use cases on the ESP32-S3 family, bundling hardware drivers, middleware (voice/vision/connectivity), and example applications to reduce time-to-market for offline voice assistants, Matter controllers, and sensor gateways.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

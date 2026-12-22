@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/toolchain — Minerva</title>
-<meta name="description" content="Distribute pre-built RISC-V cross-compiler toolchains (GCC 14.3, legacy XuanTie GCC, Zephyr GCC) for Bouffalo Lab MCUs and T-Head RISC-V processors across multiple host platforms (macOS ARM64, Linux…">
+<meta name="description" content="Provide precompiled GCC cross-compilation toolchains for RISC-V development targeting Bouffalo Lab wireless MCUs, T-Head (平头哥) XuanTie processors, and Zephyr RTOS, eliminating the need to build toolc…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/bouffalolab-toolchain.html"><link rel="alternate" hreflang="fr" href="/f/bouffalolab-toolchain.fr.html"><link rel="alternate" hreflang="en" href="/f/bouffalolab-toolchain.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/bouffalolab-toolchain.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/bouffalolab-toolchain.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/bouffalolab-toolchain.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/toolchain — Minerva">
-<meta property="og:description" content="Distribute pre-built RISC-V cross-compiler toolchains (GCC 14.3, legacy XuanTie GCC, Zephyr GCC) for Bouffalo Lab MCUs and T-Head RISC-V processors across multiple host platforms (macOS ARM64, Linux…">
-<meta property="og:url" content="/f/bouffalolab-toolchain.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provide precompiled GCC cross-compilation toolchains for RISC-V development targeting Bouffalo Lab wireless MCUs, T-Head (平头哥) XuanTie processors, and Zephyr RTOS, eliminating the need to build toolc…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/bouffalolab-toolchain.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/toolchain — Minerva">
-<meta name="twitter:description" content="Distribute pre-built RISC-V cross-compiler toolchains (GCC 14.3, legacy XuanTie GCC, Zephyr GCC) for Bouffalo Lab MCUs and T-Head RISC-V processors across multiple host platforms (macOS ARM64, Linux…">
+<meta name="twitter:description" content="Provide precompiled GCC cross-compilation toolchains for RISC-V development targeting Bouffalo Lab wireless MCUs, T-Head (平头哥) XuanTie processors, and Zephyr RTOS, eliminating the need to build toolc…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Distribute pre-built RISC-V cross-compiler toolchains (GCC 14.3, legacy XuanTie GCC, Zephyr GCC) for Bouffalo Lab MCUs and T-Head RISC-V processors across multiple host platforms (macOS ARM64, Linux ARM64/x86_64, Windows x86_64), eliminating the need for developers to build from source.</p>
+      <p class="lede">Provide precompiled GCC cross-compilation toolchains for RISC-V development targeting Bouffalo Lab wireless MCUs, T-Head (平头哥) XuanTie processors, and Zephyr RTOS, eliminating the need to build toolchains from source.</p>
       <h2>How it works</h2>
-      <p>The repository acts as a release hub for GCC-based cross-compilation toolchains targeting RISC-V ISA. It provides pre-compiled binaries in tar.xz/7z archives for GCC 14.3 (current recommended), XuanTie GCC v2.10.2 and v2.6.1 (deprecated T-Head variants), and Zephyr GCC 1.0.0-rc1 (deprecated). The toolchain is host-agnostic, supporting macOS ARM64, Linux ARM64, Linux x86_64, and Windows x86_64. The repository contains release notes and links to binaries hosted on GitHub Releases; no source code or build scripts are included.</p>
+      <p>The repository distributes binary releases of three toolchains: GCC RISC-V 14.3.0 (current standard), deprecated XuanTie GCC v2.10.2 and v2.6.1 (targeting T-Head cores), and deprecated Zephyr GCC RISC-V. Each toolchain is packaged as a precompiled archive for macOS ARM64, Linux ARM64, Linux x86_64, and Windows x86_64. The repository itself contains only release notes and links to GitHub Releases; actual binaries are hosted separately.</p>
       <h2>Chinese specificity</h2>
-      <p>Bouffalo Lab (博流智能, Nanjing) is an independent fabless maker of RISC-V wireless MCUs (BL602/BL604, BL702–BL706, BL616/BL618, BL808). The toolchain supports compilation for Bouffalo&#x27;s own RISC-V MCU line and includes a deprecated XuanTie GCC variant for T-Head (平头哥, Alibaba&#x27;s chip unit) RISC-V processors.</p>
+      <p>Bouffalo Lab (博流智能), a Nanjing-based independent fabless company, designs RISC-V wireless MCUs (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808) and publishes toolchains for their SDK and Zephyr RTOS support. The XuanTie GCC variants target T-Head (平头哥, Alibaba&#x27;s chip unit) RISC-V processor extensions.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">GCC ARM Embedded (Arm), riscv-gnu-toolchain (RISC-V International), xPack GNU RISC-V Embedded GCC (Liviu Ionescu)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">GCC RISC-V upstream (Free Software Foundation), Zephyr SDK (Linux Foundation)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="kendryte-k230-rtos-docs.html"><div class="t"><span class="s tnum">score 22</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>kendryte/k230_rtos_docs</h4><p>Provides comprehensive bilingual (Chinese–English) documentation for the K230 RTOS-only SDK, covering firmware compilation, flashing, application and AI development, and hardware compatibility.</p></a>
+    <div class="rel-grid"><a class="rc" href="rtthread-rtthread-manual-doc.html"><div class="t"><span class="s tnum">score 43</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>rtthread/rtthread-manual-doc</h4><p>Provide comprehensive and collaborative documentation for the RT-Thread real-time kernel, covering programming, architecture, and embedded operating system usage.</p></a>
 <a class="rc" href="kendryte-k230-rtos-sdk.html"><div class="t"><span class="s tnum">score 50</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>kendryte/k230_rtos_sdk</h4><p>Provide a complete RTOS-based SDK and development environment for the K230 RISC-V SoC, bundling the RT-Smart real-time kernel, toolchain, and firmware build infrastructure to accelerate embedded application development on Canaan&#x27;s edge-AI processor.</p></a>
+  <h4>kendryte/k230_rtos_sdk</h4><p>Provides a complete SDK and build environment for K230 RISC-V SoCs running RT-Smart RTOS, eliminating the need to assemble tools and documentation separately. Enables MicroPython rapid prototyping on K230 boards via CanMV_K230 integration.</p></a>
 <a class="rc" href="sophgo-ramdisk.html"><div class="t"><span class="s tnum">score 53</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/ramdisk</h4><p>Provide a standard rootfs configuration and build tooling for Sophgo&#x27;s CV18xx vision SoCs, enabling rapid filesystem assembly and deployment for embedded vision applications.</p></a></div></section>
+  <h4>sophgo/ramdisk</h4><p>Provides a customizable rootfs configuration framework for CV18xx vision SoCs, enabling cross-compilation and device-specific filesystem assembly through overlay-based platform-dependent file merging.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

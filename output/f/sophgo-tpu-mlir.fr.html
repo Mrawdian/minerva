@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/tpu-mlir — Minerva (FR)</title>
-<meta name="description" content="Convertir des réseaux de neurones pré-entraînés de PyTorch, ONNX, TFLite et Caffe en binaires bmodel optimisés pour l&#x27;exécution sur les SoCs d&#x27;inférence Sophgo TPU (BM1684/BM1684X/BM1688), avec quant…">
+<meta name="description" content="Convertir les réseaux de neurones entraînés (PyTorch, ONNX, TFLite, Caffe) en binaires bmodel optimisés pour l&#x27;exécution sur les SoC TPU d&#x27;inférence Sophgo. Fournir un pipeline de compilateur unifié…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/sophgo-tpu-mlir.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-tpu-mlir.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-tpu-mlir.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-tpu-mlir.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-tpu-mlir.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-tpu-mlir.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/tpu-mlir — Minerva (FR)">
-<meta property="og:description" content="Convertir des réseaux de neurones pré-entraînés de PyTorch, ONNX, TFLite et Caffe en binaires bmodel optimisés pour l&#x27;exécution sur les SoCs d&#x27;inférence Sophgo TPU (BM1684/BM1684X/BM1688), avec quant…">
-<meta property="og:url" content="/f/sophgo-tpu-mlir.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Convertir les réseaux de neurones entraînés (PyTorch, ONNX, TFLite, Caffe) en binaires bmodel optimisés pour l&#x27;exécution sur les SoC TPU d&#x27;inférence Sophgo. Fournir un pipeline de compilateur unifié…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-tpu-mlir.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/tpu-mlir — Minerva (FR)">
-<meta name="twitter:description" content="Convertir des réseaux de neurones pré-entraînés de PyTorch, ONNX, TFLite et Caffe en binaires bmodel optimisés pour l&#x27;exécution sur les SoCs d&#x27;inférence Sophgo TPU (BM1684/BM1684X/BM1688), avec quant…">
+<meta name="twitter:description" content="Convertir les réseaux de neurones entraînés (PyTorch, ONNX, TFLite, Caffe) en binaires bmodel optimisés pour l&#x27;exécution sur les SoC TPU d&#x27;inférence Sophgo. Fournir un pipeline de compilateur unifié…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Convertir des réseaux de neurones pré-entraînés de PyTorch, ONNX, TFLite et Caffe en binaires bmodel optimisés pour l&#x27;exécution sur les SoCs d&#x27;inférence Sophgo TPU (BM1684/BM1684X/BM1688), avec quantification intégrée (INT8, BF16, F16), calibrage et pipelines de compilation spécifiques aux LLM.</p>
+      <p class="lede">Convertir les réseaux de neurones entraînés (PyTorch, ONNX, TFLite, Caffe) en binaires bmodel optimisés pour l&#x27;exécution sur les SoC TPU d&#x27;inférence Sophgo. Fournir un pipeline de compilateur unifié basé sur MLIR avec quantification intégrée (INT8, BF16, F16, F32), calibration, pass-through AWQ/GPTQ et outils de déploiement spécifiques aux LLM.</p>
       <h2>Comment ça marche</h2>
-      <p>TPU-MLIR est un framework compilateur construit sur LLVM/MLIR qui abaisse les réseaux de neurones via deux dialectes personnalisés (Top et Tpu) et applique des optimisations basées sur des motifs, une planification mémoire par groupe de couches et des passes de quantification. Les front-ends analysent les modèles PyTorch, ONNX, TFLite et Caffe ; le pipeline IR inclut le support des schémas de quantification (INT8 symétrique/asymétrique, AWQ, GPTQ, AutoRound) et génère des fichiers bmodel. Il inclut des outils auxiliaires (model_runner, model_tool, simulator, visualizer) et est fourni sous forme d&#x27;image Docker et de wheel Python. Langage principal : C++ (internals du compilateur) avec Python (scripts et outils de conversion accessibles à l&#x27;utilisateur).</p>
+      <p>TPU-MLIR est un compilateur de réseaux de neurones basé sur MLIR qui accepte les modèles de plusieurs frameworks et les abaisse via deux dialectes (Top IR, TPU IR) pour générer des fichiers bmodel. Écrit en C++ avec des liaisons Python, il est fourni sous forme d&#x27;image Docker (sophgo/tpuc_dev) contenant l&#x27;environnement de compilation et les wheels Python préconstruites pour Python ≥3.10. Il supporte les SoC TPU BM1684/BM1684X/BM1688 de Sophgo (cœurs ARM Cortex-A) et inclut des outils pour la conversion de modèles (model_transform.py), la compilation de LLM (llm_convert.py avec intégration HuggingFace), la calibration de quantification, la validation de précision et un simulateur.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Sophgo (算能科技) est une entreprise de conception de semiconducteurs sans usine basée à Shanghai qui conçoit les SoCs d&#x27;inférence TPU BM1684/BM1684X/BM1688 (cœurs ARM Cortex-A) pour lesquels TPU-MLIR génère des binaires optimisés. Le toolkit inclut une conversion en une seule étape pour les LLM HuggingFace (Qwen, MiniCPM-V) ciblant ces accélérateurs Sophgo.</p>
+      <p>Sophgo (Pékin, fabless) a conçu ce compilateur spécifiquement pour ses SoC TPU d&#x27;inférence BM168x. La chaîne d&#x27;outils cible le déploiement end-to-end des LLM (Qwen, MiniCPM-V) et des modèles de vision (YOLOv5) sur les accélérateurs Sophgo, répondant au goulot d&#x27;étranglement de l&#x27;inférence de l&#x27;écosystème chinois du matériel IA.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite Converter (Google), ONNX Runtime (Microsoft), Apache TVM (open source), TensorRT (NVIDIA)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Chaîne d&#x27;outils TensorFlow Lite (Google), Compilateur PyTorch AOT (Meta), pile de compilateur TVM (Apache Software Foundation), ONNX Runtime (Microsoft)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="paddlepaddle-paddleocr.fr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>paddlepaddle/PaddleOCR</h4><p>Extraire du texte et des données structurées de fichiers PDF et images avec OCR multilingue et analyse de mise en page de documents, convertissant les documents visuels en sortie JSON/Markdown prête pour LLM au moment de l&#x27;inférence sur du matériel edge/cloud.</p></a>
-<a class="rc" href="espressifsystems-esp-box.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-box</h4><p>Fournir une plateforme unifiée de développement du firmware et des applications pour les cartes ESP32-S3 d&#x27;Espressif afin d&#x27;accélérer le prototypage d&#x27;applications AIoT, y compris les assistants vocaux hors ligne, les chatbots IA en ligne, les dispositifs Matter et les systèmes IHM.</p></a>
+  <h4>paddlepaddle/PaddleOCR</h4><p>Extraire le texte et la structure des documents à partir de fichiers PDF et d&#x27;images dans des formats structurés (JSON, Markdown) adaptés aux pipelines LLM et aux systèmes RAG, supportant plus de 100 langues et scripts rares avec une empreinte modèle minimale.</p></a>
 <a class="rc" href="sophgo-llm-tpu.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative courants (LLMs, modèles vision-langage, embeddings, TTS, reranking) sur les SoCs TPU d&#x27;inférence Sophgo BM1684X/BM1688 via une compilation de modèle automatisée à partir des poids HuggingFace vers le format bmodel, avec support de la quantification et de l&#x27;inférence multi-puce.</p></a></div></section>
+  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative courants (LLM, VLM, synthèse vocale, embedding) sur les SoCs TPU d&#x27;inférence Sophgo BM1684X/BM1688 sans optimisation manuelle du noyau. La boîte à outils automatise la conversion de modèles à partir des poids HuggingFace au format bmodel et fournit du code d&#x27;inférence de référence.</p></a>
+<a class="rc" href="espressifsystems-esp-skainet.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>EspressifSystems/esp-skainet</h4><p>Fournir la détection de mot d&#x27;activation et la reconnaissance de commandes vocales sur appareil pour ESP32/ESP32-S3 sans nécessiter de connectivité cloud. Activer des assistants vocaux toujours à l&#x27;écoute avec une empreinte mémoire faible sur les microcontrôleurs d&#x27;Espressif.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

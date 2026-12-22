@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tencent/ncnn — Minerva</title>
-<meta name="description" content="Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with model conversion from PyTorch, ONNX, and…">
+<meta name="description" content="Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with minimal memory footprint and tools to co…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/tencent-ncnn.html"><link rel="alternate" hreflang="fr" href="/f/tencent-ncnn.fr.html"><link rel="alternate" hreflang="en" href="/f/tencent-ncnn.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/tencent-ncnn.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/tencent-ncnn.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/tencent-ncnn.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Tencent/ncnn — Minerva">
-<meta property="og:description" content="Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with model conversion from PyTorch, ONNX, and…">
-<meta property="og:url" content="/f/tencent-ncnn.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with minimal memory footprint and tools to co…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/tencent-ncnn.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tencent/ncnn — Minerva">
-<meta name="twitter:description" content="Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with model conversion from PyTorch, ONNX, and…">
+<meta name="twitter:description" content="Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with minimal memory footprint and tools to co…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with model conversion from PyTorch, ONNX, and Caffe formats via the pnnx tool.</p>
+      <p class="lede">Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with minimal memory footprint and tools to convert PyTorch, ONNX, and Caffe models to an optimized ncnn format.</p>
       <h2>How it works</h2>
-      <p>ncnn is a C++ inference engine with C and Python APIs. It includes pnnx (PyTorch/ONNX/Caffe model converter), quantization tools, and ARM NEON CPU optimizations with Vulkan GPU acceleration. Supports fp16 storage and int8 quantized inference. Targets Android, iOS, WebAssembly, HarmonyOS, Raspberry Pi, Jetson, and general Linux/Windows/macOS builds via CMake.</p>
+      <p>ncnn is a C++ inference engine with C and Python APIs, targeting ARM NEON (mobile), multi-core CPUs, and Vulkan GPU backends. It includes pnnx, a model converter that accepts PyTorch, ONNX, and Caffe inputs and outputs ncnn&#x27;s binary .param and .bin formats. The framework supports fp16 storage, int8 quantization, multi-input/output graphs, and direct memory-mapped model loading. Builds are provided for Linux, Windows, macOS, Android, iOS, WebAssembly, HarmonyOS, Raspberry Pi, Jetson, and embedded targets.</p>
       <h2>Chinese specificity</h2>
-      <p>Maintained by Tencent Youtu Lab (腾讯优图实验室), a Shenzhen-based AI research group. Currently deployed in Tencent consumer applications including QQ, WeChat, Qzone, and Pitu (天天P图), a photo-editing app.</p>
+      <p>ncnn is Tencent Youtu Lab&#x27;s (优图实验室) first open-source project and is deployed in Tencent consumer applications including QQ, Qzone, WeChat, and Pitu (天天 P 图). It was designed specifically for mobile inference on Chinese smartphone ecosystems and is integrated into Tencent&#x27;s ecosystem.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), ExecuTorch (Meta)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), CoreML (Apple)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
     <div class="rel-grid"><a class="rc" href="paddlepaddle-paddle-lite.html"><div class="t"><span class="s tnum">score 88</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>paddlepaddle/paddle-lite</h4><p>Deploy deep-learning inference models trained in PaddlePaddle to mobile, embedded, and edge devices with optimized performance. Provides model quantization, kernel fusion, and cross-platform runtime targeting phones, edge accelerators (Huawei Kirin/Ascend NPU, Qualcomm QNN), and CPU backends.</p></a>
+  <h4>paddlepaddle/paddle-lite</h4><p>Deploy deep-learning inference models from PaddlePaddle framework onto mobile, embedded, and edge devices with optimized performance. Provides model quantization, kernel fusion, and cross-platform runtime targeting phones (Android/iOS), servers (x86/Linux), and NPUs (Huawei Kirin/Ascend, Qualcomm QNN, Kunlun XPU).</p></a>
 <a class="rc" href="sophgo-llm-tpu.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/LLM-TPU</h4><p>Deploy mainstream generative AI models (LLMs, vision-language models, embeddings, TTS, reranking) on Sophgo BM1684X/BM1688 TPU inference SoCs via automated model compilation from HuggingFace weights to bmodel format, with support for quantization and multi-chip inference.</p></a>
+  <h4>sophgo/LLM-TPU</h4><p>Deploy mainstream generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo BM1684X/BM1688 TPU inference SoCs without manual kernel optimization. The toolkit automates model conversion from HuggingFace weights to bmodel format and provides reference inference code.</p></a>
 <a class="rc" href="espressifsystems-esp-skainet.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-skainet</h4><p>Enable wake-word detection and offline speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides WakeNet (low-memory wake-word engine) and MultiNet (command recognition supporting up to 200 Chinese/English commands without model retraining).</p></a></div></section>
+  <h4>EspressifSystems/esp-skainet</h4><p>Provide on-device wake-word detection and speech command recognition for ESP32/ESP32-S3 without requiring cloud connectivity. Enable always-listening voice assistants with low memory footprint on Espressif&#x27;s microcontrollers.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

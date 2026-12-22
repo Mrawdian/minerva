@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** IoT
 **Relevance score:** 72/100
-**Problem solved:** Enable Lua scripting for rapid prototyping and development on cellular IoT modules (Air780E, Air8000 series) and MCUs, reducing time-to-market for firmware via high-level scripting instead of C.
-**How it works:** LuatOS wraps Lua 5.3 VM with 74 core libraries and 55 extension libraries (1000+ APIs total) targeting Hezhou's cellular modules (Air780E, Air8000, Air8101 series) and select third-party SoCs (e.g. ESP32-C3/S3). The runtime is written in C; user scripts are Lua. The repository includes components (C extensions), the Lua VM source, core framework code, module firmware images, and a PC simulator. Build system uses GitHub Actions; developers flash modules via luatos-cli and program in Lua.
-**Chinese specificity:** Hezhou (合宙通信, Shanghai) manufactures the Air780E cellular module series (LTE Cat-1, 2G fallback) and Air8000/Air8101 MCU lines that form the primary targets; LuatOS is Hezhou's official scripting runtime for these products.
-**Western equivalent:** MicroPython (Damien George), CircuitPython (Adafruit), Mongoose OS (Cesanta)
+**Problem solved:** Provide a Lua scripting runtime and development framework for cellular IoT modules, allowing developers to write business logic in Lua instead of C, with prebuilt libraries for networking, sensors, and device control.
+**How it works:** LuatOS is a Lua 5.3-based virtual machine (VM source in the `lua` folder) extended with 74 core libraries and 55 extension libraries (sources in `components` and `script` folders). The core framework (`luat` folder) manages hardware abstraction; modules target Hezhou's Air800x and Air810x series (cellular modules and MCUs with ARM Cortex-M or similar cores, details to be confirmed). The runtime compiles Lua scripts to bytecode and executes them on the target; a PC simulator allows development without hardware. Tools include luatos-cli for cross-platform command-line management, and firmware images are provided per module variant.
+**Chinese specificity:** LuatOS is Hezhou's (合宙通信, Shanghai) runtime environment for its Air78x cellular modules and Air800x/Air810x MCU series; the framework is tightly integrated with Hezhou's module ecosystem and documentation at docs.openluat.com.
+**Western equivalent:** MicroPython (open source), Espruino (Gordon Williams), Johnny-Five (Node.js Foundation)
 **Maturity:** Stable (★ 1916 on Gitee, 540 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/openLuat/LuatOS

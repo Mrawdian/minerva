@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-skainet — Minerva (FR)</title>
-<meta name="description" content="Activer la détection de mot de réveil et la reconnaissance de commandes vocales hors ligne sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit WakeNet (mote…">
+<meta name="description" content="Fournir la détection de mot d&#x27;activation et la reconnaissance de commandes vocales sur appareil pour ESP32/ESP32-S3 sans nécessiter de connectivité cloud. Activer des assistants vocaux toujours à l&#x27;é…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/espressifsystems-esp-skainet.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-skainet.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-skainet.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-skainet.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-skainet.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-skainet.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-skainet — Minerva (FR)">
-<meta property="og:description" content="Activer la détection de mot de réveil et la reconnaissance de commandes vocales hors ligne sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit WakeNet (mote…">
-<meta property="og:url" content="/f/espressifsystems-esp-skainet.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournir la détection de mot d&#x27;activation et la reconnaissance de commandes vocales sur appareil pour ESP32/ESP32-S3 sans nécessiter de connectivité cloud. Activer des assistants vocaux toujours à l&#x27;é…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-skainet.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-skainet — Minerva (FR)">
-<meta name="twitter:description" content="Activer la détection de mot de réveil et la reconnaissance de commandes vocales hors ligne sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit WakeNet (mote…">
+<meta name="twitter:description" content="Fournir la détection de mot d&#x27;activation et la reconnaissance de commandes vocales sur appareil pour ESP32/ESP32-S3 sans nécessiter de connectivité cloud. Activer des assistants vocaux toujours à l&#x27;é…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Activer la détection de mot de réveil et la reconnaissance de commandes vocales hors ligne sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit WakeNet (moteur de mot de réveil à faible consommation mémoire) et MultiNet (reconnaissance de commandes prenant en charge jusqu&#x27;à 200 commandes en chinois/anglais sans réentraînement du modèle).</p>
+      <p class="lede">Fournir la détection de mot d&#x27;activation et la reconnaissance de commandes vocales sur appareil pour ESP32/ESP32-S3 sans nécessiter de connectivité cloud. Activer des assistants vocaux toujours à l&#x27;écoute avec une empreinte mémoire faible sur les microcontrôleurs d&#x27;Espressif.</p>
       <h2>Comment ça marche</h2>
-      <p>ESP-Skainet est un SDK Espressif construit sur ESP-IDF (le framework ESP32/ESP32-S3) qui intègre des modèles de réseaux de neurones pré-entraînés pour les tâches de parole : WakeNet pour la détection de mot de réveil et MultiNet pour la classification de commandes. Il inclut un module Audio Front-End (AFE) qui enchaîne l&#x27;annulation d&#x27;écho acoustique (AEC), la détection d&#x27;activité vocale (VAD), la séparation de source aveugle (BSS) et la suppression du bruit (NS). Le code est basé sur le C, s&#x27;exécute sur les cœurs Xtensa (ESP32) et les cœurs RISC-V (ESP32-S3), et accepte les entrées audio des microphones ou des fichiers PCM/WAV. ESP32-S3 est recommandé car il dispose d&#x27;instructions IA et de PSRAM SPI octal pour les modèles plus volumineux.</p>
+      <p>ESP-Skainet regroupe deux modèles d&#x27;inférence : WakeNet (détecteur de mot d&#x27;activation) et MultiNet (reconnaisseur de commandes vocales supportant jusqu&#x27;à 200 commandes en chinois/anglais). Les deux s&#x27;exécutent hors ligne via ESP-IDF sur ESP32 (Xtensa LX6 bi-cœur, 2–8 MB RAM) ou ESP32-S3 (Xtensa LX7 bi-cœur avec accélération IA, PSRAM SPI octuple). L&#x27;entrée audio provient d&#x27;un microphone, d&#x27;une carte SD ou d&#x27;un WAV/PCM stocké en flash. Le module Audio Front-End (AFE) fournit AEC, VAD, BSS et suppression du bruit ; l&#x27;AFE à deux microphones est qualifié Alexa. Les modèles sont pré-entraînés ; aucun réentraînement requis pour de nouvelles commandes.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (Shanghai) a conçu les SoC ESP32 et ESP32-S3. Le moteur WakeNet d&#x27;ESP-Skainet inclut des mots de réveil pré-entraînés pour Alexa, Tmall Genie (天猫精灵) et XiaoAI Assistant (小爱同学), reflétant la localisation aux cas d&#x27;usage d&#x27;interface vocale en chinois.</p>
+      <p>Espressif (Shanghai) a conçu les microcontrôleurs Xtensa ESP32 et ESP32-S3 et le SDK esp-idf. ESP-Skainet inclut des modèles de mots d&#x27;activation pour les commandes en chinois (Tmall Genie / 天猫精灵, Xiao Ai Tong Xue / 小爱同学) et supporte un vocabulaire de commandes vocales en chinois tel que « Allumer le climatiseur » (打开空调) et « Allumer la lumière de la chambre » (打开卧室灯).</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Amazon Alexa Voice Service SDK (Amazon), Google Speech-to-Text modèles on-device (Google), moteur de mot de réveil Porcupine (Picovoice)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Intégration Alexa Voice Service pour AWS IoT Core (Amazon), SDK Google Home (Google)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="sophgo-llm-tpu.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative courants (LLMs, modèles vision-langage, embeddings, TTS, reranking) sur les SoCs TPU d&#x27;inférence Sophgo BM1684X/BM1688 via une compilation de modèle automatisée à partir des poids HuggingFace vers le format bmodel, avec support de la quantification et de l&#x27;inférence multi-puce.</p></a>
+  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative courants (LLM, VLM, synthèse vocale, embedding) sur les SoCs TPU d&#x27;inférence Sophgo BM1684X/BM1688 sans optimisation manuelle du noyau. La boîte à outils automatise la conversion de modèles à partir des poids HuggingFace au format bmodel et fournit du code d&#x27;inférence de référence.</p></a>
 <a class="rc" href="paddlepaddle-paddleocr.fr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>paddlepaddle/PaddleOCR</h4><p>Extraire du texte et des données structurées de fichiers PDF et images avec OCR multilingue et analyse de mise en page de documents, convertissant les documents visuels en sortie JSON/Markdown prête pour LLM au moment de l&#x27;inférence sur du matériel edge/cloud.</p></a>
+  <h4>paddlepaddle/PaddleOCR</h4><p>Extraire le texte et la structure des documents à partir de fichiers PDF et d&#x27;images dans des formats structurés (JSON, Markdown) adaptés aux pipelines LLM et aux systèmes RAG, supportant plus de 100 langues et scripts rares avec une empreinte modèle minimale.</p></a>
 <a class="rc" href="sophgo-tpu-mlir.fr.html"><div class="t"><span class="s tnum">score 70</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/tpu-mlir</h4><p>Convertir des réseaux de neurones pré-entraînés de PyTorch, ONNX, TFLite et Caffe en binaires bmodel optimisés pour l&#x27;exécution sur les SoCs d&#x27;inférence Sophgo TPU (BM1684/BM1684X/BM1688), avec quantification intégrée (INT8, BF16, F16), calibrage et pipelines de compilation spécifiques aux LLM.</p></a></div></section>
+  <h4>sophgo/tpu-mlir</h4><p>Convertir les réseaux de neurones entraînés (PyTorch, ONNX, TFLite, Caffe) en binaires bmodel optimisés pour l&#x27;exécution sur les SoC TPU d&#x27;inférence Sophgo. Fournir un pipeline de compilateur unifié basé sur MLIR avec quantification intégrée (INT8, BF16, F16, F32), calibration, pass-through AWQ/GPTQ et outils de déploiement spécifiques aux LLM.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

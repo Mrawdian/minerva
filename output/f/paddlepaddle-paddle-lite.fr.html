@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>paddlepaddle/paddle-lite — Minerva (FR)</title>
-<meta name="description" content="Déployer des modèles d&#x27;inférence d&#x27;apprentissage profond entraînés dans PaddlePaddle sur des appareils mobiles, embarqués et périphériques avec des performances optimisées. Fournit la quantification…">
+<meta name="description" content="Déployer des modèles d&#x27;inférence d&#x27;apprentissage profond du framework PaddlePaddle sur des appareils mobiles, embarqués et edge avec des performances optimisées. Fournit la quantification de modèles,…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/paddlepaddle-paddle-lite.fr.html"><link rel="alternate" hreflang="en" href="/f/paddlepaddle-paddle-lite.html"><link rel="alternate" hreflang="fr" href="/f/paddlepaddle-paddle-lite.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/paddlepaddle-paddle-lite.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/paddlepaddle-paddle-lite.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/paddlepaddle-paddle-lite.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="paddlepaddle/paddle-lite — Minerva (FR)">
-<meta property="og:description" content="Déployer des modèles d&#x27;inférence d&#x27;apprentissage profond entraînés dans PaddlePaddle sur des appareils mobiles, embarqués et périphériques avec des performances optimisées. Fournit la quantification…">
-<meta property="og:url" content="/f/paddlepaddle-paddle-lite.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Déployer des modèles d&#x27;inférence d&#x27;apprentissage profond du framework PaddlePaddle sur des appareils mobiles, embarqués et edge avec des performances optimisées. Fournit la quantification de modèles,…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/paddlepaddle-paddle-lite.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="paddlepaddle/paddle-lite — Minerva (FR)">
-<meta name="twitter:description" content="Déployer des modèles d&#x27;inférence d&#x27;apprentissage profond entraînés dans PaddlePaddle sur des appareils mobiles, embarqués et périphériques avec des performances optimisées. Fournit la quantification…">
+<meta name="twitter:description" content="Déployer des modèles d&#x27;inférence d&#x27;apprentissage profond du framework PaddlePaddle sur des appareils mobiles, embarqués et edge avec des performances optimisées. Fournit la quantification de modèles,…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Déployer des modèles d&#x27;inférence d&#x27;apprentissage profond entraînés dans PaddlePaddle sur des appareils mobiles, embarqués et périphériques avec des performances optimisées. Fournit la quantification de modèles, la fusion de noyaux et un runtime multiplateforme ciblant les téléphones, les accélérateurs de périphérie (Huawei Kirin/Ascend NPU, Qualcomm QNN) et les backends CPU.</p>
+      <p class="lede">Déployer des modèles d&#x27;inférence d&#x27;apprentissage profond du framework PaddlePaddle sur des appareils mobiles, embarqués et edge avec des performances optimisées. Fournit la quantification de modèles, la fusion de noyaux et l&#x27;exécution multiplateforme ciblant les téléphones (Android/iOS), les serveurs (x86/Linux) et les NPUs (Huawei Kirin/Ascend, Qualcomm QNN, Kunlun XPU).</p>
       <h2>Comment ça marche</h2>
-      <p>Paddle Lite est un moteur d&#x27;inférence C++/Java/Python. Le pipeline : convertir les modèles PaddlePaddle (ou utiliser X2Paddle pour importer depuis Caffe/TensorFlow/PyTorch), optimiser via l&#x27;outil `opt` (quantification, fusion de sous-graphe, sélection de noyau), puis déployer en utilisant des bibliothèques précompilées ou une construction source (basée sur Docker pour la reproductibilité). Supporte ARM (Cortex-A/M), x86 et accélérateurs spécialisés (Huawei Kirin/Ascend, Qualcomm QNN, Kunlun XPU, Cambricon). Les backends incluent CPU, OpenCL, Metal et les runtimes spécifiques aux NPU.</p>
+      <p>Paddle Lite est un moteur d&#x27;inférence C++/Java/Python qui accepte des modèles au format PaddlePaddle (ou convertit depuis Caffe/TensorFlow/PyTorch via l&#x27;outil X2Paddle). L&#x27;outil opt effectue l&#x27;optimisation statique du modèle : quantification, fusion au niveau des opérateurs et sélection du backend. Les cibles de déploiement couvrent CPU ARM (Cortex-A/M), x86-64, Android/iOS et les pilotes NPU spécifiques aux fournisseurs (Huawei, Qualcomm, Kunlun). Des binaires précompilés et une compilation source basée sur Docker sont fournis.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Développé par Baidu comme successeur de Paddle-Mobile. Cible explicitement les écosystèmes de puces chinoises : Huawei Kirin et Ascend NPU, Kunlun XPU (puce Kunlun) et accélérateurs Cambricon (寒武纪).</p>
+      <p>Paddle Lite est le moteur d&#x27;inférence de Baidu pour PaddlePaddle (飞桨), le framework d&#x27;apprentissage profond open-source de Baidu. Il intègre explicitement les NPUs Huawei Kirin et Ascend, Qualcomm QNN et Kunlun XPU (昆仑芯), ciblant les écosystèmes matériels d&#x27;informatique edge chinois.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), CoreML (Apple)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), PyTorch Mobile (Meta)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="tencent-ncnn.fr.html"><div class="t"><span class="s tnum">score 82</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>Tencent/ncnn</h4><p>Déployer efficacement des modèles d&#x27;apprentissage profond sur des appareils mobiles, embarqués et de bureau sans dépendances de runtime tierces. Fournit l&#x27;inférence CPU et GPU avec conversion de modèles à partir des formats PyTorch, ONNX et Caffe via l&#x27;outil pnnx.</p></a>
+  <h4>Tencent/ncnn</h4><p>Déployer efficacement des modèles d&#x27;apprentissage profond sur des appareils mobiles, embarqués et de bureau sans dépendances d&#x27;exécution tierces. Fournit l&#x27;inférence CPU et GPU avec une empreinte mémoire minimale et des outils pour convertir les modèles PyTorch, ONNX et Caffe au format ncnn optimisé.</p></a>
 <a class="rc" href="sophgo-llm-tpu.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative courants (LLMs, modèles vision-langage, embeddings, TTS, reranking) sur les SoCs TPU d&#x27;inférence Sophgo BM1684X/BM1688 via une compilation de modèle automatisée à partir des poids HuggingFace vers le format bmodel, avec support de la quantification et de l&#x27;inférence multi-puce.</p></a>
+  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative courants (LLM, VLM, synthèse vocale, embedding) sur les SoCs TPU d&#x27;inférence Sophgo BM1684X/BM1688 sans optimisation manuelle du noyau. La boîte à outils automatise la conversion de modèles à partir des poids HuggingFace au format bmodel et fournit du code d&#x27;inférence de référence.</p></a>
 <a class="rc" href="espressifsystems-esp-skainet.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-skainet</h4><p>Activer la détection de mot de réveil et la reconnaissance de commandes vocales hors ligne sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit WakeNet (moteur de mot de réveil à faible consommation mémoire) et MultiNet (reconnaissance de commandes prenant en charge jusqu&#x27;à 200 commandes en chinois/anglais sans réentraînement du modèle).</p></a></div></section>
+  <h4>EspressifSystems/esp-skainet</h4><p>Fournir la détection de mot d&#x27;activation et la reconnaissance de commandes vocales sur appareil pour ESP32/ESP32-S3 sans nécessiter de connectivité cloud. Activer des assistants vocaux toujours à l&#x27;écoute avec une empreinte mémoire faible sur les microcontrôleurs d&#x27;Espressif.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

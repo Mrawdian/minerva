@@ -1,22 +1,22 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ByteDance/coap — Minerva (FR)</title>
-<meta name="description" content="COAP réduit la consommation mémoire et le temps d&#x27;entraînement lors de l&#x27;optimisation basée sur les gradients en projetant les mises à jour de gradient dans un sous-espace de faible rang, tout en mai…">
+<title>rtthread/rtthread-manual-doc — Minerva</title>
+<meta name="description" content="Provide comprehensive and collaborative documentation for the RT-Thread real-time kernel, covering programming, architecture, and embedded operating system usage.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/bytedance-coap.fr.html"><link rel="alternate" hreflang="en" href="/f/bytedance-coap.html"><link rel="alternate" hreflang="fr" href="/f/bytedance-coap.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/rtthread-rtthread-manual-doc.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/rtthread-rtthread-manual-doc.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/rtthread-rtthread-manual-doc.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="ByteDance/coap — Minerva (FR)">
-<meta property="og:description" content="COAP réduit la consommation mémoire et le temps d&#x27;entraînement lors de l&#x27;optimisation basée sur les gradients en projetant les mises à jour de gradient dans un sous-espace de faible rang, tout en mai…">
-<meta property="og:url" content="/f/bytedance-coap.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:title" content="rtthread/rtthread-manual-doc — Minerva">
+<meta property="og:description" content="Provide comprehensive and collaborative documentation for the RT-Thread real-time kernel, covering programming, architecture, and embedded operating system usage.">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/rtthread-rtthread-manual-doc.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
-<meta property="og:locale" content="fr_FR">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ByteDance/coap — Minerva (FR)">
-<meta name="twitter:description" content="COAP réduit la consommation mémoire et le temps d&#x27;entraînement lors de l&#x27;optimisation basée sur les gradients en projetant les mises à jour de gradient dans un sous-espace de faible rang, tout en mai…">
+<meta name="twitter:title" content="rtthread/rtthread-manual-doc — Minerva">
+<meta name="twitter:description" content="Provide comprehensive and collaborative documentation for the RT-Thread real-time kernel, covering programming, architecture, and embedded operating system usage.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,60 +175,60 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
-  <span class="seg">reading: fiche · FR</span>
+  <span class="seg">73 fiches</span>
+  <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
 
 <div class="wrap">
-  <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=ByteDance">ByteDance</a><span class="sep">/</span><span>coap</span><span style="margin-left:auto"><a href="bytedance-coap.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
+  <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=rtthread">rtthread</a><span class="sep">/</span><span>rtthread-manual-doc</span><span style="margin-left:auto"><a href="rtthread-rtthread-manual-doc.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">51<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
-    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Library · Expérimental</div>
+  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">43<span class="unit">/100</span></span></div>
+    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
+    <div class="rmeta">Documentation · Experimental</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
-    <h1>ByteDance/coap</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Expérimental</span></div>
+    <h1>rtthread/rtthread-manual-doc</h1>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Documentation</span><span class="tag plain">Experimental</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
-      <h2>Problème résolu</h2>
-      <p class="lede">COAP réduit la consommation mémoire et le temps d&#x27;entraînement lors de l&#x27;optimisation basée sur les gradients en projetant les mises à jour de gradient dans un sous-espace de faible rang, tout en maintenant ou en améliorant la convergence sur les modèles de vision, de langage et multimodaux.</p>
-      <h2>Comment ça marche</h2>
-      <p>COAP est une bibliothèque d&#x27;optimisation d&#x27;entraînement basée sur PyTorch fournissant des remplaçants directs pour AdamW et Adafactor. La méthode utilise une projection de gradient consciente de la corrélation avec des rapports de rang configurables pour les couches matricielles et CNN, un paramètre d&#x27;intervalle de mise à jour et un facteur de reprojection. Elle est implémentée en Python et s&#x27;intègre aux boucles d&#x27;entraînement PyTorch standard ; des exemples sont fournis pour l&#x27;entraînement des modèles DDPM, ControlNet-SDXL et LLAMA.</p>
-      <h2>Spécificité chinoise</h2>
-      <p>ByteDance (Beijing) est une grande entreprise internet chinoise. Le dépôt ne cible aucun matériel ou chipset chinois spécifique ; il s&#x27;agit d&#x27;une méthode générale d&#x27;optimisation d&#x27;entraînement pour les modèles de langage et de vision entraînables en PyTorch.</p>
-      <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Techniques de compression de gradient PyTorch (Facebook/Meta), optimisation mémoire FSDP (Meta), DeepSpeed (Microsoft)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <h2>Problem solved</h2>
+      <p class="lede">Provide comprehensive and collaborative documentation for the RT-Thread real-time kernel, covering programming, architecture, and embedded operating system usage.</p>
+      <h2>How it works</h2>
+      <p>The project uses Markdown to write structured technical documentation organized in chapters covering thread management, synchronization, memory management, and drivers. The documentation is versioned on GitHub with continuous integration via Travis-CI to automatically generate PDF files. A collaborative system allows contributors to propose modifications via pull requests, with review and merging into the official version.</p>
+      <h2>Chinese specificity</h2>
+      <p>RT-Thread is an RTOS developed in China widely adopted in the Chinese IoT and robotics ecosystem (Huawei, Alibaba, Baidu). This documentation supports the adoption of the system in Chinese embedded projects and universities in the country.</p>
+      <h2 class="key">Western equivalent</h2>
+      <div class="keyblock"><p style="margin:0">FreeRTOS official documentation, Zephyr Project documentation, or RIOT OS documentation</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
-      <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>0 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>0</dd></div>
-      <div class="r"><dt>Dernier push</dt><dd>2025-03</dd></div>
-      <a class="src" href="https://gitee.com/ByteDance/coap" target="_blank" rel="noopener">Voir sur Gitee →</a>
+      <div class="r"><dt>Type</dt><dd>Documentation</dd></div>
+      <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
+      <div class="r"><dt>Stars</dt><dd>40 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>24</dd></div>
+      <div class="r"><dt>Last push</dt><dd>—</dd></div>
+      <a class="src" href="https://gitee.com/rtthread/rtthread-manual-doc" target="_blank" rel="noopener">View on Gitee →</a>
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-tpu-megatron-patch.fr.html"><div class="t"><span class="s tnum">score 53</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/TPU-Megatron-Patch</h4><p>Activer l&#x27;entraînement distribué efficace de grands modèles de langage (LLMs) et de modèles de langage visuel (VLMs) sur le matériel TPU Sophgo en adaptant le framework Megatron-LM, réduisant le temps d&#x27;entraînement par rapport aux frameworks d&#x27;apprentissage profond standard sur les accélérateurs TPU.</p></a>
-<a class="rc" href="alibaba-mnnkit.fr.html"><div class="t"><span class="s tnum">score 48</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNNKit</h4><p>Fournir des modèles de vision par ordinateur et de reconnaissance faciale/gestuelle pré-entraînés et prêts pour la production sous forme de SDK Android/iOS, éliminant le besoin pour les développeurs d&#x27;intégrer directement des modèles d&#x27;apprentissage profond ou le moteur d&#x27;inférence MNN.</p></a>
-<a class="rc" href="sipeed-maixpy.fr.html"><div class="t"><span class="s tnum">score 47</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>Sipeed/MaixPy</h4><p>Fournir des liaisons Python et un environnement de développement intégré pour le développement rapide d&#x27;applications de vision par IA et audio sur du matériel embarqué compact (cartes MaixCAM) sans nécessiter une expertise approfondie en C/C++ ou systèmes embarqués ; inclut la formation en ligne et le pipeline de déploiement de modèles.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Embedded</div>
+    <div class="rel-grid"><a class="rc" href="kendryte-k230-rtos-sdk.html"><div class="t"><span class="s tnum">score 50</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>kendryte/k230_rtos_sdk</h4><p>Provides a complete SDK and build environment for K230 RISC-V SoCs running RT-Smart RTOS, eliminating the need to assemble tools and documentation separately. Enables MicroPython rapid prototyping on K230 boards via CanMV_K230 integration.</p></a>
+<a class="rc" href="sophgo-ramdisk.html"><div class="t"><span class="s tnum">score 53</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/ramdisk</h4><p>Provides a customizable rootfs configuration framework for CV18xx vision SoCs, enabling cross-compilation and device-specific filesystem assembly through overlay-based platform-dependent file merging.</p></a>
+<a class="rc" href="bouffalolab-toolchain.html"><div class="t"><span class="s tnum">score 31</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>bouffalolab/toolchain</h4><p>Provide precompiled GCC cross-compilation toolchains for RISC-V development targeting Bouffalo Lab wireless MCUs, T-Head (平头哥) XuanTie processors, and Zephyr RTOS, eliminating the need to build toolchains from source.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
-    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20ByteDance/coap%20%E2%80%94%20&amp;fiche=ByteDance/coap">La signaler (issue GitHub)</a></p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20rtthread/rtthread-manual-doc%20%E2%80%94%20&amp;fiche=rtthread/rtthread-manual-doc">Report it (GitHub issue)</a></p>
   </div>
 </div>
 

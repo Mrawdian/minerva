@@ -3,10 +3,10 @@
 **Type :** Driver
 **Domaine :** Embarqué
 **Score de pertinence :** 66/100
-**Problème résolu :** Fournit des pilotes en mode noyau pour les SoC de la série CV18xx, permettant la prise en charge du noyau Linux pour les processeurs de vision de Sophgo utilisés dans les applications embarquées et les cartes de développement.
-**Comment ça marche :** Pilotes de noyau Linux écrits en C ciblant les SoC de vision CV18xx de Sophgo (qui intègrent des cœurs RISC-V T-Head C906 et des processeurs ARM Cortex-A53). Le dépôt fournit l'abstraction matérielle au niveau du noyau pour les périphériques, la gestion de la mémoire et le contrôle des appareils sur ces plates-formes. Les dépendances probables incluent le système de compilation du noyau Linux et la chaîne d'outils de Sophgo.
-**Spécificité chinoise :** Sophgo (算能科技) est une fabless de semiconducteurs chinoise qui conçoit des SoC de vision CV18xx, qui sont intégrés dans les cartes de développement Milk-V Duo et d'autres produits de vision embarquée.
-**Équivalent occidental :** BSP Xilinx Yocto (Xilinx), fork du noyau Linux Raspberry Pi (Raspberry Pi Foundation), noyau Linux TI (Texas Instruments)
+**Problème résolu :** Fournir des pilotes en espace noyau pour les SoCs série CV18xx de Sophgo, permettant l'intégration du noyau Linux et l'abstraction matérielle pour les processeurs de vision basés sur les cœurs RISC-V T-Head et ARM Cortex-A53.
+**Comment ça marche :** Il s'agit d'un package de pilotes de noyau Linux ciblant les SoCs CV180x/CV181x et SG200x (SG2000/SG2002) de Sophgo. Les pilotes s'exécutent en espace noyau et interfacent avec les composants matériels de ces processeurs hétérogènes qui combinent des cœurs RISC-V C906 T-Head avec des cœurs ARM Cortex-A53. Le langage principal est C. Les dépendances incluent les en-têtes du noyau Linux et la pile firmware/bootloader de Sophgo.
+**Spécificité chinoise :** Sophgo (算能科技), une fabless chinoise basée à Pékin, conçoit les SoCs vision CV18xx et SG200x que ce package de pilotes prend en charge. Ces SoCs sont utilisés dans des cartes comme Milk-V Duo et ciblent les applications d'IA en périphérie et de vision embarquée dans l'écosystème des fabricants et industriels chinois.
+**Équivalent occidental :** Aucun — aucun équivalent non-chinois identifié
 **Maturité :** Actif (★ 11, 21 forks, mis à jour 2026-12)
 **Langue :** Anglais
 **GitHub :** https://github.com/sophgo/osdrv

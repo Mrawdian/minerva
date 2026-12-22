@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 71/100
-**Problem solved:** Provide a simulation environment for Unitree humanoid and mobile-manipulation robots (G1, H2-D, R1 series) that mirrors real-robot DDS communication and control interfaces, enabling code reuse between simulation and hardware during algorithm development and teleoperation-based data collection.
-**How it works:** Built on NVIDIA Isaac Lab 3.0 and Isaac Sim 6.2, the project wraps Unitree robots (H2-D, R1-A7-D, R1-7A, G1-D, G1 29-DoF) as simulation tasks with matching DDS topic subscriptions/publications. Python 3.12, PyTorch 2.11.0 (CUDA 13.0), and CycloneDDS 0.10.x handle communication. Supports multiple end-effectors (Dex1/Dex2-5/Dex3 grippers, LinkerHand) and scene variants (home, supermarket, factory); includes motion replay, data generation, and integration hooks for teleoperation via xr_teleoperate and agent-based learning frameworks.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) produces the target hardware: wheeled-base and humanoid platforms (G1, H2-D, R1 series) and their custom actuators. The simulator uses CycloneDDS, the same middleware deployed on current Unitree robots (Go2, B2, H1, G1) for real-time control.
-**Western equivalent:** Spot Sim (Boston Dynamics), Gazebo (Open Robotics), PyBullet (Bullet Physics), MuJoCo (DeepMind)
+**Problem solved:** Provides a simulation environment for Unitree humanoid and mobile robots (H2-D, R1, G1) using NVIDIA Isaac Lab, with DDS-based communication matching real-robot interfaces to enable teleoperation, data collection, and control algorithm validation without requiring physical hardware.
+**How it works:** Built on NVIDIA Isaac Lab 3.0 with Isaac Sim 6.2; simulates Unitree robots (G1 29-DoF, G1-D, R1-7A, R1-A7-D, H2-D) with configurable end-effectors (Dex1, Dex3, LinkerHand grippers). Implements DDS (CycloneDDS 0.10.x) for robot command/feedback matching unitree_sdk2 protocol; Python 3.12 with PyTorch 2.11.0 (CUDA 13.0); uses teleimager (image server submodule) for perception data streaming. Task definitions cover home, supermarket, and factory manipulation scenarios with joint-level and whole-body (mobile manipulation) control modes.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) develops the H2-D, R1, and G1 humanoids, G1-D and R1-A7-D mobile manipulators, and Dex1/Dex3 end-effectors; this project extends their open-source unitree_sdk2 (which uses CycloneDDS and UDP/DDS protocols) into a unified simulation framework compatible with both research (Isaac Lab) and production (real-robot DDS topics).
+**Western equivalent:** Isaac Sim / Isaac Lab (NVIDIA), Gazebo (Open Robotics), PyBullet (Google DeepMind)
 **Maturity:** Stable (★ 586, 174 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/unitree_sim_isaaclab

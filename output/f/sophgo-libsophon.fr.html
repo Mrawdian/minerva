@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/libsophon — Minerva (FR)</title>
-<meta name="description" content="Fournit les pilotes Linux et les bibliothèques d&#x27;exécution pour les SoC d&#x27;inférence IA Sophgo (BM1684/BM1684X/BM1688 TPU, processeurs vision CV180x/CV181x), permettant aux applications tierces de déc…">
+<meta name="description" content="Fournir les pilotes Linux et les bibliothèques d&#x27;exécution (modules noyau, TPU/VPU/JPU/VPP runtime, bibliothèques de codecs image/vidéo) pour activer les charges de travail d&#x27;inférence et de traiteme…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/sophgo-libsophon.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-libsophon.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-libsophon.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-libsophon.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-libsophon.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-libsophon.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/libsophon — Minerva (FR)">
-<meta property="og:description" content="Fournit les pilotes Linux et les bibliothèques d&#x27;exécution pour les SoC d&#x27;inférence IA Sophgo (BM1684/BM1684X/BM1688 TPU, processeurs vision CV180x/CV181x), permettant aux applications tierces de déc…">
-<meta property="og:url" content="/f/sophgo-libsophon.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournir les pilotes Linux et les bibliothèques d&#x27;exécution (modules noyau, TPU/VPU/JPU/VPP runtime, bibliothèques de codecs image/vidéo) pour activer les charges de travail d&#x27;inférence et de traiteme…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-libsophon.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/libsophon — Minerva (FR)">
-<meta name="twitter:description" content="Fournit les pilotes Linux et les bibliothèques d&#x27;exécution pour les SoC d&#x27;inférence IA Sophgo (BM1684/BM1684X/BM1688 TPU, processeurs vision CV180x/CV181x), permettant aux applications tierces de déc…">
+<meta name="twitter:description" content="Fournir les pilotes Linux et les bibliothèques d&#x27;exécution (modules noyau, TPU/VPU/JPU/VPP runtime, bibliothèques de codecs image/vidéo) pour activer les charges de travail d&#x27;inférence et de traiteme…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -187,28 +187,28 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">71<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">Framework · Actif</div>
+    <div class="rmeta">Driver · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/libsophon</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Driver</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit les pilotes Linux et les bibliothèques d&#x27;exécution pour les SoC d&#x27;inférence IA Sophgo (BM1684/BM1684X/BM1688 TPU, processeurs vision CV180x/CV181x), permettant aux applications tierces de décharger le calcul sur le TPU et d&#x27;accéder aux accélérateurs de traitement vidéo/image.</p>
+      <p class="lede">Fournir les pilotes Linux et les bibliothèques d&#x27;exécution (modules noyau, TPU/VPU/JPU/VPP runtime, bibliothèques de codecs image/vidéo) pour activer les charges de travail d&#x27;inférence et de traitement multimédia sur les SoCs d&#x27;accélération IA Sophgo BM168x et SG200x.</p>
       <h2>Comment ça marche</h2>
-      <p>libsophon comprend les pilotes du noyau Linux (modules TPU, VPU, JPU, VPP), les bibliothèques d&#x27;exécution (bmlib pour la gestion des ressources, runtime TPU pour l&#x27;exécution des modèles, bmcv pour la vision par ordinateur), et les en-têtes de développement. Le système de compilation utilise CMake avec Ninja ou Make ; prend en charge la compilation croisée vers les cibles ARM64, LoongArch64, et x86_64 PCIe. Les images de firmware (a53lite_pkg.bin) doivent être installées dans /lib/firmware. Les binaires de test incluent bm-smi (gestion des appareils) et bmrt_test (validation de l&#x27;inférence).</p>
+      <p>libsophon comprend les pilotes noyau Linux (modules TPU, VPU, JPU, VPP), la bibliothèque d&#x27;exécution bmlib, le runtime d&#x27;inférence TPU (bmrt) et la bibliothèque de traitement d&#x27;images bmcv. Le système de compilation utilise CMake avec Ninja ou Make. Supporte l&#x27;hôte PCIe x86_64 (cibles x86 et ARM64) et la compilation croisée LoongArch64 via fichiers de chaîne d&#x27;outils. Chargement du microprogramme et initialisation du dispositif via l&#x27;utilitaire bm-smi. La suite de tests inclut bmrt_test pour l&#x27;inférence INT8 statique sur BM1684x.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Sophgo (算能科技) est une fabless chipmaker chinoise qui développe les SoC d&#x27;inférence TPU BM168x et les processeurs vision CV18x/SG200x. libsophon est la pile de pilotes et de runtime propriétaire pour ces puces Sophgo utilisées dans les applications d&#x27;IA en bordure et de vision embarquée.</p>
+      <p>Sophgo (算能科技), une entreprise de conception de puces fabless basée à Pékin, conçoit les SoCs d&#x27;inférence TPU BM1684/BM1684X/BM1688 (cœurs ARM Cortex-A) et les SoCs de vision CV180x/SG200x (T-Head C906/C908 RISC-V hybride + ARM Cortex-A53) que ce pilote et ce runtime ciblent.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">NVIDIA CUDA (NVIDIA), Intel OpenVINO (Intel), Qualcomm Hexagon SDK (Qualcomm)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">NVIDIA CUDA Driver + CUDA Runtime (NVIDIA), Intel OpenVINO (Intel), Qualcomm Hexagon SDK (Qualcomm)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
+      <div class="r"><dt>Type</dt><dd>Driver</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>28 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>17</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-iot-solution.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-iot-solution</h4><p>Fournit des pilotes de périphériques réutilisables et des composants middleware (capteurs, affichages, audio, gestion de l&#x27;alimentation, sécurité) qui étendent les capacités d&#x27;ESP-IDF et réduisent le code passe-partout pour les applications IoT de la série ESP32.</p></a>
+  <h4>EspressifSystems/esp-iot-solution</h4><p>Fournit une collection de pilotes de périphériques et de cadres applicatifs qui étendent les capacités d&#x27;ESP-IDF pour les systèmes IoT, incluant les interfaces de capteurs, la commande d&#x27;affichage, l&#x27;audio, la gestion basse consommation et le stockage sans exiger des développeurs qu&#x27;ils écrivent ces composants à partir de zéro.</p></a>
 <a class="rc" href="espressifsystems-esp-adf.fr.html"><div class="t"><span class="s tnum">score 74</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-adf</h4><p>Fournir un framework d&#x27;application haut niveau pour le développement de produits audio, vidéo et IoT sur ESP32 et ESP32-S2, en abstraisant la complexité des pilotes ESP-IDF bas niveau. ADF v3.0 redéfinit l&#x27;architecture autour de services modulaires et d&#x27;un pipeline multimédia (ESP-GMF) pour réduire la consommation de ressources et améliorer la réutilisation du code.</p></a>
+  <h4>EspressifSystems/esp-adf</h4><p>Fournir un framework applicatif de haut niveau pour les produits audio, vidéo et IoT construits sur ESP32/ESP32-S2, en abstraisant les détails de bas niveau ESP-IDF avec des services modulaires, des pipelines médias et des fonctionnalités orientées produit.</p></a>
 <a class="rc" href="espressifsystems-esp-dev-kits.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-dev-kits</h4><p>Fournit une documentation unifiée, des ressources matérielles, des firmwares et du code de démonstration pour les cartes de développement Espressif couvrant plusieurs familles de SoC (ESP32, ESP32-S2/S3, ESP32-C3/C5, ESP32-P4, ESP32-S31), permettant un prototypage rapide et une mise en service de cartes sans ressources fragmentées par carte.</p></a></div></section>
+  <h4>EspressifSystems/esp-dev-kits</h4><p>Fournit des ressources matérielles unifiées, des guides utilisateur, des micrologiciels et du code de démonstration pour les cartes de développement Espressif couvrant plusieurs familles de SoC (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), permettant le prototypage rapide et le déploiement d&#x27;applications sur ces plateformes.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

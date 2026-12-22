@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_slam — Minerva</title>
-<meta name="description" content="Provide a software interface for SLAM (Simultaneous Localization and Mapping) integration on Unitree quadruped and humanoid robots (H1, Go2, B2). Encapsulates perception-to-control communication over…">
+<meta name="description" content="Provides a C++ interface and example code to integrate SLAM (Simultaneous Localization and Mapping) functionality with Unitree robots (H1 humanoid shown in demo). Abstracts communication over Unitree…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-unitree-slam.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-slam.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-slam.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-slam.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-slam.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-slam.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_slam — Minerva">
-<meta property="og:description" content="Provide a software interface for SLAM (Simultaneous Localization and Mapping) integration on Unitree quadruped and humanoid robots (H1, Go2, B2). Encapsulates perception-to-control communication over…">
-<meta property="og:url" content="/f/unitreerobotics-unitree-slam.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provides a C++ interface and example code to integrate SLAM (Simultaneous Localization and Mapping) functionality with Unitree robots (H1 humanoid shown in demo). Abstracts communication over Unitree…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-slam.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_slam — Minerva">
-<meta name="twitter:description" content="Provide a software interface for SLAM (Simultaneous Localization and Mapping) integration on Unitree quadruped and humanoid robots (H1, Go2, B2). Encapsulates perception-to-control communication over…">
+<meta name="twitter:description" content="Provides a C++ interface and example code to integrate SLAM (Simultaneous Localization and Mapping) functionality with Unitree robots (H1 humanoid shown in demo). Abstracts communication over Unitree…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">53<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
-    <div class="rmeta">Library · Active</div>
+    <div class="rmeta">Framework · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_slam</h1>
-    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Library</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a software interface for SLAM (Simultaneous Localization and Mapping) integration on Unitree quadruped and humanoid robots (H1, Go2, B2). Encapsulates perception-to-control communication over the robot&#x27;s standard DDS messaging layer.</p>
+      <p class="lede">Provides a C++ interface and example code to integrate SLAM (Simultaneous Localization and Mapping) functionality with Unitree robots (H1 humanoid shown in demo). Abstracts communication over Unitree&#x27;s network protocol to enable real-time pose estimation and mapping on the robot platform.</p>
       <h2>How it works</h2>
-      <p>C++ library wrapping SLAM node interfaces compatible with Unitree&#x27;s unitree_sdk2, which uses CycloneDDS for inter-process communication. Build system is CMake; binary dependencies are pre-compiled for x86_64 and ARM64 (detected via uname -m). Network interface selection (e.g., eth0) is exposed at demo startup. No explicit GPU/NPU or vision codec is mentioned; to be confirmed whether visual odometry or loop closure runs on-robot or offboard.</p>
+      <p>The repository contains a CMake-based build system targeting Unitree robots, linking against precompiled libraries in `unitree_robotics/lib/` organized by CPU architecture (x86_64, ARM, etc.). The demo (`demo_h1`) communicates over Ethernet (parameter: network interface name) to query the robot&#x27;s state. No inference engine or model files are included; the SLAM computation occurs either on-robot or on a connected compute node. Written in C++ and relies on Unitree&#x27;s proprietary SDK binaries for robot communication.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures quadruped (Go1, Go2, B1, B2) and humanoid (H1, G1) robots. This repository integrates SLAM perception into their current robotics SDK stack, which communicates via DDS and UDP protocols specific to Unitree platforms.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures quadruped and humanoid robots (Go2, B2, H1, G1). This repository provides the SLAM integration interface for Unitree&#x27;s robot fleet, complementing the unified SDK (unitree_sdk2 for newer robots via DDS) used to command and query robot state.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">ROS 2 Navigation Stack (Open Robotics), LOAM/LIO-SAM (CMU/MIT, university reference), Cartographer (Google)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Boston Dynamics SDK (Boston Dynamics), Open Robotics ROS 2 nav2 SLAM stack (Open Robotics)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>English</dd></div>
       <div class="r"><dt>Stars</dt><dd>2 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>3</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sdk2-rs.html"><div class="t"><span class="s tnum">score 51</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_sdk2_rs</h4><p>Provide Rust language bindings to Unitree&#x27;s official unitree_sdk2 C++ SDK, allowing developers to write robot control code in Rust while maintaining wire-protocol compatibility with the DDS-based messaging system used on current Unitree robots (Go2, B2, H1, G1).</p></a>
+  <h4>unitreerobotics/unitree_sdk2_rs</h4><p>Provide Rust language bindings to the Unitree SDK2 C++ library, enabling Rust developers to write control software for Unitree robots (Go2, B2, H1, G1) using the same DDS message types and RPC mechanisms as the official C++ SDK.</p></a>
 <a class="rc" href="unitreerobotics-dex1-1-service.html"><div class="t"><span class="s tnum">score 57</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/dex1_1_service</h4><p>Expose serial communication with the Unitree Dex1-1 parallel gripper (dual M4010 motors) over DDS topics for integration into robot applications. Provides calibration, state feedback, and command interfaces matching the Unitree SDK2 ecosystem.</p></a>
+  <h4>unitreerobotics/dex1_1_service</h4><p>Provides a serial-to-DDS bridge service for the Unitree Dex1-1 parallel two-finger gripper, enabling control and state feedback of dual M4010 motors over ROS 2 middleware. Abstracts low-level motor communication into DDS topics for multi-arm teleoperation or autonomous grasping systems.</p></a>
 <a class="rc" href="unitreerobotics-z1-ros.html"><div class="t"><span class="s tnum">score 57</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/z1_ros</h4><p>Provides a ROS driver and hardware abstraction layer for the Unitree Z1 robot arm, enabling control via MoveIt motion planning and gripper actuation through UDP communication with the robot&#x27;s firmware.</p></a></div></section>
+  <h4>unitreerobotics/z1_ros</h4><p>Provides a ROS 1 driver stack for the Unitree Z1 manipulator arm, enabling integration with MoveIt for motion planning and control via UDP communication to the robot&#x27;s SDK.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

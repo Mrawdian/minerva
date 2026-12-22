@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-skainet — Minerva</title>
-<meta name="description" content="Enable wake-word detection and offline speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides WakeNet (low-memory wake-word engine) an…">
+<meta name="description" content="Provide on-device wake-word detection and speech command recognition for ESP32/ESP32-S3 without requiring cloud connectivity. Enable always-listening voice assistants with low memory footprint on Esp…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/espressifsystems-esp-skainet.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-skainet.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-skainet.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-skainet.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-skainet.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-skainet.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-skainet — Minerva">
-<meta property="og:description" content="Enable wake-word detection and offline speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides WakeNet (low-memory wake-word engine) an…">
-<meta property="og:url" content="/f/espressifsystems-esp-skainet.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provide on-device wake-word detection and speech command recognition for ESP32/ESP32-S3 without requiring cloud connectivity. Enable always-listening voice assistants with low memory footprint on Esp…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-skainet.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-skainet — Minerva">
-<meta name="twitter:description" content="Enable wake-word detection and offline speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides WakeNet (low-memory wake-word engine) an…">
+<meta name="twitter:description" content="Provide on-device wake-word detection and speech command recognition for ESP32/ESP32-S3 without requiring cloud connectivity. Enable always-listening voice assistants with low memory footprint on Esp…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Enable wake-word detection and offline speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides WakeNet (low-memory wake-word engine) and MultiNet (command recognition supporting up to 200 Chinese/English commands without model retraining).</p>
+      <p class="lede">Provide on-device wake-word detection and speech command recognition for ESP32/ESP32-S3 without requiring cloud connectivity. Enable always-listening voice assistants with low memory footprint on Espressif&#x27;s microcontrollers.</p>
       <h2>How it works</h2>
-      <p>ESP-Skainet is an Espressif SDK built on top of ESP-IDF (the ESP32/ESP32-S3 framework) that integrates pre-trained neural-network models for speech tasks: WakeNet for wake-word detection and MultiNet for command classification. It includes an Audio Front-End (AFE) module that chains acoustic echo cancellation (AEC), voice activity detection (VAD), blind source separation (BSS), and noise suppression (NS). The code is C-based, runs on Xtensa cores (ESP32) and RISC-V cores (ESP32-S3), and accepts audio input from microphones or PCM/WAV files. ESP32-S3 is recommended because it has AI instructions and octal-SPI PSRAM for larger models.</p>
+      <p>ESP-Skainet bundles two inference models: WakeNet (wake-word detector) and MultiNet (speech command recognizer supporting up to 200 Chinese/English commands). Both run offline via ESP-IDF on ESP32 (dual-core Xtensa LX6, 2–8 MB RAM) or ESP32-S3 (dual-core Xtensa LX7 with AI acceleration, octal SPI PSRAM). Audio input is from microphone, SD card, or flash-stored WAV/PCM. The Audio Front-End (AFE) module provides AEC, VAD, BSS, and noise suppression; the two-microphone AFE is Alexa-qualified. Models are pre-trained; no retraining required for new commands.</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif Systems (Shanghai) designed the ESP32 and ESP32-S3 SoCs. ESP-Skainet&#x27;s WakeNet engine includes pre-trained wake words for Alexa, Tmall Genie (天猫精灵), and XiaoAI Assistant (小爱同学), reflecting localization to Chinese voice-interface use cases.</p>
+      <p>Espressif (Shanghai) designed the ESP32 and ESP32-S3 Xtensa MCUs and the esp-idf SDK. ESP-Skainet includes wake-word models for Chinese commands (Tmall Genie / 天猫精灵, Xiao Ai Tong Xue / 小爱同学) and supports Chinese speech-command vocabulary such as &#x27;Turn on the air conditioner&#x27; (打开空调) and &#x27;Turn on the bedroom light&#x27; (打开卧室灯).</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Amazon Alexa Voice Service SDK (Amazon), Google Speech-to-Text on-device models (Google), Porcupine wake-word engine (Picovoice)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Alexa Voice Service Integration for AWS IoT Core (Amazon), Google Home SDK (Google)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
     <div class="rel-grid"><a class="rc" href="sophgo-llm-tpu.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/LLM-TPU</h4><p>Deploy mainstream generative AI models (LLMs, vision-language models, embeddings, TTS, reranking) on Sophgo BM1684X/BM1688 TPU inference SoCs via automated model compilation from HuggingFace weights to bmodel format, with support for quantization and multi-chip inference.</p></a>
+  <h4>sophgo/LLM-TPU</h4><p>Deploy mainstream generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo BM1684X/BM1688 TPU inference SoCs without manual kernel optimization. The toolkit automates model conversion from HuggingFace weights to bmodel format and provides reference inference code.</p></a>
 <a class="rc" href="paddlepaddle-paddleocr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>paddlepaddle/PaddleOCR</h4><p>Extract text and structured data from PDFs and images with multilingual OCR and document layout parsing, converting visual documents into LLM-ready JSON/Markdown output at inference time on edge/cloud hardware.</p></a>
+  <h4>paddlepaddle/PaddleOCR</h4><p>Extract text and document structure from PDF files and images into structured formats (JSON, Markdown) suitable for LLM pipelines and RAG systems, supporting 100+ languages and rare scripts with minimal model footprint.</p></a>
 <a class="rc" href="sophgo-tpu-mlir.html"><div class="t"><span class="s tnum">score 70</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/tpu-mlir</h4><p>Convert pre-trained neural networks from PyTorch, ONNX, TFLite, and Caffe into optimized bmodel binaries for execution on Sophgo TPU inference SoCs (BM1684/BM1684X/BM1688), with integrated quantization (INT8, BF16, F16), calibration, and LLM-specific compilation pipelines.</p></a></div></section>
+  <h4>sophgo/tpu-mlir</h4><p>Convert trained neural networks (PyTorch, ONNX, TFLite, Caffe) into optimized bmodel binaries for execution on Sophgo TPU inference SoCs. Provide a unified MLIR-based compiler pipeline with integrated quantization (INT8, BF16, F16, F32), calibration, AWQ/GPTQ passthrough, and LLM-specific deployment tools.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

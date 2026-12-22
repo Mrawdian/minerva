@@ -3,10 +3,10 @@
 **Type:** Board Support Package
 **Domain:** Embedded
 **Relevance score:** 68/100
-**Problem solved:** Provides unified documentation, hardware resources, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2/S3, ESP32-C3/C5, ESP32-P4, ESP32-S31), enabling rapid prototyping and board bring-up without fragmented per-board resources.
-**How it works:** esp-dev-kits is a documentation and firmware repository organized by development board, containing user guides, hardware schematics, pinouts, demo applications, and board-specific sample code. It depends on ESP-IDF as the underlying framework and targets Espressif SoCs: ESP32 (dual-core Xtensa), ESP32-S2/S3 (single-core Xtensa, Wi-Fi 4 + BLE on S3), ESP32-C3/C5 (RISC-V), ESP32-P4 (RISC-V), and ESP32-S31 (supports Wi-Fi 6, 802.15.4, BLE 5.4, Gigabit Ethernet). Content is bilingual (Mandarin Chinese and English).
-**Chinese specificity:** Espressif Systems (乐鑫科技, Shanghai) is a fabless SoC designer specializing in Wi-Fi and Bluetooth connectivity for IoT; the repository documents Espressif's own development boards and targets its ESP32 and RISC-V core SoC families widely deployed in Chinese IoT and smart audio products.
-**Western equivalent:** nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)
+**Problem solved:** Provides unified hardware resources, user guides, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), enabling rapid prototyping and application deployment on these platforms.
+**How it works:** esp-dev-kits is a documentation and firmware repository bundling hardware schematics, user guides, demo applications, and pre-built images for Espressif's official development boards. Projects are structured per board and use ESP-IDF (the Espressif SDK) as the base framework; examples target Xtensa (LX6, LX7) and RISC-V CPU cores depending on the SoC variant. The repository consolidates resources for prototyping on Wi-Fi 4 / Wi-Fi 6 / 802.15.4 / Bluetooth boards.
+**Chinese specificity:** Espressif Systems (乐鑫科技, Shanghai) designs the ESP32 family of Wi-Fi and Bluetooth SoCs; this repository documents the company's reference development boards and firmware images for rapid evaluation of their silicon.
+**Western equivalent:** nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Arduino boards documentation (Arduino)
 **Maturity:** Active (★ 14 on Gitee, 3 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/EspressifSystems/esp-dev-kits

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unilidar_sdk2 — Minerva</title>
-<meta name="description" content="Acquire point cloud and IMU data from the Unitree L2 LiDAR, configure its parameters, and publish sensor streams to ROS/ROS2 environments. Provides a unified interface across C++ native code, ROS 1,…">
+<meta name="description" content="Provide a unified C++ SDK and ROS/ROS2 integration packages to acquire point cloud and IMU data from the Unitree L2 LiDAR, including configuration parameter access via UDP and serial interfaces.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-unilidar-sdk2.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unilidar-sdk2.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unilidar-sdk2.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unilidar-sdk2.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unilidar-sdk2.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unilidar-sdk2.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unilidar_sdk2 — Minerva">
-<meta property="og:description" content="Acquire point cloud and IMU data from the Unitree L2 LiDAR, configure its parameters, and publish sensor streams to ROS/ROS2 environments. Provides a unified interface across C++ native code, ROS 1,…">
-<meta property="og:url" content="/f/unitreerobotics-unilidar-sdk2.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provide a unified C++ SDK and ROS/ROS2 integration packages to acquire point cloud and IMU data from the Unitree L2 LiDAR, including configuration parameter access via UDP and serial interfaces.">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unilidar-sdk2.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unilidar_sdk2 — Minerva">
-<meta name="twitter:description" content="Acquire point cloud and IMU data from the Unitree L2 LiDAR, configure its parameters, and publish sensor streams to ROS/ROS2 environments. Provides a unified interface across C++ native code, ROS 1,…">
+<meta name="twitter:description" content="Provide a unified C++ SDK and ROS/ROS2 integration packages to acquire point cloud and IMU data from the Unitree L2 LiDAR, including configuration parameter access via UDP and serial interfaces.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Acquire point cloud and IMU data from the Unitree L2 LiDAR, configure its parameters, and publish sensor streams to ROS/ROS2 environments. Provides a unified interface across C++ native code, ROS 1, and ROS 2 middleware.</p>
+      <p class="lede">Provide a unified C++ SDK and ROS/ROS2 integration packages to acquire point cloud and IMU data from the Unitree L2 LiDAR, including configuration parameter access via UDP and serial interfaces.</p>
       <h2>How it works</h2>
-      <p>Three-tier SDK: a core C++ library (unitree_lidar_sdk) communicates with the L2 LiDAR over UDP or serial port to retrieve raw point cloud (with per-point azimuth, elevation, distance, intensity) and 6-DOF IMU measurements; ROS 1 and ROS 2 wrapper packages (unitree_lidar_ros and unitree_lidar_ros2) parse the data and publish as standard sensor_msgs/PointCloud2 and sensor_msgs/Imu topics. The LiDAR supports runtime configuration of FOV (standard 180° or wide-angle 192°), rotation speed, and other parameters via bitfield control.</p>
+      <p>The SDK comprises three main layers: a core C++ library (unitree_lidar_sdk) communicating with the LiDAR over UDP or serial port to retrieve raw point cloud and IMU measurements; a ROS1 package (unitree_lidar_ros) that wraps the SDK and publishes PointCloud2 and IMU topics; and a ROS2 package (unitree_lidar_ros2) with equivalent functionality for ROS2 environments. The LiDAR reports a 192° field-of-view, switchable to 180°, with configurable working modes via bit-mapped control parameters. No specific processor architecture is disclosed; communication is protocol-agnostic (UDP/serial abstraction).</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures the L2 LiDAR as part of its robotics platform ecosystem, which includes quadrupeds (Go2, B2) and humanoids (H1, G1) that integrate sensor data via the DDS-based unitree_sdk2 framework.</p>
+      <p>Unitree Robotics (Hangzhou) manufactures the L2 LiDAR as a sensor module for its own quadrupeds (Go2, B2) and humanoids (H1, G1). The SDK is provided open-source alongside Unitree&#x27;s other robotic middleware, enabling integration into Unitree robot stacks that use unitree_sdk2 (DDS-based) or the older unitree_legged_sdk (UDP-based).</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">ROS sensor drivers (Open Robotics), Velodyne ROS driver (Velodyne Lidar), Ouster ROS2 driver (Ouster)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">ROS sensor drivers and vendor LiDAR SDKs (e.g. Velodyne Lidar ROS drivers (Velodyne), SICK LiDAR ROS packages (SICK), Ouster SDK (Ouster)), ros_core (Open Robotics)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sdk2.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_sdk2</h4><p>Provide a unified C++ SDK for Unitree quadruped and humanoid robots (Go2, B2, H1, G1) to handle DDS-based communication, state queries, motion control, and sensor data streaming without exposing low-level protocol details.</p></a>
+  <h4>unitreerobotics/unitree_sdk2</h4><p>Provide a unified C++ SDK for communicating with and controlling Unitree quadruped and humanoid robots (Go2, B2, H1, G1, etc.) via DDS, replacing per-robot communication protocols and enabling coordinated multi-robot teleoperation and autonomous behaviors.</p></a>
 <a class="rc" href="unitreerobotics-unitree-sdk2-python.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_sdk2_python</h4><p>Provide a Python interface to Unitree SDK2, enabling control and state monitoring of Unitree quadruped and humanoid robots (Go2, B2, H1, G1) over CycloneDDS middleware. Abstracts DDS communication and motor/IMU/sensor APIs for high-level and low-level robot control.</p></a>
+  <h4>unitreerobotics/unitree_sdk2_python</h4><p>Provide a Python interface to Unitree&#x27;s SDK2 for controlling and monitoring quadrupedal and humanoid robots (Go2, B2, H1, G1) via DDS (CycloneDDS) messaging. Enables high-level motion commands (stand, walk, attitude control, trajectory tracking) and low-level motor control (joint position/torque) over Ethernet.</p></a>
 <a class="rc" href="unitreerobotics-digital-servo.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/digital_servo</h4><p>Provide reference implementations (Python and STM32 firmware) for controlling Unitree J288/S288 brushless joint servos over a half-duplex TTL serial bus, eliminating the need to reverse-engineer the proprietary communication protocol.</p></a></div></section>
+  <h4>unitreerobotics/digital_servo</h4><p>Provide reference implementations for the Unitree J288/S288 digital servo communication protocol, enabling PC-based testing via Python and embedded STM32 integration without proprietary vendor tools.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

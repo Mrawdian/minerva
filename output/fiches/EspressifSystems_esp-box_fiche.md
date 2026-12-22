@@ -1,12 +1,12 @@
 ---
 ## EspressifSystems/esp-box
 **Type:** Framework
-**Domain:** Edge AI
+**Domain:** IoT
 **Relevance score:** 68/100
-**Problem solved:** Provide a unified firmware and application development platform for Espressif's ESP32-S3 boards to accelerate prototyping of AIoT applications, including offline voice assistants, online AI chatbots, Matter devices, and HMI systems.
-**How it works:** ESP-BOX is an application framework and firmware bundle for the ESP32-S3 (Xtensa dual-core SoC with Wi-Fi 4 and BLE 5) and its development boards (ESP32-S3-BOX, ESP32-S3-BOX-Lite, ESP32-S3-BOX-3). The repository contains pre-built factory firmware, example applications, hardware documentation, and integration with OpenAI-based chatbots, Matter protocol stack, USB host/device, and wireless sensor applications. It is primarily implemented in C and C++ and distributes factory firmware images via Espressif's ESP Launchpad OTA tool.
-**Chinese specificity:** Espressif Systems is a Shanghai-based fabless SoC designer that created the ESP32-S3 chip family; the ESP-BOX platform targets only Espressif's own ESP32-S3 hardware and is the vendor's official development ecosystem for that line.
-**Western equivalent:** Arduino IDE with official board support (Arduino), Pico SDK (Raspberry Pi Foundation), nRF Connect SDK (Nordic Semiconductor)
+**Problem solved:** Provide a unified firmware and application framework for prototyping AIoT and edge AI use cases on the ESP32-S3 family, bundling hardware drivers, middleware (voice/vision/connectivity), and example applications to reduce time-to-market for offline voice assistants, Matter controllers, and sensor gateways.
+**How it works:** ESP-BOX is a layered SDK built on top of ESP-IDF (Espressif's open-source SDK). It wraps ESP32-S3 (dual-core Xtensa LX7, Wi-Fi 4 + Bluetooth 5 LE) peripherals (LCD, touchscreen, microphone, speaker, buttons, IR, USB) through C/C++ drivers and higher-level components for audio (I2S), display (LVGL), networking (Wi-Fi, Matter). Example applications demonstrate offline speech recognition, local LLM inference, and HMI patterns. The repository includes pre-built factory firmware images and hardware documentation for three board variants (ESP32-S3-BOX, BOX-Lite, BOX-3).
+**Chinese specificity:** Espressif Systems (Shanghai, fabless) designed the ESP32-S3 SoC; this repository is the official reference platform for that chip family. The hardware targets are Espressif development boards exclusively, and documentation covers Chinese-language setup workflows via Espressif's online tools.
+**Western equivalent:** Pico SDK (Raspberry Pi), STM32Cube (STMicroelectronics), Arduino core + libraries
 **Maturity:** Experimental (★ 62 on Gitee, 4 forks, updated 2026-06)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/EspressifSystems/esp-box

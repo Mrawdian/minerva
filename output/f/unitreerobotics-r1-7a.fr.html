@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/R1-7A — Minerva (FR)</title>
-<meta name="description" content="Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour le bras robotique R1-7A de Unitree en utilisant des contrôleurs VR manuels (PICO) avec enregistrement multi-camér…">
+<meta name="description" content="Fournit un cadre de téléopération pour les bras monoaxe et biaxe Unitree R1-7A équipés de préhenseurs Dex1, commandés via des contrôleurs VR PICO, avec enregistrement multi-caméra synchronisé et rele…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/unitreerobotics-r1-7a.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-r1-7a.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-r1-7a.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-r1-7a.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-r1-7a.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-r1-7a.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/R1-7A — Minerva (FR)">
-<meta property="og:description" content="Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour le bras robotique R1-7A de Unitree en utilisant des contrôleurs VR manuels (PICO) avec enregistrement multi-camér…">
-<meta property="og:url" content="/f/unitreerobotics-r1-7a.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Fournit un cadre de téléopération pour les bras monoaxe et biaxe Unitree R1-7A équipés de préhenseurs Dex1, commandés via des contrôleurs VR PICO, avec enregistrement multi-caméra synchronisé et rele…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-r1-7a.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/R1-7A — Minerva (FR)">
-<meta name="twitter:description" content="Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour le bras robotique R1-7A de Unitree en utilisant des contrôleurs VR manuels (PICO) avec enregistrement multi-camér…">
+<meta name="twitter:description" content="Fournit un cadre de téléopération pour les bras monoaxe et biaxe Unitree R1-7A équipés de préhenseurs Dex1, commandés via des contrôleurs VR PICO, avec enregistrement multi-caméra synchronisé et rele…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour le bras robotique R1-7A de Unitree en utilisant des contrôleurs VR manuels (PICO) avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou en temps réel.</p>
+      <p class="lede">Fournit un cadre de téléopération pour les bras monoaxe et biaxe Unitree R1-7A équipés de préhenseurs Dex1, commandés via des contrôleurs VR PICO, avec enregistrement multi-caméra synchronisé et relecture de trajectoire en simulation ou sur matériel réel.</p>
       <h2>Comment ça marche</h2>
-      <p>Framework de téléopération basé sur Python qui interface les contrôleurs XR PICO vers un ou deux bras R1-7A 7-DOF et des préhenseurs Dex1 via port série (adaptateurs USB-485). Enregistre les cibles articulaires, les états moteurs et les flux vidéo multi-vue au format MCAP à une fréquence de contrôle de 90 Hz et une fréquence d&#x27;observation de 30 Hz. Supporte la simulation MuJoCo pour la visualisation de trajectoires et la lecture sur matériel réel sans matériel VR. Le point d&#x27;entrée principal est `scripts/teleop.py` avec drapeaux de mode (--right, --left, --dual, --sim) et enregistrement optionnel (--record).</p>
+      <p>Système de téléopération basé sur Python utilisant l&#x27;entrée du contrôleur PICO pour suivre la pose de l&#x27;effecteur terminal du bras, commandant sept articulations et le préhenseur via communication série 485 (boucle de contrôle 90 Hz, observation caméra 30 Hz). Collecte les flux multi-caméra et la télémétrie articulaire au format MCAP pour relecture hors ligne ; prend en charge la simulation basée sur MuJoCo pour la vérification de trajectoire sans matériel réel. Les dépendances incluent les SDK du bras/préhenseur d&#x27;Unitree, XRoboToolkit (bibliothèque client PICO), Placo (cinématique) et MuJoCo ; s&#x27;exécute sur Linux x86 avec environnement Python conda.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) est le fabricant du matériel R1-7A et Dex1. Le framework intègre le SDK de contrôle moteur de Unitree et l&#x27;interface de préhenseur via des protocoles série propriétaires.</p>
+      <p>Unitree Robotics (Hangzhou) a développé le bras sept axes R1-7A et les effecteurs terminaux de préhenseur Dex1 ; ce cadre cible directement ces actionneurs propriétaires et leur protocole de contrôle basé sur série 485. Le référentiel exploite la simulation MuJoCo et l&#x27;intégration XRoboToolkit pour la couche d&#x27;interface VR.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">ROS2 MoveIt Commander avec Gazebo (Open Robotics), NVIDIA Isaac Sim avec Isaac SDK (NVIDIA), URScript Universal Robots avec URSim (Universal Robots)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Mobile ALOHA (Stanford) — SDK de téléopération pour bras doubles avec enregistrement et relecture multi-caméra, Stretch Body (Hello Robot) — cadre de téléopération pour bras modulaires, Isaac Manipulator (NVIDIA) — SDK de contrôle de bras basé sur simulation</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit un contrôleur middleware pour la main dextère RH56DFX d&#x27;Unitree (12 moteurs par main) sur les robots humanoïdes H1 et G1, traduisant les messages de commande moteur de haut niveau en contrôle matériel basé sur série via l&#x27;interface DDS du unitree_sdk2.</p></a>
-<a class="rc" href="unitreerobotics-uni-calib.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/uni_calib</h4><p>Simplifier l&#x27;étalonnage de caméra (intrinsèque, extrinsèque, main-œil) pour robots Unitree en automatisant la capture d&#x27;images, la détection de tableau et le calcul de coefficients dans une interface basée sur navigateur, éliminant les workflows OpenCV manuels et permettant un déploiement en un clic des résultats d&#x27;étalonnage sur le robot.</p></a>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-uni-calib.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/uni_calib</h4><p>Rationalisez l&#x27;étalonnage intrinsèque, extrinsèque et main-caméra pour les robots Unitree via un établi basé sur un navigateur qui automatise la capture d&#x27;images, exécute les algorithmes d&#x27;étalonnage et déploie les résultats directement sur le robot sans transfert de fichier manuel.</p></a>
+<a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit une interface de contrôleur C++ pour la main dextère RH56 de Unitree (fabriquée par Inspire Robots) via communication série, en abstrayant la messagerie de commande/état des moteurs via des sujets DDS compatibles avec les humanoïdes H1 et G1 de Unitree.</p></a>
 <a class="rc" href="unitreerobotics-unitree-rl-gym.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_rl_gym</h4><p>Fournit un framework d&#x27;entraînement et de déploiement d&#x27;apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree (Go2, G1, H1). Permet d&#x27;entraîner des politiques de locomotion dans un simulateur physique (environnement Gym basé sur MuJoCo) et de les déployer sur du matériel physique via un workflow sim-to-real.</p></a></div></section>
+  <h4>unitreerobotics/unitree_rl_gym</h4><p>Entraîner des politiques de locomotion pour les robots quadrupèdes et humanoïdes Unitree (Go2, G1, H1) en utilisant l&#x27;apprentissage par renforcement dans NVIDIA Isaac Gym, puis déployer sur du matériel physique via un transfert sim-to-real ou une validation sim-to-sim à l&#x27;aide de MuJoCo.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

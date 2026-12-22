@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Edge AI
 **Relevance score:** 48/100
-**Problem solved:** Provide pre-trained, production-ready computer vision and face/gesture models as Android/iOS SDKs, eliminating the need for developers to integrate deep learning models or the MNN inference engine directly.
-**How it works:** MNNKit wraps MNN (Alibaba's mobile inference engine) with high-level APIs for face detection, gesture recognition, and portrait segmentation. The SDKs are distributed via Maven (Android, Gradle) and CocoaPods (iOS, minimum iOS 8.0 target). Core logic handles coordinate transformation (inAngle/outAngle parameters) to reconcile camera sensor orientation with ML model training conventions and screen rendering. Inference runs on-device; underlying runtime is MNN, which is Alibaba's own engine.
-**Chinese specificity:** MNNKit is Alibaba's production SDK series from its Taobao technology team, battle-tested in major internal campaigns (e.g. Singles' Day / 双十一). It targets Android and iOS mobile applications and leverages MNN, Alibaba's own edge inference engine.
-**Western equivalent:** TensorFlow Lite (Google), MediaPipe (Google), CoreML (Apple)
+**Problem solved:** Provide pre-built, production-ready AI models and SDKs for common mobile vision tasks (face detection, gesture recognition, portrait segmentation) running on MNN inference engine, eliminating the need for developers to train or optimize models themselves.
+**How it works:** MNNKit is a collection of Android/iOS SDKs published via Maven Central (Android) and CocoaPods (iOS), each wrapping a pre-trained deep-learning model executed by MNN engine. The SDKs handle image preprocessing (rotation/normalization), model inference on the mobile device without backend dependency, and coordinate transformation for rendering results on-screen. iOS 8.0+ and Android are supported; source code for demo applications is provided on GitHub.
+**Chinese specificity:** MNNKit is developed by Alibaba's Taobao technology team and packages models trained on Alibaba's production workloads (e.g., Double Eleven retail event). MNN engine, the underlying inference runtime, is Alibaba's own mobile/edge inference platform.
+**Western equivalent:** TensorFlow Lite (Google), ONNX Runtime (Microsoft), CoreML (Apple)
 **Maturity:** Experimental (updated 2025-10)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/alibaba/MNNKit

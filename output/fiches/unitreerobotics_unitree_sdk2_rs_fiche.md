@@ -3,10 +3,10 @@
 **Type:** Library
 **Domain:** Robotics
 **Relevance score:** 51/100
-**Problem solved:** Provide Rust language bindings to Unitree's official unitree_sdk2 C++ SDK, allowing developers to write robot control code in Rust while maintaining wire-protocol compatibility with the DDS-based messaging system used on current Unitree robots (Go2, B2, H1, G1).
-**How it works:** The crate wraps the unitree_sdk2 C++ library via a cxx bridge FFI, exposing Rust-idiomatic APIs for DDS message types (generated from .msg files), pub/sub channels, and RPC client/server. Build configuration allows users to point to a local SDK copy, a custom Git URL, or fetch the official repository; the crate ships prebuilt C++ libraries. The underlying transport and message serialization (CDR wire format) remain identical to the C++ SDK, ensuring interoperability with other SDK-based programs on the robot.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures quadruped and humanoid robots (Go2, B2, H1, G1) that communicate exclusively via the unitree_sdk2 DDS framework; this Rust binding enables developers to target Unitree's current robot platform in an alternative compiled language.
-**Western equivalent:** ROS 2 Client Libraries (Open Robotics), LCM bindings for non-C++ languages (MIT), Spot SDK (Boston Dynamics)
+**Problem solved:** Provide Rust language bindings to the Unitree SDK2 C++ library, enabling Rust developers to write control software for Unitree robots (Go2, B2, H1, G1) using the same DDS message types and RPC mechanisms as the official C++ SDK.
+**How it works:** The crate wraps unitree_sdk2 (the official C++ SDK) via a cxx bridge to expose Rust APIs for DDS message types, publish/subscribe, and RPC calls. Message types are code-generated from .msg files and use CDR wire format for interoperability with other unitree_sdk2 programs. The build fetches prebuilt unitree_sdk2 libraries; it can use a local SDK path, a custom git URL, or clone from GitHub by default. No feature flags; all functionality is enabled by default.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) is a Chinese robotics vendor that manufactures quadrupeds (Go2, B2, A1, Go1, B1) and humanoids (H1, G1) programmed through unitree_sdk2 over DDS. This Rust binding targets Unitree's current-generation robots and maintains wire-format compatibility with their C++ ecosystem.
+**Western equivalent:** legged_gym (ETH Zurich) for training (ETH Zurich), Isaac Gym (NVIDIA) for simulation of legged robots; for general robot SDKs: ROS (NVIDIA), Drake (MIT), Webots (Cyberbotics)
 **Maturity:** Active (★ 6, 2 forks, updated 2026-09)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/unitree_sdk2_rs

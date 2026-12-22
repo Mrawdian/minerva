@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rtthread/smart-build — Minerva</title>
-<meta name="description" content="Build system to compile RT-Thread kernel, rootfs (via Busybox), and bootloader for RT-Thread &#x27;smart&#x27; using OpenEmbedded/Bitbake as the meta-layer, targeting emulated and real ARM64 platforms.">
+<meta name="description" content="Provide a build framework (OpenEmbedded layer) to cross-compile the RT-Thread RTOS kernel, bootloader, and root filesystem (via Busybox) for multiple ARM and ARM64 target boards, using Bitbake as the…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/rtthread-smart-build.html"><link rel="alternate" hreflang="fr" href="/f/rtthread-smart-build.fr.html"><link rel="alternate" hreflang="en" href="/f/rtthread-smart-build.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/rtthread-smart-build.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/rtthread-smart-build.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/rtthread-smart-build.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="rtthread/smart-build — Minerva">
-<meta property="og:description" content="Build system to compile RT-Thread kernel, rootfs (via Busybox), and bootloader for RT-Thread &#x27;smart&#x27; using OpenEmbedded/Bitbake as the meta-layer, targeting emulated and real ARM64 platforms.">
-<meta property="og:url" content="/f/rtthread-smart-build.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Provide a build framework (OpenEmbedded layer) to cross-compile the RT-Thread RTOS kernel, bootloader, and root filesystem (via Busybox) for multiple ARM and ARM64 target boards, using Bitbake as the…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/rtthread-smart-build.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="rtthread/smart-build — Minerva">
-<meta name="twitter:description" content="Build system to compile RT-Thread kernel, rootfs (via Busybox), and bootloader for RT-Thread &#x27;smart&#x27; using OpenEmbedded/Bitbake as the meta-layer, targeting emulated and real ARM64 platforms.">
+<meta name="twitter:description" content="Provide a build framework (OpenEmbedded layer) to cross-compile the RT-Thread RTOS kernel, bootloader, and root filesystem (via Busybox) for multiple ARM and ARM64 target boards, using Bitbake as the…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Build system to compile RT-Thread kernel, rootfs (via Busybox), and bootloader for RT-Thread &#x27;smart&#x27; using OpenEmbedded/Bitbake as the meta-layer, targeting emulated and real ARM64 platforms.</p>
+      <p class="lede">Provide a build framework (OpenEmbedded layer) to cross-compile the RT-Thread RTOS kernel, bootloader, and root filesystem (via Busybox) for multiple ARM and ARM64 target boards, using Bitbake as the build orchestrator.</p>
       <h2>How it works</h2>
-      <p>meta-smart is an OpenEmbedded layer that depends on openembedded-core and bitbake. The build flow downloads a smart-gcc cross-toolchain (deployed to build/toolchain/), compiles Busybox into an ext4.img rootfs, then compiles the RT-Thread kernel producing rtthread.bin. Environment setup via source smart-env; builds target qemuarm64 and other ARM64 machines. Docker containers (Ubuntu 24.04) are provided to isolate the build environment. Languages: shell scripts, Python (kconfiglib, scons); Bitbake recipes drive the compilation.</p>
+      <p>meta-smart is an OpenEmbedded layer that depends on openembedded-core and bitbake. The build flow downloads a smart-gcc cross-toolchain, compiles busybox to generate ext4.img rootfs, and then compiles the RT-Thread kernel to produce rtthread.bin. Supported targets include qemuarm64 and other ARM/ARM64 boards. Build configuration is managed via shell environment scripts and bitbake recipes. A Docker container (Ubuntu 24.04) is provided to standardize the host compilation environment.</p>
       <h2>Chinese specificity</h2>
-      <p>RT-Thread (睿赛德科技, Shanghai) is the RTOS being built; this repository is RT-Thread&#x27;s official build infrastructure, hosted on the RT-Thread Gitee organization mirror.</p>
+      <p>RT-Thread (睿赛德科技, Shanghai Real-Thread) is a Chinese open-source RTOS; this repository is the official build layer for compiling RT-Thread kernels for embedded targets. The project integrates the RT-Thread kernel with standard Open Embedded tooling to support rapid cross-compilation workflows.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Yocto/OpenEmbedded (Linux Foundation) with vendor BSP layers, Buildroot (open-source, used by many embedded vendors)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Yocto/OpenEmbedded layers for other RTOSes (e.g, Zephyr layer in Zephyr SDK (Linux Foundation)) (Linux Foundation), Poky (Yocto Project), buildroot for Linux embedded systems (Linux kernel community)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="sophgo-fsbl.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/fsbl</h4><p>Provide a First Stage Boot Loader (FSBL) that acts as ATF BL2 for Sophgo&#x27;s CV18xx series SoCs, enabling the boot sequence before higher-level firmware stages.</p></a>
-<a class="rc" href="bytedance-tangollvm.html"><div class="t"><span class="s tnum">score 60</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>ByteDance/tangollvm</h4><p>Enable LLVM-based optimizations (LTO, PGO) for Go compilation by providing an LLVM fork with Go-specific ABIInternal calling conventions, GC/statepoint support, and runtime call patterns. This bridges ByteDance&#x27;s Tango Go distribution with LLVM&#x27;s compiler infrastructure.</p></a>
+  <h4>sophgo/fsbl</h4><p>Provide a First Stage Boot Loader (FSBL) for Sophgo&#x27;s CV18xx series SoCs, acting as the ARM Trusted Firmware (ATF) BL2 stage to initialize the processor before the main operating system loads.</p></a>
+<a class="rc" href="sophgo-osdrv.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/osdrv</h4><p>Provide kernel-space drivers for Sophgo&#x27;s CV18xx series SoCs, enabling Linux kernel integration and hardware abstraction for vision processors built on T-Head RISC-V cores and ARM Cortex-A53.</p></a>
 <a class="rc" href="bouffalolab-bouffalo-sdk.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>bouffalolab/bouffalo_sdk</h4><p>Unify firmware development across multiple RISC-V wireless MCU families (BL602, BL702, BL616, BL618) under a single SDK, codebase, and peripheral abstraction layer (LHAL), eliminating the need to maintain separate bl_mcu_sdk and bl_iot_sdk repositories.</p></a></div></section>
+  <h4>bouffalolab/bouffalo_sdk</h4><p>Unify firmware development across four independent Bouffalo Lab RISC-V MCU families (BL602, BL702, BL616, BL618) by merging separate bl_mcu_sdk and bl_iot_sdk into a single source tree with common build system, peripheral driver API (LHAL), and wireless stacks.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

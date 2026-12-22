@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 66/100
-**Problem solved:** Provide reference implementations (Python and STM32 firmware) for controlling Unitree J288/S288 brushless joint servos over a half-duplex TTL serial bus, eliminating the need to reverse-engineer the proprietary communication protocol.
-**How it works:** The repository contains two independent implementations of the same servo control protocol: a Python module with a serial terminal for PC-based testing and debugging, and an STM32F413RGT6 HAL-based firmware project (Keil MDK) for embedded integration. Both share a protocol specification (8N1, 6 Mbps half-duplex TTL, 20-byte control packets with CRC32) documented in specs/protocol.md. The protocol defines packet headers, mode fields, parameter encoding with fixed-point conversion, and a gear ratio of 288.35:1.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures quadruped robots (Go1, Go2, B1, B2), humanoids (H1, G1), and the Z1 arm with proprietary brushless joint servos; this repository provides official communication examples for integration with their J288/S288 digital servo actuators.
-**Western equivalent:** Dynamixel Protocol Library (ROBOTIS), Arduino stepper/servo driver examples (Arduino), ROS control stack with hardware_interface abstractions (Open Robotics)
+**Problem solved:** Provide reference implementations for the Unitree J288/S288 digital servo communication protocol, enabling PC-based testing via Python and embedded STM32 integration without proprietary vendor tools.
+**How it works:** The repository contains two independent implementations: a Python serial terminal (PC-based) for debugging and testing, and an STM32F413RGT6 Keil MDK project for embedded integration. Both follow the shared half-duplex TTL protocol (8N1, 6 Mbps) with 20-byte control packets and 26-byte feedback packets, documented in protocol.md. The STM32 target uses ARM Cortex-M4 with HAL driver integration.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) designs brushless joint actuators; the J288 and S288 digital servos are proprietary Unitree actuators used in their robot platforms (quadrupeds, humanoids, and robotic arms).
+**Western equivalent:** None — no non-Chinese counterpart identified
 **Maturity:** Active (★ 9, 3 forks, updated 2026-07)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/digital_servo

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/cvikernel — Minerva (FR)</title>
-<meta name="description" content="Générer des instructions TPU pour les accélérateurs d&#x27;inférence de la série BM de Sophgo, par analogie avec la génération de code au niveau assembleur pour un jeu d&#x27;instructions de processeur. Fourni…">
+<meta name="description" content="Générer des séquences d&#x27;instructions TPU optimisées pour les accélérateurs d&#x27;inférence de la série BM de Sophgo, en éliminant l&#x27;assemblage manuel et en fournissant une interface programmatique pour c…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="canonical" href="/f/sophgo-cvikernel.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-cvikernel.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-cvikernel.fr.html">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-cvikernel.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-cvikernel.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-cvikernel.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/cvikernel — Minerva (FR)">
-<meta property="og:description" content="Générer des instructions TPU pour les accélérateurs d&#x27;inférence de la série BM de Sophgo, par analogie avec la génération de code au niveau assembleur pour un jeu d&#x27;instructions de processeur. Fourni…">
-<meta property="og:url" content="/f/sophgo-cvikernel.fr.html">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="Générer des séquences d&#x27;instructions TPU optimisées pour les accélérateurs d&#x27;inférence de la série BM de Sophgo, en éliminant l&#x27;assemblage manuel et en fournissant une interface programmatique pour c…">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-cvikernel.fr.html">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/cvikernel — Minerva (FR)">
-<meta name="twitter:description" content="Générer des instructions TPU pour les accélérateurs d&#x27;inférence de la série BM de Sophgo, par analogie avec la génération de code au niveau assembleur pour un jeu d&#x27;instructions de processeur. Fourni…">
+<meta name="twitter:description" content="Générer des séquences d&#x27;instructions TPU optimisées pour les accélérateurs d&#x27;inférence de la série BM de Sophgo, en éliminant l&#x27;assemblage manuel et en fournissant une interface programmatique pour c…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Générer des instructions TPU pour les accélérateurs d&#x27;inférence de la série BM de Sophgo, par analogie avec la génération de code au niveau assembleur pour un jeu d&#x27;instructions de processeur. Fournit une API C/C++ pour émettre programmatiquement du microcode TPU sans encodage manuel d&#x27;instructions.</p>
+      <p class="lede">Générer des séquences d&#x27;instructions TPU optimisées pour les accélérateurs d&#x27;inférence de la série BM de Sophgo, en éliminant l&#x27;assemblage manuel et en fournissant une interface programmatique pour coder les opérations tensorielles.</p>
       <h2>Comment ça marche</h2>
-      <p>bmkernel est une bibliothèque C++ qui accepte des descriptions TPU d&#x27;opérations haut niveau et génère des binaires d&#x27;instructions bas niveau pour l&#x27;exécution sur les TPU Sophgo de la série BM (BM1880v2 est la cible principale supportée). Elle se compile via CMake et produit à la fois des bibliothèques partagées et statiques (libbmkernel.so, libbmkernel-static.a), sans dépendances externes. La sortie inclut un utilitaire lecteur de tampon de commandes (readcmdbuf) et des fichiers d&#x27;en-tête exposant l&#x27;API du noyau ; le README indique le support de plusieurs variantes de puces, bien que l&#x27;exemple de compilation montre BM1880v2.</p>
+      <p>bmkernel est une bibliothèque C++ qui accepte des descriptions d&#x27;opérations tensorielles de haut niveau et génère des codes d&#x27;instructions TPU de bas niveau pour le BM1880v2 de Sophgo et d&#x27;autres SoCs de la série BM. Elle produit des bibliothèques partagées (.so) et statiques (.a), ainsi qu&#x27;un outil de ligne de commande (readcmdbuf) pour l&#x27;inspection d&#x27;instructions. La bibliothèque n&#x27;a pas de dépendances externes et est construite avec CMake ; les cibles de compilation sont spécifiées au moment de la construction (par exemple, -DCHIP=BM1880v2).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Sophgo (算能科技) est une société de puces fabless chinoise spécialisée dans les SoC d&#x27;inférence IA ; cette bibliothèque cible les accélérateurs d&#x27;inférence basés sur TPU BM1684/BM1684X/BM1688 de Sophgo, qui sont déployés dans les appareils IA périphériques et les centres de données chinois.</p>
+      <p>Sophgo (算能科技), une fabless basée à Pékin, conçoit les SoCs TPU d&#x27;inférence de la série BM (BM1880v2, BM1684, BM1684X, BM1688) que vise cette bibliothèque. cvikernel sert de couche de génération d&#x27;instructions pour le déploiement de modèles d&#x27;apprentissage profond sur les accélérateurs tensoriels propriétaires de Sophgo.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Compilateur NVDLA (NVIDIA), TVM (Apache Software Foundation) — bien que ces derniers ciblent des architectures d&#x27;accélérateurs différentes ou des piles de compilation ML plus larges plutôt qu&#x27;un jeu d&#x27;instructions TPU d&#x27;un seul fournisseur.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Backend compilateur TVM (Apache Software Foundation), MLIR avec dialectes TPU personnalisés (Projet LLVM), NVIDIA CUTLASS (NVIDIA) — bien qu&#x27;aucun ne fournisse une parité de fonctionnalités exacte pour un ISA TPU fabless tiers</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="sophgo-cviruntime.fr.html"><div class="t"><span class="s tnum">score 56</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/cviruntime</h4><p>Fournit une bibliothèque runtime C/C++ et des outils de test pour déployer des modèles de réseaux de neurones sur les SoCs d&#x27;inférence TPU de Sophgo (BM1684/BM1684X/BM1688 et CV180x/CV181x). Abstrait la complexité matérielle pour que les développeurs puissent charger et exécuter des graphes d&#x27;inférence compilés .bmodel sans programmation TPU directe.</p></a>
+  <h4>sophgo/cviruntime</h4><p>Exécuter des modèles TPU compilés (format BModel) sur des puces Sophgo (BM1880v2 et autres) via une bibliothèque de runtime C/C++. Fournit des outils d&#x27;exécution d&#x27;inférence, de profilage et de benchmarking pour les applications de vision et d&#x27;apprentissage profond basées sur TPU.</p></a>
 <a class="rc" href="alibaba-mnn.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNN</h4><p>Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence sur appareils mobiles et matériel périphérique avec haut débit et faible empreinte mémoire. Fournir un runtime unifié qui compile les modèles provenant de multiples frameworks (ONNX, TensorFlow, PyTorch) et les exécute sur appareil avec accélérateurs matériels.</p></a>
+  <h4>alibaba/MNN</h4><p>Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence et l&#x27;entraînement sur des appareils mobiles, des systèmes embarqués et des plateformes IoT avec une empreinte mémoire minimale et une latence faible. MNN-LLM étend cela pour exécuter de grands modèles de langage localement sur les téléphones et les appareils de périphérie sans connectivité cloud.</p></a>
 <a class="rc" href="sophgo-sophon-sail.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/sophon-sail</h4><p>Fournit une couche API unifiée C++ et Python pour déployer l&#x27;inférence d&#x27;apprentissage profond sur les TPU SOPHON, en abstraisant l&#x27;accélération matérielle pour le décodage vidéo, le prétraitement d&#x27;images et l&#x27;inférence de modèles.</p></a></div></section>
+  <h4>sophgo/sophon-sail</h4><p>Fournit une API C++ et Python unifiée pour déployer l&#x27;inférence d&#x27;apprentissage profond sur les TPU SOPHON, abstrayant l&#x27;accélération matérielle pour le décodage vidéo, le prétraitement d&#x27;images et l&#x27;inférence de modèles. Élimine le besoin d&#x27;appels directs à libsophon et simplifie l&#x27;intégration des pipelines de vision sur les processeurs de série BM et de série CV de Sophgo.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

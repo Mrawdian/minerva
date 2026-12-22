@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Minerva — Decision-ready intelligence on China&#x27;s open-source hardware</title>
-<meta name="description" content="76 decision-ready EN/FR fiches on Chinese embedded, IoT, robotics and edge-AI open source (Gitee + GitHub) — with Western-equivalent mapping, maturity and confidence. Tech scouting, competitive intelligence, sourcing.">
+<meta name="description" content="73 decision-ready EN/FR fiches on Chinese embedded, IoT, robotics and edge-AI open source (Gitee + GitHub) — with Western-equivalent mapping, maturity and confidence. Tech scouting, competitive intelligence, sourcing.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link rel="canonical" href="/">
+<link rel="canonical" href="https://mrawdian.github.io/minerva/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Minerva — Decision-ready intelligence on China&#x27;s open-source hardware">
-<meta property="og:description" content="76 decision-ready EN/FR fiches on Chinese embedded, IoT, robotics and edge-AI open source (Gitee + GitHub) — with Western-equivalent mapping, maturity and confidence. Tech scouting, competitive intelligence, sourcing.">
-<meta property="og:url" content="/">
-<meta property="og:image" content="/og.png">
+<meta property="og:description" content="73 decision-ready EN/FR fiches on Chinese embedded, IoT, robotics and edge-AI open source (Gitee + GitHub) — with Western-equivalent mapping, maturity and confidence. Tech scouting, competitive intelligence, sourcing.">
+<meta property="og:url" content="https://mrawdian.github.io/minerva/">
+<meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Minerva — Decision-ready intelligence on China&#x27;s open-source hardware">
-<meta name="twitter:description" content="76 decision-ready EN/FR fiches on Chinese embedded, IoT, robotics and edge-AI open source (Gitee + GitHub) — with Western-equivalent mapping, maturity and confidence. Tech scouting, competitive intelligence, sourcing.">
+<meta name="twitter:description" content="73 decision-ready EN/FR fiches on Chinese embedded, IoT, robotics and edge-AI open source (Gitee + GitHub) — with Western-equivalent mapping, maturity and confidence. Tech scouting, competitive intelligence, sourcing.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -193,7 +193,7 @@ h2{font-family:var(--sans);font-size:26px;letter-spacing:-0.02em;margin:0 0 8px;
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">76 fiches</span>
+  <span class="seg">73 fiches</span>
   
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -209,9 +209,9 @@ h2{font-family:var(--sans);font-size:26px;letter-spacing:-0.02em;margin:0 0 8px;
     <a class="btn-link" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a>
   </div>
   <div class="trust">
-    <span><b>76</b> fiches</span>
-    <span><b>12</b> orgs · Gitee + GitHub</span>
-    <span><b>91%</b> hardware vendors</span>
+    <span><b>73</b> fiches</span>
+    <span><b>11</b> orgs · Gitee + GitHub</span>
+    <span><b>93%</b> hardware vendors</span>
     <span><b>EN + FR</b></span>
     <span>Apache 2.0</span>
   </div>
@@ -233,10 +233,10 @@ h2{font-family:var(--sans);font-size:26px;letter-spacing:-0.02em;margin:0 0 8px;
     <a class="fname" href="f/sophgo-tpu-mlir.html">sophgo/tpu-mlir</a>
     <span class="tag edge"><span class="d"></span>Edge AI</span>
   </div>
-  <div class="field"><div class="k">Problem solved</div><div class="v">Convert pre-trained neural networks from PyTorch, ONNX, TFLite, and Caffe into optimized bmodel binaries for execution on Sophgo TPU inference SoCs (BM1684/BM1684X/BM1688), with integrated quantization (INT8, BF16, F16), calibrat…</div></div>
-  <div class="field"><div class="k">How it works</div><div class="v">TPU-MLIR is a compiler framework built on top of LLVM/MLIR that lowers neural networks through two custom dialects (Top and Tpu) and applies pattern-based optimizations, layer-group memory planning, and quantization passes. Front-ends parse PyTorch, ONNX, TFLite, and Caffe model…</div></div>
-  <div class="field"><div class="k">Chinese specificity</div><div class="v">Sophgo (算能科技) is a Shanghai-based fabless semiconductor company that designs the BM1684/BM1684X/BM1688 TPU inference SoCs (ARM Cortex-A cores) for which TPU-MLIR generates optimized binaries. The toolkit includes one-sh…</div></div>
-  <div class="field key"><div class="k">Western equivalent <span class="hint">← the bridge a directory never gives you</span></div><div class="v">TensorFlow Lite Converter (Google), ONNX Runtime (Microsoft), Apache TVM (open source), TensorRT (NVIDIA)</div></div>
+  <div class="field"><div class="k">Problem solved</div><div class="v">Convert trained neural networks (PyTorch, ONNX, TFLite, Caffe) into optimized bmodel binaries for execution on Sophgo TPU inference SoCs. Provide a unified MLIR-based compiler pipeline with integrated quantization (INT8, BF16, F1…</div></div>
+  <div class="field"><div class="k">How it works</div><div class="v">TPU-MLIR is an MLIR-based neural network compiler that accepts models from multiple frameworks and lowers them through two dialects (Top IR, TPU IR) to generate bmodel files. Written in C++ with Python bindings, it ships as a Docker image (sophgo/tpuc_dev) containing the build e…</div></div>
+  <div class="field"><div class="k">Chinese specificity</div><div class="v">Sophgo (Beijing, fabless) designed this compiler specifically for its BM168x TPU inference SoCs. The toolchain targets end-to-end deployment of LLMs (Qwen, MiniCPM-V) and vision models (YOLOv5) on Sophgo accelerators, a…</div></div>
+  <div class="field key"><div class="k">Western equivalent <span class="hint">← the bridge a directory never gives you</span></div><div class="v">TensorFlow Lite toolchain (Google), PyTorch AOT Compiler (Meta), TVM compiler stack (Apache Software Foundation), ONNX Runtime (Microsoft)</div></div>
   <div class="prov"><span>Maturity: Stable (★ 1037, 234 forks, updated 2026-11)</span><a href="https://github.com/sophgo/tpu-mlir" target="_blank" rel="noopener">View on GitHub →</a></div>
 </article>
 </div></section>
@@ -260,7 +260,7 @@ h2{font-family:var(--sans);font-size:26px;letter-spacing:-0.02em;margin:0 0 8px;
   <p class="seclabel"><span class="n">03</span>How it works</p>
   <h2>A monitoring engine, not a one-shot scrape.</h2>
   <div class="how">
-    <div class="step"><div class="num">01 · COLLECT</div><h4>Collect</h4><p>Official <b>Gitee</b> &amp; <b>GitHub</b> APIs across 27 watched orgs; 12 currently yield fiches. Public metadata &amp; READMEs only.</p></div>
+    <div class="step"><div class="num">01 · COLLECT</div><h4>Collect</h4><p>Official <b>Gitee</b> &amp; <b>GitHub</b> APIs across 27 watched orgs; 11 currently yield fiches. Public metadata &amp; READMEs only.</p></div>
     <div class="step"><div class="num">02 · SCORE</div><h4>Score</h4><p>Multilingual <b>semantic embeddings</b> vs 4 domains, plus an anti-noise filter that keeps vendors and drops generic big-tech repos.</p></div>
     <div class="step"><div class="num">03 · ENRICH</div><h4>Enrich</h4><p><code>Claude Haiku 4.5</code> writes problem, how-it-works, Chinese specificity and <b>Western equivalent</b> — in EN &amp; FR.</p></div>
     <div class="step"><div class="num">04 · TRACK</div><h4>Track</h4><p>Incremental <b>NEW / MODIFIED / REMOVED</b> diff via persisted state — dated to each run, not a one-shot scrape.</p></div>
@@ -269,14 +269,14 @@ h2{font-family:var(--sans);font-size:26px;letter-spacing:-0.02em;margin:0 0 8px;
 
 <section><div class="wrap sec">
   <p class="seclabel"><span class="n">04</span>The corpus, honestly</p>
-  <h2>76 fiches, 12 orgs, 91% from hardware vendors.</h2>
+  <h2>73 fiches, 11 orgs, 93% from hardware vendors.</h2>
   <p class="lead">Generic big-tech deliberately filtered down. Quality over quantity.</p>
   <div class="dom">
-    <div class="cell"><div class="top"><span class="dot" style="background:var(--d-emb)"></span><b>Embedded</b><span class="c tnum">19</span></div>
-  <div class="bar"><i style="width:59%;background:var(--d-emb)"></i></div><p>RTOS, BSP, drivers, bare-metal firmware.</p></div><div class="cell"><div class="top"><span class="dot" style="background:var(--d-edge)"></span><b>Edge AI</b><span class="c tnum">18</span></div>
-  <div class="bar"><i style="width:56%;background:var(--d-edge)"></i></div><p>NPU/TPU inference, quantization, OCR, vision.</p></div><div class="cell"><div class="top"><span class="dot" style="background:var(--d-rob)"></span><b>Robotics</b><span class="c tnum">32</span></div>
-  <div class="bar"><i style="width:100%;background:var(--d-rob)"></i></div><p>ROS, SLAM, teleop, motor control, quadrupeds.</p></div><div class="cell"><div class="top"><span class="dot" style="background:var(--d-iot)"></span><b>IoT</b><span class="c tnum">7</span></div>
-  <div class="bar"><i style="width:22%;background:var(--d-iot)"></i></div><p>MQTT/CoAP stacks, cellular modules, device OSes.</p></div>
+    <div class="cell"><div class="top"><span class="dot" style="background:var(--d-emb)"></span><b>Embedded</b><span class="c tnum">17</span></div>
+  <div class="bar"><i style="width:53%;background:var(--d-emb)"></i></div><p>RTOS, BSP, drivers, bare-metal firmware.</p></div><div class="cell"><div class="top"><span class="dot" style="background:var(--d-edge)"></span><b>Edge AI</b><span class="c tnum">15</span></div>
+  <div class="bar"><i style="width:47%;background:var(--d-edge)"></i></div><p>NPU/TPU inference, quantization, OCR, vision.</p></div><div class="cell"><div class="top"><span class="dot" style="background:var(--d-rob)"></span><b>Robotics</b><span class="c tnum">32</span></div>
+  <div class="bar"><i style="width:100%;background:var(--d-rob)"></i></div><p>ROS, SLAM, teleop, motor control, quadrupeds.</p></div><div class="cell"><div class="top"><span class="dot" style="background:var(--d-iot)"></span><b>IoT</b><span class="c tnum">9</span></div>
+  <div class="bar"><i style="width:28%;background:var(--d-iot)"></i></div><p>MQTT/CoAP stacks, cellular modules, device OSes.</p></div>
   </div>
 </div></section>
 
