@@ -2,7 +2,10 @@
 
 **Langue :** 🇫🇷 Français · [English](README.md)
 
-![tests](https://img.shields.io/badge/tests-96%20passing-brightgreen)
+[![CI](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml)
+[![Run hebdo](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml)
+[![Site en ligne](https://img.shields.io/badge/en%20ligne-mrawdian.github.io%2Fminerva-2f5d5a)](https://mrawdian.github.io/minerva/)
+![tests](https://img.shields.io/badge/tests-103%20passing-brightgreen)
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![output](https://img.shields.io/badge/sortie-EN%20%2B%20FR-6b46c1)
@@ -12,6 +15,22 @@ en chinois, fragmenté entre Gitee et GitHub — en intelligence technique prêt
 décision, en anglais et en français, que vous pouvez suivre dans le temps.**
 
 Pipeline de veille technologique automatisée sur l'écosystème open source chinois (Gitee + GitHub), spécialisé **embarqué / IoT / robotique / edge-AI** : collecte, scoring sémantique, enrichissement LLM, et fiches techniques structurées bilingues + dashboard interactif + newsletter.
+
+**▶ À consulter tout de suite, sans rien installer :**
+**[Tableau de bord en ligne](https://mrawdian.github.io/minerva/dashboard.html)** ·
+[Site](https://mrawdian.github.io/minerva/) ·
+[Exemple de fiche](https://mrawdian.github.io/minerva/f/sophgo-tpu-mlir.fr.html) ·
+rafraîchi chaque lundi par un [run hébergé](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml).
+
+[![Tableau de bord Minerva](docs/assets/dashboard.png)](https://mrawdian.github.io/minerva/dashboard.html)
+
+> **Retours recherchés.** Projet jeune, mené seul, qui n'a encore reçu aucun
+> regard extérieur. Si vous travaillez dans l'embarqué, le RISC-V, la robotique
+> ou l'edge-AI : une fiche est fausse, un « équivalent occidental » est à côté,
+> un fabricant manque ? Deux minutes dans les
+> **[Discussions](https://github.com/Mrawdian/minerva/discussions)** ou une
+> **[issue](https://github.com/Mrawdian/minerva/issues/new/choose)** aident plus
+> qu'une étoile.
 
 ![Pipeline Minerva](docs/assets/pipeline.svg)
 
@@ -41,18 +60,18 @@ Diff incrémental : `state.json` mémorise `pushed_at` par repo. À chaque run, 
 
 ## 📊 Chiffres clés
 
-- **106 fiches techniques** (bilingues EN/FR) sur Gitee et GitHub — corpus délibérément *qualité-avant-quantité* : l'admission v2 a ramené le bruit big-tech de **77 % à 12 %** du corpus, plaçant les vendors hardware et la robotique au centre (Unitree 31, Sophgo 24, Espressif 13, Bouffalo 9, Kendryte, Sipeed, RT-Thread…)
+- **100 fiches techniques actives** au 21/12/2026 (bilingues EN/FR ; le [tableau de bord](https://mrawdian.github.io/minerva/dashboard.html) donne le chiffre courant) sur Gitee et GitHub — corpus délibérément *qualité-avant-quantité* : l'admission v2 a ramené le bruit big-tech de **77 % à 12 %** du corpus, plaçant les vendors hardware et la robotique au centre (Unitree 34, Sophgo 22, Espressif 13, Bouffalo 10, RT-Thread, Embedfire, Kendryte, Sipeed…)
 - **22 organisations Gitee** + **5 organisations GitHub** surveillées, 15 représentées · **4 domaines** — Embarqué 55, Edge AI 45, Robotique 9, IoT 2. *Note : 2 313/3 660 repos Gitee sont stales > 2 ans (OpenHarmony a migré) — le prochain levier de couverture est un connecteur AtomGit/GitCode (roadmap).*
 - **4 domaines** couverts (Embarqué, IoT, Robotique, Edge AI) avec scoring sémantique
 - **Coût LLM** : ~$0.01 par repo (paire EN+FR, Haiku 4.5), bootstrap complet ~$2-4
 - **Rescoring sans LLM** possible via `scripts/rescore.py` ($0)
-- **Tests automatisés** : 96 tests pytest, CI GitHub Actions
+- **Tests automatisés** : 103 tests pytest, CI GitHub Actions
 
 ## 🚀 Démo en 30 secondes
 
 ```bash
 # 1. Cloner le repo et installer les dépendances
-git clone <repo-url> minerva && cd minerva
+git clone https://github.com/Mrawdian/minerva && cd minerva
 pip install -r requirements.txt
 
 # 2. Ouvrir le dashboard pré-généré (aucun token requis)
@@ -157,7 +176,7 @@ Définis dans `config/domains.json` avec des mots-clés bilingues CN/EN et des p
 
 - **Connecteur GitHub** pour les organisations chinoises absentes de Gitee (Bouffalo, Sophgo, Unitree, Kendryte, Allwinner) — `src/github_fetcher.py`, branché dans le pipeline, testé.
 - **Sortie bilingue native** — chaque run de `python src/pipeline.py` génère et maintient les deux jeux de fiches : anglais (par défaut) dans `output/fiches/`, français dans `output/fiches_fr/` — une seule génération de faits + traduction fidèle, zéro drift. README et CHANGELOG bilingues.
-- **Tests unitaires + CI GitHub Actions** — 96 tests pytest (`analyzer`, `translator`, `fetcher`, `github_fetcher`, `fiche_schema`).
+- **Tests unitaires + CI GitHub Actions** — 103 tests pytest (`analyzer`, `translator`, `fetcher`, `github_fetcher`, `fiche_schema`).
 - Filtrage des repos archivés / abandonnés (`translator.is_archived` : flag `archived`, statut `关闭`, staleness > 2 ans).
 
 ### Court terme

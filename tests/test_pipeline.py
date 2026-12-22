@@ -196,3 +196,75 @@ def test_compute_deletions_protects_seeds_and_failed_owners():
     )
     assert deleted == ["vendor/gone"]
     assert protected == 2
+
+
+# ─── LLM health: no silent degradation (post-mortem 2026-12-22) ──────────────
+
+FALLBACK_EN = ("---\n## rtthread/rt-thread\n**Type:** RTOS\n"
+               "**Western equivalent:** Not identified\n---\n")
+FALLBACK_FR = ("---\n## rtthread/rt-thread\n**Type :** RTOS\n"
+               "**Équivalent occidental :** Not identified\n---\n")
+
+
+def test_process_llm_failure_never_overwrites_a_good_fiche(monkeypatch, tmp_path):
+    en_dir, fr_dir = _patch_dirs(monkeypatch, tmp_path)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    en_dir.mkdir(); fr_dir.mkdir()
+    (en_dir / "rtthread_rt-thread_fiche.md").write_text(FICHE_EN, encoding="utf-8")
+    (fr_dir / "rtthread_rt-thread_fiche.md").write_text(FICHE_FR, encoding="utf-8")
+    _patch_io(monkeypatch, pair=(FALLBACK_EN, FALLBACK_FR))
+
+    res = pipeline._process_llm(SCORE, REPO, "MODIFIED", REPO["pushed_at"],
+                                "2026-01-01T00:00:00+00:00", dry_run=False)
+
+    assert res["status"] == "LLM_FAILED"
+    assert (en_dir / "rtthread_rt-thread_fiche.md").read_text(encoding="utf-8") == FICHE_EN
+    assert (fr_dir / "rtthread_rt-thread_fiche.md").read_text(encoding="utf-8") == FICHE_FR
+
+
+def test_process_llm_offline_still_writes_the_fallback(monkeypatch, tmp_path):
+    """No key configured = deliberate offline run: the fallback fiche is written."""
+    en_dir, _ = _patch_dirs(monkeypatch, tmp_path)
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    _patch_io(monkeypatch, pair=(FALLBACK_EN, FALLBACK_FR))
+
+    res = pipeline._process_llm(SCORE, REPO, "NEW", REPO["pushed_at"], None,
+                                dry_run=False)
+
+    assert res["status"] == "NEW"
+    assert (en_dir / "rtthread_rt-thread_fiche.md").is_file()
+
+
+def test_unchanged_repo_with_fallback_fiche_is_reenriched(monkeypatch, tmp_path):
+    en_dir, fr_dir = _patch_dirs(monkeypatch, tmp_path)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    en_dir.mkdir(); fr_dir.mkdir()
+    (en_dir / "rtthread_rt-thread_fiche.md").write_text(FALLBACK_EN, encoding="utf-8")
+    (fr_dir / "rtthread_rt-thread_fiche.md").write_text(FALLBACK_FR, encoding="utf-8")
+
+    triage = pipeline._classify_only(SCORE, REPO, REPO["pushed_at"])
+    assert triage["status"] == "NEEDS_LLM" and triage["sub_status"] == "REENRICH"
+
+    _patch_io(monkeypatch)
+    res = pipeline._process_llm(SCORE, REPO, "REENRICH", triage["current_pa"],
+                                triage["prev_pa"], dry_run=False)
+    assert res["status"] == "REENRICH"
+    text = (en_dir / "rtthread_rt-thread_fiche.md").read_text(encoding="utf-8")
+    assert "Not identified" not in text and "[MODIFIÉ]" not in text
+
+
+def test_unchanged_repo_with_good_fiche_stays_unchanged(monkeypatch, tmp_path):
+    en_dir, fr_dir = _patch_dirs(monkeypatch, tmp_path)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    en_dir.mkdir(); fr_dir.mkdir()
+    (en_dir / "rtthread_rt-thread_fiche.md").write_text(FICHE_EN, encoding="utf-8")
+    (fr_dir / "rtthread_rt-thread_fiche.md").write_text(FICHE_FR, encoding="utf-8")
+
+    assert pipeline._classify_only(SCORE, REPO, REPO["pushed_at"])["status"] == "UNCHANGED"
+
+
+def test_llm_collapse_threshold():
+    assert pipeline._llm_collapse(ok=0, failed=3)
+    assert pipeline._llm_collapse(ok=5, failed=20)
+    assert not pipeline._llm_collapse(ok=0, failed=2)      # too few to conclude
+    assert not pipeline._llm_collapse(ok=30, failed=4)     # flaky, not broken

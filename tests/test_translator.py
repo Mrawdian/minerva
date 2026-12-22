@@ -483,3 +483,56 @@ def test_generate_fiche_pair_translation_failure_falls_back_to_en_prose(monkeypa
     assert fiche_fr is not None
     assert "**Problème résolu :** Provide a scalable RTOS" in fiche_fr  # prose EN, label FR
     assert "**Maturité :**" in fiche_fr  # champs déterministes bien localisés FR
+
+
+# ─── SDK drift guard (post-mortem 2026-12-22) ────────────────────────────────
+
+def test_claude_call_kwargs_are_accepted_by_the_installed_sdk(monkeypatch):
+    """The hosted pipeline silently lost its LLM for 4 months because the
+    installed anthropic SDK no longer accepted a keyword we passed
+    (`temperature`). Bind our real call against the real signature."""
+    import inspect
+    from anthropic.resources.messages import Messages
+
+    captured: list[dict] = []
+
+    class _Block:
+        text = ('{"probleme_resolu": "p", "comment_ca_marche": "c", '
+                '"specificite_chinoise": "s", "type": "Library", '
+                '"equivalent_occidental": "Zephyr"}')
+
+    class _Resp:
+        content = [_Block()]
+
+    class _Messages:
+        def create(self, **kwargs):
+            captured.append(kwargs)
+            return _Resp()
+
+    class _Client:
+        def __init__(self, **kwargs):
+            self.messages = _Messages()
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    monkeypatch.setattr(translator, "Anthropic", _Client)
+    translator.reset_llm_stats()
+
+    result = translator._call_claude_for_fiche(
+        description="An RTOS", readme="# readme", repo_name="acme/rtos",
+        language="EN", dir_structure={}, hardware=[], lang="en",
+    )
+    translator.translate_fiche_prose(result, target_lang="fr")
+
+    assert result["equivalent_occidental"] == "Zephyr"
+    assert translator.LLM_STATS == {"ok": 1, "failed": 0}
+    assert len(captured) == 2
+    sig = inspect.signature(Messages.create)
+    for kwargs in captured:
+        sig.bind(None, **kwargs)   # raises TypeError on any unsupported keyword
+
+
+def test_is_fallback_fiche_markers():
+    assert translator.is_fallback_fiche("**Western equivalent:** Not identified")
+    assert translator.is_fallback_fiche("**Équivalent occidental :** Not identified")
+    assert not translator.is_fallback_fiche("**Western equivalent:** Zephyr (Linux Foundation)")
+    assert not translator.is_fallback_fiche(None)

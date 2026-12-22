@@ -14,6 +14,7 @@ Without a key, fallback on default values (truncated description, ORG_SPECIFICIT
 import json
 import logging
 import os
+import threading
 import re
 from datetime import datetime, timezone
 from pathlib import Path
@@ -28,7 +29,8 @@ ENV_FILE = ROOT / ".env"
 
 CLAUDE_MODEL = "claude-haiku-4-5-20251001"
 CLAUDE_MAX_TOKENS = 800
-CLAUDE_TEMPERATURE = 0.1
+# No sampling temperature: the parameter was removed from Messages.create in the
+# anthropic SDK 2.x (see the LLM-health post-mortem below).
 CLAUDE_MAX_RETRIES = 4  # SDK-level retry sur 429/5xx avec backoff exponentiel
 
 ALLOWED_TYPES = {
@@ -522,6 +524,56 @@ def _looks_like_empty_fiche(llm_result: dict) -> bool:
     return sum((c1, c2, c3)) >= 2
 
 
+# ─── LLM health (silent-degradation guard, 2026-12-22) ──────────────────────
+# Post-mortem: from the first hosted run (2026-08-03) to 2026-12-21 every Claude
+# call failed (`Messages.create() got an unexpected keyword argument
+# 'temperature'` — the unpinned SDK had moved to 2.x). Each failure silently
+# returned the fallback dict, so every MODIFIED repo had its enriched fiche
+# overwritten by raw description/README text while the run stayed green:
+# 67 of 100 active fiches were degraded before anyone looked. Hence:
+#   - LLM_STATS counts enrichment outcomes so the pipeline can fail loudly;
+#   - is_fallback_fiche() recognises a fallback fiche on disk so the pipeline
+#     never overwrites a good fiche with one, and re-enriches the stuck ones.
+LLM_STATS = {"ok": 0, "failed": 0}
+_LLM_STATS_LOCK = threading.Lock()
+
+# The fallback dict always carries this literal in both language sets (the FR
+# set inherits the EN prose), and the LLM is instructed to write something else
+# when it finds no equivalent — so it identifies the failure path only.
+_FALLBACK_MARKERS = (
+    "**Western equivalent:** Not identified",
+    "**Équivalent occidental :** Not identified",
+    "**Équivalent occidental :** Non identifié",
+)
+
+
+def _llm_count(outcome: str) -> None:
+    with _LLM_STATS_LOCK:
+        LLM_STATS[outcome] = LLM_STATS.get(outcome, 0) + 1
+
+
+def reset_llm_stats() -> None:
+    with _LLM_STATS_LOCK:
+        LLM_STATS["ok"] = 0
+        LLM_STATS["failed"] = 0
+
+
+def is_fallback_fiche(fiche: str | None) -> bool:
+    """True if this fiche markdown was produced by the no-LLM fallback path."""
+    if not fiche:
+        return False
+    return any(marker in fiche for marker in _FALLBACK_MARKERS)
+
+
+def _response_text(response) -> str:
+    """Text of the first text block (robust to non-text blocks placed first)."""
+    for block in getattr(response, "content", None) or []:
+        text = getattr(block, "text", None)
+        if isinstance(text, str) and text.strip():
+            return text.strip()
+    raise ValueError("no text block in the Claude response")
+
+
 def _call_claude_for_fiche(
     description: str,
     readme: str | None,
@@ -688,12 +740,11 @@ Réponds UNIQUEMENT avec le JSON. Pas de bloc de code markdown, pas de texte aut
         response = client.messages.create(
             model=CLAUDE_MODEL,
             max_tokens=CLAUDE_MAX_TOKENS,
-            temperature=CLAUDE_TEMPERATURE,
             system=system_prompt,
             messages=[{"role": "user", "content": prompt}],
         )
 
-        text = response.content[0].text.strip()
+        text = _response_text(response)
         if "```json" in text:
             text = text.split("```json", 1)[1].split("```", 1)[0]
         elif "```" in text:
@@ -708,6 +759,7 @@ Réponds UNIQUEMENT avec le JSON. Pas de bloc de code markdown, pas de texte aut
             log.warning(f"Type LLM hors liste blanche pour {repo_name} : {type_value!r} → fallback")
             type_value = fallback["type"]
 
+        _llm_count("ok")
         return {
             "probleme_resolu": result.get("probleme_resolu") or fallback["probleme_resolu"],
             "comment_ca_marche": result.get("comment_ca_marche") or fallback["comment_ca_marche"],
@@ -717,9 +769,11 @@ Réponds UNIQUEMENT avec le JSON. Pas de bloc de code markdown, pas de texte aut
         }
     except json.JSONDecodeError as exc:
         log.warning(f"Claude API a renvoyé un JSON invalide pour {repo_name} : {exc}")
+        _llm_count("failed")
         return fallback
     except Exception as exc:
         log.warning(f"Échec Claude API pour {repo_name} : {exc}")
+        _llm_count("failed")
         return fallback
 
 
@@ -927,11 +981,10 @@ def translate_fiche_prose(prose: dict, target_lang: str = DEFAULT_LANG) -> dict:
         response = client.messages.create(
             model=CLAUDE_MODEL,
             max_tokens=CLAUDE_MAX_TOKENS,
-            temperature=0.0,
             system=_TRANSLATE_SYSTEM[target_lang],
             messages=[{"role": "user", "content": prompt}],
         )
-        text = response.content[0].text.strip()
+        text = _response_text(response)
         if "```json" in text:
             text = text.split("```json", 1)[1].split("```", 1)[0]
         elif "```" in text:

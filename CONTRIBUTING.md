@@ -9,9 +9,9 @@ welcome. Please keep changes aligned with the project's scope (see
 ## Setup
 
 ```bash
-git clone <repo-url> minerva && cd minerva
+git clone https://github.com/Mrawdian/minerva && cd minerva
 pip install -r requirements.txt
-python -m pytest -q          # 96 tests should pass
+python -m pytest -q          # 103 tests should pass
 ```
 
 For runs that hit the network you need a `.env` at the root (see the README):

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: General feedback, questions, "is this useful to you?"
+    url: https://github.com/Mrawdian/minerva/discussions
+    about: Open-ended feedback goes in Discussions.
+  - name: Live dashboard
+    url: https://mrawdian.github.io/minerva/dashboard.html
+    about: Browse the current corpus.

@@ -1,0 +1,29 @@
+name: Coverage request
+description: A Chinese vendor, org or project that Minerva should be watching.
+title: "[coverage] "
+labels: ["coverage"]
+body:
+  - type: input
+    id: target
+    attributes:
+      label: Org or repo
+      description: Gitee, GitHub, AtomGit or GitCode URL.
+      placeholder: https://github.com/milkv-duo
+    validations:
+      required: true
+  - type: dropdown
+    id: domain
+    attributes:
+      label: Domain
+      options:
+        - Embedded
+        - IoT
+        - Robotics
+        - Edge AI
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters to you
+      description: What decision would a fiche on this help you make?

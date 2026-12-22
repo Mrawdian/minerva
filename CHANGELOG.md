@@ -4,6 +4,48 @@
 All notable changes to the Minerva project are recorded here.
 Format inspired by [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.25.3] — 2026-12-22
+
+### Fixed — Silent LLM outage: 67 of 100 fiches had lost their enrichment
+
+Post-mortem. From the first hosted run (2026-08-03) to 2026-12-21, **every**
+Claude call failed with `Messages.create() got an unexpected keyword argument
+'temperature'`: `requirements.txt` did not pin the `anthropic` SDK, CI installed
+2.x, and 2.x no longer accepts that parameter. Each failure returned the no-LLM
+fallback, so every repo that moved had its enriched fiche **overwritten** by raw
+description / README text (Chinese prose, HTML fragments, "Western equivalent:
+Not identified"), in both languages. The runs stayed green for 21 weeks; the
+degraded share grew from 10 fiches to 67 of the 100 active ones, including the
+top-scored `rtthread/rt-thread`.
+
+- **Root cause**: `temperature` removed from both Claude calls; `anthropic`
+  pinned to `>=2.0,<3`.
+- **Never overwrite a good fiche with a fallback**: when a key is configured and
+  the enrichment fails, the existing fiche is kept and the repo's `pushed_at` is
+  not advanced, so the next run retries it (`LLM_FAILED`).
+- **Self-healing**: an unchanged repo whose fiche on disk is a fallback is
+  re-enriched (`REENRICH`) — the 67 degraded fiches repair themselves on the
+  next run, without a `[MODIFIÉ]` badge or a "modified" line in the diff.
+- **LLM-health tripwire**: if at least 3 enrichment calls fail and failures
+  outnumber successes, the pipeline exits non-zero (code 3) before saving state —
+  the workflow goes red instead of publishing.
+- **SDK-drift test**: the real call is bound against the installed SDK's
+  `Messages.create` signature, so an unsupported keyword now fails CI.
+
+### Fixed — Pages deploy race
+
+Deploy #24 (2026-12-21) failed with "No artifacts named github-pages" 0.3 s
+after a successful upload (artifact listing lag). The deploy now waits for the
+listing to settle and retries once. Actions moved off the deprecated Node 20
+runtime (`checkout@v7`, `setup-python@v7`, `cache@v6`,
+`upload-pages-artifact@v5`, `deploy-pages@v5`).
+
+### Changed — README
+
+Live dashboard link and screenshot at the top, workflow badges, a "feedback
+wanted" call, current corpus figures (100 active fiches) instead of the stale
+106. 103 tests.
+
 ## [0.25.2] — 2026-08-03
 
 ### Fixed — Collection-collapse tripwire (post-mortem of the first CI cycle)

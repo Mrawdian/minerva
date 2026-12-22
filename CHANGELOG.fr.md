@@ -4,6 +4,49 @@
 Toutes les évolutions notables du projet Minerva sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.25.3] — 2026-12-22
+
+### Corrigé — Panne LLM silencieuse : 67 fiches sur 100 avaient perdu leur enrichissement
+
+Post-mortem. Du premier run hébergé (03/08/2026) au 21/12/2026, **tous** les
+appels Claude ont échoué (`Messages.create() got an unexpected keyword argument
+'temperature'`) : `requirements.txt` ne bornait pas le SDK `anthropic`, la CI a
+installé la 2.x, qui n'accepte plus ce paramètre. Chaque échec renvoyait le
+gabarit de secours sans LLM ; chaque dépôt qui bougeait voyait donc sa fiche
+enrichie **écrasée** par la description / le README bruts (prose chinoise,
+fragments HTML, « Western equivalent: Not identified »), dans les deux langues.
+Les runs sont restés verts pendant 21 semaines ; la part dégradée est passée de
+10 fiches à 67 des 100 actives, dont la mieux notée, `rtthread/rt-thread`.
+
+- **Cause racine** : `temperature` retiré des deux appels Claude ; `anthropic`
+  borné à `>=2.0,<3`.
+- **Ne jamais écraser une bonne fiche par un gabarit de secours** : si une clé
+  est configurée et que l'enrichissement échoue, la fiche existante est
+  conservée et le `pushed_at` n'avance pas — le run suivant réessaie
+  (`LLM_FAILED`).
+- **Auto-réparation** : un dépôt inchangé dont la fiche sur disque est un
+  gabarit de secours est ré-enrichi (`REENRICH`) — les 67 fiches dégradées se
+  réparent au prochain run, sans badge `[MODIFIÉ]` ni ligne « modifié ».
+- **Tripwire santé LLM** : au moins 3 échecs et plus d'échecs que de succès →
+  le pipeline sort en erreur (code 3) avant de sauvegarder l'état ; le workflow
+  passe au rouge au lieu de publier.
+- **Test anti-dérive du SDK** : l'appel réel est lié à la signature de
+  `Messages.create` du SDK installé ; un mot-clé non supporté casse la CI.
+
+### Corrigé — Course au déploiement Pages
+
+Le déploiement #24 (21/12/2026) a échoué (« No artifacts named github-pages »)
+0,3 s après un envoi réussi. Le déploiement attend désormais que la liste des
+artefacts se stabilise et réessaie une fois. Actions sorties du runtime Node 20
+obsolète (`checkout@v7`, `setup-python@v7`, `cache@v6`,
+`upload-pages-artifact@v5`, `deploy-pages@v5`).
+
+### Modifié — README
+
+Lien et capture du tableau de bord en ligne en tête, badges des workflows, appel
+à retours, chiffres courants du corpus (100 fiches actives) à la place du 106
+périmé. 103 tests.
+
 ## [0.25.2] — 2026-08-03
 
 ### Corrigé — Tripwire anti-effondrement de collecte (post-mortem du 1er cycle CI)
