@@ -340,6 +340,12 @@ def _both_fiches_exist(repo_full_name: str) -> bool:
             and _fiche_path(repo_full_name, FICHES_FR_DIR).exists())
 
 
+# Below this, a description alone cannot carry a fiche (see _process_llm).
+MIN_DESCRIPTION_CHARS = 40
+# Set MINERVA_FORCE_REGEN=1 to regenerate every fiche once (after a prompt change).
+FORCE_REGEN = os.environ.get("MINERVA_FORCE_REGEN", "").strip() in ("1", "true", "yes")
+
+
 def _fiche_is_fallback(repo_full_name: str) -> bool:
     """True if the EN fiche on disk is a no-LLM fallback (enrichment failed)."""
     path = _fiche_path(repo_full_name, FICHES_DIR)
@@ -353,9 +359,10 @@ def _llm_available() -> bool:
     return bool(os.environ.get("ANTHROPIC_API_KEY"))
 
 
-def _add_modified_badge(fiche: str, full_name: str) -> str:
-    """Adds [MODIFIÉ] in the H2 title of the fiche."""
-    return fiche.replace(f"## {full_name}\n", f"## {full_name} [MODIFIÉ]\n", 1)
+def _add_modified_badge(fiche: str, full_name: str, lang: str = "fr") -> str:
+    """Adds the 'modified' badge in the H2 title: [UPDATED] (EN) / [MODIFIÉ] (FR)."""
+    badge = "[UPDATED]" if lang == "en" else "[MODIFIÉ]"
+    return fiche.replace(f"## {full_name}\n", f"## {full_name} {badge}\n", 1)
 
 
 LLM_WORKERS = int(os.environ.get("MINERVA_LLM_WORKERS", "8"))
@@ -389,6 +396,12 @@ def _classify_only(score_info: dict, repo: dict, prev_pa: str | None,
                     "current_pa": current_pa}
 
     status = _classify(current_pa, prev_pa)
+
+    if status == "UNCHANGED" and FORCE_REGEN and _llm_available():
+        # One-off full regeneration (prompt change): MINERVA_FORCE_REGEN=1.
+        return {"full_name": full_name, "status": "NEEDS_LLM",
+                "sub_status": "REENRICH",
+                "current_pa": prev_pa or current_pa, "prev_pa": prev_pa}
 
     if status == "UNCHANGED":
         # Self-healing: a fiche stuck on the no-LLM fallback is re-enriched even
@@ -438,6 +451,14 @@ def _process_llm(score_info: dict, repo: dict, sub_status: str,
     except Exception as exc:
         log.warning(f"Erreur README pour {full_name} : {exc}")
 
+    # Nothing to analyse: no README and no real description. A fiche written
+    # from a repo name alone is guesswork ("Cannot be determined…") — skip it
+    # without paying the LLM (retried when the repo is pushed again).
+    if not (readme or "").strip() and len((repo.get("description") or "").strip()) < MIN_DESCRIPTION_CHARS:
+        log.info(f"Fiche écartée (ni README ni description exploitable) : {full_name}")
+        return {"full_name": full_name, "status": "SKIPPED_EMPTY",
+                "current_pa": current_pa, "prev_pa": prev_pa}
+
     try:
         fiche_en, fiche_fr = translator.generate_fiche_pair(repo, readme, score_info)
     except Exception as exc:
@@ -461,8 +482,8 @@ def _process_llm(score_info: dict, repo: dict, sub_status: str,
                 "current_pa": current_pa, "prev_pa": prev_pa}
 
     if sub_status == "MODIFIED":
-        fiche_en = _add_modified_badge(fiche_en, full_name)
-        fiche_fr = _add_modified_badge(fiche_fr, full_name)
+        fiche_en = _add_modified_badge(fiche_en, full_name, "en")
+        fiche_fr = _add_modified_badge(fiche_fr, full_name, "fr")
 
     if not dry_run:
         try:

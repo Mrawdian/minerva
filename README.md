@@ -5,7 +5,7 @@
 [![CI](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml)
 [![Weekly run](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml)
 [![Live site](https://img.shields.io/badge/live-mrawdian.github.io%2Fminerva-2f5d5a)](https://mrawdian.github.io/minerva/)
-![tests](https://img.shields.io/badge/tests-126%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-134%20passing-brightgreen)
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![output](https://img.shields.io/badge/output-EN%20%2B%20FR-6b46c1)
@@ -91,15 +91,18 @@ benchmarking.
 
 ## 🚀 30-second demo (no token required)
 
+Nothing to install: open the **[live dashboard](https://mrawdian.github.io/minerva/dashboard.html)**.
+
+Prefer a local copy? The dashboard is one self-contained HTML file:
+
 ```bash
 git clone https://github.com/Mrawdian/minerva && cd minerva
-pip install -r requirements.txt
-
-# Open the pre-generated dashboard — no token needed
 start output/dashboard.html      # Windows
 xdg-open output/dashboard.html   # Linux
 open output/dashboard.html       # macOS
 ```
+
+`pip install -r requirements.txt` is only needed to run the pipeline or the tests.
 
 The dashboard loads instantly (inlined JSON), filters by domain/type/score, and
 searches full-text across the fiches.
@@ -157,7 +160,7 @@ always has the current numbers.*
   is an AtomGit/GitCode connector, tracked in the [roadmap](ROADMAP.md).*
 - **LLM cost** ~$0.01 per repo (EN+FR pair, Haiku 4.5); full bootstrap ~$2-4; incremental runs
   cost only for changed repos
-- **126 automated tests** + GitHub Actions CI; **$0** offline rescoring
+- **134 automated tests** + GitHub Actions CI; **$0** offline rescoring
 
 ## 📚 Documentation
 
@@ -196,18 +199,21 @@ minerva/
 ├── output/          # fiches/ (EN), fiches_fr/ (FR), dashboard.html, newsletter_*,
 │                    #   state.json, diff_*
 ├── docs/            # positioning, business, sources, architecture (+ assets)
-├── tests/           # 96 pytest tests
+├── tests/           # pytest suite (run in CI)
 └── .env             # GITEE_TOKEN, ANTHROPIC_API_KEY, GITHUB_TOKEN (gitignored)
 ```
 
 ## 🗺️ Domains covered
 
-| Domain    | Concrete examples spotted                                                     |
-|-----------|-------------------------------------------------------------------------------|
-| Embedded  | RT-Thread, AliOS-Things, TencentOS-tiny, ESP-IDF, OpenHarmony device drivers  |
-| IoT       | LuatOS, OpenHarmony OS, BL-MCU SDK, MQTT/LwIP stacks                           |
-| Robotics  | RoboMaster RoboRTS, Unitree SDK, drones                                        |
-| Edge AI   | ncnn (Tencent), PaddleOCR, MNN, K230 KPU SDK, nncase, Sophgo tpu-mlir          |
+| Domain    | Examples currently in the corpus                                        |
+|-----------|-------------------------------------------------------------------------|
+| Embedded  | RT-Thread, ESP-IDF, Bouffalo SDK, Sophgo SDK components, Kendryte K230 SDK |
+| IoT       | LuatOS, ESP RainMaker, ESP-AT                                            |
+| Robotics  | Unitree SDK2, Unitree RL/teleoperation stacks, ESP-Drone                 |
+| Edge AI   | ncnn (Tencent), MNN (Alibaba), Paddle Lite, PaddleOCR, Sophgo tpu-mlir   |
+
+The corpus moves every week; the [dashboard](https://mrawdian.github.io/minerva/dashboard.html)
+is the reference for what is actually covered.
 
 ## ⚠️ Known limitations
 

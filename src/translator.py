@@ -109,6 +109,91 @@ def _translate_domain(domaine: str, lang: str) -> str:
     return " / ".join(mapping.get(p, p) for p in parts)
 
 
+# ─── Curated vendor facts (content-quality pass, 2026-12-22) ────────────────
+# An independent cold audit of the regenerated corpus found the model inventing
+# company identity when the README says nothing about it (five different
+# identities for Bouffalo Lab, Unitree placed in Beijing, HPMicro called
+# "Huami", ncnn credited to the wrong Tencent lab). Identity facts are now
+# SUPPLIED, and the prompt forbids stating any that is not supplied or in the
+# README. Keep this list short, checked, and boring.
+ORG_FACTS: dict[str, str] = {
+    "espressifsystems": "Espressif Systems (乐鑫科技, Shanghai) — fabless designer of the ESP8266 and ESP32 Wi-Fi/Bluetooth SoC families (Xtensa cores, and RISC-V cores on the ESP32-C/H/P series). Development happens on GitHub (github.com/espressif); this Gitee org is the official mirror.",
+    "espressif": "Espressif Systems (乐鑫科技, Shanghai) — fabless designer of the ESP8266 and ESP32 Wi-Fi/Bluetooth SoC families (Xtensa cores, and RISC-V cores on the ESP32-C/H/P series).",
+    "rtthread": "RT-Thread (睿赛德科技, Shanghai Real-Thread) — the reference open-source RTOS of Chinese origin (started 2006, Apache-2.0), with BSPs for most Chinese MCU vendors (GigaDevice GD32, WCH CH32, HPMicro, Allwinner, Bouffalo Lab, Loongson) as well as STM32/NXP; runs on ARM Cortex-M/R/A, RISC-V and MIPS. Development happens on GitHub (RT-Thread/rt-thread); the Gitee org is a mirror.",
+    "rt-thread": "RT-Thread (睿赛德科技, Shanghai Real-Thread) — the reference open-source RTOS of Chinese origin (started 2006, Apache-2.0), with BSPs for most Chinese MCU vendors; runs on ARM Cortex-M/R/A, RISC-V and MIPS.",
+    "unitreerobotics": "Unitree Robotics (宇树科技, Hangzhou) — maker of quadruped robots (Go1, Go2, A1, B1, B2), humanoids (H1, G1), the Z1 arm and its own actuators and LiDARs. Current robots (Go2, B2, H1, G1) are programmed through unitree_sdk2, which communicates over DDS (CycloneDDS); older ones (Go1, A1, B1) use unitree_legged_sdk over UDP.",
+    "sophgo": "Sophgo (算能科技) — Chinese fabless chip company that grew out of Bitmain's AI-chip business. Lines: BM1684 / BM1684X / BM1688 TPU inference SoCs (ARM Cortex-A cores); CV180x / CV181x / SG200x vision SoCs built on T-Head C906 RISC-V cores (SG2000/SG2002 also carry an ARM Cortex-A53), used in Milk-V Duo boards; SG2042 / SG2044 RISC-V server CPUs.",
+    "bouffalolab": "Bouffalo Lab (博流智能, Nanjing) — independent Chinese fabless company (not a subsidiary of Alibaba or T-Head) making RISC-V wireless MCUs: BL602/BL604 (Wi-Fi + BLE), BL702/BL704/BL706 (BLE + Zigbee), BL616/BL618 (Wi-Fi 6 + BLE + Zigbee), BL808 (multi-core, uses T-Head cores).",
+    "kendryte": "Kendryte is the chip brand of Canaan Inc. (嘉楠科技) — RISC-V edge-AI SoCs: K210 (dual-core RV64 with the KPU accelerator), K510, and K230 (T-Head C908 cores with KPU). nncase is Canaan's model compiler for the KPU.",
+    "sipeed": "Sipeed (矽速科技, Shenzhen) — maker of low-cost dev boards: Maix series (Kendryte K210), MaixCAM (Sophgo SG2002), Lichee series (Allwinner D1, T-Head TH1520), Tang FPGA boards (Gowin), Longan (GD32V).",
+    "embedfire": "Embedfire (野火电子, Dongguan) — Chinese maker of educational development boards and tutorials (STM32, NXP i.MX, HPMicro and others), widely used in Chinese engineering courses.",
+    "openluat": "Hezhou / openLuat (合宙通信, Shanghai) — Chinese maker of cellular and Wi-Fi modules (Air724, Air780 series, Air101/Air103 MCUs). LuatOS is its Lua-scripting runtime; it also runs on non-Hezhou parts such as ESP32-C3/S3.",
+    "paddlepaddle": "PaddlePaddle (飞桨) — Baidu's open-source deep-learning framework and model suites. Development happens on GitHub; the Gitee org is a mirror.",
+    "baidu": "Baidu (百度, Beijing) — Chinese internet and AI company; maintainer of PaddlePaddle.",
+    "tencent": "Tencent (腾讯, Shenzhen). ncnn is maintained by Tencent Youtu Lab (优图实验室). Development happens on GitHub; the Gitee org is a mirror.",
+    "tencentos": "TencentOS-tiny — Tencent's open-source IoT RTOS for MCUs.",
+    "alibaba": "Alibaba (阿里巴巴, Hangzhou). MNN is Alibaba's mobile/edge inference engine, developed by its Taobao technology team. Development happens on GitHub; the Gitee org is a mirror.",
+    "alios-things": "AliOS Things — Alibaba's open-source IoT operating system for MCUs.",
+    "bytedance": "ByteDance (字节跳动, Beijing) — Chinese internet company; its open-source output is mostly server-side and ML tooling.",
+    "openharmony": "OpenHarmony — open-source OS project hosted by the OpenAtom Foundation, started from code donated by Huawei; targets devices from MCUs (LiteOS-M kernel) to rich devices (Linux kernel).",
+    "openharmony-sig": "OpenHarmony SIG — special-interest-group repos of the OpenHarmony community (OpenAtom Foundation).",
+    "openharmony-tpc": "OpenHarmony TPC — third-party components ported to OpenHarmony by its community (OpenAtom Foundation).",
+    "rockchip": "Rockchip (瑞芯微, Fuzhou) — Chinese fabless designer of ARM application SoCs (RK3399, RK3568, RK3588) and RV11xx vision SoCs.",
+    "allwinner-zh": "Allwinner Technology (全志科技, Zhuhai) — Chinese fabless designer of ARM and RISC-V application SoCs (A/H/T/V series; D1 is RISC-V).",
+    "wch": "WCH (南京沁恒微电子, Nanjing) — Chinese maker of USB bridge chips (CH340) and CH32 MCUs, including the RISC-V CH32V family.",
+    "openwch": "WCH (南京沁恒微电子, Nanjing) — Chinese maker of USB bridge chips (CH340) and CH32 MCUs, including the RISC-V CH32V family.",
+    "starfive": "StarFive (赛昉科技) — Chinese RISC-V SoC company (JH7100, JH7110), behind the VisionFive boards.",
+    "starfive-tech": "StarFive (赛昉科技) — Chinese RISC-V SoC company (JH7100, JH7110), behind the VisionFive boards.",
+    "robomaster": "RoboMaster — DJI's (大疆, Shenzhen) robotics competition and education platform.",
+    "licheepi": "Lichee Pi — Sipeed's (矽速科技, Shenzhen) line of small Linux boards (Allwinner and T-Head SoCs).",
+}
+
+# Shared with every prompt: a few identities the model otherwise gets wrong.
+VENDOR_GLOSSARY = (
+    "Reference facts (use them; do not contradict them): "
+    "Espressif = Shanghai, fabless, ESP32-S3 is Wi-Fi 4 + BLE 5 (not Wi-Fi 6). "
+    "RT-Thread = Chinese RTOS from Shanghai. Unitree = Hangzhou. "
+    "Bouffalo Lab = independent, Nanjing, RISC-V. Kendryte = Canaan (K210, K230). "
+    "Sipeed MaixCAM = Sophgo SG2002. HPMicro (先楫半导体, Shanghai) = RISC-V MCUs (HPM6750). "
+    "T-Head (平头哥) = Alibaba's chip unit (C906/C908/C910 RISC-V cores). "
+    "GigaDevice = GD32 MCUs. WCH = CH32 MCUs. Himax, Etron and MediaTek are Taiwanese. "
+    "ncnn = Tencent Youtu Lab. MNN = Alibaba. Paddle Lite / PaddleOCR = Baidu. "
+    "ONNX Runtime = Microsoft. TensorFlow Lite (LiteRT) = Google. ExecuTorch = Meta. "
+    "MobileNet is a model architecture, not a runtime."
+)
+
+# Names that must never appear as a "Western equivalent".
+CHINESE_VENDOR_TERMS = (
+    "espressif", "esp-idf", "esp-adf", "esp32", "esp8266", "rt-thread", "rtthread",
+    "unitree", "sophgo", "bouffalo", "kendryte", "canaan", "sipeed", "rockchip",
+    "allwinner", "hisilicon", "huawei", "openharmony", "liteos", "alibaba", "alios",
+    "tencent", "ncnn", "mnn", "baidu", "paddle", "bytedance", "xiaomi", "dji",
+    "gigadevice", "wch", "t-head", "thead", "xuantie", "luatos", "hezhou",
+    "embedfire", "starfive", "milk-v", "mediatek", "tengine", "deeprobotics",
+)
+
+ALLOWED_DOMAINS_EN = ("Embedded", "IoT", "Robotics", "Edge AI")
+_DOMAIN_EN_TO_INTERNAL = {"Embedded": "Embarqué", "IoT": "IoT",
+                          "Robotics": "Robotique", "Edge AI": "Edge AI"}
+
+
+def get_org_facts(full_name: str) -> str | None:
+    """Curated English identity facts for the repo's owner, if any."""
+    if not full_name or "/" not in full_name:
+        return None
+    return ORG_FACTS.get(full_name.split("/", 1)[0].lower())
+
+
+def chinese_vendor_hits(equivalent: str) -> list[str]:
+    """Chinese vendor/product names found in a 'Western equivalent' string."""
+    low = (equivalent or "").lower()
+    hits = []
+    for term in CHINESE_VENDOR_TERMS:
+        if re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", low):
+            hits.append(term)
+    return hits
+
+
 SYSTEM_PROMPT_EN = """You are a senior engineer, expert in:
 - embedded systems (RTOS, BSP, MCU/SoC drivers),
 - IoT (network stacks, protocols, cellular modules),
@@ -123,7 +208,12 @@ Strict rules:
 - MANDATORY: verifiable technical facts (component names, languages, dependencies, hardware targets, protocols, standards).
 - If a piece of information is not in the provided context, write "to be confirmed" rather than inventing it.
 - If the README is in Chinese, translate it mentally before summarizing; do not paraphrase the description generically.
-- Output: valid JSON ONLY, no code block, no preamble."""
+- COMPANY IDENTITY (headquarters, ownership, parent/subsidiary, Chinese name, founding): state it ONLY if it appears in ORG FACTS, in the reference facts below, or in the README. Never guess it.
+- Never describe an open-source repository as "proprietary".
+- Gloss any Chinese name you keep (e.g. "Tmall Genie (天猫精灵)"); never leave Chinese text unexplained.
+- Output: valid JSON ONLY, no code block, no preamble.
+
+""" + VENDOR_GLOSSARY
 
 
 SYSTEM_PROMPT = """Tu es un ingénieur senior français expert en :
@@ -406,9 +496,13 @@ def infer_maturity(repo: dict, lang: str = DEFAULT_LANG) -> str:
     else:
         category = labels["experimental"]
 
+    # Gitee copies of GitHub-first projects are mirrors: their counts are not
+    # the project's adoption (ncnn showed "★ 308"). Say where the number is from.
+    on_gitee = repo.get("_minerva_source") != "github"
     extras: list[str] = []
     if stars:
-        extras.append(f"★ {stars}")
+        extras.append(f"★ {stars} on Gitee" if on_gitee and lang == "en"
+                      else f"★ {stars} sur Gitee" if on_gitee else f"★ {stars}")
     if forks:
         extras.append(f"{forks} forks")
     date_str = _format_date_short(pushed)
@@ -583,17 +677,19 @@ def _call_claude_for_fiche(
     hardware: list[str],
     score_info: dict | None = None,
     lang: str = DEFAULT_LANG,
+    source: str = "gitee",
+    retry_note: str = "",
 ) -> dict:
     """Calls Claude Haiku to generate the analytical fields of the fiche.
 
     Returns a dict with the keys probleme_resolu, comment_ca_marche,
     specificite_chinoise, type, equivalent_occidental.
 
-    Note: the LLM does NOT produce the "domaine" field. That one is computed
-    locally by the analyzer (cosine similarity against the domain definitions)
-    and filled by generate_fiche from score_info. score_info is nonetheless injected
-    into the prompt as CONTEXT so that the LLM aligns its tone/type with the domain
-    already identified — without having to rewrite or contradict it.
+    Since 2026-12-22 the English prompt also returns "substance" ('ok' /
+    'insufficient' — the junk-repo signal) and "domaine" (one of
+    ALLOWED_DOMAINS_EN). The embedding domain is passed as a hint only: the
+    cosine argmax mislabelled SDK repos (esp-idf as Edge AI, PaddleOCR as
+    Robotics), so the model's validated choice wins in _compose_fiche.
 
     If the API key is absent or if the call fails → fallback on default values.
     """
@@ -636,7 +732,10 @@ def _call_claude_for_fiche(
         log.warning(f"ANTHROPIC_API_KEY absent — fallback pour {repo_name}")
         return fallback
 
-    org_context = _get_org_specificite(repo_name) or ""
+    if lang == "en":
+        org_context = get_org_facts(repo_name) or ""
+    else:
+        org_context = _get_org_specificite(repo_name) or ""
     owner = repo_name.split("/", 1)[0] if "/" in repo_name else repo_name
     cleaned_readme = _clean_readme_paragraphs(readme, max_chars=3500)
 
@@ -644,17 +743,21 @@ def _call_claude_for_fiche(
         domaine_context = ""
         if score_info:
             dom = score_info.get("domaine_principal") or "(undetermined)"
-            score = score_info.get("score_total", 0)
             domaine_context = (
-                f"PRE-COMPUTED DOMAIN (by cosine similarity against the Minerva definitions): "
-                f"{dom} — score {score}/100. Take it into account to align the tone and the "
-                f"choice of `type`. Do not rewrite this label in your output: it is filled locally.\n\n"
+                f"EMBEDDING HINT (cosine similarity, often wrong for SDK repos): domain = {dom}.\n\n"
             )
+        host = "GitHub" if source == "github" else "Gitee"
+        if source == "github":
+            host_note = "This repository is hosted on GitHub."
+        else:
+            host_note = ("This repository was collected from Gitee. For projects developed on GitHub "
+                         "the Gitee copy is a mirror: its star/fork counts say nothing about adoption.")
 
         prompt = f"""{domaine_context}Repository: {repo_name}
+Host: {host}. {host_note}
 Main language: {language or "(not detected)"}
 
-DESCRIPTION (Gitee/GitHub field, max 500 chars):
+DESCRIPTION (max 500 chars):
 {description[:500] if description else "(no description)"}
 
 README EXCERPT (cleaned: badges/license/TOC/long code blocks removed, max 3500 chars):
@@ -666,23 +769,27 @@ DIR STRUCTURE (extracted from the README):
 DETECTED CHIPSETS (Hi*, RK*, STM32*, ESP32*, GD32*, MM32*, Air*):
 {hw_info if hw_info else "(no chipset cited)"}
 
-ORG CONTEXT:
-{org_context if org_context else "(not documented on the Minerva side)"}
-
+ORG FACTS (curated, trustworthy — the ONLY source of company identity besides the README):
+{org_context if org_context else "(none on file — do not state headquarters, ownership or subsidiaries)"}
+{retry_note}
 ---
 
-Generate a JSON object with EXACTLY these 5 keys (no others):
+Generate a JSON object with EXACTLY these 7 keys (no others):
 
 {{
+  "substance": "Write 'ok' if the description + README describe an actual technical project (code, SDK, firmware, hardware design, toolchain, substantial technical documentation). Write 'insufficient' if you cannot tell what the repository does, or if it is not a project in its own right: empty or template README, organization profile (.github), personal or course notes, an unmodified mirror of an upstream project, a bare bundle of binaries. When 'insufficient', the other fields may be short.",
+
+  "domaine": "Choose EXACTLY one of: Embedded, IoT, Robotics, Edge AI. Embedded = MCU/SoC SDKs, RTOS, BSP, bootloaders, drivers, toolchains, dev-board support. IoT = connectivity stacks, device-cloud, cellular/Wi-Fi modules, provisioning, OTA. Robotics = robot SDKs, control, locomotion/RL training for robots, SLAM, teleoperation, simulation of robots. Edge AI = on-device inference engines, model compilers/quantizers, NPU/TPU runtimes, on-device speech/vision models. Judge by what the repository is, not by the vendor.",
+
   "probleme_resolu": "1 to 2 technical sentences in English: WHICH specific problem this project solves. Not 'provide a solution' — be concrete. Good example: 'Replace Nordic's proprietary Bluetooth stack with an open-source nRF52-compatible implementation'. Bad example: 'Provide a modern BLE framework'.",
 
-  "comment_ca_marche": "3 to 4 sentences in English on the concrete architecture: main components, language(s), notable dependencies, supported hardware targets if relevant. Cite names (libraries, modules, formats, protocols) rather than generic concepts.",
+  "comment_ca_marche": "3 to 4 sentences in English on the concrete architecture: main components, language(s), notable dependencies, supported hardware targets (name the CPU architecture when known: RISC-V, ARM Cortex-M/A, Xtensa). Cite only names that appear in the README or ORG FACTS; if a detail is not there, leave it out rather than guess.",
 
-  "specificite_chinoise": "1 to 2 sentences in English on what ties this project to the Chinese ecosystem: parent organization and its real role in the Chinese industry, associated chipset vendor (HiSilicon, Rockchip, Allwinner, Espressif, Kendryte…), compliance with a Chinese standard, WeChat/Alipay/Baidu Cloud integration, etc. If there is no specific tie beyond the Chinese author, write literally: 'Hosted on Gitee/GitHub by {owner}; no particular Chinese specificity beyond the author.'",
+  "specificite_chinoise": "1 to 2 sentences in English, POSITIVE facts only, on what ties this project to the Chinese ecosystem: who the vendor is and what it makes (from ORG FACTS), which Chinese chips/boards/standards/clouds the code targets (from the README). FORBIDDEN: negative statements and checklists ('no particular Chinese specificity', 'no integration with WeChat/Alipay', 'no ties to HiSilicon/Rockchip'), filler about 'enabling Chinese developers', and the words 'Hosted on'. If all you know is the vendor, describe the vendor in one sentence and stop.",
 
-  "type": "Choose EXACTLY one value among: RTOS, Framework, Library, Driver, Board Support Package, Documentation, Tool, Application. Definitions: RTOS=real-time kernel; Framework=reusable infrastructure with inversion of control; Library=API to call; Driver=low-level hardware interface; Board Support Package=port of an OS to a specific board; Documentation=docs/book/tutorials without own code; Tool=CLI/desktop utility; Application=final app.",
+  "type": "Choose EXACTLY one value among: RTOS, Framework, Library, Driver, Board Support Package, Documentation, Tool, Application. Definitions: RTOS=real-time kernel; Framework=SDK or reusable infrastructure (vendor SDKs go here); Library=API to call; Driver=low-level hardware interface; Board Support Package=port of an OS/SDK to one specific board or SoC; Documentation=docs/book/tutorials without own code; Tool=CLI/desktop utility, compiler, toolchain; Application=final app or demo.",
 
-  "equivalent_occidental": "1 to 3 comparable Western projects separated by commas, with minimal context if not obvious. Good example: 'Zephyr (Linux Foundation), FreeRTOS (Amazon)'. If there is no direct equivalent, write: 'No known direct equivalent — specific combination of [verifiable distinctive element]'."
+  "equivalent_occidental": "The closest NON-CHINESE counterparts an engineer in Europe or the US would already know: 1 to 3 real projects or products of the SAME KIND (a runtime for a runtime, an SDK for an SDK, a robot SDK for a robot SDK), comma-separated, each with its owner in parentheses, e.g. 'Zephyr (Linux Foundation), FreeRTOS (Amazon)'. STRICT: never name a Chinese or Taiwanese company or product here (no Espressif/ESP-IDF, Rockchip, Allwinner, Unitree, MediaTek, etc.), never name the project's own vendor, never name the upstream technology the project is built on, never invent a product name. For a vendor SDK tied to one chip family, name the equivalent SDK of a Western chip vendor (e.g. 'nRF Connect SDK (Nordic Semiconductor)', 'STM32Cube (STMicroelectronics)', 'Pico SDK (Raspberry Pi)'). If nothing comparable exists, write exactly: 'None — ' followed by the reason in a few words."
 }}
 
 Reply ONLY with the JSON. No markdown code block, no surrounding text."""
@@ -760,13 +867,20 @@ Réponds UNIQUEMENT avec le JSON. Pas de bloc de code markdown, pas de texte aut
             type_value = fallback["type"]
 
         _llm_count("ok")
-        return {
+        out = {
             "probleme_resolu": result.get("probleme_resolu") or fallback["probleme_resolu"],
             "comment_ca_marche": result.get("comment_ca_marche") or fallback["comment_ca_marche"],
             "specificite_chinoise": result.get("specificite_chinoise") or fallback["specificite_chinoise"],
             "type": type_value,
             "equivalent_occidental": result.get("equivalent_occidental") or fallback["equivalent_occidental"],
         }
+        substance = str(result.get("substance") or "").strip().lower()
+        if substance in ("ok", "insufficient"):
+            out["substance"] = substance
+        domaine = str(result.get("domaine") or "").strip()
+        if domaine in ALLOWED_DOMAINS_EN:
+            out["domaine"] = domaine
+        return out
     except json.JSONDecodeError as exc:
         log.warning(f"Claude API a renvoyé un JSON invalide pour {repo_name} : {exc}")
         _llm_count("failed")
@@ -846,6 +960,8 @@ def _compose_fiche(repo: dict, readme: str | None, score_info: dict,
         domaine_display = " / ".join(d for d, s in scores.items() if s == top)
     else:
         domaine_display = score_info.get("domaine_principal", "")
+    if llm.get("domaine") in ALLOWED_DOMAINS_EN:
+        domaine_display = _DOMAIN_EN_TO_INTERNAL[llm["domaine"]]
     domaine_display = _translate_domain(domaine_display, lang)
 
     maturite = infer_maturity(repo, lang=lang)
@@ -906,7 +1022,8 @@ def generate_fiche_pair(repo: dict, readme: str | None,
     dir_structure = _parse_directory_structure(readme) if readme else {}
     hardware = _extract_hardware(readme) if readme else []
 
-    llm_en = _call_claude_for_fiche(
+    source = "github" if repo.get("_minerva_source") == "github" else "gitee"
+    call_kwargs = dict(
         description=description,
         readme=readme,
         repo_name=full_name,
@@ -916,6 +1033,32 @@ def generate_fiche_pair(repo: dict, readme: str | None,
         score_info=score_info,
         lang="en",
     )
+    if source == "github":
+        call_kwargs["source"] = source
+    llm_en = _call_claude_for_fiche(**call_kwargs)
+
+    # "Western equivalent" must not name a Chinese vendor (14 fiches did before
+    # this check). One corrective retry, then an honest "None".
+    hits = chinese_vendor_hits(llm_en.get("equivalent_occidental", ""))
+    if hits and llm_en.get("equivalent_occidental") != "Not identified":
+        log.info(f"Équivalent occidental rejeté pour {full_name} (cite {', '.join(hits)}) — nouvel essai")
+        retry = _call_claude_for_fiche(
+            **call_kwargs,
+            retry_note=(
+                "\nCORRECTION REQUIRED: your previous answer put "
+                f"\"{llm_en['equivalent_occidental']}\" in equivalent_occidental. "
+                f"That names Chinese/Taiwanese vendors or products ({', '.join(hits)}), which is forbidden. "
+                "Give non-Chinese counterparts of the same kind, or 'None — <reason>'.\n"
+            ),
+        )
+        if retry.get("equivalent_occidental") != "Not identified":
+            llm_en = retry
+        if chinese_vendor_hits(llm_en.get("equivalent_occidental", "")):
+            llm_en["equivalent_occidental"] = "None — no non-Chinese counterpart identified"
+
+    if llm_en.get("substance") == "insufficient":
+        log.info(f"Fiche écartée (substance insuffisante selon le LLM) : {full_name}")
+        return None, None
 
     if _looks_like_empty_fiche(llm_en):
         log.info(f"Fiche écartée (signal vide post-LLM) : {full_name}")

@@ -536,3 +536,67 @@ def test_is_fallback_fiche_markers():
     assert translator.is_fallback_fiche("**Équivalent occidental :** Not identified")
     assert not translator.is_fallback_fiche("**Western equivalent:** Zephyr (Linux Foundation)")
     assert not translator.is_fallback_fiche(None)
+
+
+# ─── Content-quality pass (2026-12-22) ───────────────────────────────────────
+
+_LLM_OK = {
+    "probleme_resolu": "Solves X.", "comment_ca_marche": "Works like Y.",
+    "specificite_chinoise": "Vendor Z makes chips.", "type": "Framework",
+    "equivalent_occidental": "Zephyr (Linux Foundation)",
+}
+
+
+def test_chinese_vendor_hits():
+    assert translator.chinese_vendor_hits("ESP-IDF (Espressif), Zephyr") == ["espressif", "esp-idf"]
+    assert translator.chinese_vendor_hits("Zephyr (Linux Foundation), FreeRTOS (Amazon)") == []
+    assert translator.chinese_vendor_hits("None — vendor-specific boot chain") == []
+
+
+def test_pair_retries_once_when_equivalent_names_a_chinese_vendor(monkeypatch):
+    calls = []
+
+    def fake_llm(**k):
+        calls.append(k)
+        if len(calls) == 1:
+            return dict(_LLM_OK, equivalent_occidental="ESP-IDF (Espressif)")
+        return dict(_LLM_OK, equivalent_occidental="nRF Connect SDK (Nordic Semiconductor)")
+
+    monkeypatch.setattr(translator, "_call_claude_for_fiche", fake_llm)
+    monkeypatch.setattr(translator, "translate_fiche_prose", lambda prose, target_lang="fr": {})
+    fiche_en, _ = translator.generate_fiche_pair(_PAIR_REPO, "readme", _PAIR_SCORE)
+
+    assert len(calls) == 2 and "esp-idf" in calls[1]["retry_note"]
+    assert "nRF Connect SDK" in fiche_en and "Espressif" not in fiche_en
+
+
+def test_pair_falls_back_to_none_when_retry_still_names_a_chinese_vendor(monkeypatch):
+    monkeypatch.setattr(translator, "_call_claude_for_fiche",
+                        lambda **k: dict(_LLM_OK, equivalent_occidental="Rockchip MPP"))
+    monkeypatch.setattr(translator, "translate_fiche_prose", lambda prose, target_lang="fr": {})
+    fiche_en, _ = translator.generate_fiche_pair(_PAIR_REPO, "readme", _PAIR_SCORE)
+    assert "None — no non-Chinese counterpart identified" in fiche_en
+
+
+def test_pair_drops_repo_flagged_insufficient(monkeypatch):
+    monkeypatch.setattr(translator, "_call_claude_for_fiche",
+                        lambda **k: dict(_LLM_OK, substance="insufficient"))
+    assert translator.generate_fiche_pair(_PAIR_REPO, "readme", _PAIR_SCORE) == (None, None)
+
+
+def test_model_domain_overrides_embedding_domain(monkeypatch):
+    monkeypatch.setattr(translator, "_call_claude_for_fiche",
+                        lambda **k: dict(_LLM_OK, domaine="Robotics"))
+    monkeypatch.setattr(translator, "translate_fiche_prose", lambda prose, target_lang="fr": {})
+    fiche_en, fiche_fr = translator.generate_fiche_pair(_PAIR_REPO, "readme", _PAIR_SCORE)
+    assert "**Domain:** Robotics" in fiche_en
+    assert "Robotique" in fiche_fr
+
+
+def test_org_facts_cover_every_org_seen_in_the_corpus():
+    for owner in ("EspressifSystems", "rtthread", "unitreerobotics", "sophgo",
+                  "bouffalolab", "kendryte", "Sipeed", "Embedfire", "openLuat",
+                  "paddlepaddle", "Tencent", "alibaba", "ByteDance", "openharmony"):
+        assert translator.get_org_facts(f"{owner}/x"), owner
+    assert "Nanjing" in translator.get_org_facts("bouffalolab/x")
+    assert "Hangzhou" in translator.get_org_facts("unitreerobotics/x")

@@ -132,6 +132,9 @@ def _is_recent(dt: datetime | None, months: int = RECENCE_MOIS) -> bool:
     return (datetime.now(timezone.utc) - dt) <= timedelta(days=months * 30)
 
 
+ORG_META_REPOS = frozenset({".github", ".gitee", "profile", "community"})
+
+
 def _is_hard_filtered(repo: dict, watched_owners: list | None) -> str | None:
     """Returns the reason for the hard filtering, or None if not filtered.
 
@@ -143,6 +146,9 @@ def _is_hard_filtered(repo: dict, watched_owners: list | None) -> str | None:
     full_name = repo.get("full_name") or ""
     if "third_party_" in full_name:
         return "third_party"
+    # Organization profile / meta repos are never projects.
+    if full_name.split("/", 1)[-1].lower() in ORG_META_REPOS:
+        return "org_profile"
     if full_name.startswith("mirrors/"):
         owner = full_name.split("/", 1)[0]
         if not watched_owners or owner not in set(watched_owners):
@@ -240,6 +246,8 @@ def score_repo(repo: dict, domains: list[dict], watched_owners: list | None = No
             log.info(f"third_party filtré : {full_name}")
         elif hard_filter == "archived":
             log.info(f"archivé (>2 ans) filtré : {full_name}")
+        elif hard_filter == "org_profile":
+            log.info(f"profil d'organisation filtré : {full_name}")
         else:
             log.info(f"mirror non surveillé filtré : {full_name}")
         empty_scores = {d["nom"]: 0 for d in domains}

@@ -25,6 +25,7 @@ as-is (cf. PR #3 — feat/fiche-schema).
 """
 
 import html
+import os
 import json
 import re
 import sys
@@ -52,7 +53,7 @@ OUT_FILE = ROOT / "output" / "dashboard.html"
 
 
 FIELD_RE = re.compile(r"^\*\*([^:*]+?)\s*:\*\*\s*(.*)$")
-TITLE_RE = re.compile(r"^##\s+(.+?)(\s+\[MODIFIÉ\])?\s*$")
+TITLE_RE = re.compile(r"^##\s+(.+?)(\s+\[(?:MODIFIÉ|UPDATED)\])?\s*$")
 STARS_RE = re.compile(r"★\s*(\d+)")
 FORKS_RE = re.compile(r"(\d+)\s*forks")
 DATE_RE = re.compile(r"(?:updated|mis à jour) (\d{4}-\d{2})")
@@ -632,8 +633,7 @@ footer a { color: var(--ink-2); } footer a:hover { color: var(--signal); }
   <a class="brand" href="index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="dashboard.html" class="active">Dashboard</a>
-    <a href="index.html#newsletter">Newsletter</a>
-    <a href="pro.html" class="pro">Pro</a>
+    __NAV_TAIL__
   </span>
 </div></nav>
 
@@ -817,7 +817,7 @@ footer a { color: var(--ink-2); } footer a:hover { color: var(--signal); }
 
         <rect x="680" y="40" width="200" height="60" rx="6" fill="#FFFFFF" stroke="#2F5A5C" stroke-width="1.5"/>
         <text x="780" y="68" text-anchor="middle" fill="#1B1E20" font-size="13" font-weight="600">Output</text>
-        <text x="780" y="86" text-anchor="middle">__N__ fiches · dashboard · newsletter</text>
+        <text x="780" y="86" text-anchor="middle">__N__ fiches · dashboard · open source</text>
 
         <line x1="195" y1="70" x2="235" y2="70" stroke="#8A9096" stroke-width="1.5" marker-end="url(#arr)"/>
         <line x1="415" y1="70" x2="455" y2="70" stroke="#8A9096" stroke-width="1.5" marker-end="url(#arr)"/>
@@ -1148,7 +1148,7 @@ def render_runner(item: dict, rank: int) -> str:
     return (
         f'<article class="runner">'
         f'<span class="rk">#{rank}</span>'
-        f'<div class="runner-score">★ {item["score"]}/100</div>'
+        f'<div class="runner-score">score {item["score"]}/100</div>'
         f'<h4><a href="{html.escape(item.get("gitee_url",""))}" target="_blank" rel="noopener">{html.escape(item["full_name"])}</a></h4>'
         f'<div class="runner-tags">{tags}</div>'
         f'<p>{html.escape(item.get("probleme",""))}</p>'
@@ -1183,9 +1183,16 @@ def main() -> int:
 
     def vitrine_worthy(it):
         repo_part = it["full_name"].split("/", 1)[-1].lower()
-        return bool(it.get("equivalent")) and not utility_re.search(repo_part)
+        equiv = (it.get("equivalent") or "").strip()
+        # The showcase must carry the product's point: a real Western mapping.
+        return (bool(equiv) and not equiv.lower().startswith("none")
+                and not utility_re.search(repo_part))
 
-    hero_pool = [it for it in items if vitrine_worthy(it)] or items
+    # Scores saturate at 100: break ties by stars so the showcase is the
+    # project people actually know (rt-thread), not a legacy SDK.
+    hero_pool = sorted((it for it in items if vitrine_worthy(it)),
+                       key=lambda it: (it["score"], it.get("stars") or 0),
+                       reverse=True) or items
     feat = hero_pool[0]
     runners = hero_pool[1:5]
 
@@ -1206,6 +1213,12 @@ def main() -> int:
     feat_name_json = json.dumps(feat["full_name"], ensure_ascii=False)
 
     replacements = {
+        "__NAV_TAIL__": (
+            '<a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>\n'
+            '    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>'
+            if not os.environ.get("MINERVA_NEWSLETTER", "").strip() else
+            '<a href="index.html#newsletter">Newsletter</a>\n'
+            '    <a href="pro.html" class="pro">Pro</a>'),
         "__N__": fmt_int(len(items)),
         "__N_ORGS__": fmt_int(aggs["n_orgs"]),
         "__N_WATCHED__": fmt_int(_watched_org_count()),

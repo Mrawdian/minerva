@@ -69,6 +69,23 @@ SITE_URL = os.environ.get("MINERVA_SITE_URL", "https://minerva.example").rstrip(
 # to the real, owner-controlled handle to activate capture.
 NEWSLETTER_HANDLE = os.environ.get("MINERVA_NEWSLETTER", "").strip()
 IS_PLACEHOLDER_NEWSLETTER = not NEWSLETTER_HANDLE
+# Commercial layer (Pro page, pricing, waitlist, newsletter CTAs) ships ONLY once
+# a real sign-up form exists (owner decision 2026-12-22, after a cold audit: a
+# pricing page and dead forms on an unreviewed one-person project read as
+# overreach). Until then every such slot becomes a feedback link.
+COMMERCIAL_LIVE = bool(NEWSLETTER_HANDLE)
+REPO_URL = "https://github.com/Mrawdian/minerva"
+DISCUSS_URL = REPO_URL + "/discussions"
+ISSUE_URL = REPO_URL + "/issues/new?template=fiche-feedback.yml"
+
+
+def fiche_issue_url(full_name: str = "") -> str:
+    """Pre-filled 'this fiche is wrong' issue link."""
+    from urllib.parse import quote
+    if not full_name:
+        return ISSUE_URL
+    return (ISSUE_URL + "&title=" + quote(f"[fiche] {full_name} — ")
+            + "&fiche=" + quote(full_name))
 
 # Cadence rule (owner doctrine, 2026-07-31): the copy follows the REAL operator,
 # not the intention. By default no cadence is promised anywhere ("after each
@@ -100,7 +117,7 @@ CONTACT_EMAIL = os.environ.get("MINERVA_CONTACT", "").strip()
 # ============================================================================
 
 FIELD_RE = re.compile(r"^\*\*([^:*]+?)\s*:\*\*\s*(.*)$")
-TITLE_RE = re.compile(r"^##\s+(.+?)(\s+\[MODIFIÉ\])?\s*$")
+TITLE_RE = re.compile(r"^##\s+(.+?)(\s+\[(?:MODIFIÉ|UPDATED)\])?\s*$")
 STARS_RE = re.compile(r"★\s*(\d+)")
 FORKS_RE = re.compile(r"(\d+)\s*forks")
 DATE_RE = re.compile(r"(?:updated|mis à jour) (\d{4}-\d{2})")
@@ -358,12 +375,17 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 def nav_html(active: str = "", prefix: str = "") -> str:
     def cls(name):
         return ' class="active"' if active == name else ''
+    if COMMERCIAL_LIVE:
+        nav_tail = (f'<a href="{prefix}index.html#newsletter">Newsletter</a>\n'
+                    f'    <a href="{prefix}pro.html" class="pro">Pro</a>')
+    else:
+        nav_tail = (f'<a href="{DISCUSS_URL}">Feedback</a>\n'
+                    f'    <a href="{REPO_URL}" class="pro">GitHub</a>')
     return f"""<nav><div class="wrap row">
   <a class="brand" href="{prefix}index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="{prefix}dashboard.html"{cls('dashboard')}>Dashboard</a>
-    <a href="{prefix}index.html#newsletter">Newsletter</a>
-    <a href="{prefix}pro.html" class="pro">Pro</a>
+    {nav_tail}
   </span>
 </div></nav>"""
 
@@ -384,9 +406,11 @@ def status_line_html(last_run: str, n_fiches: int, reading: str = "") -> str:
 
 
 def footer_html(prefix: str = "") -> str:
+    pro_link = (f'<a href="{prefix}pro.html">Pro</a>' if COMMERCIAL_LIVE
+                else f'<a href="{REPO_URL}">GitHub</a> · <a href="{ISSUE_URL}">Report a wrong fiche</a>')
     return f"""<footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="{prefix}index.html">Home</a> · <a href="{prefix}dashboard.html">Dashboard</a> · <a href="{prefix}pro.html">Pro</a> · <a href="{prefix}legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="{prefix}index.html">Home</a> · <a href="{prefix}dashboard.html">Dashboard</a> · {pro_link} · <a href="{prefix}legal.html">Legal &amp; privacy</a></span>
 </div></footer>"""
 
 
@@ -394,12 +418,10 @@ def newsletter_form(button_text: str = "Subscribe", note: bool = True, prefix: s
     tail = (f'<p class="fine">No spam. Unsubscribe in one click. · <a href="{prefix}legal.html">Privacy</a></p>'
             if note else "")
     if IS_PLACEHOLDER_NEWSLETTER:
-        # Placeholder mode: no live form. A disabled, clearly-labeled stub — never
-        # a working form posting to an account we don't control.
-        return f"""<form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">{html.escape(button_text)}</button>
-</form><p class="fine">Email sign-up opens at launch.</p>"""
+        # No sign-up form exists: never show a dead one. Offer the feedback
+        # channels that do work.
+        return f"""<p class="cta"><a class="btn btn-primary" href="{ISSUE_URL}">Report a wrong fiche</a>
+  <a class="btn-link" href="{DISCUSS_URL}">Open a discussion</a></p>"""
     return f"""<form class="form" action="https://buttondown.email/api/emails/embed-subscribe/{NEWSLETTER_HANDLE}" method="post" target="popupwindow">
   <input type="email" name="email" placeholder="you@email.com" required>
   <input type="hidden" value="1" name="embed">
@@ -589,7 +611,7 @@ USE_CASES = [
     ("Sourcing / BOM", "De-risk a chipset SDK before you design it in", "Embedded",
      "Read the maturity, activity and real scope of a vendor's RTOS/BSP/SDK, not a marketing page."),
     ("Edge-AI benchmarking", "Line up inference runtimes on Chinese silicon", "Edge AI",
-     "ncnn vs MNN vs tpu-mlir vs nncase — targets, quantization and Western equivalents side by side."),
+     "ncnn vs MNN vs Paddle Lite vs tpu-mlir — targets, quantization and Western equivalents side by side."),
 ]
 
 
@@ -668,6 +690,24 @@ def build_landing(items, aggs, last_run: str = "") -> str:
         domain_blocks += f"""<div class="cell"><div class="top"><span class="dot" style="background:{color}"></span><b>{label}</b><span class="c tnum">{c}</span></div>
   <div class="bar"><i style="width:{pct}%;background:{color}"></i></div><p>{desc}</p></div>"""
 
+    if COMMERCIAL_LIVE:
+        hero_second_cta = f'<a class="btn-link" href="#newsletter">{BRIEF_CTA_EN}</a>'
+        capture_section = f"""<section><div class="wrap capture" id="newsletter">
+  <h2>{BRIEF_SHORT_EN}</h2>
+  <p class="lead">{BRIEF_EN} No tracking, unsubscribe in one click.</p>
+  {newsletter_form()}
+  <p class="fine">Need always-fresh data, history or a custom competitor watch? <a href="pro.html" style="color:var(--signal)">See Pro &amp; Enterprise →</a></p>
+</div></section>"""
+    else:
+        hero_second_cta = f'<a class="btn-link" href="{ISSUE_URL}">Report a wrong fiche</a>'
+        capture_section = f"""<section><div class="wrap capture" id="feedback">
+  <h2>Tell me what is wrong</h2>
+  <p class="lead">Minerva is a one-person project. Every fiche is generated by an LLM from the
+  repository's description and README, then published without human review — so some of
+  them are wrong. If you know one of these projects, two minutes of your time fixes it.</p>
+  {newsletter_form()}
+</div></section>"""
+
     body = f"""
 <header class="hero wrap">
   <h1>Decision-ready intelligence on China's open-source hardware.</h1>
@@ -677,7 +717,7 @@ def build_landing(items, aggs, last_run: str = "") -> str:
   Intelligence, not a repo directory.</p>
   <div class="cta">
     <a class="btn btn-primary" href="dashboard.html">Explore the dashboard →</a>
-    <a class="btn-link" href="#newsletter">{BRIEF_CTA_EN}</a>
+    {hero_second_cta}
   </div>
   <div class="trust">
     <span><b>{n}</b> fiches</span>
@@ -728,19 +768,14 @@ def build_landing(items, aggs, last_run: str = "") -> str:
   <p class="seclabel"><span class="n">05</span>Sources &amp; method you can trust</p>
   <h2>Auditable by design.</h2>
   <ul>
-    <li>Official Gitee &amp; GitHub APIs only — no scraping, within published rate limits</li>
+    <li>Official Gitee &amp; GitHub APIs and public raw READMEs, within published rate limits</li>
     <li>Public repository metadata &amp; READMEs only — no private or personal data</li>
     <li>No code redistributed — original summaries + a link back to every source</li>
     <li>Transparent relevance &amp; confidence scoring — every fiche is auditable</li>
   </ul>
 </div></section>
 
-<section><div class="wrap capture" id="newsletter">
-  <h2>{BRIEF_SHORT_EN}</h2>
-  <p class="lead">{BRIEF_EN} No tracking, unsubscribe in one click.</p>
-  {newsletter_form()}
-  <p class="fine">Need always-fresh data, history or a custom competitor watch? <a href="pro.html" style="color:var(--signal)">See Pro &amp; Enterprise →</a></p>
-</div></section>
+{capture_section}
 """
     return page_shell(
         title="Minerva — Decision-ready intelligence on China's open-source hardware",
@@ -936,9 +971,28 @@ def build_fiche(it, related, n_total, rank, last_run: str = "", lang: str = "en"
     dp = it.get("domaine_primary", "")
     dom_color = DOM_HEX.get(DOM_KEY.get(dp, ""), "var(--ink-4)")
     repo_short = it['full_name'].split('/', 1)[1] if '/' in it['full_name'] else it['full_name']
+    if COMMERCIAL_LIVE:
+        nlbox = f"""<div class="nlbox">
+    <h3>{L['nl_h']}</h3>
+    <p>{L['nl_p']}</p>
+    {newsletter_form(button_text=L['nl_btn'], note=False)}
+  </div>"""
+    else:
+        fb_h = "Something wrong in this fiche?" if lang == "en" else "Une erreur dans cette fiche ?"
+        fb_p = ("This fiche was generated by an LLM from the repository's description and README, "
+                "without human review. If you know this project, say what is off."
+                if lang == "en" else
+                "Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, "
+                "sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.")
+        fb_btn = "Report it (GitHub issue)" if lang == "en" else "La signaler (issue GitHub)"
+        nlbox = f"""<div class="nlbox">
+    <h3>{fb_h}</h3>
+    <p>{fb_p}</p>
+    <p class="cta"><a class="btn btn-primary" href="{html.escape(fiche_issue_url(it['full_name']))}">{fb_btn}</a></p>
+  </div>"""
     view_label = L["view_gh"] if "github.com" in (it.get("gitee_url") or "").lower() else L["view_ge"]
     related_html = "\n".join(
-        f"""<a class="rc" href="{r['web_slug']}{ext}"><div class="t"><span class="s tnum">★ {r['score']}</span><span class="tag {DOM_KEY.get(r.get('domaine_primary',''), '')}"><span class="d"></span>{html.escape(r.get('domaine_primary',''))}</span></div>
+        f"""<a class="rc" href="{r['web_slug']}{ext}"><div class="t"><span class="s tnum">score {r['score']}</span><span class="tag {DOM_KEY.get(r.get('domaine_primary',''), '')}"><span class="d"></span>{html.escape(r.get('domaine_primary',''))}</span></div>
   <h4>{html.escape(r['full_name'])}</h4><p>{html.escape(r['probleme'])}</p></a>"""
         for r in related)
     related_block = (f"""<section class="related"><div class="lbl">{html.escape(L['related'].format(dom=dp))}</div>
@@ -984,11 +1038,7 @@ def build_fiche(it, related, n_total, rank, last_run: str = "", lang: str = "en"
 
   {related_block}
 
-  <div class="nlbox">
-    <h3>{L['nl_h']}</h3>
-    <p>{L['nl_p']}</p>
-    {newsletter_form(button_text=L['nl_btn'], note=False)}
-  </div>
+  {nlbox}
 </div>
 """
     return page_shell(
@@ -1040,7 +1090,18 @@ LEGAL_CSS = r"""
 def build_legal(items, last_run: str = "") -> str:
     contact_line = (f'Email: <a href="mailto:{html.escape(CONTACT_EMAIL)}">{html.escape(CONTACT_EMAIL)}</a>.'
                     if CONTACT_EMAIL else
-                    "Contact: via the project's GitHub issues (link in the footer once the repository is public).")
+                    f'Contact: open an issue or a discussion on <a href="{REPO_URL}">the GitHub repository</a>.')
+    if COMMERCIAL_LIVE:
+        email_para = """<p>The <b>only</b> personal data we ever process is your email address, and only
+    if you deliberately subscribe to the brief. It is stored and processed by
+    <a href="https://buttondown.com" target="_blank" rel="noopener">Buttondown</a>,
+    a US-based newsletter service, solely to send you the brief. We see your address;
+    we never share, sell or enrich it. Every email includes a one-click unsubscribe,
+    which also deletes your address from the list. For any further deletion request: see contact below.</p>"""
+    else:
+        email_para = """<p>There is no sign-up form and no newsletter: this site does not collect
+    email addresses. Feedback goes through GitHub (issues and discussions), under GitHub's
+    own terms.</p>"""
     body = f"""
 <div class="wrap">
   <header class="lhero">
@@ -1054,19 +1115,15 @@ def build_legal(items, last_run: str = "") -> str:
     <p><b>Nothing, by default.</b> This is a static site: no cookies, no third-party
     analytics, no tracking pixels, no fingerprinting. Reading Minerva leaves no trace
     with us.</p>
-    <p>The <b>only</b> personal data we ever process is your email address, and only
-    if you deliberately subscribe to the brief. It is stored and processed by
-    <a href="https://buttondown.com" target="_blank" rel="noopener">Buttondown</a>,
-    a US-based newsletter service, solely to send you the brief. We see your address;
-    we never share, sell or enrich it. Every email includes a one-click unsubscribe,
-    which also deletes your address from the list. For any further deletion request: see contact below.</p>
+    {email_para}
   </section>
 
   <section class="lsec">
     <h2>02 · Where the content comes from</h2>
     <p>Fiches are built exclusively from <b>public repository metadata and READMEs</b>,
-    fetched via the official Gitee and GitHub APIs, within their published rate limits.
-    No private data, no personal data of repository authors, no scraping.</p>
+    fetched via the official Gitee and GitHub APIs (READMEs from the hosts' public raw
+    file URLs), within their published rate limits. No private data, no personal data of
+    repository authors.</p>
     <p>The analytical prose (problem solved, how it works, Chinese specificity, Western
     equivalent) is <b>generated by a large language model</b> and may contain errors —
     fiches carry a confidence tier and may say "to be confirmed". Always verify at the
@@ -1153,7 +1210,9 @@ def build_sitemap(items, last_run: str) -> str:
                 '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n')
     lastmod = last_run[:10] if last_run else ""
     urls = []
-    static_urls = ["/", "/dashboard.html", "/pro.html", "/legal.html"]
+    static_urls = ["/", "/dashboard.html", "/legal.html"]
+    if COMMERCIAL_LIVE:
+        static_urls.insert(2, "/pro.html")
     for u in static_urls:
         urls.append(f"  <url><loc>{SITE_URL}{u}</loc>"
                     + (f"<lastmod>{lastmod}</lastmod>" if lastmod else "")
@@ -1217,9 +1276,14 @@ def main() -> int:
     print(f"OK : index.html              ({sz_index:.1f} KB)")
 
     # 2. Pro
-    (OUT_DIR / "pro.html").write_text(build_pro(items, aggs, last_run), encoding="utf-8")
-    sz_pro = (OUT_DIR / "pro.html").stat().st_size / 1024
-    print(f"OK : pro.html                ({sz_pro:.1f} KB)")
+    if COMMERCIAL_LIVE:
+        (OUT_DIR / "pro.html").write_text(build_pro(items, aggs, last_run), encoding="utf-8")
+        sz_pro = (OUT_DIR / "pro.html").stat().st_size / 1024
+        print(f"OK : pro.html                ({sz_pro:.1f} KB)")
+    else:
+        (OUT_DIR / "pro.html").unlink(missing_ok=True)
+        sz_pro = 0.0
+        print("--  : pro.html not built (no sign-up form configured — commercial layer off)")
 
     # 2b. Legal & privacy
     (OUT_DIR / "legal.html").write_text(build_legal(items, last_run), encoding="utf-8")
