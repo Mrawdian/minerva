@@ -31,6 +31,10 @@ on:
         description: "Regenerate every fiche (use once after a prompt change)"
         type: boolean
         default: false
+      regen_only:
+        description: "Regenerate only these fiches (comma-separated owner/repo)"
+        type: string
+        default: ""
 
 concurrency:
   group: weekly-pipeline
@@ -90,6 +94,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GH_API_TOKEN }}
           MINERVA_FORCE_REGEN: ${{ inputs.force_regen && '1' || '' }}
+          MINERVA_REGEN_ONLY: ${{ inputs.regen_only }}
         run: python src/pipeline.py
 
       - name: Append run history (ledger + history.jsonl)
