@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Edge AI
 **Relevance score:** 48/100
-**Problem solved:** Provide pre-built, production-ready AI models and SDKs for common mobile vision tasks (face detection, gesture recognition, portrait segmentation) running on MNN inference engine, eliminating the need for developers to train or optimize models themselves.
-**How it works:** MNNKit is a collection of Android/iOS SDKs published via Maven Central (Android) and CocoaPods (iOS), each wrapping a pre-trained deep-learning model executed by MNN engine. The SDKs handle image preprocessing (rotation/normalization), model inference on the mobile device without backend dependency, and coordinate transformation for rendering results on-screen. iOS 8.0+ and Android are supported; source code for demo applications is provided on GitHub.
-**Chinese specificity:** MNNKit is developed by Alibaba's Taobao technology team and packages models trained on Alibaba's production workloads (e.g., Double Eleven retail event). MNN engine, the underlying inference runtime, is Alibaba's own mobile/edge inference platform.
-**Western equivalent:** TensorFlow Lite (Google), ONNX Runtime (Microsoft), CoreML (Apple)
+**Problem solved:** Provide pre-trained, production-ready AI models (face detection, hand gesture recognition, portrait segmentation) packaged as mobile SDKs for Android and iOS, eliminating the need for developers to train or optimize models themselves. Run inference on-device via the MNN engine without cloud dependency.
+**How it works:** MNNKit is a collection of task-specific SDKs (published as Android AAR libraries and iOS CocoaPods) built on top of MNN, Alibaba's mobile inference engine. Each SDK wraps a trained deep-learning model and handles preprocessing (rotation correction via inAngle/outAngle parameters), inference, and coordinate transformation to screen coordinates. Implementations are in Java/Kotlin (Android) and Objective-C (iOS); dependencies include MNN runtime, Android/iOS native libraries, and standard build toolchains (Gradle, CocoaPods). No specific CPU architecture is cited; deployment targets are Android 8.0+ and iOS 8.0+.
+**Chinese specificity:** Alibaba (Hangzhou) develops MNN and MNNKit as part of its Taobao technology ecosystem, with models refined through large-scale production use in Alibaba's mobile applications and major commerce events (e.g., Double Eleven sales). The SDKs are distributed via Aliyun Maven Central mirrors.
+**Western equivalent:** TensorFlow Lite (Google), MediaPipe, CoreML
 **Maturity:** Experimental (updated 2025-10)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/alibaba/MNNKit

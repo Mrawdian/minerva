@@ -3,10 +3,10 @@
 **Type :** Tool
 **Domaine :** Robotique
 **Score de pertinence :** 59/100
-**Problème résolu :** Fournir un outil de débogage et de configuration Windows pour les actionneurs moteurs J288/S288 et IM6014 d'Unitree, permettant aux ingénieurs de tester les paramètres moteur, les mises à jour du micrologiciel et la communication sans intégration dans une pile robotique complète.
-**Comment ça marche :** Application GUI de bureau construite avec Qt 6.6.3 (sous licence LGPLv3, liaison dynamique). S'exécute uniquement sur Windows. Communique avec les unités moteur Unitree (J288, S288, IM6014) via des interfaces série ou CAN/réseau. Aucune dépendance matérielle supplémentaire évidente du README ; l'outil agit comme un utilitaire autonome de configuration et de débogage indépendant des kits SDK robot (unitree_sdk2, unitree_legged_sdk).
-**Spécificité chinoise :** Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes (Go1, Go2, A1, B1, B2), des humanoïdes (H1, G1), le bras Z1 et des actionneurs incluant les moteurs J288, S288 et IM6014 supportés par cet outil.
-**Équivalent occidental :** Maxon EPOS Studio (Maxon Motor), COPLEY Motion Control Configurator (Copley Electronics) et outils de mise en service moteur de fournisseurs d'actionneurs établis (Beckhoff, Faulhaber, Harmonic Drive)—bien qu'aucun équivalent open-source occidental unique n'existe pour une gamme moteur propriétaire
+**Problème résolu :** Fournir un outil de débogage et de configuration pour poste de travail Windows pour les contrôleurs de moteur Unitree (J288, S288, IM6014). Permet aux utilisateurs de tester les paramètres moteur, surveiller la télémétrie en temps réel et configurer le micrologiciel sans intégration dans un système robotique complet.
+**Comment ça marche :** Application de poste de travail basée sur Qt 6.6.3 (interface graphique) qui communique avec les moteurs Unitree via des protocoles série ou CAN/USB. Établit des liaisons dynamiques avec les bibliothèques Qt sous LGPLv3 ; le code de l'application lui-même est sous licence BSD 3-Clause. Aucune dépendance de cadre de robotique mentionnée ; cible Windows uniquement. Le code source des dépendances Qt (qtbase, qtserialport) est fourni via le dépôt officiel en amont.
+**Spécificité chinoise :** Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1) et leurs actionneurs associés ; cet outil est un utilitaire de débogage complémentaire pour les contrôleurs de moteur propriétaires d'Unitree utilisés sur ces plates-formes.
+**Équivalent occidental :** Aucun — une interface graphique de réglage de moteur asservi en boucle fermée est spécifique au fournisseur ; les fabricants de robots occidentaux (Boston Dynamics, Clearpath) ne publient pas d'outils équivalents autonomes d'étalonnage de moteur.
 **Maturité :** Actif (★ 2, 3 forks, mis à jour 2026-12)
 **Langue :** Anglais
 **GitHub :** https://github.com/unitreerobotics/Unitree-Motor-Assistant

@@ -3,10 +3,10 @@
 **Type :** Library
 **Domaine :** IoT
 **Score de pertinence :** 51/100
-**Problème résolu :** Intégrer les radios Zigbee Bouffalo Lab dans zigpy, une pile Zigbee Python open-source, permettant leur utilisation dans Home Assistant ZHA et autres systèmes domotiques basés sur Zigbee.
-**Comment ça marche :** zigpy-blz est une bibliothèque adaptateur Python qui implémente le protocole série Zigbee Bouffalo (BZSP) pour communiquer avec les radios Zigbee BLZ de Bouffalo Lab. Elle se connecte à zigpy (la pile Zigbee en amont) en tant que pilote radio, traduisant les opérations Zigbee de haut niveau en commandes série envoyées au micrologiciel radio. La bibliothèque supporte l'installation via PyPI et s'intègre au composant ZHA (Zigbee Home Automation) de Home Assistant via un complément ZHA personnalisé. Les dépendances incluent zigpy et la couche de communication série.
-**Spécificité chinoise :** Bouffalo Lab (博流智能), une fabless basée à Nankin, conçoit des MCU sans fil RISC-V incluant la série BL702/BL704/BL706 qui combinent BLE et Zigbee ; cette bibliothèque permet à ces SoC de fonctionner comme coordinateurs et routeurs Zigbee dans les déploiements domotiques.
-**Équivalent occidental :** qui est la pile en amont elle-même ; pour les adaptateurs radio Zigbee : zigpy-xbee (Xbee, Digi), zigpy-deconz (ConBee, Phoscon), zigpy-znp (TI Z-Stack)
+**Problème résolu :** Intégrer les radios Zigbee BLZ de Bouffalo Lab avec la pile Python zigpy pour permettre la communication des appareils Zigbee et le support de ZHA (Zigbee Home Automation) de Home Assistant en utilisant le matériel BLZ.
+**Comment ça marche :** zigpy-blz est une bibliothèque Python qui encapsule les radios Zigbee de Bouffalo Lab et les expose à zigpy, une pile Zigbee open-source. Elle implémente le protocole série Zigbee de Bouffalo (BZSP) pour communiquer avec le firmware radio BLZ sur les MCU RISC-V (série BL702/BL704/BL706). La bibliothèque s'intègre avec le composant ZHA de Home Assistant via un adaptateur ZHA personnalisé ou en tant que module pip installable autonome ; une couverture de test via pytest est incluse.
+**Spécificité chinoise :** Bouffalo Lab (博流智能), une entreprise fabless indépendante basée à Nankin, conçoit des MCU sans fil RISC-V incluant les chipsets Zigbee + BLE de la série BL702/BL704/BL706 que cette bibliothèque cible. Ce projet permet à ces radios BLZ de fonctionner dans les piles domotiques comme Home Assistant.
+**Équivalent occidental :** nRF Connect SDK (Nordic Semiconductor)
 **Maturité :** Actif (★ 8, 5 forks, mis à jour 2026-12)
 **Langue :** Anglais
 **GitHub :** https://github.com/bouffalolab/zigpy-blz

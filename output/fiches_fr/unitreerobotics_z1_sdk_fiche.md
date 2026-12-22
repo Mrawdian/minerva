@@ -3,10 +3,10 @@
 **Type :** Framework
 **Domaine :** Robotique
 **Score de pertinence :** 60/100
-**Problème résolu :** Fournit des API C++ et Python pour contrôler le bras robotique Z1 (bras collaboratif d'Unitree), gérant la cinématique, la planification de trajectoires, la cinématique inverse, et le contrôle de mouvement en temps réel via communication UDP avec le contrôleur embarqué du bras.
-**Comment ça marche :** Le SDK expose des classes C++ pour le contrôle du bras (modes position, vitesse, couple), des solveurs de cinématique inverse, et la génération de trajectoires. Des liaisons Python sont fournies via un encapsulage ctypes de la bibliothèque C++. La communication utilise UDP vers le contrôleur du bras Z1. La base de code inclut des exemples pour la prise et dépôt, la téléopération, et la planification de mouvement. Aucun MCU/SoC ou RTOS spécifique n'est nommé dans le README ; le SDK cible le contrôleur hôte communiquant avec le bras.
-**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) conçoit et fabrique le bras Z1 et ses actionneurs ; ce SDK est leur interface de contrôle officielle pour la gamme de produits bras Z1.
-**Équivalent occidental :** MoveIt (PickNik Robotics), Universal Robots SDK (Universal Robots), Staubli VAL3 SDK (Stäubli)
+**Problème résolu :** Fournir une interface logicielle et des outils de contrôle pour le bras robotisé Z1, incluant les protocoles de communication bas niveau, les interrogations d'état et les abstractions de commandes de mouvement pour simplifier le développement d'applications sur la plateforme de bras Unitree.
+**Comment ça marche :** Le SDK implémente une communication basée sur UDP pour envoyer des commandes et recevoir la télémétrie du bras Z1. Il encapsule les abstractions matérielles pour le contrôle des articulations, les opérations de l'effecteur terminal et la rétroaction des capteurs dans une API C/C++. Le référentiel comprend des applications d'exemple, des spécifications matérielles et des guides d'intégration. Le langage principal est C/C++, ciblant les contrôleurs basés sur Linux qui communiquent avec le bras Z1 via Ethernet.
+**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) conçoit et fabrique le bras Z1 ainsi que des plateformes de robots quadrupèdes et humanoïdes. Ce SDK fournit l'interface de contrôle native pour le matériel manipulateur Z1 propriétaire d'Unitree.
+**Équivalent occidental :** Panda SDK, UR+ SDK, MoveIt (PickNik Robotics)
 **Maturité :** Expérimental (★ 48, 43 forks, mis à jour 2025-09)
 **Langue :** Anglais
 **GitHub :** https://github.com/unitreerobotics/z1_sdk

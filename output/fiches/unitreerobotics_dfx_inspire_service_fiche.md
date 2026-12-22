@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/dfx_inspire_service
-**Type:** Framework
+**Type:** Library
 **Domain:** Robotics
 **Relevance score:** 61/100
-**Problem solved:** Provides a C++ controller interface for Unitree's RH56 dexterous hand (made by Inspire Robots) over serial communication, abstracting motor command/state messaging via DDS topics compatible with Unitree H1 and G1 humanoids.
-**How it works:** The service communicates with the RH56 hand over USB serial port, translating user commands from DDS topic `rt/inspire/cmd` (MotorCmds_ messages) into low-level motor control and publishing state feedback via `rt/inspire/state` (MotorStates_ messages). Built in C++ using CycloneDDS for messaging, Boost and spdlog for logging. Supports Unitree H1 and G1 humanoid platforms; hand firmware is controlled via serial protocol with 12 motors (both hands combined). Requires unitree_sdk2 (which includes CycloneDDS bindings) as a build dependency.
-**Chinese specificity:** Unitree Robotics (Hangzhou) manufactures H1 and G1 humanoids and integrates the RH56 dexterous hands (a third-party component from Inspire Robots) into their platform; this controller bridges Unitree's DDS-based SDK ecosystem to the hand hardware.
-**Western equivalent:** ROS 2 hand control stack (Open Robotics), NVIDIA Isaac SDK for robotic manipulation (NVIDIA)
+**Problem solved:** Provides a C++ controller interface for Unitree's RH56 dexterous hand (made by Inspire Robots), enabling joint-level motor command and state telemetry over serial/DDS communication for integration with Unitree H1 and G1 humanoids.
+**How it works:** The controller runs as a service that communicates over serial (RS-232/USB) with the hand's microcontroller and exposes a DDS topic interface (`rt/inspire/cmd` for commands, `rt/inspire/state` for state feedback). Written in C++, it depends on libboost, libspdlog, and unitree_sdk2 (which provides DDS/CycloneDDS bindings and the MotorCmds_/MotorStates_ message types). The example application demonstrates commanding 12 motors (both hands) via IDL arrays. Builds with CMake on Linux (ARM64 or x86 as host); runs on H1/G1 robots.
+**Chinese specificity:** Unitree Robotics (Hangzhou) manufactures the H1 and G1 humanoid robots that use this hand controller. The RH56 hand itself is made by Inspire Robots (a separate company), but Unitree integrates it into their humanoid platform via the unitree_sdk2 DDS middleware.
+**Western equivalent:** Shadow Hand's motor command API, Universal Robots gripper SDK (Universal Robots)
 **Maturity:** Experimental (★ 57, 23 forks, updated 2025-09)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/dfx_inspire_service

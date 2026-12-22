@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/UniArmL1 — Minerva</title>
-<meta name="description" content="Provide a lightweight 6-DOF robot arm teleoperation framework with standardized data collection for imitation learning; bridge real-world arm demonstrations to training pipelines via unified data for…">
+<meta name="description" content="Provide a lightweight 6-DOF manipulator teleoperation framework with standardized data collection for imitation learning. Collected datasets integrate directly with unitree_lerobot for training and d…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uniarml1.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uniarml1.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uniarml1.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/UniArmL1 — Minerva">
-<meta property="og:description" content="Provide a lightweight 6-DOF robot arm teleoperation framework with standardized data collection for imitation learning; bridge real-world arm demonstrations to training pipelines via unified data for…">
+<meta property="og:description" content="Provide a lightweight 6-DOF manipulator teleoperation framework with standardized data collection for imitation learning. Collected datasets integrate directly with unitree_lerobot for training and d…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-uniarml1.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/UniArmL1 — Minerva">
-<meta name="twitter:description" content="Provide a lightweight 6-DOF robot arm teleoperation framework with standardized data collection for imitation learning; bridge real-world arm demonstrations to training pipelines via unified data for…">
+<meta name="twitter:description" content="Provide a lightweight 6-DOF manipulator teleoperation framework with standardized data collection for imitation learning. Collected datasets integrate directly with unitree_lerobot for training and d…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a lightweight 6-DOF robot arm teleoperation framework with standardized data collection for imitation learning; bridge real-world arm demonstrations to training pipelines via unified data formats compatible with LeRobot.</p>
+      <p class="lede">Provide a lightweight 6-DOF manipulator teleoperation framework with standardized data collection for imitation learning. Collected datasets integrate directly with unitree_lerobot for training and deployment without manual preprocessing.</p>
       <h2>How it works</h2>
-      <p>Python-based teleoperation system supporting three input modes (VR controller via XRoboToolkit, keyboard, leader–follower arm pairs) communicating over serial/USB with the UniArmL1 arm. Fixed-frequency data recording captures joint angles and camera images; outputs datasets in a format directly compatible with the companion unitree_lerobot repository for imitation learning. Visualization uses Meshcat; arm kinematics handled via URDF and MeshCat geometry.</p>
+      <p>Python-based teleoperation system supporting three input modes (VR controller via XRoboToolkit app, keyboard, leader-follower dual-arm) communicating with the UniArmL1 arm over serial ports. Records joint angles and camera frames at configurable frequency (default 50 Hz) into standard datasets compatible with Hugging Face LeRobot. Uses URDF for arm kinematics and Meshcat for visualization; depends on PyBullet/Drake-compatible tools for simulation.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (Hangzhou) manufactures quadrupeds, humanoids, and robotic arms; this project is the official teleoperation and data-collection framework for the UniArmL1 arm, designed to integrate with Unitree&#x27;s own imitation-learning fork (unitree_lerobot).</p>
+      <p>Unitree Robotics (Hangzhou) manufactures quadruped robots, humanoids, and the Z1 manipulator; UniArmL1 is a lightweight 6-DOF open-source arm design that extends Unitree&#x27;s robotics ecosystem. Data pipeline integrates with unitree_lerobot, Unitree&#x27;s imitation learning fork of Hugging Face LeRobot.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">ALOHA / Mobile ALOHA (Stanford)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Isaac Gym with manipulation tasks (NVIDIA), Mobile ALOHA teleoperation codebase</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-televuer.html"><div class="t"><span class="s tnum">score 74</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/televuer</h4><p>Enable teleoperation of Unitree quadruped and humanoid robots from XR headsets (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) by bridging hand/controller tracking and camera feeds between the VR device and the robot via a WebSocket/WebRTC streaming interface.</p></a>
+  <h4>unitreerobotics/televuer</h4><p>Enable immersive teleoperation of Unitree quadrupeds and humanoids via XR headsets (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) with hand and controller tracking for intuitive robot control in extended reality environments.</p></a>
 <a class="rc" href="espressifsystems-esp-drone.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>EspressifSystems/esp-drone</h4><p>Provides a flight-control firmware and hardware design for miniature drones based on Espressif ESP32/ESP32-S2, with Wi-Fi teleoperation and mobile app control, derived from the open-source Crazyflie project.</p></a>
+  <h4>EspressifSystems/esp-drone</h4><p>Provide a lightweight, educational open-source quadrotor platform built on Espressif Wi-Fi SoCs, with flight control derived from Crazyflie and mobile app control over Wi-Fi for STEAM education and prototyping.</p></a>
 <a class="rc" href="unitreerobotics-qmini.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/Qmini</h4><p>Provide a fully open-source, 3D-printable bipedal robot platform with complete hardware design (STEP files, BOM, assembly instructions), mechanical structure, and software stack (URDF, control software) to lower the barrier to entry for hobbyists, educators, and researchers building bipedal locomotion systems.</p></a></div></section>
+  <h4>unitreerobotics/Qmini</h4><p>Provide an open-source, 3D-printable bipedal robot platform with complete hardware design (STEP files, BOM, assembly instructions), mechanical structure, and software stack (URDF, ROS integration) to lower the barrier for hobbyists, educators, and researchers to build and experiment with legged locomotion.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

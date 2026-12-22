@@ -5,54 +5,54 @@ Subject: Minerva — Open Source China Intelligence — 2026-12-22
   Open source China intelligence: embedded / IoT / robotics / edge-AI
 ========================================================================
 
-Last pipeline run: 2026-12-22T15:52:33+00:00
+Last pipeline run: 2026-12-22T16:04:36+00:00
 
 ------------------------------------------------------------------------
 TOP 5 FINDINGS (by relevance score)
 ------------------------------------------------------------------------
 
 1. [100/100] rtthread/rt-thread  (★5600)
-   Provide a scalable, open-source real-time operating system for resource-constrained MCUs (ARM Cortex-M0 with 3 KB Flash, 1.2 KB RAM) up to multi-core 64-bit ARM Cortex-A and RISC-V systems, with unif…
+   Provide a scalable, open-source RTOS for resource-constrained MCUs (3 KB Flash, 1.2 KB RAM minimum) through to multi-core 64-bit ARM and RISC-V systems, with unified kernel architecture and standardi…
    https://gitee.com/rtthread/rt-thread
 
 2. [ 89/100] EspressifSystems/esp-idf  (★900)
-   Provides a unified development framework and SDK for programming Espressif ESP32 family SoCs (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) across Windows, Linux, and macOS, repl…
+   Provides an integrated SDK and build system for developing firmware on Espressif's ESP32 family SoCs. Abstracts hardware-specific register access, peripheral drivers, and RTOS scheduling behind a uni…
    https://gitee.com/EspressifSystems/esp-idf
 
 3. [ 88/100] paddlepaddle/paddle-lite  (★171)
-   Deploy deep-learning inference models from PaddlePaddle framework onto mobile, embedded, and edge devices with optimized performance. Provides model quantization, kernel fusion, and cross-platform ru…
+   Deploy deep-learning inference models trained in PaddlePaddle to mobile, embedded, and edge devices with minimal footprint and latency. Supports multiple hardware accelerators (ARM CPU, NPU, XPU, QNN…
    https://gitee.com/paddlepaddle/paddle-lite
 
 4. [ 87/100] EspressifSystems/ESP8266_RTOS_SDK  (★101)
-   Provides an RTOS-based SDK for the ESP8266 single-core Xtensa Wi-Fi MCU, enabling firmware development with FreeRTOS scheduler, Wi-Fi stack (lwIP), and hardware drivers. The SDK is legacy; Espressif…
+   Provides a legacy RTOS SDK for the ESP8266 single-core Xtensa Wi-Fi microcontroller. The repository maintains the ESP8266-specific API and drivers, though Espressif plans eventual migration to the un…
    https://gitee.com/EspressifSystems/ESP8266_RTOS_SDK
 
 5. [ 82/100] Tencent/ncnn  (★308)
-   Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with minimal memory footprint and tools to co…
+   Deploy deep learning models efficiently on resource-constrained devices (mobile phones, embedded systems, edge devices) without third-party runtime dependencies. ncnn provides a lightweight inference…
    https://gitee.com/Tencent/ncnn
 
 ------------------------------------------------------------------------
 KEY STATS
 ------------------------------------------------------------------------
 
-  Active fiches         : 73
+  Active fiches         : 72
   Monitored accounts    : 11
   Edge AI repos         : 15
   Big tech repos (8 orgs): 5
 
   Distribution by domain:
-    - Robotics                 32  (43.8%)
-    - Embedded                 17  (23.3%)
-    - Edge AI                  15  (20.5%)
-    - IoT                       9  (12.3%)
+    - Robotics                 32  (44.4%)
+    - Embedded                 16  (22.2%)
+    - Edge AI                  15  (20.8%)
+    - IoT                       9  (12.5%)
 
   Distribution by type:
-    - Framework                49  (67.1%)
-    - Board Support Package     7  (9.6%)
-    - Library                   6  (8.2%)
-    - Tool                      5  (6.8%)
-    - Application               2  (2.7%)
-    - Driver                    2  (2.7%)
+    - Framework                47  (65.3%)
+    - Library                   8  (11.1%)
+    - Board Support Package     7  (9.7%)
+    - Tool                      5  (6.9%)
+    - Application               2  (2.8%)
+    - Driver                    2  (2.8%)
 
 ------------------------------------------------------------------------
 See the interactive dashboard: output/dashboard.html

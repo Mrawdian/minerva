@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 77/100
-**Problem solved:** Enable Unitree humanoid and mobile-base robots (R1-D, R1-7a, G1-D) to autonomously execute complex manipulation and navigation tasks by composing LLM-based agents with low-level robot control primitives, without requiring task-specific model training or data collection.
-**How it works:** A skill consists of a Markdown specification (SKILL.md) defining task semantics, tool signatures and expected LLM responses, plus Python code implementing those tools (gripper control, vision inference, motion planning). An external LLM agent (Claude, GPT, DeepSeek, Qwen) calls the skill's tools; the skill modules interface with Unitree robots via the unitree_sdk2 DDS middleware. Sixteen released skills cover navigation, manipulation (painting, assembly, tidying, folding), and real-time arm control across R1-D dual-arm humanoid, R1-7a seven-DOF arm platform and G1-D mobile base.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures humanoid robots (H1, G1), mobile bases (Go2, B2) and dexterous arms (Z1). This framework is a first-party skill library for Unitree's own robots and does not target third-party platforms.
-**Western equivalent:** Isaac Lab (NVIDIA), LeRobot (Hugging Face)
+**Problem solved:** Enable Unitree humanoid and quadruped robots to execute complex multi-step manipulation and locomotion tasks using large language models and vision, without requiring task-specific training or data collection. Skills are structured as prompts and perception-driven tool functions that compose with LLM agents.
+**How it works:** The repository contains 16 task skills organized as directories, each with a SKILL.md specification and Python tool implementations. Skills interface with Unitree robots (G1-D, R1-D, R1-7a) via the unitree_sdk2 (which uses DDS/CycloneDDS for communication); they accept natural-language instructions routed through Claude Code, Codex, DeepSeek, Qwen or other agent harnesses. Tools invoke robot control APIs, sensor fusion (depth/RGB cameras, proprioceptive feedback), and perception models (vision-language models for scene understanding, board game engines for logic). The framework is agnostic to the backing LLM; skills are tested against GPT-6 Astra, Claude 3.5+ , DeepSeek V4.1 Flash, Qwen 3.8 and similar models.
+**Chinese specificity:** Unitree Robotics (宇树科技), based in Hangzhou, designs quadruped robots (Go2, B2, A1, B1, Go1) and humanoids (H1, G1) that form the hardware targets. The framework integrates with multiple LLMs common in the Chinese AI market (DeepSeek, Qwen, Claude), extending Unitree's existing open-source SDK ecosystem (unitree_sdk2, unitree_legged_sdk).
+**Western equivalent:** LeRobot (Hugging Face), Isaac Lab (NVIDIA)
 **Maturity:** Active (★ 370, 47 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/unitree_robotskills

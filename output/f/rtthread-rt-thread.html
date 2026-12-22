@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rtthread/rt-thread — Minerva</title>
-<meta name="description" content="Provide a scalable, open-source real-time operating system for resource-constrained MCUs (ARM Cortex-M0 with 3 KB Flash, 1.2 KB RAM) up to multi-core 64-bit ARM Cortex-A and RISC-V systems, with unif…">
+<meta name="description" content="Provide a scalable, open-source RTOS for resource-constrained MCUs (3 KB Flash, 1.2 KB RAM minimum) through to multi-core 64-bit ARM and RISC-V systems, with unified kernel architecture and standardi…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/rtthread-rt-thread.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/rtthread-rt-thread.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/rtthread-rt-thread.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="rtthread/rt-thread — Minerva">
-<meta property="og:description" content="Provide a scalable, open-source real-time operating system for resource-constrained MCUs (ARM Cortex-M0 with 3 KB Flash, 1.2 KB RAM) up to multi-core 64-bit ARM Cortex-A and RISC-V systems, with unif…">
+<meta property="og:description" content="Provide a scalable, open-source RTOS for resource-constrained MCUs (3 KB Flash, 1.2 KB RAM minimum) through to multi-core 64-bit ARM and RISC-V systems, with unified kernel architecture and standardi…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/rtthread-rt-thread.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="rtthread/rt-thread — Minerva">
-<meta name="twitter:description" content="Provide a scalable, open-source real-time operating system for resource-constrained MCUs (ARM Cortex-M0 with 3 KB Flash, 1.2 KB RAM) up to multi-core 64-bit ARM Cortex-A and RISC-V systems, with unif…">
+<meta name="twitter:description" content="Provide a scalable, open-source RTOS for resource-constrained MCUs (3 KB Flash, 1.2 KB RAM minimum) through to multi-core 64-bit ARM and RISC-V systems, with unified kernel architecture and standardi…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a scalable, open-source real-time operating system for resource-constrained MCUs (ARM Cortex-M0 with 3 KB Flash, 1.2 KB RAM) up to multi-core 64-bit ARM Cortex-A and RISC-V systems, with unified kernel design and standardized component layers (file system, networking, device framework).</p>
+      <p class="lede">Provide a scalable, open-source RTOS for resource-constrained MCUs (3 KB Flash, 1.2 KB RAM minimum) through to multi-core 64-bit ARM and RISC-V systems, with unified kernel architecture and standardized APIs (POSIX, CMSIS) across all supported targets.</p>
       <h2>How it works</h2>
-      <p>RT-Thread is a monolithic C-language RTOS with a layered architecture: a preemptive multithreading kernel (threads, semaphores, mailboxes, message queues, timers, memory management), a component layer (FinSH CLI, virtual file system, device framework, network stack), and a package ecosystem (450+ reusable software modules). BSP and libcpu ports support ARM Cortex-M/R/A, MIPS32/64, and RISC-V cores. Builds with GCC, Keil, and IAR toolchains. The project includes both a Nano variant (3 KB Flash minimum) for microcontrollers and a full variant for resource-rich IoT devices.</p>
+      <p>RT-Thread is a C-language RTOS kernel with layered architecture: kernel core (threading, scheduling, synchronization primitives, memory management, timers), libcpu/BSP (CPU-specific startup and peripheral drivers), and modular components (VFS, FinSH CLI, network frameworks, device frameworks). It supports ARM Cortex-M0/M3/M4/M7, ARM Cortex-A (multi-core 64-bit), MIPS32/64, and RISC-V targets via per-vendor BSPs. Standard version includes package manager; Nano version is minimal kernel for extreme resource constraints. Buildable with GCC, Keil, IAR.</p>
       <h2>Chinese specificity</h2>
-      <p>RT-Thread (睿赛德科技, Shanghai Real-Thread) is the reference Chinese open-source RTOS (since 2006, Apache-2.0 licensed) and targets all major Chinese MCU vendors: GigaDevice GD32, WCH CH32, HPMicro RISC-V MCUs, Bouffalo Lab, Allwinner, and Loongson, alongside Western platforms (STM32, NXP). The project is maintained on GitHub; the Gitee repository is a mirror.</p>
+      <p>RT-Thread (睿赛德科技, Shanghai Real-Thread) is a Shanghai-based open-source RTOS started in 2006. The ecosystem includes native BSPs for Chinese MCU vendors: GigaDevice GD32, WCH CH32, HPMicro RISC-V MCUs, Bouffalo Lab, Allwinner, and Loongson; Espressif ESP32 is also supported.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">FreeRTOS (Amazon), Zephyr (Linux Foundation), NuttX (Apache Software Foundation)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Zephyr (Linux Foundation), FreeRTOS (Amazon), ThreadX</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>RTOS</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-idf.html"><div class="t"><span class="s tnum">score 89</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-idf</h4><p>Provides a unified development framework and SDK for programming Espressif ESP32 family SoCs (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) across Windows, Linux, and macOS, replacing the need for fragmented vendor documentation and low-level build procedures.</p></a>
+  <h4>EspressifSystems/esp-idf</h4><p>Provides an integrated SDK and build system for developing firmware on Espressif&#x27;s ESP32 family SoCs. Abstracts hardware-specific register access, peripheral drivers, and RTOS scheduling behind a unified C API and build toolchain.</p></a>
 <a class="rc" href="espressifsystems-esp8266-rtos-sdk.html"><div class="t"><span class="s tnum">score 87</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/ESP8266_RTOS_SDK</h4><p>Provides an RTOS-based SDK for the ESP8266 single-core Xtensa Wi-Fi MCU, enabling firmware development with FreeRTOS scheduler, Wi-Fi stack (lwIP), and hardware drivers. The SDK is legacy; Espressif is migrating users to the unified esp-idf framework with an intermediate v3.0 release planned to adopt esp-idf architecture.</p></a>
+  <h4>EspressifSystems/ESP8266_RTOS_SDK</h4><p>Provides a legacy RTOS SDK for the ESP8266 single-core Xtensa Wi-Fi microcontroller. The repository maintains the ESP8266-specific API and drivers, though Espressif plans eventual migration to the unified ESP-IDF framework after v3.0.</p></a>
 <a class="rc" href="sophgo-sophpi.html"><div class="t"><span class="s tnum">score 78</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/sophpi</h4><p>Provide a unified BSP (bootloader, kernel, drivers, build system) for Sophgo&#x27;s CV180x/CV181x/SG200x vision SoCs across multiple storage backends (SPI-NOR, SPI-NAND, eMMC) and OS choices (Linux, RT-Thread, AliOS).</p></a></div></section>
+  <h4>sophgo/sophpi</h4><p>Provides a unified SDK and board-support-package ecosystem for Sophgo&#x27;s CV180x/CV181x/SG200x vision SoCs, covering bootloader, Linux kernel, RT-Thread RTOS, AliOS, device drivers (sensors, flash, panel displays), and TDL (inference) libraries to accelerate bring-up of embedded vision and IoT devices.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

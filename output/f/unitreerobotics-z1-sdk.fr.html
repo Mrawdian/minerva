@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/z1_sdk — Minerva (FR)</title>
-<meta name="description" content="Fournit des API C++ et Python pour contrôler le bras robotique Z1 (bras collaboratif d&#x27;Unitree), gérant la cinématique, la planification de trajectoires, la cinématique inverse, et le contrôle de mou…">
+<meta name="description" content="Fournir une interface logicielle et des outils de contrôle pour le bras robotisé Z1, incluant les protocoles de communication bas niveau, les interrogations d&#x27;état et les abstractions de commandes de…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-z1-sdk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-z1-sdk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-z1-sdk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/z1_sdk — Minerva (FR)">
-<meta property="og:description" content="Fournit des API C++ et Python pour contrôler le bras robotique Z1 (bras collaboratif d&#x27;Unitree), gérant la cinématique, la planification de trajectoires, la cinématique inverse, et le contrôle de mou…">
+<meta property="og:description" content="Fournir une interface logicielle et des outils de contrôle pour le bras robotisé Z1, incluant les protocoles de communication bas niveau, les interrogations d&#x27;état et les abstractions de commandes de…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-z1-sdk.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/z1_sdk — Minerva (FR)">
-<meta name="twitter:description" content="Fournit des API C++ et Python pour contrôler le bras robotique Z1 (bras collaboratif d&#x27;Unitree), gérant la cinématique, la planification de trajectoires, la cinématique inverse, et le contrôle de mou…">
+<meta name="twitter:description" content="Fournir une interface logicielle et des outils de contrôle pour le bras robotisé Z1, incluant les protocoles de communication bas niveau, les interrogations d&#x27;état et les abstractions de commandes de…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit des API C++ et Python pour contrôler le bras robotique Z1 (bras collaboratif d&#x27;Unitree), gérant la cinématique, la planification de trajectoires, la cinématique inverse, et le contrôle de mouvement en temps réel via communication UDP avec le contrôleur embarqué du bras.</p>
+      <p class="lede">Fournir une interface logicielle et des outils de contrôle pour le bras robotisé Z1, incluant les protocoles de communication bas niveau, les interrogations d&#x27;état et les abstractions de commandes de mouvement pour simplifier le développement d&#x27;applications sur la plateforme de bras Unitree.</p>
       <h2>Comment ça marche</h2>
-      <p>Le SDK expose des classes C++ pour le contrôle du bras (modes position, vitesse, couple), des solveurs de cinématique inverse, et la génération de trajectoires. Des liaisons Python sont fournies via un encapsulage ctypes de la bibliothèque C++. La communication utilise UDP vers le contrôleur du bras Z1. La base de code inclut des exemples pour la prise et dépôt, la téléopération, et la planification de mouvement. Aucun MCU/SoC ou RTOS spécifique n&#x27;est nommé dans le README ; le SDK cible le contrôleur hôte communiquant avec le bras.</p>
+      <p>Le SDK implémente une communication basée sur UDP pour envoyer des commandes et recevoir la télémétrie du bras Z1. Il encapsule les abstractions matérielles pour le contrôle des articulations, les opérations de l&#x27;effecteur terminal et la rétroaction des capteurs dans une API C/C++. Le référentiel comprend des applications d&#x27;exemple, des spécifications matérielles et des guides d&#x27;intégration. Le langage principal est C/C++, ciblant les contrôleurs basés sur Linux qui communiquent avec le bras Z1 via Ethernet.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) conçoit et fabrique le bras Z1 et ses actionneurs ; ce SDK est leur interface de contrôle officielle pour la gamme de produits bras Z1.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) conçoit et fabrique le bras Z1 ainsi que des plateformes de robots quadrupèdes et humanoïdes. Ce SDK fournit l&#x27;interface de contrôle native pour le matériel manipulateur Z1 propriétaire d&#x27;Unitree.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">MoveIt (PickNik Robotics), Universal Robots SDK (Universal Robots), Staubli VAL3 SDK (Stäubli)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Panda SDK, UR+ SDK, MoveIt (PickNik Robotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-motor-debugging-assistant.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree-motor-debugging-assistant</h4><p>Fournir une interface graphique de bureau Windows pour l&#x27;accordage en temps réel, les diagnostics et les mises à jour de micrologiciel des actionneurs moteurs Unitree GO-M8010-6. Permet l&#x27;ajustement des paramètres moteur (couple, vitesse, position, gains de contrôle) et la surveillance de l&#x27;état sans outils en ligne de commande.</p></a>
+  <h4>unitreerobotics/unitree-motor-debugging-assistant</h4><p>Fournir une interface graphique de bureau Windows pour le débogage en temps réel, l&#x27;inspection d&#x27;état et la configuration des actionneurs Unitree GO-M8010-6, incluant le contrôle du couple/vitesse/position, l&#x27;ajustement des paramètres (kp, kd), les mises à jour du firmware et la gestion des identifiants.</p></a>
+<a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit une interface de contrôleur C++ pour la main dextère RH56 d&#x27;Unitree (fabriquée par Inspire Robots), permettant la commande moteur au niveau des articulations et la télémétrie d&#x27;état sur communication série/DDS pour l&#x27;intégration avec les humanoïdes Unitree H1 et G1.</p></a>
 <a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/R1-7A</h4><p>Fournit un cadre de téléopération pour les bras monoaxe et biaxe Unitree R1-7A équipés de préhenseurs Dex1, commandés via des contrôleurs VR PICO, avec enregistrement multi-caméra synchronisé et relecture de trajectoire en simulation ou sur matériel réel.</p></a>
-<a class="rc" href="unitreerobotics-uni-calib.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/uni_calib</h4><p>Rationalisez l&#x27;étalonnage intrinsèque, extrinsèque et main-caméra pour les robots Unitree via un établi basé sur un navigateur qui automatise la capture d&#x27;images, exécute les algorithmes d&#x27;étalonnage et déploie les résultats directement sur le robot sans transfert de fichier manuel.</p></a></div></section>
+  <h4>unitreerobotics/R1-7A</h4><p>Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour les manipulateurs monobar et double-bras Unitree R1-7A en utilisant des contrôleurs de main PICO VR, avec enregistrement multi-caméra synchronisé et relecture de trajectoire en simulation ou sur matériel réel.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

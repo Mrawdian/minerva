@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/uni_calib — Minerva</title>
-<meta name="description" content="Streamline intrinsic, extrinsic, and hand-eye camera calibration for Unitree robots via a browser-based workbench that automates image capture, runs calibration algorithms, and deploys results direct…">
+<meta name="description" content="Streamline multi-camera calibration (intrinsic, extrinsic, hand-eye) for Unitree robots via a browser-based workbench that automates image capture, runs calibration algorithms, and deploys results to…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uni-calib.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uni-calib.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uni-calib.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/uni_calib — Minerva">
-<meta property="og:description" content="Streamline intrinsic, extrinsic, and hand-eye camera calibration for Unitree robots via a browser-based workbench that automates image capture, runs calibration algorithms, and deploys results direct…">
+<meta property="og:description" content="Streamline multi-camera calibration (intrinsic, extrinsic, hand-eye) for Unitree robots via a browser-based workbench that automates image capture, runs calibration algorithms, and deploys results to…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-uni-calib.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/uni_calib — Minerva">
-<meta name="twitter:description" content="Streamline intrinsic, extrinsic, and hand-eye camera calibration for Unitree robots via a browser-based workbench that automates image capture, runs calibration algorithms, and deploys results direct…">
+<meta name="twitter:description" content="Streamline multi-camera calibration (intrinsic, extrinsic, hand-eye) for Unitree robots via a browser-based workbench that automates image capture, runs calibration algorithms, and deploys results to…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Streamline intrinsic, extrinsic, and hand-eye camera calibration for Unitree robots via a browser-based workbench that automates image capture, runs calibration algorithms, and deploys results directly to the robot without manual file transfer.</p>
+      <p class="lede">Streamline multi-camera calibration (intrinsic, extrinsic, hand-eye) for Unitree robots via a browser-based workbench that automates image capture, runs calibration algorithms, and deploys results to the robot with one click.</p>
       <h2>How it works</h2>
-      <p>UNICALIB is a web application (browser-based GUI) for multi-stage camera calibration. It supports intrinsic calibration (Pinhole and Fisheye KB models) using plain chessboard or ChArUco boards; extrinsic calibration for stereo head pairs; and hand-eye calibration (eye-in-hand and eye-to-hand modes) for Unitree quadrupeds and humanoids. Live capture integrates with Unitree robots (Go2, B2, H1, G1, etc.) via their DDS middleware; custom calibration also accepts pre-recorded image folders. Output includes 3D validation views and one-click deployment to the robot. The core calibration engine uses OpenCV algorithms (intrinsic: standard distortion coefficients k1, k2, p1, p2, k3; extrinsic: multi-view geometry). Language bilingual Chinese/English.</p>
+      <p>UNICALIB is a browser-based tool written in TypeScript/JavaScript (frontend) that communicates with Unitree robots via their SDK to capture live camera feeds. It supports intrinsic calibration (Pinhole with radial/tangential distortion, Fisheye Kannala-Brandt KB4), extrinsic calibration for stereo heads, and hand-eye calibration (eye-in-hand and eye-to-hand modes). Calibration uses chessboard or ChArUco marker detection; results are computed server-side (likely OpenCV-based, though not explicitly stated) and copied to robots running unitree_sdk2 (G1_D, H2-D, Go2, B2) or unitree_legged_sdk (older Go1/A1/B1). Focus verification and board parameter validation provide quality checks during capture.</p>
       <h2>Chinese specificity</h2>
-      <p>Built and maintained by Unitree Robotics (Hangzhou), a leading Chinese quadruped and humanoid robot manufacturer. The tool is tightly integrated with Unitree&#x27;s current robot lineup (Go2, B2, H1, G1, R1-A7-D, H2-D) and their DDS-based unitree_sdk2 communication stack.</p>
+      <p>Unitree Robotics (Hangzhou) is the vendor; this tool is built specifically for calibrating cameras on Unitree&#x27;s quadruped (Go2, B2, A1, Go1, B1) and humanoid (H1, G1, H2-D) robots that communicate via the open-source unitree_sdk2 (DDS-based) or unitree_legged_sdk (UDP-based).</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">ROS 2 camera_calibration package (Open Robotics), Kalibr (ETH Zurich, Multi-cam + IMU calibration suite)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Kalibr, Basler pylon Camera Software Suite, and ROS 2 camera_calibration package (Open Robotics) — though UNICALIB is integrated end-to-end with a specific robot platform rather than a general-purpose calibration suite</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-r1-7a.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/R1-7A</h4><p>Provides a teleoperation framework for Unitree R1-7A single and dual 7-axis arms equipped with Dex1 grippers, controlled via PICO VR hand controllers, with synchronized multi-camera recording and trajectory replay in simulation or real hardware.</p></a>
-<a class="rc" href="unitreerobotics-dfx-inspire-service.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/dfx_inspire_service</h4><p>Provides a C++ controller interface for Unitree&#x27;s RH56 dexterous hand (made by Inspire Robots) over serial communication, abstracting motor command/state messaging via DDS topics compatible with Unitree H1 and G1 humanoids.</p></a>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-dfx-inspire-service.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Provides a C++ controller interface for Unitree&#x27;s RH56 dexterous hand (made by Inspire Robots), enabling joint-level motor command and state telemetry over serial/DDS communication for integration with Unitree H1 and G1 humanoids.</p></a>
+<a class="rc" href="unitreerobotics-r1-7a.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/R1-7A</h4><p>Enable teleoperation and imitation learning data collection for Unitree R1-7A single and dual-arm manipulators using PICO VR hand controllers, with synchronized multi-camera recording and trajectory replay in simulation or on real hardware.</p></a>
 <a class="rc" href="unitreerobotics-unitree-rl-gym.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_rl_gym</h4><p>Train locomotion policies for Unitree quadruped and humanoid robots (Go2, G1, H1) using reinforcement learning in NVIDIA Isaac Gym, then deploy to physical hardware via sim-to-real transfer or sim-to-sim validation using MuJoCo.</p></a></div></section>
+  <h4>unitreerobotics/unitree_rl_gym</h4><p>Provides a reinforcement learning training framework for Unitree quadrupedal and humanoid robots, enabling policy training in NVIDIA Isaac Gym and deployment to both simulators (MuJoCo) and physical robots via the Unitree SDK.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

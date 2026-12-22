@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-idf — Minerva (FR)</title>
-<meta name="description" content="Fournit un framework de développement unifié et un SDK pour la programmation des SoCs de la famille Espressif ESP32 (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) sur Windows, Li…">
+<meta name="description" content="Fournit un SDK intégré et un système de compilation pour développer des micrologiciels sur les SoCs de la famille ESP32 d&#x27;Espressif. Abstrait l&#x27;accès aux registres spécifiques du matériel, les pilote…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-idf.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-idf.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-idf.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-idf — Minerva (FR)">
-<meta property="og:description" content="Fournit un framework de développement unifié et un SDK pour la programmation des SoCs de la famille Espressif ESP32 (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) sur Windows, Li…">
+<meta property="og:description" content="Fournit un SDK intégré et un système de compilation pour développer des micrologiciels sur les SoCs de la famille ESP32 d&#x27;Espressif. Abstrait l&#x27;accès aux registres spécifiques du matériel, les pilote…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-idf.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-idf — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un framework de développement unifié et un SDK pour la programmation des SoCs de la famille Espressif ESP32 (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) sur Windows, Li…">
+<meta name="twitter:description" content="Fournit un SDK intégré et un système de compilation pour développer des micrologiciels sur les SoCs de la famille ESP32 d&#x27;Espressif. Abstrait l&#x27;accès aux registres spécifiques du matériel, les pilote…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un framework de développement unifié et un SDK pour la programmation des SoCs de la famille Espressif ESP32 (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) sur Windows, Linux et macOS, éliminant le besoin de documentation fournisseur fragmentée et de procédures de compilation bas niveau.</p>
+      <p class="lede">Fournit un SDK intégré et un système de compilation pour développer des micrologiciels sur les SoCs de la famille ESP32 d&#x27;Espressif. Abstrait l&#x27;accès aux registres spécifiques du matériel, les pilotes de périphériques et l&#x27;ordonnancement du RTOS derrière une API C unifiée et une chaîne d&#x27;outils de compilation.</p>
       <h2>Comment ça marche</h2>
-      <p>ESP-IDF est un SDK basé sur C/C++ livrant des outils de compilation, des bibliothèques de composants, un bootloader, des tables de partitions, des abstractions de pilotes, l&#x27;intégration FreeRTOS et des projets d&#x27;exemple. Il utilise l&#x27;interface CLI idf.py basée sur Python pour la configuration (menuconfig), la compilation et le flashage. Supporte les variantes CPU Xtensa LX6/LX7 dual-core et RISC-V single-core avec périphériques radio Wi-Fi 4/6, Bluetooth 4.2/5 LE et 802.15.4 optionnels selon le SoC. Système de compilation basé sur CMake ; noyau FreeRTOS inclus.</p>
+      <p>ESP-IDF est un framework de compilation basé sur CMake, écrit en Python et C, pour compiler des applications ciblant les SoCs Espressif (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4). Il intègre FreeRTOS en tant que noyau, des bibliothèques de pilotes pour Wi-Fi, Bluetooth, GPIO, SPI, UART et autres périphériques, ainsi que des outils de développement (esptool.py pour la programmation). Systèmes d&#x27;exploitation hôtes supportés : Windows, Linux, macOS. Les applications sont écrites en C/C++ et configurées via des menus basés sur Kconfig.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (乐鑫, Shanghai) conçoit et met en open-source ESP-IDF sous Apache-2.0 pour l&#x27;ensemble de son portefeuille de puces ESP32, couvrant désormais les microcontrôleurs Xtensa et RISC-V avec Wi-Fi et Bluetooth intégrés utilisés dans les applications IoT et edge embarquées sur l&#x27;ensemble du marché domestique chinois.</p>
+      <p>ESP-IDF est maintenu par Espressif Systems (Shanghai, concepteur de puces sans fonderie). Il cible les SoCs propriétaires Xtensa et RISC-V d&#x27;Espressif, qui intègrent Wi-Fi 4/6, Bluetooth LE et des périphériques basse consommation pour l&#x27;IoT et les déploiements informatique en périphérie.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Pico SDK (Raspberry Pi), STM32Cube (STMicroelectronics), nRF Connect SDK (Nordic Semiconductor)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi), Arduino core (Arduino)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp8266-rtos-sdk.fr.html"><div class="t"><span class="s tnum">score 87</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/ESP8266_RTOS_SDK</h4><p>Fournit un SDK basé sur RTOS pour le MCU Wi-Fi Xtensa single-core ESP8266, permettant le développement de firmware avec le planificateur FreeRTOS, la pile Wi-Fi (lwIP) et les pilotes matériels. Le SDK est hérité ; Espressif migre les utilisateurs vers le framework esp-idf unifié avec une version intermédiaire v3.0 prévue pour adopter l&#x27;architecture esp-idf.</p></a>
+  <h4>EspressifSystems/ESP8266_RTOS_SDK</h4><p>Fournit un SDK RTOS hérité pour le microcontrôleur Wi-Fi Xtensa single-core ESP8266. Le dépôt maintient l&#x27;API et les pilotes spécifiques à l&#x27;ESP8266, bien qu&#x27;Espressif envisage une migration éventuelle vers le framework ESP-IDF unifié après v3.0.</p></a>
 <a class="rc" href="rtthread-rt-thread.fr.html"><div class="t"><span class="s tnum">score 100</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>rtthread/rt-thread</h4><p>Fournir un système d&#x27;exploitation temps réel scalable et open-source pour MCU à ressources limitées (ARM Cortex-M0 avec 3 KB Flash, 1,2 KB RAM) jusqu&#x27;aux systèmes ARM Cortex-A multi-cœurs 64 bits et RISC-V, avec une conception de noyau unifiée et des couches de composants standardisées (système de fichiers, réseautage, framework de périphériques).</p></a>
+  <h4>rtthread/rt-thread</h4><p>Fournir un RTOS open-source scalable pour MCUs à ressources limitées (3 KB Flash, 1,2 KB RAM minimum) jusqu&#x27;aux systèmes ARM 64-bit multi-cœurs et RISC-V, avec architecture de noyau unifiée et APIs standardisées (POSIX, CMSIS) sur toutes les cibles supportées.</p></a>
 <a class="rc" href="sophgo-sophpi.fr.html"><div class="t"><span class="s tnum">score 78</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/sophpi</h4><p>Fournir un BSP unifié (bootloader, noyau, pilotes, système de construction) pour les SoC de vision CV180x/CV181x/SG200x de Sophgo sur plusieurs serveurs de stockage (SPI-NOR, SPI-NAND, eMMC) et choix de systèmes d&#x27;exploitation (Linux, RT-Thread, AliOS).</p></a></div></section>
+  <h4>sophgo/sophpi</h4><p>Fournit un SDK unifié et un écosystème de paquets de support de carte pour les SoCs de vision CV180x/CV181x/SG200x de Sophgo, couvrant le bootloader, le noyau Linux, l&#x27;RTOS RT-Thread, AliOS, les pilotes de périphériques (capteurs, flash, panneaux d&#x27;affichage) et les bibliothèques TDL (inférence) pour accélérer la mise en place de dispositifs de vision embarquée et IoT.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

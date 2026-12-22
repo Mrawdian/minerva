@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/libsophon — Minerva</title>
-<meta name="description" content="Provide Linux drivers and runtime libraries (kernel modules, TPU/VPU/JPU/VPP runtime, image/video codec libraries) to enable inference and media processing workloads on Sophgo BM168x and SG200x AI ac…">
+<meta name="description" content="Provides Linux kernel drivers and runtime libraries (bmlib, TPU runtime, bmcv) for Sophgo&#x27;s BM168x and SG200x AI inference SoCs, enabling application code to invoke TPU, VPU, JPU, and VPP accelerator…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-libsophon.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-libsophon.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-libsophon.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/libsophon — Minerva">
-<meta property="og:description" content="Provide Linux drivers and runtime libraries (kernel modules, TPU/VPU/JPU/VPP runtime, image/video codec libraries) to enable inference and media processing workloads on Sophgo BM168x and SG200x AI ac…">
+<meta property="og:description" content="Provides Linux kernel drivers and runtime libraries (bmlib, TPU runtime, bmcv) for Sophgo&#x27;s BM168x and SG200x AI inference SoCs, enabling application code to invoke TPU, VPU, JPU, and VPP accelerator…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-libsophon.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/libsophon — Minerva">
-<meta name="twitter:description" content="Provide Linux drivers and runtime libraries (kernel modules, TPU/VPU/JPU/VPP runtime, image/video codec libraries) to enable inference and media processing workloads on Sophgo BM168x and SG200x AI ac…">
+<meta name="twitter:description" content="Provides Linux kernel drivers and runtime libraries (bmlib, TPU runtime, bmcv) for Sophgo&#x27;s BM168x and SG200x AI inference SoCs, enabling application code to invoke TPU, VPU, JPU, and VPP accelerator…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -187,28 +187,28 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">71<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
-    <div class="rmeta">Driver · Active</div>
+    <div class="rmeta">Framework · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/libsophon</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Driver</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide Linux drivers and runtime libraries (kernel modules, TPU/VPU/JPU/VPP runtime, image/video codec libraries) to enable inference and media processing workloads on Sophgo BM168x and SG200x AI acceleration SoCs.</p>
+      <p class="lede">Provides Linux kernel drivers and runtime libraries (bmlib, TPU runtime, bmcv) for Sophgo&#x27;s BM168x and SG200x AI inference SoCs, enabling application code to invoke TPU, VPU, JPU, and VPP accelerators.</p>
       <h2>How it works</h2>
-      <p>libsophon comprises Linux kernel drivers (TPU, VPU, JPU, VPP modules), bmlib runtime library, TPU inference runtime (bmrt), and bmcv image-processing library. Build system uses CMake with Ninja or Make. Supports x86_64 PCIe host (x86 and ARM64 targets) and LoongArch64 cross-compilation via toolchain files. Firmware loading and device initialization via bm-smi utility. Test suite includes bmrt_test for static INT8 inference on BM1684x.</p>
+      <p>libsophon comprises Linux kernel drivers (for TPU/VPU/JPU/VPP modules), bmlib runtime abstraction layer, TPU inference runtime with static quantization support (int8), bmcv image processing library, and administrative tools (bm-smi). Written in C/C++; built with CMake/Ninja; supports x86_64 PCIe host, ARM64, and Loongarch64 via cross-compilation toolchains; firmware loaded via /lib/firmware. Test programs include bmrt_test for inference and bm-smi for device monitoring.</p>
       <h2>Chinese specificity</h2>
-      <p>Sophgo (算能科技), a Beijing-based fabless chip company, designs the BM1684/BM1684X/BM1688 TPU inference SoCs (ARM Cortex-A cores) and CV180x/SG200x vision SoCs (T-Head C906/C908 RISC-V + ARM Cortex-A53 hybrid) that this driver and runtime target.</p>
+      <p>Sophgo (算能科技) is a Beijing-based fabless chip company that designs the BM1684/BM1684X/BM1688 TPU inference SoCs (with ARM Cortex-A cores) and CV180x/CV181x/SG200x vision SoCs (built on T-Head C906 RISC-V cores, with SG2000/SG2002 also carrying Cortex-A53) that this runtime targets; also supports SG2042/SG2044 RISC-V server CPUs.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">NVIDIA CUDA Driver + CUDA Runtime (NVIDIA), Intel OpenVINO (Intel), Qualcomm Hexagon SDK (Qualcomm)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">NVIDIA CUDA Toolkit, Intel OpenVINO, Qualcomm Hexagon SDK</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Driver</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
       <div class="r"><dt>Stars</dt><dd>28 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>17</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-iot-solution.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-iot-solution</h4><p>Provides a collection of device drivers and application frameworks that extend ESP-IDF&#x27;s capabilities for IoT systems, including sensor interfaces, display control, audio, low-power management, and storage without requiring developers to write these components from scratch.</p></a>
+  <h4>EspressifSystems/esp-iot-solution</h4><p>Provides a collection of device drivers (sensors, displays, audio, input, actuators) and framework code for low-power, security, and storage on ESP32 SoCs, extending ESP-IDF capabilities to reduce development time for IoT applications.</p></a>
 <a class="rc" href="espressifsystems-esp-adf.html"><div class="t"><span class="s tnum">score 74</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-adf</h4><p>Provide a high-level application framework for audio, video, and IoT products built on ESP32/ESP32-S2, abstracting away low-level ESP-IDF details with modular services, media pipelines, and product-oriented functionality.</p></a>
+  <h4>EspressifSystems/esp-adf</h4><p>Provide a high-level application framework for audio, video, and IoT products on ESP32 and ESP32-S2, abstracting away low-level ESP-IDF details with modular product-oriented services (audio/video playback, battery monitoring, OTA). ADF v3.0 completely redesigns the architecture around a General Multimedia Framework (ESP-GMF) to reduce resource consumption and enable multiplatform development (MicroPython, Arduino, C/C++).</p></a>
 <a class="rc" href="espressifsystems-esp-dev-kits.html"><div class="t"><span class="s tnum">score 68</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-dev-kits</h4><p>Provides unified hardware resources, user guides, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), enabling rapid prototyping and application deployment on these platforms.</p></a></div></section>
+  <h4>EspressifSystems/esp-dev-kits</h4><p>Provides unified documentation, hardware schematics, firmware examples, and user guides for Espressif development boards across multiple ESP32 SoC variants (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), enabling developers to quickly evaluate and prototype IoT applications on specific boards without assembling fragmented resources.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/bl_iot_sdk — Minerva</title>
-<meta name="description" content="Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), targeting IoT devices with low RAM footprint.">
+<meta name="description" content="Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), optimized for low RAM footprint to target embedded IoT devices where…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/bouffalolab-bl-iot-sdk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/bouffalolab-bl-iot-sdk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/bouffalolab-bl-iot-sdk.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/bl_iot_sdk — Minerva">
-<meta property="og:description" content="Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), targeting IoT devices with low RAM footprint.">
+<meta property="og:description" content="Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), optimized for low RAM footprint to target embedded IoT devices where…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/bouffalolab-bl-iot-sdk.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/bl_iot_sdk — Minerva">
-<meta name="twitter:description" content="Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), targeting IoT devices with low RAM footprint.">
+<meta name="twitter:description" content="Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), optimized for low RAM footprint to target embedded IoT devices where…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), targeting IoT devices with low RAM footprint.</p>
+      <p class="lede">Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), optimized for low RAM footprint to target embedded IoT devices where code size and memory are critical constraints.</p>
       <h2>How it works</h2>
-      <p>The SDK is built for Bouffalo Lab&#x27;s RISC-V wireless MCUs (BL702, BL706, BL702L, BL704L) and includes a BLE stack, Zigbee support (NDA-restricted), middleware components (VFS, device tree, logging), and application examples. Written primarily in C with embedded focus. Documentation covers environment setup, firmware flashing, debugging, and QA; Zigbee materials require direct contact with Bouffalo Lab.</p>
+      <p>The SDK targets Bouffalo Lab&#x27;s BL702, BL706, BL702L, and BL704L MCUs (RISC-V architecture). It includes a BLE stack, Zigbee support (NDA-restricted), middleware components (VFS, device tree, logging), bootloader/flash handling, and application examples for BLE, BLE Mesh, and Ethernet OTA. The codebase is in C, documented with API reference, hardware guides, and getting-started instructions covering environment setup, compilation, flashing, and debugging.</p>
       <h2>Chinese specificity</h2>
-      <p>Bouffalo Lab (Nanjing, independent fabless) designs RISC-V wireless MCUs; this SDK targets their BL702/BL706 family, which integrates BLE and Zigbee for Chinese IoT use-cases.</p>
+      <p>Bouffalo Lab (博流智能), an independent Nanjing-based fabless company, designs this RISC-V wireless MCU family (BL702/BL706 with BLE + Zigbee). The SDK is the reference implementation for Bouffalo Lab&#x27;s low-power IoT connectivity targets.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Silicon Labs Gecko SDK</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in IoT</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-box.html"><div class="t"><span class="s tnum">score 68</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-box</h4><p>Provide a unified firmware and application framework for prototyping AIoT and edge AI use cases on the ESP32-S3 family, bundling hardware drivers, middleware (voice/vision/connectivity), and example applications to reduce time-to-market for offline voice assistants, Matter controllers, and sensor gateways.</p></a>
+  <h4>EspressifSystems/esp-box</h4><p>Provide a unified firmware and application framework for prototyping and deploying AIoT applications (voice assistants, AI chatbots, Matter controllers, HMI interfaces) on the ESP32-S3 family. Abstracts common tasks like Wi-Fi provisioning, cloud connectivity, and peripheral management.</p></a>
 <a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Bridge communication between the RA4M1 application MCU on Arduino UNO R4 WiFi and a BL616CL wireless coprocessor, exposing a WiFiS3-compatible interface for Wi-Fi, BLE, and USB connectivity over a single board.</p></a>
+  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Expose Wi-Fi, BLE, and USB debug capabilities from a Bouffalo Lab BL616CL wireless coprocessor to an Arduino UNO R4 WiFi (RA4M1 MCU) with a WiFiS3-compatible API, enabling Arduino sketches to access network and BLE services over a unified serial bridge.</p></a>
 <a class="rc" href="openluat-luatos.html"><div class="t"><span class="s tnum">score 72</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>openLuat/LuatOS</h4><p>Provide a Lua scripting runtime and development framework for cellular IoT modules, allowing developers to write business logic in Lua instead of C, with prebuilt libraries for networking, sensors, and device control.</p></a></div></section>
+  <h4>openLuat/LuatOS</h4><p>Enable Lua scripting on cellular and Wi-Fi modules (Air780, Air8000 series) and select MCUs to rapidly prototype IoT firmware without C/C++ development. Abstracts hardware heterogeneity via unified Lua APIs covering 74 core libraries and 55 extension libraries.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

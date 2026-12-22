@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/vllm-tpu — Minerva (FR)</title>
-<meta name="description" content="Portage du framework d&#x27;inférence de grands modèles de langage vLLM pour exécuter des LLM quantifiés et en précision complète (Llama, Qwen, DeepSeek) sur l&#x27;accélérateur TPU Sophon SG2260 de Sophgo, av…">
+<meta name="description" content="Portage du framework d&#x27;inférence de grands modèles de langage vLLM pour fonctionner sur l&#x27;unité de traitement tenseur SG2260 de Sophgo, permettant le déploiement de LLM (Llama, Qwen, DeepSeek) avec q…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-vllm-tpu.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-vllm-tpu.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-vllm-tpu.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/vllm-tpu — Minerva (FR)">
-<meta property="og:description" content="Portage du framework d&#x27;inférence de grands modèles de langage vLLM pour exécuter des LLM quantifiés et en précision complète (Llama, Qwen, DeepSeek) sur l&#x27;accélérateur TPU Sophon SG2260 de Sophgo, av…">
+<meta property="og:description" content="Portage du framework d&#x27;inférence de grands modèles de langage vLLM pour fonctionner sur l&#x27;unité de traitement tenseur SG2260 de Sophgo, permettant le déploiement de LLM (Llama, Qwen, DeepSeek) avec q…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-vllm-tpu.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/vllm-tpu — Minerva (FR)">
-<meta name="twitter:description" content="Portage du framework d&#x27;inférence de grands modèles de langage vLLM pour exécuter des LLM quantifiés et en précision complète (Llama, Qwen, DeepSeek) sur l&#x27;accélérateur TPU Sophon SG2260 de Sophgo, av…">
+<meta name="twitter:description" content="Portage du framework d&#x27;inférence de grands modèles de langage vLLM pour fonctionner sur l&#x27;unité de traitement tenseur SG2260 de Sophgo, permettant le déploiement de LLM (Llama, Qwen, DeepSeek) avec q…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Portage du framework d&#x27;inférence de grands modèles de langage vLLM pour exécuter des LLM quantifiés et en précision complète (Llama, Qwen, DeepSeek) sur l&#x27;accélérateur TPU Sophon SG2260 de Sophgo, avec support de la quantification FP16, BF16, FP8 et 4-bit.</p>
+      <p class="lede">Portage du framework d&#x27;inférence de grands modèles de langage vLLM pour fonctionner sur l&#x27;unité de traitement tenseur SG2260 de Sophgo, permettant le déploiement de LLM (Llama, Qwen, DeepSeek) avec quantification et support multi-puce sur les TPU Sophgo.</p>
       <h2>Comment ça marche</h2>
-      <p>Fork de vLLM v0.11.0 adapté au backend TPU de Sophgo via le driver et runtime tpuv7 (Linux x86-64). Supporte à la fois les modes d&#x27;inférence C-model (émulation CPU avec accélération oneDNN) et device sur TPU SG2260. Inclut le cache de réorganisation des poids de modèle et le déploiement Docker avec mappage de mémoire partagée et de périphérique. Les modèles sont téléchargés depuis HuggingFace/ModelScope ; le serveur d&#x27;inférence s&#x27;exécute sur le port 8080.</p>
+      <p>Fork de vLLM v0.11.0 adaptée pour s&#x27;exécuter sur le matériel TPU Sophgo SG2260. Supporte les modes d&#x27;inférence C-model (CPU) et device (TPU) via les paquets Torch-TPU wheel ; gère la réorganisation des poids de modèle pour les variantes quantifiées (w4a16, FP8, BF16, FP16). Déploiement via conteneurs Docker avec mappage d&#x27;exécution sur la pile de pilotes/runtime tpuv7 ; supporte les topologies multi-puce via la configuration de la variable d&#x27;environnement CHIP_MAP.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Sophgo (Beijing, fabless) a conçu le SoC TPU d&#x27;inférence SG2260 comme une évolution de ses TPU de la série BM. Ce portage permet à l&#x27;accélérateur de Sophgo d&#x27;exécuter les charges de travail LLM courantes via l&#x27;API de service de vLLM.</p>
+      <p>Sophgo (算能科技), concepteur de puces fabless basé à Pékin, produit l&#x27;unité de traitement tenseur SG2260 ; ce dépôt cible la plateforme d&#x27;inférence accélérée par TPU de Sophgo comme cible matérielle principale, s&#x27;intégrant à l&#x27;écosystème propriétaire de pilotes et runtime tpuv7 de Sophgo.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">TensorRT-LLM (NVIDIA), Ollama (Jared Kaplan et al.)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">TensorRT-LLM (NVIDIA), DeepSpeed-MII</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="sipeed-maixcdk.fr.html"><div class="t"><span class="s tnum">score 45</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>Sipeed/MaixCDK</h4><p>Fournir un SDK C/C++ unifié pour construire des applications de vision et d&#x27;IA sur les cartes Sipeed Maix (MaixCAM avec SoC Sophgo SG2002), en abstraisant l&#x27;accélération matérielle et les E/S périphériques afin que les développeurs n&#x27;aient pas besoin d&#x27;écrire de pilotes bas niveau.</p></a>
+  <h4>Sipeed/MaixCDK</h4><p>Fournir un SDK C/C++ unifié pour construire des applications de vision et d&#x27;IA sur les cartes Maix de Sipeed (MaixCAM avec Sophgo SG2002) et Linux, intégrant l&#x27;inférence de réseaux de neurones accélérée matériellement, les algorithmes classiques de vision par ordinateur (détection QR/AprilTag, suivi de couleur) et les abstractions de périphériques (caméra, affichage, UART, I2C, SPI, GPIO, PWM, ADC).</p></a>
 <a class="rc" href="sipeed-maixpy.fr.html"><div class="t"><span class="s tnum">score 47</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>Sipeed/MaixPy</h4><p>Fournir un SDK basé sur Python pour le prototypage rapide d&#x27;applications IA edge et multimédia sur des plates-formes SoC bas coût (MaixCAM avec Sophgo SG2002), combinant l&#x27;inférence sur l&#x27;appareil, l&#x27;E/S caméra/écran et le prétraitement audio/vision sans nécessiter de compilation C/C++.</p></a>
+  <h4>Sipeed/MaixPy</h4><p>Fournir un SDK basé sur Python pour déployer la vision par ordinateur et l&#x27;inférence IA sur des appareils périphériques basse consommation (cartes MaixCAM alimentées par Sophgo SG2002), fourni avec une infrastructure d&#x27;entraînement (MaixHub) et un IDE (MaixVision) pour réduire les obstacles au prototypage d&#x27;applications IA embarquées.</p></a>
 <a class="rc" href="alibaba-mnnkit.fr.html"><div class="t"><span class="s tnum">score 48</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNNKit</h4><p>Fournir des modèles d&#x27;IA préconstruits et prêts pour la production ainsi que des kits SDK pour des tâches courantes de vision mobile (détection de visage, reconnaissance de geste, segmentation de portrait) s&#x27;exécutant sur le moteur d&#x27;inférence MNN, éliminant le besoin pour les développeurs d&#x27;entraîner ou d&#x27;optimiser eux-mêmes les modèles.</p></a></div></section>
+  <h4>alibaba/MNNKit</h4><p>Fournir des modèles d&#x27;IA pré-entraînés et prêts pour la production (détection de visage, reconnaissance de gestes manuels, segmentation de portrait) packagés sous forme de SDK mobiles pour Android et iOS, éliminant le besoin pour les développeurs d&#x27;entraîner ou d&#x27;optimiser eux-mêmes les modèles. Exécuter l&#x27;inférence sur appareil via le moteur MNN sans dépendance cloud.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/cviruntime — Minerva</title>
-<meta name="description" content="Execute compiled TPU models (BModel format) on Sophgo chips (BM1880v2 and others) via a C/C++ runtime library. Provides inference execution, profiling, and benchmarking tools for TPU-based vision and…">
+<meta name="description" content="Provide a runtime library and testing tools for deploying trained neural networks on Sophgo TPU-based SoCs (BM1880v2 and others), supporting model loading, inference execution, and performance benchm…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-cviruntime.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-cviruntime.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-cviruntime.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/cviruntime — Minerva">
-<meta property="og:description" content="Execute compiled TPU models (BModel format) on Sophgo chips (BM1880v2 and others) via a C/C++ runtime library. Provides inference execution, profiling, and benchmarking tools for TPU-based vision and…">
+<meta property="og:description" content="Provide a runtime library and testing tools for deploying trained neural networks on Sophgo TPU-based SoCs (BM1880v2 and others), supporting model loading, inference execution, and performance benchm…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-cviruntime.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/cviruntime — Minerva">
-<meta name="twitter:description" content="Execute compiled TPU models (BModel format) on Sophgo chips (BM1880v2 and others) via a C/C++ runtime library. Provides inference execution, profiling, and benchmarking tools for TPU-based vision and…">
+<meta name="twitter:description" content="Provide a runtime library and testing tools for deploying trained neural networks on Sophgo TPU-based SoCs (BM1880v2 and others), supporting model loading, inference execution, and performance benchm…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -187,28 +187,28 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">56<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Framework · Active</div>
+    <div class="rmeta">Library · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/cviruntime</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Execute compiled TPU models (BModel format) on Sophgo chips (BM1880v2 and others) via a C/C++ runtime library. Provides inference execution, profiling, and benchmarking tools for TPU-based vision and deep-learning applications.</p>
+      <p class="lede">Provide a runtime library and testing tools for deploying trained neural networks on Sophgo TPU-based SoCs (BM1880v2 and others), supporting model loading, inference execution, and performance benchmarking.</p>
       <h2>How it works</h2>
-      <p>cviruntime is a C++ SDK library that loads and executes pre-compiled BModel files on Sophgo TPU inference SoCs. Build via CMake; depends on cvibuilder (model compilation headers), bmkernel (TPU kernel dispatch), and cmodel (cycle-accurate simulator for validation). Supports ARM Cortex-A and T-Head RISC-V targets on BM1684/BM1684X/BM1688 and CV180x/CV181x/SG200x SoCs. Includes test binaries for regression validation and profiling.</p>
+      <p>cviruntime is a C/C++ SDK library that interfaces with Sophgo&#x27;s TPU inference accelerators. It depends on cvibuilder (model compiler), bmkernel (TPU kernel library), and optionally cmodel (C-model simulator for verification). The build system uses CMake and targets specific chips (e.g., BM1880v2). It includes test tools such as test_bmnet_bmodel for regression testing and profiling of compiled .bmodel files on image inputs.</p>
       <h2>Chinese specificity</h2>
-      <p>Sophgo (算能科技), a Beijing-based fabless chip company, designs the BM1684/BM1684X/BM1688 TPU inference SoCs and CV180x/CV181x vision SoCs that this runtime targets. The library is part of Sophgo&#x27;s toolchain for inference deployment on its own silicon.</p>
+      <p>Sophgo (算能科技), a Beijing-based fabless chip company, designs the BM1684/BM1684X/BM1688 TPU inference SoCs and CV180x/CV181x vision SoCs that this runtime targets. The library enables inference deployment on Sophgo&#x27;s proprietary TPU architecture across their SoC product line.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite Runtime (Google), ONNX Runtime (Microsoft), TVM Runtime (Apache Software Foundation)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite Runtime (Google), ONNX Runtime (Microsoft), TVM Runtime (Apache Software Foundation), LibTorch/PyTorch Mobile</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
+      <div class="r"><dt>Type</dt><dd>Library</dd></div>
       <div class="r"><dt>Language</dt><dd>English</dd></div>
       <div class="r"><dt>Stars</dt><dd>5 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>12</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
     <div class="rel-grid"><a class="rc" href="sophgo-cvikernel.html"><div class="t"><span class="s tnum">score 57</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/cvikernel</h4><p>Generate optimized TPU instruction sequences for Sophgo&#x27;s BM-series inference accelerators, eliminating manual assembly and providing a programmatic interface to encode tensor operations.</p></a>
+  <h4>sophgo/cvikernel</h4><p>Generate TPU instructions for Sophgo&#x27;s BM-series inference accelerators, functioning as an assembly layer to program the tensor processing unit without manual bytecode construction.</p></a>
 <a class="rc" href="alibaba-mnn.html"><div class="t"><span class="s tnum">score 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNN</h4><p>Deploy deep learning models for inference and training on mobile devices, embedded systems, and IoT platforms with minimal memory footprint and low latency. MNN-LLM extends this to run large language models locally on phones and edge devices without cloud connectivity.</p></a>
+  <h4>alibaba/MNN</h4><p>Provide an on-device inference engine for deep learning models on mobile and embedded systems, with support for LLM and diffusion model deployment without cloud dependency. MNN optimizes memory footprint and latency for resource-constrained devices (smartphones, IoT hardware).</p></a>
 <a class="rc" href="sophgo-sophon-sail.html"><div class="t"><span class="s tnum">score 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/sophon-sail</h4><p>Provides a unified C++ and Python API for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference. Eliminates the need for direct libsophon calls and simplifies integration of vision pipelines on Sophgo&#x27;s BM-series and CV-series processors.</p></a></div></section>
+  <h4>sophgo/sophon-sail</h4><p>Provides a unified C++ and Python API layer for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kendryte/k230_rtos_sdk — Minerva</title>
-<meta name="description" content="Provides a complete SDK and build environment for K230 RISC-V SoCs running RT-Smart RTOS, eliminating the need to assemble tools and documentation separately. Enables MicroPython rapid prototyping on…">
+<meta name="description" content="Provides a complete SDK and toolchain for building embedded applications on the K230 SoC (T-Head C908 RISC-V core with KPU accelerator) using RT-Smart RTOS, including daily-build and stable firmware…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/kendryte-k230-rtos-sdk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/kendryte-k230-rtos-sdk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/kendryte-k230-rtos-sdk.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="kendryte/k230_rtos_sdk — Minerva">
-<meta property="og:description" content="Provides a complete SDK and build environment for K230 RISC-V SoCs running RT-Smart RTOS, eliminating the need to assemble tools and documentation separately. Enables MicroPython rapid prototyping on…">
+<meta property="og:description" content="Provides a complete SDK and toolchain for building embedded applications on the K230 SoC (T-Head C908 RISC-V core with KPU accelerator) using RT-Smart RTOS, including daily-build and stable firmware…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/kendryte-k230-rtos-sdk.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="kendryte/k230_rtos_sdk — Minerva">
-<meta name="twitter:description" content="Provides a complete SDK and build environment for K230 RISC-V SoCs running RT-Smart RTOS, eliminating the need to assemble tools and documentation separately. Enables MicroPython rapid prototyping on…">
+<meta name="twitter:description" content="Provides a complete SDK and toolchain for building embedded applications on the K230 SoC (T-Head C908 RISC-V core with KPU accelerator) using RT-Smart RTOS, including daily-build and stable firmware…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,11 +199,11 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a complete SDK and build environment for K230 RISC-V SoCs running RT-Smart RTOS, eliminating the need to assemble tools and documentation separately. Enables MicroPython rapid prototyping on K230 boards via CanMV_K230 integration.</p>
+      <p class="lede">Provides a complete SDK and toolchain for building embedded applications on the K230 SoC (T-Head C908 RISC-V core with KPU accelerator) using RT-Smart RTOS, including daily-build and stable firmware images, build documentation, and a MicroPython integration layer for rapid prototyping.</p>
       <h2>How it works</h2>
-      <p>The SDK is built on the K230 chip (dual T-Head C908 cores, RISC-V) and the RT-Smart real-time operating system. Development artifacts include pre-built daily and stable firmware images in gzip format, available from Canaan&#x27;s download server and developer portal. Build can occur inside a Docker container (recommended for isolation) or on bare Ubuntu 20.04/22.04 LTS. Firmware flashing uses `dd` on Linux or vendor-supplied Windows tools; documentation references custom firmware compilation via a separate BUILD guide.</p>
+      <p>The SDK is built around RT-Smart, a real-time microkernel OS, targeting the K230 SoC with dual T-Head C908 RISC-V cores and integrated KPU (neural processing unit). Development is supported via two compilation methods: Docker-based build environment (recommended for reproducibility) and native Ubuntu 20.04/22.04 LTS. The CanMV_K230 project provides MicroPython bindings to simplify hardware evaluation. Pre-built images are available from daily builds and stable releases; flashing is performed via dd (Linux) or vendor tools (Windows).</p>
       <h2>Chinese specificity</h2>
-      <p>Canaan Inc. (嘉楠科技) develops the K230 edge-AI RISC-V SoC with KPU accelerator for on-device inference; this SDK is the official Canaan framework for that chip family. The CanMV_K230 reference application demonstrates MicroPython on K230, linking the board to Canaan&#x27;s model compiler (nncase) for quantized inference on the KPU.</p>
+      <p>Canaan Inc. (嘉楠科技) develops the K230 SoC combining T-Head RISC-V cores with its own KPU accelerator for edge AI inference. The SDK is tightly coupled to RT-Smart, the Chinese RTOS from Shanghai, and integrates Canaan&#x27;s nncase compiler ecosystem for the KPU.</p>
       <h2 class="key">Western equivalent</h2>
       <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="sophgo-ramdisk.html"><div class="t"><span class="s tnum">score 53</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/ramdisk</h4><p>Provides a customizable rootfs configuration framework for CV18xx vision SoCs, enabling cross-compilation and device-specific filesystem assembly through overlay-based platform-dependent file merging.</p></a>
+  <h4>sophgo/ramdisk</h4><p>Build and configure root filesystems for Sophgo CV18xx vision SoCs, automating the assembly of platform-specific and platform-independent files, kernel images, and device-tree binaries into bootable ramdisk artifacts.</p></a>
 <a class="rc" href="sophgo-bootloader-arm64.html"><div class="t"><span class="s tnum">score 56</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/bootloader-arm64</h4><p>Provides bootloader and Board Support Package (BSP) for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688), enabling bare-metal boot and kernel loading on ARM Cortex-A cores. Automates cross-compilation and image packaging for the SoC platform targeting Ubuntu on ARM64.</p></a>
-<a class="rc" href="rtthread-rtthread-manual-doc.html"><div class="t"><span class="s tnum">score 43</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>rtthread/rtthread-manual-doc</h4><p>Provide comprehensive and collaborative documentation for the RT-Thread real-time kernel, covering programming, architecture, and embedded operating system usage.</p></a></div></section>
+  <h4>sophgo/bootloader-arm64</h4><p>Provides bootloader and Board Support Package (BSP) code for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688 TPU SoCs and SG200x vision SoCs), enabling full-stack OS bring-up on ARM Cortex-A and T-Head RISC-V architectures.</p></a>
+<a class="rc" href="sophgo-fsbl.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/fsbl</h4><p>Provide a First Stage Boot Loader (FSBL) that acts as ATF BL2 for Sophgo&#x27;s CV18xx series SoCs, enabling the initial firmware loading sequence on these vision processors.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

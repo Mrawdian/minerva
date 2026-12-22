@@ -3,10 +3,10 @@
 **Type:** Application
 **Domain:** Robotics
 **Relevance score:** 73/100
-**Problem solved:** Provides a flight-control firmware and hardware design for miniature drones based on Espressif ESP32/ESP32-S2, with Wi-Fi teleoperation and mobile app control, derived from the open-source Crazyflie project.
-**How it works:** The core flight controller is ported from Crazyflie (GPL-3.0) and runs on single-core ESP32-S2 (Xtensa LX7, Wi-Fi 4) or dual-core ESP32 (Xtensa LX6, Wi-Fi 4 + Bluetooth 4.2). Control is provided via iOS/Android apps or gamepad over Wi-Fi; optional extension boards add barometer/optical-flow sensors for height-hold and position-hold modes. Build targets ESP-IDF v5.5 and v6.1, with experimental support for ESP32-S31 and ESP32-P4 (RISC-V).
-**Chinese specificity:** Espressif Systems (Shanghai) designs the ESP32/ESP32-S2 Xtensa MCUs that form the drone's core compute platform. The project bundles Espressif's open-source ESP-IDF framework as the primary development SDK.
-**Western equivalent:** Crazyflie Firmware (Bitcraze), ArduCopter (ArduPilot Foundation)
+**Problem solved:** Provide a lightweight, educational open-source quadrotor platform built on Espressif Wi-Fi SoCs, with flight control derived from Crazyflie and mobile app control over Wi-Fi for STEAM education and prototyping.
+**How it works:** ESP-Drone runs on ESP32 and ESP32-S2 (single-core Xtensa LX7, Wi-Fi 4) using the ESP-IDF framework (C/C++). The flight-control core is ported from the Crazyflie firmware (GPL-3.0). Support includes stabilize mode, height-hold, and position-hold modes via iOS/Android mobile apps or cfclient over Wi-Fi; optional ESP-NOW joystick control via ESP-BOX-3. Hardware designs and schematics are provided; height and position hold require extension boards with sensors (barometer, optical flow).
+**Chinese specificity:** Espressif Systems (Shanghai) designed the ESP32 and ESP32-S2 SoCs that form the hardware foundation of this project. The repository targets Espressif's Wi-Fi microcontrollers as the primary platform for drone flight control.
+**Western equivalent:** Crazyflie Firmware (Bitcraze), ArduCopter/ArduPlane
 **Maturity:** Active (★ 65 on Gitee, 23 forks, updated 2026-10)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/EspressifSystems/esp-drone

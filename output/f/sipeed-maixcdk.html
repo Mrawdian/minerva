@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sipeed/MaixCDK — Minerva</title>
-<meta name="description" content="Provide a unified C/C++ SDK for building vision and AI applications on Sipeed Maix boards (MaixCAM with Sophgo SG2002 SoC), abstracting hardware acceleration and peripheral I/O so developers do not n…">
+<meta name="description" content="Provide a unified C/C++ SDK for building vision and AI applications on Sipeed&#x27;s Maix boards (MaixCAM with Sophgo SG2002) and Linux, integrating hardware-accelerated neural-network inference, classica…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sipeed-maixcdk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sipeed-maixcdk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sipeed-maixcdk.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Sipeed/MaixCDK — Minerva">
-<meta property="og:description" content="Provide a unified C/C++ SDK for building vision and AI applications on Sipeed Maix boards (MaixCAM with Sophgo SG2002 SoC), abstracting hardware acceleration and peripheral I/O so developers do not n…">
+<meta property="og:description" content="Provide a unified C/C++ SDK for building vision and AI applications on Sipeed&#x27;s Maix boards (MaixCAM with Sophgo SG2002) and Linux, integrating hardware-accelerated neural-network inference, classica…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sipeed-maixcdk.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sipeed/MaixCDK — Minerva">
-<meta name="twitter:description" content="Provide a unified C/C++ SDK for building vision and AI applications on Sipeed Maix boards (MaixCAM with Sophgo SG2002 SoC), abstracting hardware acceleration and peripheral I/O so developers do not n…">
+<meta name="twitter:description" content="Provide a unified C/C++ SDK for building vision and AI applications on Sipeed&#x27;s Maix boards (MaixCAM with Sophgo SG2002) and Linux, integrating hardware-accelerated neural-network inference, classica…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a unified C/C++ SDK for building vision and AI applications on Sipeed Maix boards (MaixCAM with Sophgo SG2002 SoC), abstracting hardware acceleration and peripheral I/O so developers do not need to write low-level drivers.</p>
+      <p class="lede">Provide a unified C/C++ SDK for building vision and AI applications on Sipeed&#x27;s Maix boards (MaixCAM with Sophgo SG2002) and Linux, integrating hardware-accelerated neural-network inference, classical computer-vision algorithms (QR/AprilTag detection, color tracking), and peripheral abstractions (camera, display, UART, I2C, SPI, GPIO, PWM, ADC).</p>
       <h2>How it works</h2>
-      <p>MaixCDK is a C/C++ framework layered atop Sipeed&#x27;s Maix series boards; it wraps hardware-accelerated AI inference (classification, detection, segmentation), OpenCV-based vision algorithms (color detection, QR/AprilTag recognition, line following), and common peripherals (UART, I2C, SPI, GPIO, PWM, ADC, camera, display). Built on Linux for MaixCAM (Sophgo SG2002, T-Head C906 core) and common Linux systems. Accompanied by MaixPy (Python bindings with synchronized APIs), MaixVision (IDE with live image preview), and MaixHub (application repository). Compilation uses CMake and one-command build scripts.</p>
+      <p>MaixCDK is a C/C++ framework layering hardware-accelerated AI inference, OpenCV-based vision, and peripheral I/O on top of the Sophgo SG2002 (MaixCAM) and generic Linux. It wraps on-device model execution (classifier, detector, segmenter), classical vision algorithms (blob tracking, QR/AprilTag recognition), and device drivers (camera sensor, display, serial, I2C, SPI, GPIO, PWM, ADC). The SDK is cross-platform: full support for MaixCAM and MaixCAM-Pro; partial support for generic Linux. Build system handles one-click compilation and online debugging. A parallel Python binding (MaixPy) maintains synchronized APIs.</p>
       <h2>Chinese specificity</h2>
-      <p>Sipeed (矽速科技, Shenzhen) designs low-cost development boards including the MaixCAM series; MaixCDK targets Sopho&#x27;s SG2002 SoC, which integrates a T-Head C906 RISC-V core. The SDK is part of Sipeed&#x27;s integrated ecosystem (MaixCDK + MaixPy + MaixVision + MaixHub) for rapid prototyping on accessible Chinese hardware platforms.</p>
+      <p>Sipeed (Shenzhen) manufactures low-cost development boards including the MaixCAM line built around the Sophgo SG2002 (a Beijing-designed SoC with T-Head RISC-V cores). MaixCDK targets this board family as its primary hardware platform while also supporting generic Linux environments.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">OpenCV (Itseez/Intel), MediaPipe (Google), ONNX Runtime (Microsoft), TensorFlow Lite (Google)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
     <div class="rel-grid"><a class="rc" href="sipeed-maixpy.html"><div class="t"><span class="s tnum">score 47</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>Sipeed/MaixPy</h4><p>Provide a Python-based SDK for rapid prototyping of edge AI and multimedia applications on low-cost SoC platforms (MaixCAM with Sophgo SG2002), combining on-device inference, camera/display I/O, and audio/vision preprocessing without requiring C/C++ compilation.</p></a>
+  <h4>Sipeed/MaixPy</h4><p>Provide a Python-based SDK for deploying computer-vision and AI inference on low-power edge devices (MaixCAM boards powered by Sophgo SG2002), bundled with training infrastructure (MaixHub) and an IDE (MaixVision) to reduce the barrier to prototyping embedded AI applications.</p></a>
 <a class="rc" href="sophgo-vllm-tpu.html"><div class="t"><span class="s tnum">score 43</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/vllm-tpu</h4><p>Port vLLM large-language-model inference framework to run quantized and full-precision LLMs (Llama, Qwen, DeepSeek) on Sophgo&#x27;s Sophon TPU SG2260 accelerator, with support for FP16, BF16, FP8, and 4-bit weight quantization.</p></a>
+  <h4>sophgo/vllm-tpu</h4><p>Port vLLM large-language-model inference framework to run on Sophgo&#x27;s SG2260 Tensor Processing Unit, enabling deployment of LLMs (Llama, Qwen, DeepSeek) with quantization and multi-chip support on Sophgo TPUs.</p></a>
 <a class="rc" href="alibaba-mnnkit.html"><div class="t"><span class="s tnum">score 48</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNNKit</h4><p>Provide pre-built, production-ready AI models and SDKs for common mobile vision tasks (face detection, gesture recognition, portrait segmentation) running on MNN inference engine, eliminating the need for developers to train or optimize models themselves.</p></a></div></section>
+  <h4>alibaba/MNNKit</h4><p>Provide pre-trained, production-ready AI models (face detection, hand gesture recognition, portrait segmentation) packaged as mobile SDKs for Android and iOS, eliminating the need for developers to train or optimize models themselves. Run inference on-device via the MNN engine without cloud dependency.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

@@ -3,10 +3,10 @@
 **Type:** Board Support Package
 **Domain:** Embedded
 **Relevance score:** 53/100
-**Problem solved:** Provides a customizable rootfs configuration framework for CV18xx vision SoCs, enabling cross-compilation and device-specific filesystem assembly through overlay-based platform-dependent file merging.
-**How it works:** The repository contains prebuild headers and libraries for cross-compilation, a target directory with common and overlay subfolders for filesystem configuration, tools (scripts and binaries) for rootfs generation, and configuration files in txt format (file lists) and ITS format (ITB image generation). It targets Sophgo's CV180x and CV181x vision SoCs built on T-Head C906 RISC-V cores, with ARM Cortex-A53 also present in some variants. No specific programming language is highlighted; configuration is text-based.
-**Chinese specificity:** Sophgo (Beijing, fabless) designed the CV180x/CV181x vision SoCs that this rootfs configuration targets; these chips integrate T-Head RISC-V cores and are used in production boards such as Milk-V Duo.
-**Western equivalent:** Buildroot (Linux Foundation), Yocto Project (Linux Foundation), OpenEmbedded (independent community)
+**Problem solved:** Build and configure root filesystems for Sophgo CV18xx vision SoCs, automating the assembly of platform-specific and platform-independent files, kernel images, and device-tree binaries into bootable ramdisk artifacts.
+**How it works:** The repository provides a build framework with three main components: prebuild (cross-compilation headers and libraries for CV18xx), target (filesystem overlay system merging platform-dependent files from overlay/ into common/ base), and tools (scripts to generate ramdisk and ITB device-tree binaries). It is primarily shell/Makefile-based, designed for Sophgo's CV180x/CV181x vision SoCs built on T-Head C906 RISC-V cores. The overlay mechanism separates SoC-specific customizations from shared kernel and rootfs content.
+**Chinese specificity:** Sophgo (Beijing fabless chip company) designed the CV18xx and SG200x vision SoCs that this ramdisk configuration targets; these chips power platforms like Milk-V Duo and other RISC-V-based edge-AI boards.
+**Western equivalent:** Buildroot (open source), Yocto Project (Linux Foundation), OpenWRT
 **Maturity:** Active (★ 1, 12 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/sophgo/ramdisk

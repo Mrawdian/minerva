@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/ESP8266_RTOS_SDK — Minerva</title>
-<meta name="description" content="Provides an RTOS-based SDK for the ESP8266 single-core Xtensa Wi-Fi MCU, enabling firmware development with FreeRTOS scheduler, Wi-Fi stack (lwIP), and hardware drivers. The SDK is legacy; Espressif…">
+<meta name="description" content="Provides a legacy RTOS SDK for the ESP8266 single-core Xtensa Wi-Fi microcontroller. The repository maintains the ESP8266-specific API and drivers, though Espressif plans eventual migration to the un…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp8266-rtos-sdk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp8266-rtos-sdk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp8266-rtos-sdk.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/ESP8266_RTOS_SDK — Minerva">
-<meta property="og:description" content="Provides an RTOS-based SDK for the ESP8266 single-core Xtensa Wi-Fi MCU, enabling firmware development with FreeRTOS scheduler, Wi-Fi stack (lwIP), and hardware drivers. The SDK is legacy; Espressif…">
+<meta property="og:description" content="Provides a legacy RTOS SDK for the ESP8266 single-core Xtensa Wi-Fi microcontroller. The repository maintains the ESP8266-specific API and drivers, though Espressif plans eventual migration to the un…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp8266-rtos-sdk.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/ESP8266_RTOS_SDK — Minerva">
-<meta name="twitter:description" content="Provides an RTOS-based SDK for the ESP8266 single-core Xtensa Wi-Fi MCU, enabling firmware development with FreeRTOS scheduler, Wi-Fi stack (lwIP), and hardware drivers. The SDK is legacy; Espressif…">
+<meta name="twitter:description" content="Provides a legacy RTOS SDK for the ESP8266 single-core Xtensa Wi-Fi microcontroller. The repository maintains the ESP8266-specific API and drivers, though Espressif plans eventual migration to the un…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides an RTOS-based SDK for the ESP8266 single-core Xtensa Wi-Fi MCU, enabling firmware development with FreeRTOS scheduler, Wi-Fi stack (lwIP), and hardware drivers. The SDK is legacy; Espressif is migrating users to the unified esp-idf framework with an intermediate v3.0 release planned to adopt esp-idf architecture.</p>
+      <p class="lede">Provides a legacy RTOS SDK for the ESP8266 single-core Xtensa Wi-Fi microcontroller. The repository maintains the ESP8266-specific API and drivers, though Espressif plans eventual migration to the unified ESP-IDF framework after v3.0.</p>
       <h2>How it works</h2>
-      <p>Written in C, built on FreeRTOS kernel and lwIP TCP/IP stack. Includes Wi-Fi 4 drivers, mbedTLS for TLS, cJSON for JSON parsing, SPIFFS for file storage, and example projects. Compilation requires the xtensa-lx106-elf GCC toolchain (v8.4.0 for v3.0+, v4.8.5 for v2.x). Targets the ESP8266 single-core Xtensa L106 processor. Repository maintains master (integration) and release branches; v3.0 planned to refactor the framework toward esp-idf conventions and update core libraries.</p>
+      <p>ESP8266_RTOS_SDK is the official SDK for Espressif&#x27;s ESP8266 (single-core Xtensa L106, Wi-Fi 4). It includes a master branch for integration and release branches for production hotfixes. The repository bundles FreeRTOS, lwIP, mbedTLS, SPIFFS, and other third-party libraries; build requires the Xtensa LX106 GCC toolchain (v4.8.5 for SDK &lt;3.0, v8.4.0 for v3.0+). Development uses a Makefile-based build system (make menuconfig). V3.0 will adopt esp-idf&#x27;s framework structure to align with the multi-core ESP32 ecosystem.</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif Systems (Shanghai, fabless) designed the ESP8266 and maintains this official open-source SDK. The project is specific to Espressif&#x27;s low-cost ESP8266 Wi-Fi MCU family, widely used in cost-sensitive Chinese IoT and embedded-systems products.</p>
+      <p>Espressif Systems (Shanghai, fabless) designed the ESP8266 and maintains this open-source SDK. The ESP8266 is ubiquitous in Chinese IoT and hobbyist projects; this repository is the canonical source for firmware development on the chip.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Zephyr (Linux Foundation)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-idf.html"><div class="t"><span class="s tnum">score 89</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-idf</h4><p>Provides a unified development framework and SDK for programming Espressif ESP32 family SoCs (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) across Windows, Linux, and macOS, replacing the need for fragmented vendor documentation and low-level build procedures.</p></a>
+  <h4>EspressifSystems/esp-idf</h4><p>Provides an integrated SDK and build system for developing firmware on Espressif&#x27;s ESP32 family SoCs. Abstracts hardware-specific register access, peripheral drivers, and RTOS scheduling behind a unified C API and build toolchain.</p></a>
 <a class="rc" href="sophgo-sophpi.html"><div class="t"><span class="s tnum">score 78</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/sophpi</h4><p>Provide a unified BSP (bootloader, kernel, drivers, build system) for Sophgo&#x27;s CV180x/CV181x/SG200x vision SoCs across multiple storage backends (SPI-NOR, SPI-NAND, eMMC) and OS choices (Linux, RT-Thread, AliOS).</p></a>
+  <h4>sophgo/sophpi</h4><p>Provides a unified SDK and board-support-package ecosystem for Sophgo&#x27;s CV180x/CV181x/SG200x vision SoCs, covering bootloader, Linux kernel, RT-Thread RTOS, AliOS, device drivers (sensors, flash, panel displays), and TDL (inference) libraries to accelerate bring-up of embedded vision and IoT devices.</p></a>
 <a class="rc" href="rtthread-rt-thread.html"><div class="t"><span class="s tnum">score 100</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>rtthread/rt-thread</h4><p>Provide a scalable, open-source real-time operating system for resource-constrained MCUs (ARM Cortex-M0 with 3 KB Flash, 1.2 KB RAM) up to multi-core 64-bit ARM Cortex-A and RISC-V systems, with unified kernel design and standardized component layers (file system, networking, device framework).</p></a></div></section>
+  <h4>rtthread/rt-thread</h4><p>Provide a scalable, open-source RTOS for resource-constrained MCUs (3 KB Flash, 1.2 KB RAM minimum) through to multi-core 64-bit ARM and RISC-V systems, with unified kernel architecture and standardized APIs (POSIX, CMSIS) across all supported targets.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

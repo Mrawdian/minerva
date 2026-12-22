@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 60/100
-**Problem solved:** Provides C++ and Python APIs to control the Z1 robotic arm (Unitree's collaborative arm), handling kinematics, trajectory planning, inverse kinematics, and real-time motion control via UDP communication with the arm's onboard controller.
-**How it works:** The SDK exposes C++ classes for arm control (position, velocity, torque modes), inverse kinematics solvers, and trajectory generation. Python bindings are provided via ctypes wrapping of the C++ library. Communication uses UDP to the Z1 arm's controller. The codebase includes examples for pick-and-place, teleoperation, and motion planning. No specific MCU/SoC or RTOS is named in the README; the SDK targets the host controller communicating with the arm.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) designs and manufactures the Z1 arm and its actuators; this SDK is their official control interface for the Z1 arm product line.
-**Western equivalent:** MoveIt (PickNik Robotics), Universal Robots SDK (Universal Robots), Staubli VAL3 SDK (Stäubli)
+**Problem solved:** Provide a software interface and control tools for the Z1 robotic arm, including low-level communication protocols, state queries, and motion command abstractions to simplify application development on Unitree's arm platform.
+**How it works:** The SDK implements UDP-based communication to send commands to and receive telemetry from the Z1 arm. It wraps hardware abstractions for joint control, end-effector operations, and sensor feedback into a C/C++ API. The repository includes example applications, hardware specifications, and integration guides. Primary language is C/C++, targeting Linux-based controllers that communicate with the Z1 arm over Ethernet.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) designs and manufactures the Z1 arm as well as quadrupedal and humanoid robot platforms. This SDK provides the native control interface for Unitree's proprietary Z1 manipulator hardware.
+**Western equivalent:** Panda SDK, UR+ SDK, MoveIt (PickNik Robotics)
 **Maturity:** Experimental (★ 48, 43 forks, updated 2025-09)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/z1_sdk

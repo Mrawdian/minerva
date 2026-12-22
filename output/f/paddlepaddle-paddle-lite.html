@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>paddlepaddle/paddle-lite — Minerva</title>
-<meta name="description" content="Deploy deep-learning inference models from PaddlePaddle framework onto mobile, embedded, and edge devices with optimized performance. Provides model quantization, kernel fusion, and cross-platform ru…">
+<meta name="description" content="Deploy deep-learning inference models trained in PaddlePaddle to mobile, embedded, and edge devices with minimal footprint and latency. Supports multiple hardware accelerators (ARM CPU, NPU, XPU, QNN…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/paddlepaddle-paddle-lite.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/paddlepaddle-paddle-lite.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/paddlepaddle-paddle-lite.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="paddlepaddle/paddle-lite — Minerva">
-<meta property="og:description" content="Deploy deep-learning inference models from PaddlePaddle framework onto mobile, embedded, and edge devices with optimized performance. Provides model quantization, kernel fusion, and cross-platform ru…">
+<meta property="og:description" content="Deploy deep-learning inference models trained in PaddlePaddle to mobile, embedded, and edge devices with minimal footprint and latency. Supports multiple hardware accelerators (ARM CPU, NPU, XPU, QNN…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/paddlepaddle-paddle-lite.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="paddlepaddle/paddle-lite — Minerva">
-<meta name="twitter:description" content="Deploy deep-learning inference models from PaddlePaddle framework onto mobile, embedded, and edge devices with optimized performance. Provides model quantization, kernel fusion, and cross-platform ru…">
+<meta name="twitter:description" content="Deploy deep-learning inference models trained in PaddlePaddle to mobile, embedded, and edge devices with minimal footprint and latency. Supports multiple hardware accelerators (ARM CPU, NPU, XPU, QNN…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Deploy deep-learning inference models from PaddlePaddle framework onto mobile, embedded, and edge devices with optimized performance. Provides model quantization, kernel fusion, and cross-platform runtime targeting phones (Android/iOS), servers (x86/Linux), and NPUs (Huawei Kirin/Ascend, Qualcomm QNN, Kunlun XPU).</p>
+      <p class="lede">Deploy deep-learning inference models trained in PaddlePaddle to mobile, embedded, and edge devices with minimal footprint and latency. Supports multiple hardware accelerators (ARM CPU, NPU, XPU, QNN) and mobile platforms (Android, iOS) via a single inference runtime.</p>
       <h2>How it works</h2>
-      <p>Paddle Lite is a C++/Java/Python inference engine that accepts PaddlePaddle-format models (or converts from Caffe/TensorFlow/PyTorch via X2Paddle tool). The opt tool performs static model optimization: quantization, operator-level fusion, and backend selection. Deployment targets span ARM CPU (Cortex-A/M), x86-64, Android/iOS, and vendor-specific NPU drivers (Huawei, Qualcomm, Kunlun). Prebuilt binaries and Docker-based source compilation are provided.</p>
+      <p>Paddle Lite is a C++/Java/Python inference engine that accepts PaddlePaddle model format (or converted models from Caffe, TensorFlow, PyTorch via X2Paddle tool). The opt command-line tool optimizes models via quantization, operator fusion, and kernel selection per target hardware. Runtime supports ARM CPU (32/64-bit), x86, OpenCL, Metal, and NPU backends including Huawei Kirin/Ascend, Kunlun XPU, and Qualcomm QNN. Official binaries available for Android, iOS, x86, and macOS; Docker-based cross-compilation supported.</p>
       <h2>Chinese specificity</h2>
-      <p>Paddle Lite is Baidu&#x27;s inference engine for PaddlePaddle (飞桨), Baidu&#x27;s open-source deep-learning framework. It explicitly integrates Huawei Kirin and Ascend NPUs, Qualcomm QNN, and Kunlun XPU (昆仑芯), targeting Chinese edge-computing hardware ecosystems.</p>
+      <p>Developed by Baidu as the successor to Paddle-Mobile. Explicitly targets Chinese NPU hardware including Huawei Kirin and Ascend, Kunlun XPU (from Kunlun), and Cambricon accelerators; integrates with Baidu&#x27;s production ML ecosystem and model zoo.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), PyTorch Mobile (Meta)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), Core ML Tools (Apple)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
     <div class="rel-grid"><a class="rc" href="tencent-ncnn.html"><div class="t"><span class="s tnum">score 82</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>Tencent/ncnn</h4><p>Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with minimal memory footprint and tools to convert PyTorch, ONNX, and Caffe models to an optimized ncnn format.</p></a>
+  <h4>Tencent/ncnn</h4><p>Deploy deep learning models efficiently on resource-constrained devices (mobile phones, embedded systems, edge devices) without third-party runtime dependencies. ncnn provides a lightweight inference engine optimized for CPU and Vulkan GPU execution with model conversion tools from PyTorch, ONNX, and Caffe.</p></a>
 <a class="rc" href="sophgo-llm-tpu.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/LLM-TPU</h4><p>Deploy mainstream generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo BM1684X/BM1688 TPU inference SoCs without manual kernel optimization. The toolkit automates model conversion from HuggingFace weights to bmodel format and provides reference inference code.</p></a>
+  <h4>sophgo/LLM-TPU</h4><p>Deploy quantized generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo&#x27;s BM1684X/BM1688 TPU inference accelerators without manual layer-by-layer optimization; the project provides model converters (HuggingFace → bmodel), runtime stacks, and reference implementations for inference.</p></a>
 <a class="rc" href="espressifsystems-esp-skainet.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-skainet</h4><p>Provide on-device wake-word detection and speech command recognition for ESP32/ESP32-S3 without requiring cloud connectivity. Enable always-listening voice assistants with low memory footprint on Espressif&#x27;s microcontrollers.</p></a></div></section>
+  <h4>EspressifSystems/esp-skainet</h4><p>Enable offline wake-word detection and speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud dependency. Provide pre-trained WakeNet and MultiNet models optimized for low memory and power consumption, with support for custom wake words and up to 200 commands.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-at — Minerva (FR)</title>
-<meta name="description" content="Fournir une interface de commandes AT standard (protocole Hayes) sur UART/SPI pour les SoC Wi-Fi et Bluetooth d&#x27;Espressif, permettant aux microcontrôleurs hôtes aux ressources limitées de déléguer la…">
+<meta name="description" content="Fournir une interface de commande AT standardisée pour intégrer les SoCs Wi-Fi et Bluetooth d&#x27;Espressif (ESP32, ESP32-C3, ESP32-C6, etc.) en tant que modules de connectivité sans fil dans des système…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-at.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-at.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-at.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-at — Minerva (FR)">
-<meta property="og:description" content="Fournir une interface de commandes AT standard (protocole Hayes) sur UART/SPI pour les SoC Wi-Fi et Bluetooth d&#x27;Espressif, permettant aux microcontrôleurs hôtes aux ressources limitées de déléguer la…">
+<meta property="og:description" content="Fournir une interface de commande AT standardisée pour intégrer les SoCs Wi-Fi et Bluetooth d&#x27;Espressif (ESP32, ESP32-C3, ESP32-C6, etc.) en tant que modules de connectivité sans fil dans des système…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-at.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-at — Minerva (FR)">
-<meta name="twitter:description" content="Fournir une interface de commandes AT standard (protocole Hayes) sur UART/SPI pour les SoC Wi-Fi et Bluetooth d&#x27;Espressif, permettant aux microcontrôleurs hôtes aux ressources limitées de déléguer la…">
+<meta name="twitter:description" content="Fournir une interface de commande AT standardisée pour intégrer les SoCs Wi-Fi et Bluetooth d&#x27;Espressif (ESP32, ESP32-C3, ESP32-C6, etc.) en tant que modules de connectivité sans fil dans des système…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir une interface de commandes AT standard (protocole Hayes) sur UART/SPI pour les SoC Wi-Fi et Bluetooth d&#x27;Espressif, permettant aux microcontrôleurs hôtes aux ressources limitées de déléguer la connectivité sans fil sans exécuter un SDK complet. Permet l&#x27;intégration de modules de la famille ESP32 dans les produits embarqués existants via des commandes texte simples.</p>
+      <p class="lede">Fournir une interface de commande AT standardisée pour intégrer les SoCs Wi-Fi et Bluetooth d&#x27;Espressif (ESP32, ESP32-C3, ESP32-C6, etc.) en tant que modules de connectivité sans fil dans des systèmes hôtes avec un développement de firmware minimal. Abstrait le contrôle radio bas niveau derrière des protocoles de commande-réponse série simples pour les MCUs connectés par UART et les appareils Linux embarqués.</p>
       <h2>Comment ça marche</h2>
-      <p>ESP-AT est un cadre d&#x27;application firmware construit au-dessus d&#x27;ESP-IDF (pour les variantes ESP32) et ESP8266_RTOS_SDK. Le firmware implémente un analyseur de commandes AT de style Hayes et un gestionnaire de protocole qui s&#x27;exécute sur le SoC Espressif lui-même, exposant les capacités Wi-Fi, Bluetooth et 802.15.4 (selon la puce) à un processeur hôte sur UART ou SPI. Cibles supportées : ESP8266 (Xtensa L106), ESP32/ESP32-S2 (Xtensa LX6/LX7), ESP32-C2/C3/C5/C6/C61 (RISC-V). Les versions v4.2.0.0, v5.0.1.0, v5.1.0.0 suivent la compatibilité des SoC. Le code source et les artefacts de compilation sont hébergés sur GitHub/Gitee.</p>
+      <p>ESP-AT est une structure d&#x27;application en couche au-dessus d&#x27;ESP-IDF (le SDK officiel d&#x27;Espressif) qui expose les fonctionnalités Wi-Fi, Bluetooth et TCP/IP via des commandes AT de style Hayes. Le firmware s&#x27;exécute sur le SoC cible (double cœur Xtensa LX6 sur ESP32, cœur unique RISC-V sur ESP32-C3/C6, etc.) et communique avec un MCU hôte ou un système embarqué via UART. Il fournit l&#x27;analyse intégrée de commandes AT, les gestionnaires de protocoles pour les normes courantes (HTTP, MQTT, TCP/UDP) et la prise en charge des commandes personnalisées définies par l&#x27;utilisateur. Les cibles de développement sont Windows, Linux et macOS ; les binaires précompilés et les sources sont disponibles.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (Shanghai, fabless) conçoit les SoC de la famille ESP32 et maintient ce cadre firmware officiel. ESP-AT cible spécifiquement les SoC Wi-Fi 4 d&#x27;Espressif (ESP32, ESP32-S2, ESP32-C2/C3) et Wi-Fi 6 (ESP32-C6) d&#x27;Espressif, ainsi que les sous-systèmes radio Bluetooth et 802.15.4 intégrés dans ces puces.</p>
+      <p>Espressif Systems (Shanghai, sans fonderie) conçoit les SoCs cibles : ESP32 (double cœur Xtensa, Wi-Fi 4, Bluetooth 4.2), ESP32-S2 (cœur unique Xtensa, Wi-Fi 4), ESP32-C3/C6 (RISC-V, Wi-Fi 4 ou Wi-Fi 6, Bluetooth 5 LE, certains avec 802.15.4). La structure est maintenue par l&#x27;équipe officielle esp-at d&#x27;Espressif et mirrorée sur Gitee en tant que référentiel domestique.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK avec extension de commandes AT (Nordic Semiconductor), bibliothèques Arduino WiFi/Bluetooth pour la communication hôte-module sur port série (Projet Arduino). Aucun — ESP-AT est un cadre firmware spécifique au fournisseur ; les équivalents occidentaux intègrent généralement le SDK complet sur le microcontrôleur hôte plutôt que de déléguer via des commandes AT</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor) pour nRF5x/nRF9x (Nordic Semiconductor), STM32Cube pour STM32 (STMicroelectronics), TI-RTOS ou SimpleLink pour les MCUs sans fil TI</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en IoT</div>
     <div class="rel-grid"><a class="rc" href="openluat-luatos.fr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>openLuat/LuatOS</h4><p>Fournir un environnement d&#x27;exécution et un framework de développement pour scripts Lua destinés aux modules IoT cellulaires, permettant aux développeurs d&#x27;écrire la logique métier en Lua au lieu de C, avec des bibliothèques préconstruites pour la mise en réseau, les capteurs et la commande d&#x27;appareils.</p></a>
+  <h4>openLuat/LuatOS</h4><p>Activer les scripts Lua sur les modules cellulaires et Wi-Fi (série Air780, Air8000) et certains MCU pour prototyper rapidement les microprogrammes IoT sans développement C/C++. Abstrait l&#x27;hétérogénéité matérielle via des API Lua unifiées couvrant 74 bibliothèques principales et 55 bibliothèques d&#x27;extension.</p></a>
 <a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Établir une communication entre le microcontrôleur applicatif RA4M1 sur Arduino UNO R4 WiFi et un coprocesseur sans fil BL616CL, exposant une interface compatible WiFiS3 pour la connectivité Wi-Fi, BLE et USB sur une seule carte.</p></a>
+  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Exposer les capacités Wi-Fi, BLE et débogage USB d&#x27;un coprocesseur sans fil BL616CL de Bouffalo Lab vers un Arduino UNO R4 WiFi (MCU RA4M1) avec une API compatible WiFiS3, permettant aux croquis Arduino d&#x27;accéder aux services réseau et BLE via un pont série unifié.</p></a>
 <a class="rc" href="espressifsystems-esp-insights.fr.html"><div class="t"><span class="s tnum">score 78</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-insights</h4><p>Activer les diagnostics à distance et l&#x27;observabilité pour les dispositifs ESP32 déployés sur le terrain en capturant les journaux d&#x27;erreurs/d&#x27;avertissements, les vidages de mémoire, les métriques et les événements personnalisés, puis en les téléchargeant vers un tableau de bord cloud pour la surveillance de la santé sans accès physique.</p></a></div></section>
+  <h4>EspressifSystems/esp-insights</h4><p>Activer les diagnostics distants et l&#x27;observabilité pour les appareils ESP32 en production. Capturer et télécharger les données d&#x27;exécution du micrologiciel (journaux, plantages, métriques, événements personnalisés) sur un tableau de bord en nuage pour le débogage de terrain sans accès physique.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/zigpy-blz — Minerva (FR)</title>
-<meta name="description" content="Intégrer les radios Zigbee Bouffalo Lab dans zigpy, une pile Zigbee Python open-source, permettant leur utilisation dans Home Assistant ZHA et autres systèmes domotiques basés sur Zigbee.">
+<meta name="description" content="Intégrer les radios Zigbee BLZ de Bouffalo Lab avec la pile Python zigpy pour permettre la communication des appareils Zigbee et le support de ZHA (Zigbee Home Automation) de Home Assistant en utilis…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/bouffalolab-zigpy-blz.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/bouffalolab-zigpy-blz.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/bouffalolab-zigpy-blz.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/zigpy-blz — Minerva (FR)">
-<meta property="og:description" content="Intégrer les radios Zigbee Bouffalo Lab dans zigpy, une pile Zigbee Python open-source, permettant leur utilisation dans Home Assistant ZHA et autres systèmes domotiques basés sur Zigbee.">
+<meta property="og:description" content="Intégrer les radios Zigbee BLZ de Bouffalo Lab avec la pile Python zigpy pour permettre la communication des appareils Zigbee et le support de ZHA (Zigbee Home Automation) de Home Assistant en utilis…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/bouffalolab-zigpy-blz.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/zigpy-blz — Minerva (FR)">
-<meta name="twitter:description" content="Intégrer les radios Zigbee Bouffalo Lab dans zigpy, une pile Zigbee Python open-source, permettant leur utilisation dans Home Assistant ZHA et autres systèmes domotiques basés sur Zigbee.">
+<meta name="twitter:description" content="Intégrer les radios Zigbee BLZ de Bouffalo Lab avec la pile Python zigpy pour permettre la communication des appareils Zigbee et le support de ZHA (Zigbee Home Automation) de Home Assistant en utilis…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Intégrer les radios Zigbee Bouffalo Lab dans zigpy, une pile Zigbee Python open-source, permettant leur utilisation dans Home Assistant ZHA et autres systèmes domotiques basés sur Zigbee.</p>
+      <p class="lede">Intégrer les radios Zigbee BLZ de Bouffalo Lab avec la pile Python zigpy pour permettre la communication des appareils Zigbee et le support de ZHA (Zigbee Home Automation) de Home Assistant en utilisant le matériel BLZ.</p>
       <h2>Comment ça marche</h2>
-      <p>zigpy-blz est une bibliothèque adaptateur Python qui implémente le protocole série Zigbee Bouffalo (BZSP) pour communiquer avec les radios Zigbee BLZ de Bouffalo Lab. Elle se connecte à zigpy (la pile Zigbee en amont) en tant que pilote radio, traduisant les opérations Zigbee de haut niveau en commandes série envoyées au micrologiciel radio. La bibliothèque supporte l&#x27;installation via PyPI et s&#x27;intègre au composant ZHA (Zigbee Home Automation) de Home Assistant via un complément ZHA personnalisé. Les dépendances incluent zigpy et la couche de communication série.</p>
+      <p>zigpy-blz est une bibliothèque Python qui encapsule les radios Zigbee de Bouffalo Lab et les expose à zigpy, une pile Zigbee open-source. Elle implémente le protocole série Zigbee de Bouffalo (BZSP) pour communiquer avec le firmware radio BLZ sur les MCU RISC-V (série BL702/BL704/BL706). La bibliothèque s&#x27;intègre avec le composant ZHA de Home Assistant via un adaptateur ZHA personnalisé ou en tant que module pip installable autonome ; une couverture de test via pytest est incluse.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Bouffalo Lab (博流智能), une fabless basée à Nankin, conçoit des MCU sans fil RISC-V incluant la série BL702/BL704/BL706 qui combinent BLE et Zigbee ; cette bibliothèque permet à ces SoC de fonctionner comme coordinateurs et routeurs Zigbee dans les déploiements domotiques.</p>
+      <p>Bouffalo Lab (博流智能), une entreprise fabless indépendante basée à Nankin, conçoit des MCU sans fil RISC-V incluant les chipsets Zigbee + BLE de la série BL702/BL704/BL706 que cette bibliothèque cible. Ce projet permet à ces radios BLZ de fonctionner dans les piles domotiques comme Home Assistant.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">qui est la pile en amont elle-même ; pour les adaptateurs radio Zigbee : zigpy-xbee (Xbee, Digi), zigpy-deconz (ConBee, Phoscon), zigpy-znp (TI Z-Stack)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en IoT</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-rainmaker.fr.html"><div class="t"><span class="s tnum">score 55</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-rainmaker</h4><p>Fournir un framework firmware pour appareils ESP32 permettant le contrôle à distance et la surveillance via un backend cloud sans nécessiter de configuration côté cloud ; l&#x27;agent gère la définition de l&#x27;appareil, la gestion des paramètres et la fourniture de la connectivité cloud.</p></a>
+  <h4>EspressifSystems/esp-rainmaker</h4><p>Fournit le contrôle et la surveillance des appareils à distance pour les produits basés sur ESP32 sans configuration cloud manuelle. Abstrait l&#x27;approvisionnement appareil-vers-cloud, l&#x27;enregistrement et l&#x27;envoi de commandes en temps réel via un backend géré.</p></a>
 <a class="rc" href="espressifsystems-esp-iot-bridge.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-iot-bridge</h4><p>Permettre aux microcontrôleurs Espressif (série ESP32) de relier plusieurs interfaces réseau—SPI, SDIO, USB, Wi-Fi, Ethernet et cellulaire—afin que les appareils edge puissent fonctionner comme passerelles réseau ou adaptateurs réseau sans fil/filaire pour les hôtes en aval (PC, MCU, appareils mobiles).</p></a>
+  <h4>EspressifSystems/esp-iot-bridge</h4><p>Fournit un framework permettant aux puces ESP32 de fonctionner comme passerelles réseau, acheminant de manière transparente le trafic entre plusieurs interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) pour permettre aux appareils IoT de partager la connectivité internet avec des hôtes ou d&#x27;agir comme points d&#x27;accès cellulaires/sans fil.</p></a>
 <a class="rc" href="bouffalolab-bl-iot-sdk.fr.html"><div class="t"><span class="s tnum">score 67</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/bl_iot_sdk</h4><p>Fournir un SDK léger pour le développement BLE et Zigbee sur les MCU sans fil à ressources limitées de Bouffalo Lab (série BL702/BL706), ciblant les appareils IoT avec une empreinte RAM réduite.</p></a></div></section>
+  <h4>bouffalolab/bl_iot_sdk</h4><p>Fournir un SDK léger pour le développement BLE et Zigbee sur les microcontrôleurs sans fil Bouffalo Lab avec ressources limitées (série BL702/BL706), optimisé pour une empreinte RAM réduite destiné aux appareils IoT intégrés où la taille du code et la mémoire sont des contraintes critiques.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 61/100
-**Problem solved:** Train locomotion policies for Unitree quadruped and humanoid robots (Go2, G1, H1) using reinforcement learning in NVIDIA Isaac Gym, then deploy to physical hardware via sim-to-real transfer or sim-to-sim validation using MuJoCo.
-**How it works:** The framework extends ETH Zurich's legged_gym simulator with Unitree robot models (Go2, G1, H1, H1_2). Training uses PPO-based RL in NVIDIA Isaac Gym (Python). Deployment targets real robots via unitree_sdk2_python (DDS/CycloneDDS for current robots) or legacy unitree_legged_sdk (UDP for older platforms). Validation can route policies through MuJoCo for sim-to-sim checks. Deployment also includes C++ bindings for direct hardware control on robots with onboard compute.
-**Chinese specificity:** Unitree Robotics (Hangzhou) develops the Go2, B2, H1, and G1 robots. The repository provides training and deployment infrastructure specifically for Unitree's proprietary actuators, sensor interfaces, and DDS-based communication stack (unitree_sdk2).
-**Western equivalent:** Isaac Lab (NVIDIA), legged_gym (ETH Zurich), DeepMimic training infrastructure (OpenAI/Google DeepMind)
+**Problem solved:** Provides a reinforcement learning training framework for Unitree quadrupedal and humanoid robots, enabling policy training in NVIDIA Isaac Gym and deployment to both simulators (MuJoCo) and physical robots via the Unitree SDK.
+**How it works:** Built on legged_gym (ETH Zurich RSL), the framework uses NVIDIA Isaac Gym for RL training with rsl_rl algorithms, MuJoCo for sim-to-sim validation, and unitree_sdk2_python for real robot deployment. Training targets quadrupeds (Go2) and humanoids (H1, G1) with Python scripts for train, play, and deploy phases. Deployment supports both Python-based inference over DDS/UDP network interfaces and C++ binary wrappers compiled via CMake.
+**Chinese specificity:** Unitree Robotics (Hangzhou) manufactures Go2, B2, H1, G1 and other quadrupedal/humanoid robots; this repository provides the official RL training pipeline integrated with Unitree's proprietary SDK2 for communicating with these robots over DDS.
+**Western equivalent:** Isaac Sim RL workflows (NVIDIA), Learning from Demonstrations frameworks in MuJoCo
 **Maturity:** Experimental (★ 3722, 627 forks, updated 2025-07)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/unitree_rl_gym

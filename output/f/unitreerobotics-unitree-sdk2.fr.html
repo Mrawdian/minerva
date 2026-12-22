@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_sdk2 — Minerva (FR)</title>
-<meta name="description" content="Fournir un SDK C++ unifié pour communiquer avec et contrôler les robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1, G1, etc.) via DDS, en remplaçant les protocoles de communication spécifiques pa…">
+<meta name="description" content="Fournir un SDK C++ unifié pour les robots quadrupèdes et humanoïdes de la génération actuelle d&#x27;Unitree (Go2, B2, H1, G1) utilisant une communication basée sur DDS, en abstrayant le contrôle matériel…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_sdk2 — Minerva (FR)">
-<meta property="og:description" content="Fournir un SDK C++ unifié pour communiquer avec et contrôler les robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1, G1, etc.) via DDS, en remplaçant les protocoles de communication spécifiques pa…">
+<meta property="og:description" content="Fournir un SDK C++ unifié pour les robots quadrupèdes et humanoïdes de la génération actuelle d&#x27;Unitree (Go2, B2, H1, G1) utilisant une communication basée sur DDS, en abstrayant le contrôle matériel…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_sdk2 — Minerva (FR)">
-<meta name="twitter:description" content="Fournir un SDK C++ unifié pour communiquer avec et contrôler les robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1, G1, etc.) via DDS, en remplaçant les protocoles de communication spécifiques pa…">
+<meta name="twitter:description" content="Fournir un SDK C++ unifié pour les robots quadrupèdes et humanoïdes de la génération actuelle d&#x27;Unitree (Go2, B2, H1, G1) utilisant une communication basée sur DDS, en abstrayant le contrôle matériel…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir un SDK C++ unifié pour communiquer avec et contrôler les robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1, G1, etc.) via DDS, en remplaçant les protocoles de communication spécifiques par robot et en permettant la télédirection multi-robot coordonnée et les comportements autonomes.</p>
+      <p class="lede">Fournir un SDK C++ unifié pour les robots quadrupèdes et humanoïdes de la génération actuelle d&#x27;Unitree (Go2, B2, H1, G1) utilisant une communication basée sur DDS, en abstrayant le contrôle matériel et les requêtes d&#x27;état dans une bibliothèque réutilisable.</p>
       <h2>Comment ça marche</h2>
-      <p>Le SDK est une bibliothèque C++ construite avec CMake ciblant Linux (Ubuntu 20.04 LTS) sur processeurs aarch64 et x86_64. Il dépend de CycloneDDS pour l&#x27;intergiciel, Eigen3 pour les mathématiques, Boost pour les utilitaires, libyaml-cpp pour la configuration et libfmt pour le formatage. Les applications se lient à la bibliothèque SDK installée et instancient des objets robot pour envoyer des commandes et recevoir l&#x27;état sur les sujets DDS. Les exemples démontrent le contrôle moteur, la télémétrie IMU et les API de locomotion haut niveau.</p>
+      <p>unitree_sdk2 est une bibliothèque C++ construite avec CMake qui encapsule la messagerie DDS (CycloneDDS) pour la communication robotique. Elle cible Ubuntu 20.04 sur les processeurs aarch64 et x86_64 ; les exemples montrent l&#x27;intégration via le find_package() CMake standard. Les dépendances incluent libyaml-cpp pour la configuration, Eigen pour l&#x27;algèbre linéaire, et Boost. La bibliothèque remplace l&#x27;ancienne unitree_legged_sdk basée sur UDP utilisée par Go1/A1/B1.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) conçoit des robots quadrupèdes (Go2, B2, A1, Go1, B1) et des humanoïdes (H1, G1) dotés d&#x27;actionneurs intégrés et de modules de perception. Ce SDK est leur interface principale pour le contrôle autonome des robots de génération actuelle.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) conçoit et fabrique des robots quadrupèdes (Go2, B2) et des humanoïdes (H1, G1), ainsi que des bras robotiques (Z1) et des actionneurs et LiDARs propriétaires ; ce SDK contrôle leurs plateformes de génération actuelle.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">ROS 2 (Open Robotics), Isaac SDK (NVIDIA), LeRobot framework (Hugging Face)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">ROS 2 (Open Robotics), Spot SDK (Boston Dynamics), Isaac SDK</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sdk2-python.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_sdk2_python</h4><p>Fournir une interface Python pour le SDK2 de Unitree permettant de contrôler et surveiller des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1) via la messagerie DDS (CycloneDDS). Active les commandes de mouvement haut niveau (station debout, marche, contrôle d&#x27;attitude, suivi de trajectoire) et le contrôle moteur bas niveau (position/couple articulaire) sur Ethernet.</p></a>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-digital-servo.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/digital_servo</h4><p>Fournir des implémentations de référence pour contrôler les actionneurs servomoteurs articulaires sans balais J288/S288 d&#x27;Unitree sur un bus TTL semi-duplex, avec des exemples de communication basés sur PC (Python) et embarqués (STM32).</p></a>
+<a class="rc" href="unitreerobotics-unitree-sdk2-python.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree_sdk2_python</h4><p>Fournit des liaisons Python pour le SDK2 Unitree, permettant le contrôle de robot haut et bas niveau (locomotion, commandes de couple articulaire, lecture de capteur) et l&#x27;entrée de contrôleur sans fil via DDS (CycloneDDS) pour les quadrupèdes et humanoïdes Unitree.</p></a>
 <a class="rc" href="unitreerobotics-unilidar-sdk2.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unilidar_sdk2</h4><p>Fournir un SDK C++ unifié et des packages d&#x27;intégration ROS/ROS2 pour acquérir des données de nuages de points et d&#x27;IMU à partir du LiDAR Unitree L2, incluant l&#x27;accès aux paramètres de configuration via les interfaces UDP et série.</p></a>
-<a class="rc" href="unitreerobotics-digital-servo.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/digital_servo</h4><p>Fournir des implémentations de référence pour le protocole de communication du servo numérique Unitree J288/S288, permettant les tests basés sur PC via Python et l&#x27;intégration STM32 embarquée sans outils propriétaires du fournisseur.</p></a></div></section>
+  <h4>unitreerobotics/unilidar_sdk2</h4><p>Fournir une interface unifiée pour acquérir des données de nuage de points et d&#x27;IMU à partir du LiDAR Unitree L2, et pour configurer ses paramètres de fonctionnement (mode de champ de vision, distance de portée, fréquence de balayage). Le SDK inclut des liaisons C++ natives plus des paquets d&#x27;intégration ROS1 et ROS2.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

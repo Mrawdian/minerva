@@ -3,10 +3,10 @@
 **Type :** Framework
 **Domaine :** Robotique
 **Score de pertinence :** 68/100
-**Problème résolu :** Permettre l'intégration transparente des programmes de contrôle Unitree SDK2 (variantes C++ et Python) dans un simulateur basé sur MuJoCo pour la vérification sim-to-real des contrôleurs moteur, sans réécriture du code applicatif.
-**Comment ça marche :** Le simulateur encapsule Unitree SDK2 et SDK2-Python pour intercepter les commandes moteur bas niveau (LowCmd, LowState) et les données IMU, les transmettant au moteur physique de MuJoCo. Deux implémentations parallèles existent : C++ (recommandé, utilisant l'interface DDS Unitree SDK2 et l'API C++ MuJoCo) et Python (utilisant les liaisons SDK2-Python). Les robots supportés incluent Go2, B2, H1, G1 et AS2 ; chacun possède un fichier modèle MJCF XML. Les dépendances incluent libspdlog, Boost, GLFW3 et MuJoCo 3.3.6+.
-**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) est le fabricant des quadrupèdes et humanoides Go2, B2, H1, G1. Le simulateur s'interface directement avec le protocole de messagerie DDS SDK2 propriétaire d'Unitree et l'abstraction de contrôle moteur, ce qui le rend spécifique à l'écosystème matériel d'Unitree.
-**Équivalent occidental :** Isaac Sim avec plug-in URDF/MuJoCo de robot personnalisé (NVIDIA), Gazebo + ros2_control (Open Robotics), Drake (MIT)
+**Problème résolu :** Permettre aux développeurs de tester et vérifier les programmes de contrôle des robots Unitree en simulation MuJoCo avant le déploiement sur du matériel physique, en établissant un pont entre unitree_sdk2 / unitree_sdk2_python et MuJoCo via une interface de messages basée sur DDS.
+**Comment ça marche :** Le simulateur encapsule la physique MuJoCo avec les modèles MJCF des robots Unitree et traduit les messages DDS unitree_sdk2 (LowCmd, LowState, SportModeState, IMUState) en actuation MuJoCo et retour d'état. Deux implémentations fournies : C++ (utilisant unitree_sdk2 et MuJoCo 3.3.6 comme dépendances directes) et Python (utilisant unitree_sdk2_python). Supporte Go2, B2, H1, B2w, Go2w (IDL unitree_go) et G1, H1-2, AS2 (IDL unitree_hg) ; aucune restriction d'architecture CPU spécifique au-delà de Linux/x86-64 pour l'hôte simulateur.
+**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) développe des quadrupèdes (Go2, B2) et des humanoïdes (H1, G1) qui utilisent un contrôle moteur propriétaire basé sur DDS ; ce simulateur permet aux développeurs travaillant avec unitree_sdk2 de rester dans l'écosystème Unitree pendant le cycle de validation sim-to-real.
+**Équivalent occidental :** Isaac Sim (NVIDIA), CoppeliaSim, Gazebo (Open Robotics)
 **Maturité :** Stable (★ 1352, 450 forks, mis à jour 2026-09)
 **Langue :** Anglais
 **GitHub :** https://github.com/unitreerobotics/unitree_mujoco

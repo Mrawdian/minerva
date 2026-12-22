@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/uni_calib — Minerva (FR)</title>
-<meta name="description" content="Rationalisez l&#x27;étalonnage intrinsèque, extrinsèque et main-caméra pour les robots Unitree via un établi basé sur un navigateur qui automatise la capture d&#x27;images, exécute les algorithmes d&#x27;étalonnage…">
+<meta name="description" content="Simplifier l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, main-œil) pour robots Unitree via un établi basé sur navigateur qui automatise la capture d&#x27;images, exécute des algorithmes d&#x27;étalonna…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uni-calib.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uni-calib.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uni-calib.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/uni_calib — Minerva (FR)">
-<meta property="og:description" content="Rationalisez l&#x27;étalonnage intrinsèque, extrinsèque et main-caméra pour les robots Unitree via un établi basé sur un navigateur qui automatise la capture d&#x27;images, exécute les algorithmes d&#x27;étalonnage…">
+<meta property="og:description" content="Simplifier l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, main-œil) pour robots Unitree via un établi basé sur navigateur qui automatise la capture d&#x27;images, exécute des algorithmes d&#x27;étalonna…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-uni-calib.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/uni_calib — Minerva (FR)">
-<meta name="twitter:description" content="Rationalisez l&#x27;étalonnage intrinsèque, extrinsèque et main-caméra pour les robots Unitree via un établi basé sur un navigateur qui automatise la capture d&#x27;images, exécute les algorithmes d&#x27;étalonnage…">
+<meta name="twitter:description" content="Simplifier l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, main-œil) pour robots Unitree via un établi basé sur navigateur qui automatise la capture d&#x27;images, exécute des algorithmes d&#x27;étalonna…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Rationalisez l&#x27;étalonnage intrinsèque, extrinsèque et main-caméra pour les robots Unitree via un établi basé sur un navigateur qui automatise la capture d&#x27;images, exécute les algorithmes d&#x27;étalonnage et déploie les résultats directement sur le robot sans transfert de fichier manuel.</p>
+      <p class="lede">Simplifier l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, main-œil) pour robots Unitree via un établi basé sur navigateur qui automatise la capture d&#x27;images, exécute des algorithmes d&#x27;étalonnage et déploie les résultats sur le robot en un clic.</p>
       <h2>Comment ça marche</h2>
-      <p>UNICALIB est une application web (interface graphique basée sur un navigateur) pour l&#x27;étalonnage multi-étapes de caméra. Elle prend en charge l&#x27;étalonnage intrinsèque (modèles Pinhole et Fisheye KB) en utilisant des plateaux d&#x27;échiquier ordinaires ou ChArUco ; l&#x27;étalonnage extrinsèque pour les paires de têtes stéréo ; et l&#x27;étalonnage main-caméra (modes eye-in-hand et eye-to-hand) pour les quadrupèdes et humanoïdes Unitree. La capture en direct s&#x27;intègre aux robots Unitree (Go2, B2, H1, G1, etc.) via leur middleware DDS ; l&#x27;étalonnage personnalisé accepte également des dossiers d&#x27;images pré-enregistrées. Le résultat inclut des vues de validation 3D et un déploiement en un clic sur le robot. Le moteur d&#x27;étalonnage principal utilise les algorithmes OpenCV (intrinsèque : coefficients de distorsion standard k1, k2, p1, p2, k3 ; extrinsèque : géométrie multi-vue). Langue bilingue chinois/anglais.</p>
+      <p>UNICALIB est un outil basé sur navigateur écrit en TypeScript/JavaScript (frontend) qui communique avec les robots Unitree via leur SDK pour capturer les flux vidéo en direct. Il prend en charge l&#x27;étalonnage intrinsèque (Pinhole avec distorsion radiale/tangentielle, Fisheye Kannala-Brandt KB4), l&#x27;étalonnage extrinsèque pour les têtes stéréoscopiques et l&#x27;étalonnage main-œil (modes œil-en-main et œil-vers-main). L&#x27;étalonnage utilise la détection de damier ou de marqueurs ChArUco ; les résultats sont calculés côté serveur (probablement basé sur OpenCV, bien que non explicitement énoncé) et copiés sur les robots exécutant unitree_sdk2 (G1_D, H2-D, Go2, B2) ou unitree_legged_sdk (ancien Go1/A1/B1). La vérification de la mise au point et la validation des paramètres de plateau fournissent des contrôles de qualité pendant la capture.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Construit et maintenu par Unitree Robotics (Hangzhou), un fabricant leader chinois de robots quadrupèdes et humanoïdes. L&#x27;outil est étroitement intégré à la gamme de robots actuelle d&#x27;Unitree (Go2, B2, H1, G1, R1-A7-D, H2-D) et leur pile de communication unitree_sdk2 basée sur DDS.</p>
+      <p>Unitree Robotics (Hangzhou) est le fournisseur ; cet outil est construit spécifiquement pour l&#x27;étalonnage des caméras sur les robots quadrupèdes (Go2, B2, A1, Go1, B1) et humanoïdes (H1, G1, H2-D) d&#x27;Unitree qui communiquent via unitree_sdk2 (basé sur DDS) ou unitree_legged_sdk (basé sur UDP) open-source.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Package camera_calibration ROS 2 (Open Robotics), Kalibr (ETH Zurich, suite d&#x27;étalonnage multi-caméra + IMU)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Kalibr, Basler pylon Camera Software Suite et ROS 2 camera_calibration package (Open Robotics) — bien que UNICALIB soit intégré de bout en bout avec une plateforme robot spécifique plutôt qu&#x27;une suite d&#x27;étalonnage à usage général</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/R1-7A</h4><p>Fournit un cadre de téléopération pour les bras monoaxe et biaxe Unitree R1-7A équipés de préhenseurs Dex1, commandés via des contrôleurs VR PICO, avec enregistrement multi-caméra synchronisé et relecture de trajectoire en simulation ou sur matériel réel.</p></a>
-<a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit une interface de contrôleur C++ pour la main dextère RH56 de Unitree (fabriquée par Inspire Robots) via communication série, en abstrayant la messagerie de commande/état des moteurs via des sujets DDS compatibles avec les humanoïdes H1 et G1 de Unitree.</p></a>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit une interface de contrôleur C++ pour la main dextère RH56 d&#x27;Unitree (fabriquée par Inspire Robots), permettant la commande moteur au niveau des articulations et la télémétrie d&#x27;état sur communication série/DDS pour l&#x27;intégration avec les humanoïdes Unitree H1 et G1.</p></a>
+<a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/R1-7A</h4><p>Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour les manipulateurs monobar et double-bras Unitree R1-7A en utilisant des contrôleurs de main PICO VR, avec enregistrement multi-caméra synchronisé et relecture de trajectoire en simulation ou sur matériel réel.</p></a>
 <a class="rc" href="unitreerobotics-unitree-rl-gym.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_rl_gym</h4><p>Entraîner des politiques de locomotion pour les robots quadrupèdes et humanoïdes Unitree (Go2, G1, H1) en utilisant l&#x27;apprentissage par renforcement dans NVIDIA Isaac Gym, puis déployer sur du matériel physique via un transfert sim-to-real ou une validation sim-to-sim à l&#x27;aide de MuJoCo.</p></a></div></section>
+  <h4>unitreerobotics/unitree_rl_gym</h4><p>Fournit un framework d&#x27;entraînement par apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree, permettant l&#x27;entraînement de politiques dans NVIDIA Isaac Gym et le déploiement sur simulateurs (MuJoCo) et robots physiques via le SDK Unitree.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

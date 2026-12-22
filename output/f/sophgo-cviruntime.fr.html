@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/cviruntime — Minerva (FR)</title>
-<meta name="description" content="Exécuter des modèles TPU compilés (format BModel) sur des puces Sophgo (BM1880v2 et autres) via une bibliothèque de runtime C/C++. Fournit des outils d&#x27;exécution d&#x27;inférence, de profilage et de bench…">
+<meta name="description" content="Fournir une bibliothèque d&#x27;exécution et des outils de test pour déployer des réseaux de neurones entraînés sur des SoCs basés sur TPU Sophgo (BM1880v2 et autres), en supportant le chargement de modèl…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-cviruntime.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-cviruntime.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-cviruntime.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/cviruntime — Minerva (FR)">
-<meta property="og:description" content="Exécuter des modèles TPU compilés (format BModel) sur des puces Sophgo (BM1880v2 et autres) via une bibliothèque de runtime C/C++. Fournit des outils d&#x27;exécution d&#x27;inférence, de profilage et de bench…">
+<meta property="og:description" content="Fournir une bibliothèque d&#x27;exécution et des outils de test pour déployer des réseaux de neurones entraînés sur des SoCs basés sur TPU Sophgo (BM1880v2 et autres), en supportant le chargement de modèl…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-cviruntime.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/cviruntime — Minerva (FR)">
-<meta name="twitter:description" content="Exécuter des modèles TPU compilés (format BModel) sur des puces Sophgo (BM1880v2 et autres) via une bibliothèque de runtime C/C++. Fournit des outils d&#x27;exécution d&#x27;inférence, de profilage et de bench…">
+<meta name="twitter:description" content="Fournir une bibliothèque d&#x27;exécution et des outils de test pour déployer des réseaux de neurones entraînés sur des SoCs basés sur TPU Sophgo (BM1880v2 et autres), en supportant le chargement de modèl…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -187,28 +187,28 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">56<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Framework · Actif</div>
+    <div class="rmeta">Library · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/cviruntime</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Exécuter des modèles TPU compilés (format BModel) sur des puces Sophgo (BM1880v2 et autres) via une bibliothèque de runtime C/C++. Fournit des outils d&#x27;exécution d&#x27;inférence, de profilage et de benchmarking pour les applications de vision et d&#x27;apprentissage profond basées sur TPU.</p>
+      <p class="lede">Fournir une bibliothèque d&#x27;exécution et des outils de test pour déployer des réseaux de neurones entraînés sur des SoCs basés sur TPU Sophgo (BM1880v2 et autres), en supportant le chargement de modèles, l&#x27;exécution des inférences et l&#x27;évaluation comparative des performances.</p>
       <h2>Comment ça marche</h2>
-      <p>cviruntime est une bibliothèque SDK C++ qui charge et exécute des fichiers BModel pré-compilés sur les SoC d&#x27;inférence TPU Sophgo. Construction via CMake ; dépend de cvibuilder (en-têtes de compilation de modèles), bmkernel (dispatch de noyau TPU) et cmodel (simulateur cycle-accurate pour validation). Supporte les cibles ARM Cortex-A et T-Head RISC-V sur les SoC BM1684/BM1684X/BM1688 et CV180x/CV181x/SG200x. Inclut des binaires de test pour validation de régression et profilage.</p>
+      <p>cviruntime est une bibliothèque SDK C/C++ qui fait l&#x27;interface avec les accélérateurs d&#x27;inférence TPU de Sophgo. Elle dépend de cvibuilder (compilateur de modèles), bmkernel (bibliothèque de noyau TPU) et optionnellement de cmodel (simulateur de modèle C pour la vérification). Le système de compilation utilise CMake et cible des puces spécifiques (par exemple, BM1880v2). Il inclut des outils de test tels que test_bmnet_bmodel pour les tests de régression et le profilage des fichiers .bmodel compilés sur des entrées d&#x27;image.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Sophgo (算能科技), une fabless basée à Pékin, conçoit les SoC d&#x27;inférence TPU BM1684/BM1684X/BM1688 et les SoC de vision CV180x/CV181x que ce runtime cible. La bibliothèque fait partie de la chaîne d&#x27;outils Sophgo pour le déploiement d&#x27;inférence sur son propre silicium.</p>
+      <p>Sophgo (算能科技), une fabless de Beijing, conçoit les SoCs d&#x27;inférence TPU BM1684/BM1684X/BM1688 et les SoCs de vision CV180x/CV181x que cette exécution cible. La bibliothèque permet le déploiement des inférences sur l&#x27;architecture TPU propriétaire de Sophgo dans toute leur gamme de produits SoC.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite Runtime (Google), ONNX Runtime (Microsoft), TVM Runtime (Apache Software Foundation)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite Runtime (Google), ONNX Runtime (Microsoft), TVM Runtime (Apache Software Foundation), LibTorch/PyTorch Mobile</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
+      <div class="r"><dt>Type</dt><dd>Library</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>5 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>12</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="sophgo-cvikernel.fr.html"><div class="t"><span class="s tnum">score 57</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/cvikernel</h4><p>Générer des séquences d&#x27;instructions TPU optimisées pour les accélérateurs d&#x27;inférence de la série BM de Sophgo, en éliminant l&#x27;assemblage manuel et en fournissant une interface programmatique pour coder les opérations tensorielles.</p></a>
+  <h4>sophgo/cvikernel</h4><p>Générer des instructions TPU pour les accélérateurs d&#x27;inférence de la série BM de Sophgo, fonctionnant comme une couche d&#x27;assemblage pour programmer l&#x27;unité de traitement tensoriel sans construction manuelle de bytecode.</p></a>
 <a class="rc" href="alibaba-mnn.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNN</h4><p>Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence et l&#x27;entraînement sur des appareils mobiles, des systèmes embarqués et des plateformes IoT avec une empreinte mémoire minimale et une latence faible. MNN-LLM étend cela pour exécuter de grands modèles de langage localement sur les téléphones et les appareils de périphérie sans connectivité cloud.</p></a>
+  <h4>alibaba/MNN</h4><p>Fournir un moteur d&#x27;inférence embarqué pour modèles d&#x27;apprentissage profond sur systèmes mobiles et embarqués, avec support du déploiement de LLM et modèles de diffusion sans dépendance cloud. MNN optimise l&#x27;empreinte mémoire et la latence pour les appareils à ressources limitées (smartphones, matériel IoT).</p></a>
 <a class="rc" href="sophgo-sophon-sail.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/sophon-sail</h4><p>Fournit une API C++ et Python unifiée pour déployer l&#x27;inférence d&#x27;apprentissage profond sur les TPU SOPHON, abstrayant l&#x27;accélération matérielle pour le décodage vidéo, le prétraitement d&#x27;images et l&#x27;inférence de modèles. Élimine le besoin d&#x27;appels directs à libsophon et simplifie l&#x27;intégration des pipelines de vision sur les processeurs de série BM et de série CV de Sophgo.</p></a></div></section>
+  <h4>sophgo/sophon-sail</h4><p>Fournit une couche API unifiée C++ et Python pour le déploiement de l&#x27;inférence deep-learning sur les TPU SOPHON, abstrayant l&#x27;accélération matérielle pour le décodage vidéo, le prétraitement d&#x27;images et l&#x27;inférence de modèle.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

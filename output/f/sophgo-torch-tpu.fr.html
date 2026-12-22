@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/torch-tpu — Minerva (FR)</title>
-<meta name="description" content="Permettre l&#x27;exécution de modèles PyTorch sur les accélérateurs TPU Sophgo en fournissant une extension PyTorch avec les modes d&#x27;exécution JIT et eager, supportant l&#x27;entraînement distribué via DeepSpe…">
+<meta name="description" content="Exécuter des modèles PyTorch sur des dispositifs TPU Sophgo (SG2260, TPU1686) avec support pour l&#x27;entraînement distribué via le parallélisme tensoriel Megatron et DeepSpeed. Fournit des modes d&#x27;exécu…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-torch-tpu.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-torch-tpu.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-torch-tpu.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/torch-tpu — Minerva (FR)">
-<meta property="og:description" content="Permettre l&#x27;exécution de modèles PyTorch sur les accélérateurs TPU Sophgo en fournissant une extension PyTorch avec les modes d&#x27;exécution JIT et eager, supportant l&#x27;entraînement distribué via DeepSpe…">
+<meta property="og:description" content="Exécuter des modèles PyTorch sur des dispositifs TPU Sophgo (SG2260, TPU1686) avec support pour l&#x27;entraînement distribué via le parallélisme tensoriel Megatron et DeepSpeed. Fournit des modes d&#x27;exécu…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-torch-tpu.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/torch-tpu — Minerva (FR)">
-<meta name="twitter:description" content="Permettre l&#x27;exécution de modèles PyTorch sur les accélérateurs TPU Sophgo en fournissant une extension PyTorch avec les modes d&#x27;exécution JIT et eager, supportant l&#x27;entraînement distribué via DeepSpe…">
+<meta name="twitter:description" content="Exécuter des modèles PyTorch sur des dispositifs TPU Sophgo (SG2260, TPU1686) avec support pour l&#x27;entraînement distribué via le parallélisme tensoriel Megatron et DeepSpeed. Fournit des modes d&#x27;exécu…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Permettre l&#x27;exécution de modèles PyTorch sur les accélérateurs TPU Sophgo en fournissant une extension PyTorch avec les modes d&#x27;exécution JIT et eager, supportant l&#x27;entraînement distribué via DeepSpeed et Megatron sur du matériel TPU.</p>
+      <p class="lede">Exécuter des modèles PyTorch sur des dispositifs TPU Sophgo (SG2260, TPU1686) avec support pour l&#x27;entraînement distribué via le parallélisme tensoriel Megatron et DeepSpeed. Fournit des modes d&#x27;exécution JIT et eager pour connecter les flux de travail PyTorch aux accélérateurs Sophgo.</p>
       <h2>Comment ça marche</h2>
-      <p>Torch-TPU est une extension C++ PyTorch qui enveloppe les API du runtime TPU Sophgo. Elle supporte à la fois les modes d&#x27;exécution JIT et eager pour l&#x27;inférence et l&#x27;entraînement de modèles. Le projet s&#x27;intègre avec DeepSpeed (Zero Stage 1/2 avec offloading CPU) et le parallélisme tensoriel Megatron pour les charges de travail distribuées sur les accélérateurs SG2260 et TPU1686. Le développement nécessite de construire du code d&#x27;extension C++ aux côtés des kernels du firmware TPU ; déploiement via wheel installable par pip.</p>
+      <p>Torch-TPU est une extension PyTorch (C++ + Python) qui s&#x27;interface avec les bibliothèques runtime TPU Sophgo (tpuv7-runtime, firmware TPU1686). Elle supporte le déploiement de modèles en modes JIT et eager, s&#x27;intègre avec DeepSpeed Zero Stage 1/2 pour l&#x27;entraînement distribué avec déchargement CPU, et le parallélisme tensoriel Megatron pour les modèles de grande taille. Le système de construction utilise CMake et nécessite Docker pour l&#x27;isolation de l&#x27;environnement ; le développement implique de reconstruire les extensions C++ et le firmware lorsque le code du kernel change.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Sophgo (算能科技), une fabless chip company basée à Pékin, conçoit des accélérateurs d&#x27;inférence TPU (série BM1684/BM1684X/BM1688) et des SoCs serveur SG2260. Ce référentiel cible l&#x27;ensemble d&#x27;instructions TPU propriétaire de Sophgo et la pile runtime, permettant l&#x27;exécution de modèles sur les accélérateurs IA de Sophgo.</p>
+      <p>Sophgo (fabless chip company basée à Pékin) conçoit les dispositifs TPU (accélérateurs d&#x27;inférence SG2260, TPU1686) pour lesquels cette extension est construite. Le dépôt cible l&#x27;architecture TPU propriétaire Sophgo et repose sur les bibliothèques runtime et le firmware fournis par Sophgo.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Backend PyTorch CUDA (NVIDIA), Intel Extension for PyTorch (Intel), Habana Synapse (Habana Labs)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Aucun — aucun équivalent non-chinois identifié</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="sophgo-vllm-tpu.fr.html"><div class="t"><span class="s tnum">score 43</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/vllm-tpu</h4><p>Portage du framework d&#x27;inférence de grands modèles de langage vLLM pour exécuter des LLM quantifiés et en précision complète (Llama, Qwen, DeepSeek) sur l&#x27;accélérateur TPU Sophon SG2260 de Sophgo, avec support de la quantification FP16, BF16, FP8 et 4-bit.</p></a>
+  <h4>sophgo/vllm-tpu</h4><p>Portage du framework d&#x27;inférence de grands modèles de langage vLLM pour fonctionner sur l&#x27;unité de traitement tenseur SG2260 de Sophgo, permettant le déploiement de LLM (Llama, Qwen, DeepSeek) avec quantification et support multi-puce sur les TPU Sophgo.</p></a>
 <a class="rc" href="sipeed-maixcdk.fr.html"><div class="t"><span class="s tnum">score 45</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>Sipeed/MaixCDK</h4><p>Fournir un SDK C/C++ unifié pour construire des applications de vision et d&#x27;IA sur les cartes Sipeed Maix (MaixCAM avec SoC Sophgo SG2002), en abstraisant l&#x27;accélération matérielle et les E/S périphériques afin que les développeurs n&#x27;aient pas besoin d&#x27;écrire de pilotes bas niveau.</p></a>
+  <h4>Sipeed/MaixCDK</h4><p>Fournir un SDK C/C++ unifié pour construire des applications de vision et d&#x27;IA sur les cartes Maix de Sipeed (MaixCAM avec Sophgo SG2002) et Linux, intégrant l&#x27;inférence de réseaux de neurones accélérée matériellement, les algorithmes classiques de vision par ordinateur (détection QR/AprilTag, suivi de couleur) et les abstractions de périphériques (caméra, affichage, UART, I2C, SPI, GPIO, PWM, ADC).</p></a>
 <a class="rc" href="sipeed-maixpy.fr.html"><div class="t"><span class="s tnum">score 47</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>Sipeed/MaixPy</h4><p>Fournir un SDK basé sur Python pour le prototypage rapide d&#x27;applications IA edge et multimédia sur des plates-formes SoC bas coût (MaixCAM avec Sophgo SG2002), combinant l&#x27;inférence sur l&#x27;appareil, l&#x27;E/S caméra/écran et le prétraitement audio/vision sans nécessiter de compilation C/C++.</p></a></div></section>
+  <h4>Sipeed/MaixPy</h4><p>Fournir un SDK basé sur Python pour déployer la vision par ordinateur et l&#x27;inférence IA sur des appareils périphériques basse consommation (cartes MaixCAM alimentées par Sophgo SG2002), fourni avec une infrastructure d&#x27;entraînement (MaixHub) et un IDE (MaixVision) pour réduire les obstacles au prototypage d&#x27;applications IA embarquées.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

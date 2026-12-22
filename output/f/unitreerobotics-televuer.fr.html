@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/televuer — Minerva (FR)</title>
-<meta name="description" content="Activer la téléopération des robots quadrupèdes et humanoïdes Unitree à partir de casques XR (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) en reliant le suivi des mains/contrôleurs et les flux vidéo…">
+<meta name="description" content="Activer la téléopération immersive des robots quadrupèdes et humanoïdes Unitree via des casques XR (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) avec suivi des mains et des contrôleurs pour un contr…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-televuer.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-televuer.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-televuer.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/televuer — Minerva (FR)">
-<meta property="og:description" content="Activer la téléopération des robots quadrupèdes et humanoïdes Unitree à partir de casques XR (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) en reliant le suivi des mains/contrôleurs et les flux vidéo…">
+<meta property="og:description" content="Activer la téléopération immersive des robots quadrupèdes et humanoïdes Unitree via des casques XR (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) avec suivi des mains et des contrôleurs pour un contr…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-televuer.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/televuer — Minerva (FR)">
-<meta name="twitter:description" content="Activer la téléopération des robots quadrupèdes et humanoïdes Unitree à partir de casques XR (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) en reliant le suivi des mains/contrôleurs et les flux vidéo…">
+<meta name="twitter:description" content="Activer la téléopération immersive des robots quadrupèdes et humanoïdes Unitree via des casques XR (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) avec suivi des mains et des contrôleurs pour un contr…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Activer la téléopération des robots quadrupèdes et humanoïdes Unitree à partir de casques XR (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) en reliant le suivi des mains/contrôleurs et les flux vidéo entre l&#x27;appareil VR et le robot via une interface de streaming WebSocket/WebRTC.</p>
+      <p class="lede">Activer la téléopération immersive des robots quadrupèdes et humanoïdes Unitree via des casques XR (Apple Vision Pro, Meta Quest 3, Pico 4 Ultra) avec suivi des mains et des contrôleurs pour un contrôle intuitif des robots dans les environnements de réalité étendue.</p>
       <h2>Comment ça marche</h2>
-      <p>TeleVuer est un wrapper Python autour de la bibliothèque Vuer (framework d&#x27;interface utilisateur VR open-source) qui expose la pose des mains, l&#x27;état des contrôleurs et le suivi de la tête à partir d&#x27;appareils XR. Il supporte trois modes d&#x27;affichage (immersif, pass-through, ego) et transmet le flux vidéo du robot via ZMQ ou WebRTC au casque. La bibliothèque s&#x27;intègre avec le framework xr_teleoperate et fonctionne aux côtés de teleimager pour l&#x27;entrée d&#x27;image ; elle communique avec les robots Unitree (Go2, B2, H1, G1) en utilisant les SDKs robot standard (unitree_sdk2 sur DDS pour les modèles plus récents, unitree_legged_sdk sur UDP pour les modèles plus anciens).</p>
+      <p>TeleVuer est un wrapper Python autour de la bibliothèque Vuer en amont, adapté pour s&#x27;intégrer aux robots Unitree. Il gère les flux d&#x27;entrée des appareils XR (pose des mains, état du contrôleur) et restitue les flux vidéo des caméras robot (via ZMQ ou WebRTC) au casque XR en trois modes d&#x27;affichage : immersif (vue à la première personne du robot), pass-through (vidéo du monde réel provenant des caméras du casque) et ego (hybride). Il fonctionne aux côtés de la bibliothèque teleimager pour le transport d&#x27;images et coordonne avec la bibliothèque xr_teleoperate pour les pipelines de téléopération complets.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes (Go2, B2, A1, Go1) et des humanoïdes (H1, G1) pour la recherche et le déploiement commercial en Chine et à l&#x27;international ; cette bibliothèque est la couche d&#x27;interface XR pour la téléopération de ces plates-formes propriétaires.</p>
+      <p>Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes (Go1, Go2, B1, B2) et des humanoïdes (H1, G1) que cette bibliothèque permet de contrôler via XR. TeleVuer traduit l&#x27;entrée des mains et des contrôleurs des appareils XR commerciaux en protocoles de contrôle propriétaires Unitree.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Vuer (Vuer-AI, le projet en amont), Isaac Teleop (NVIDIA), ROS 2 Bridge (Open Robotics) — aucun ne fournit la même abstraction de téléopération avec suivi des mains XR-vers-robot pour les plates-formes robot occidentales (Open Robotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Meta Horizon Workrooms, composants du cadre Immersive Teleoperations dans ROS 2, Isaac Manipulator pour la téléopération</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-uniarml1.fr.html"><div class="t"><span class="s tnum">score 74</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/UniArmL1</h4><p>Fournir un framework de téléopération de bras robotisé 6-DDL léger avec collecte de données standardisée pour l&#x27;apprentissage par imitation ; relier les démonstrations de bras du monde réel aux pipelines d&#x27;entraînement via des formats de données unifiés compatibles avec LeRobot.</p></a>
+  <h4>unitreerobotics/UniArmL1</h4><p>Fournir un framework de téléopération pour manipulateur 6-DDL léger avec collecte de données standardisée pour l&#x27;apprentissage par imitation. Les datasets collectés s&#x27;intègrent directement avec unitree_lerobot pour l&#x27;entraînement et le déploiement sans prétraitement manuel.</p></a>
 <a class="rc" href="espressifsystems-esp-drone.fr.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>EspressifSystems/esp-drone</h4><p>Fournit un firmware de contrôle de vol et une conception matérielle pour des drones miniatures basés sur Espressif ESP32/ESP32-S2, avec téléopération Wi-Fi et contrôle par application mobile, dérivé du projet open-source Crazyflie.</p></a>
+  <h4>EspressifSystems/esp-drone</h4><p>Fournir une plateforme quadrirotor légère et éducative open-source construite sur les SoCs Wi-Fi d&#x27;Espressif, avec un contrôle de vol dérivé de Crazyflie et un contrôle d&#x27;application mobile via Wi-Fi pour l&#x27;éducation STEAM et le prototypage.</p></a>
 <a class="rc" href="unitreerobotics-qmini.fr.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/Qmini</h4><p>Fournir une plateforme de robot bipède entièrement libre et imprimable en 3D avec une conception matérielle complète (fichiers STEP, nomenclature, instructions d&#x27;assemblage), une structure mécanique et une pile logicielle (URDF, logiciel de contrôle) pour réduire les barrières à l&#x27;entrée pour les amateurs, les éducateurs et les chercheurs construisant des systèmes de locomotion bipède.</p></a></div></section>
+  <h4>unitreerobotics/Qmini</h4><p>Fournir une plateforme de robot bipède open-source et imprimable en 3D avec une conception matérielle complète (fichiers STEP, nomenclature, instructions d&#x27;assemblage), une structure mécanique et une pile logicielle (URDF, intégration ROS) pour réduire les barrières d&#x27;accès aux amateurs, éducateurs et chercheurs souhaitant construire et expérimenter la locomotion bipède.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

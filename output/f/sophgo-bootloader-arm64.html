@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/bootloader-arm64 — Minerva</title>
-<meta name="description" content="Provides bootloader and Board Support Package (BSP) for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688), enabling bare-metal boot and kernel loading on ARM Cortex-A cores. Automates cross-compilatio…">
+<meta name="description" content="Provides bootloader and Board Support Package (BSP) code for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688 TPU SoCs and SG200x vision SoCs), enabling full-stack OS bring-up on ARM Cortex-A and T-He…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-bootloader-arm64.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-bootloader-arm64.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-bootloader-arm64.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/bootloader-arm64 — Minerva">
-<meta property="og:description" content="Provides bootloader and Board Support Package (BSP) for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688), enabling bare-metal boot and kernel loading on ARM Cortex-A cores. Automates cross-compilatio…">
+<meta property="og:description" content="Provides bootloader and Board Support Package (BSP) code for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688 TPU SoCs and SG200x vision SoCs), enabling full-stack OS bring-up on ARM Cortex-A and T-He…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-bootloader-arm64.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/bootloader-arm64 — Minerva">
-<meta name="twitter:description" content="Provides bootloader and Board Support Package (BSP) for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688), enabling bare-metal boot and kernel loading on ARM Cortex-A cores. Automates cross-compilatio…">
+<meta name="twitter:description" content="Provides bootloader and Board Support Package (BSP) code for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688 TPU SoCs and SG200x vision SoCs), enabling full-stack OS bring-up on ARM Cortex-A and T-He…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides bootloader and Board Support Package (BSP) for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688), enabling bare-metal boot and kernel loading on ARM Cortex-A cores. Automates cross-compilation and image packaging for the SoC platform targeting Ubuntu on ARM64.</p>
+      <p class="lede">Provides bootloader and Board Support Package (BSP) code for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688 TPU SoCs and SG200x vision SoCs), enabling full-stack OS bring-up on ARM Cortex-A and T-Head RISC-V architectures.</p>
       <h2>How it works</h2>
-      <p>Written in C and shell scripts, the bootloader uses Linaro GCC 6.3.1 (aarch64-linux-gnu) cross-toolchain and U-Boot tools for ARM64 build. It orchestrates kernel and rootfs assembly via envsetup.sh scripts, integrates with Sophon middleware (FFmpeg, OpenCV) and libsophon runtime libraries distributed as .deb packages, and builds against a prebuilt Ubuntu focal rootfs. The build system copies proprietary kernel and middleware binaries into a staged filesystem image.</p>
+      <p>Build system (Python-based toolchain download via DFSS, bash environment setup) generates a bootloader and Linux BSP targeting ARM64 (aarch64-linux-gnu). Compilation depends on GCC Linaro 6.3.1, device-tree compiler, U-Boot tools, and a focal-based Ubuntu root filesystem. The build outputs .deb packages for kernel modules, FFmpeg/OpenCV middleware libraries, and libsophon runtime; output is intended to run on BM1684-class boards.</p>
       <h2>Chinese specificity</h2>
-      <p>Sophgo (Beijing, fabless) designs the Sophon BM1684/BM1684X/BM1688 TPU inference SoCs with ARM Cortex-A cores; this bootloader provides first-stage and second-stage boot along with kernel/module packaging for those chips, integrating Sophgo&#x27;s proprietary runtime (libsophon) and media libraries into the deployed system image.</p>
+      <p>Sophgo (Beijing) is a fabless chip company that designs the BM1684/BM1684X/BM1688 TPU inference SoCs and SG200x/SG2000/SG2002 vision SoCs (built on T-Head RISC-V cores and ARM Cortex-A53) targeted by this bootloader.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">U-Boot SPL + mainline U-Boot (DENX / community), Yocto Project (Linux Foundation), ARM Trusted Firmware (Arm), or vendor BSPs such as Xilinx Petalinux (Xilinx/AMD)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Yocto Project (Linux Foundation), Buildroot (open source)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="sophgo-ramdisk.html"><div class="t"><span class="s tnum">score 53</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/ramdisk</h4><p>Provides a customizable rootfs configuration framework for CV18xx vision SoCs, enabling cross-compilation and device-specific filesystem assembly through overlay-based platform-dependent file merging.</p></a>
+  <h4>sophgo/ramdisk</h4><p>Build and configure root filesystems for Sophgo CV18xx vision SoCs, automating the assembly of platform-specific and platform-independent files, kernel images, and device-tree binaries into bootable ramdisk artifacts.</p></a>
 <a class="rc" href="sophgo-fsbl.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/fsbl</h4><p>Provide a First Stage Boot Loader (FSBL) for Sophgo&#x27;s CV18xx series SoCs, acting as the ARM Trusted Firmware (ATF) BL2 stage to initialize the processor before the main operating system loads.</p></a>
+  <h4>sophgo/fsbl</h4><p>Provide a First Stage Boot Loader (FSBL) that acts as ATF BL2 for Sophgo&#x27;s CV18xx series SoCs, enabling the initial firmware loading sequence on these vision processors.</p></a>
 <a class="rc" href="rtthread-smart-build.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>rtthread/smart-build</h4><p>Provide a build framework (OpenEmbedded layer) to cross-compile the RT-Thread RTOS kernel, bootloader, and root filesystem (via Busybox) for multiple ARM and ARM64 target boards, using Bitbake as the build orchestrator.</p></a></div></section>
+  <h4>rtthread/smart-build</h4><p>Build kernel, rootfs and bootloader for RT-Thread (睿赛德科技) RTOS on ARM and other architectures using OpenEmbedded&#x27;s layer-based recipe system and Bitbake.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

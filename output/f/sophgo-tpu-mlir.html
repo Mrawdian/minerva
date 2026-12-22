@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/tpu-mlir — Minerva</title>
-<meta name="description" content="Convert trained neural networks (PyTorch, ONNX, TFLite, Caffe) into optimized bmodel binaries for execution on Sophgo TPU inference SoCs. Provide a unified MLIR-based compiler pipeline with integrate…">
+<meta name="description" content="Convert trained neural networks (PyTorch, ONNX, TFLite, Caffe) into optimized bmodel binaries for inference on Sophgo TPU SoCs, with integrated quantization (INT8, BF16, F16), calibration, and LLM-sp…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-tpu-mlir.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-tpu-mlir.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-tpu-mlir.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/tpu-mlir — Minerva">
-<meta property="og:description" content="Convert trained neural networks (PyTorch, ONNX, TFLite, Caffe) into optimized bmodel binaries for execution on Sophgo TPU inference SoCs. Provide a unified MLIR-based compiler pipeline with integrate…">
+<meta property="og:description" content="Convert trained neural networks (PyTorch, ONNX, TFLite, Caffe) into optimized bmodel binaries for inference on Sophgo TPU SoCs, with integrated quantization (INT8, BF16, F16), calibration, and LLM-sp…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-tpu-mlir.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/tpu-mlir — Minerva">
-<meta name="twitter:description" content="Convert trained neural networks (PyTorch, ONNX, TFLite, Caffe) into optimized bmodel binaries for execution on Sophgo TPU inference SoCs. Provide a unified MLIR-based compiler pipeline with integrate…">
+<meta name="twitter:description" content="Convert trained neural networks (PyTorch, ONNX, TFLite, Caffe) into optimized bmodel binaries for inference on Sophgo TPU SoCs, with integrated quantization (INT8, BF16, F16), calibration, and LLM-sp…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Convert trained neural networks (PyTorch, ONNX, TFLite, Caffe) into optimized bmodel binaries for execution on Sophgo TPU inference SoCs. Provide a unified MLIR-based compiler pipeline with integrated quantization (INT8, BF16, F16, F32), calibration, AWQ/GPTQ passthrough, and LLM-specific deployment tools.</p>
+      <p class="lede">Convert trained neural networks (PyTorch, ONNX, TFLite, Caffe) into optimized bmodel binaries for inference on Sophgo TPU SoCs, with integrated quantization (INT8, BF16, F16), calibration, and LLM-specific tooling.</p>
       <h2>How it works</h2>
-      <p>TPU-MLIR is an MLIR-based neural network compiler that accepts models from multiple frameworks and lowers them through two dialects (Top IR, TPU IR) to generate bmodel files. Written in C++ with Python bindings, it ships as a Docker image (sophgo/tpuc_dev) containing the build environment and prebuilt wheels for Python ≥3.10. It supports Sophgo&#x27;s BM1684/BM1684X/BM1688 TPU SoCs (ARM Cortex-A cores) and includes tools for model conversion (model_transform.py), LLM compilation (llm_convert.py with HuggingFace integration), quantization calibration, accuracy validation, and a simulator.</p>
+      <p>TPU-MLIR is an MLIR-based compiler framework that accepts models from multiple frontends, lowers them through clean dialect layers (Top, Tpu), applies quantization passes (supporting symmetric/asymmetric INT8, AWQ, GPTQ, AutoRound), performs memory planning via layer-group scheduling, and emits bmodel executables. Written in C++ (compiler core) with Python bindings for model transformation and LLM conversion. Targets Sophgo BM1684, BM1684X, and BM1688 ARM-based TPU inference SoCs, plus SG200x RISC-V vision SoCs. Ships as a Docker container with prebuilt wheels and optional source build; includes model_runner, model_tool, accuracy validators, and a simulator.</p>
       <h2>Chinese specificity</h2>
-      <p>Sophgo (Beijing, fabless) designed this compiler specifically for its BM168x TPU inference SoCs. The toolchain targets end-to-end deployment of LLMs (Qwen, MiniCPM-V) and vision models (YOLOv5) on Sophgo accelerators, addressing the Chinese AI hardware ecosystem&#x27;s inference bottleneck.</p>
+      <p>Sophgo (算能科技), a Beijing-based fabless chip company, designs the BM-series TPU inference SoCs and SG200x/SG2000/SG2002 vision processors around which this compiler is purpose-built. The toolchain enables efficient inference of Hugging Face LLMs (Qwen, MiniCPM-V, etc.) and vision models (YOLOv5) on Sophgo hardware.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite toolchain (Google), PyTorch AOT Compiler (Meta), TVM compiler stack (Apache Software Foundation), ONNX Runtime (Microsoft)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite Converter (Google), PyTorch Mobile (Meta), ONNX Runtime (Microsoft)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
     <div class="rel-grid"><a class="rc" href="paddlepaddle-paddleocr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>paddlepaddle/PaddleOCR</h4><p>Extract text and document structure from PDF files and images into structured formats (JSON, Markdown) suitable for LLM pipelines and RAG systems, supporting 100+ languages and rare scripts with minimal model footprint.</p></a>
+  <h4>paddlepaddle/PaddleOCR</h4><p>Extract text and document structure from PDFs and images into machine-readable formats (JSON/Markdown) suitable for LLM pipelines and document parsing workflows. Provides multilingual OCR and layout analysis as a unified library, eliminating the need to chain separate closed-source or single-language tools.</p></a>
 <a class="rc" href="sophgo-llm-tpu.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/LLM-TPU</h4><p>Deploy mainstream generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo BM1684X/BM1688 TPU inference SoCs without manual kernel optimization. The toolkit automates model conversion from HuggingFace weights to bmodel format and provides reference inference code.</p></a>
+  <h4>sophgo/LLM-TPU</h4><p>Deploy quantized generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo&#x27;s BM1684X/BM1688 TPU inference accelerators without manual layer-by-layer optimization; the project provides model converters (HuggingFace → bmodel), runtime stacks, and reference implementations for inference.</p></a>
 <a class="rc" href="espressifsystems-esp-skainet.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-skainet</h4><p>Provide on-device wake-word detection and speech command recognition for ESP32/ESP32-S3 without requiring cloud connectivity. Enable always-listening voice assistants with low memory footprint on Espressif&#x27;s microcontrollers.</p></a></div></section>
+  <h4>EspressifSystems/esp-skainet</h4><p>Enable offline wake-word detection and speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud dependency. Provide pre-trained WakeNet and MultiNet models optimized for low memory and power consumption, with support for custom wake words and up to 200 commands.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

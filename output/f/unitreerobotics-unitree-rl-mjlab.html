@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_rl_mjlab — Minerva</title>
-<meta name="description" content="Train reinforcement learning policies for Unitree legged robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to real hardware via sim-to-real transfer. Provides a lightw…">
+<meta name="description" content="Train locomotion and motion-tracking policies for Unitree robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to physical hardware. Provides abstractions and reference i…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-mjlab.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-mjlab.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-mjlab.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_rl_mjlab — Minerva">
-<meta property="og:description" content="Train reinforcement learning policies for Unitree legged robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to real hardware via sim-to-real transfer. Provides a lightw…">
+<meta property="og:description" content="Train locomotion and motion-tracking policies for Unitree robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to physical hardware. Provides abstractions and reference i…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-mjlab.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_rl_mjlab — Minerva">
-<meta name="twitter:description" content="Train reinforcement learning policies for Unitree legged robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to real hardware via sim-to-real transfer. Provides a lightw…">
+<meta name="twitter:description" content="Train locomotion and motion-tracking policies for Unitree robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to physical hardware. Provides abstractions and reference i…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Train reinforcement learning policies for Unitree legged robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to real hardware via sim-to-real transfer. Provides a lightweight alternative to NVIDIA Isaac Gym by combining mjlab&#x27;s modular RL abstractions with MuJoCo-Warp physics.</p>
+      <p class="lede">Train locomotion and motion-tracking policies for Unitree robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to physical hardware. Provides abstractions and reference implementations for velocity tracking and whole-body motion imitation tasks.</p>
       <h2>How it works</h2>
-      <p>Built on mjlab (which adapts Isaac Lab&#x27;s API to MuJoCo), uses MuJoCo 3.11 and MuJoCo-Warp for physics simulation, integrates RSL-RL 5.4.2 for policy optimization. Training uses reward-driven agent interaction; policies are saved as PyTorch models (.pt checkpoints) and replayed in simulation (&#x27;Play&#x27; phase) before deployment to Unitree robots. Supports Python 3.10–3.13; no low-level embedded code or specific CPU architectures are cited.</p>
+      <p>Built on mjlab (a lightweight RL framework combining Isaac Lab&#x27;s API with MuJoCo physics), it uses Python 3.10–3.13 with RSL-RL 5.4.2 for policy optimization. Training runs against MuJoCo 3.11 / MuJoCo-Warp physics simulation; trained policies are replayed and deployed to real Unitree robots via the Unitree SDK. The supermimic branch adds whole-body motion tracking using the SuperMimic algorithm for multi-motion-clip generalization.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) designs and manufactures legged and humanoid robots (GO2, G1, H1, H2, A2, AS2, R1) with proprietary actuators and sensors. This repository provides RL training infrastructure specifically for Unitree robot platforms, enabling sim-to-real policy transfer to real Unitree hardware.</p>
+      <p>Unitree Robotics (Hangzhou) develops the GO2, G1, H1_2, H2, and H2X quadruped and humanoid robots, which are the exclusive target platforms. This repository provides the official reference training and deployment framework for these robots.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">legged_gym (ETH Zurich), Isaac Gym / Isaac Lab (NVIDIA), Diffusion Policy deployment framework (Columbia University)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">legged_gym (ETH Zurich Robotics and Systems Lab) with Isaac Gym (ETH Zurich), Diffusion Policy (Columbia University), Mobile ALOHA (Stanford) — though those target different robot morphologies or sim environments</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-robotskills.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_robotskills</h4><p>Enable Unitree humanoid and mobile-base robots (R1-D, R1-7a, G1-D) to autonomously execute complex manipulation and navigation tasks by composing LLM-based agents with low-level robot control primitives, without requiring task-specific model training or data collection.</p></a>
+  <h4>unitreerobotics/unitree_robotskills</h4><p>Enable Unitree humanoid and quadruped robots to execute complex multi-step manipulation and locomotion tasks using large language models and vision, without requiring task-specific training or data collection. Skills are structured as prompts and perception-driven tool functions that compose with LLM agents.</p></a>
 <a class="rc" href="unitreerobotics-xr-teleoperate.html"><div class="t"><span class="s tnum">score 78</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/xr_teleoperate</h4><p>Enable remote teleoperation of Unitree humanoid robots (H1, G1, H2, R1) using XR headsets (Apple Vision Pro, Meta Quest, PICO) as an input interface, transmitting operator motion capture and receiving first-person video feedback over network.</p></a>
-<a class="rc" href="unitreerobotics-unitree-rl-lab.html"><div class="t"><span class="s tnum">score 76</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_rl_lab</h4><p>Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA&#x27;s IsaacLab simulator, with support for sim-to-sim validation via MuJoCo and sim-to-real deployment via unitree_sdk2.</p></a></div></section>
+  <h4>unitreerobotics/xr_teleoperate</h4><p>Enable remote teleoperation of Unitree humanoid robots (H1, G1, H2, R1) from XR devices (Apple Vision Pro, Meta Quest 3, PICO 4) by bridging the robot&#x27;s DDS-based control stack with XR input streams and video feedback over WebRTC.</p></a>
+<a class="rc" href="unitreerobotics-unitree-lerobot.html"><div class="t"><span class="s tnum">score 76</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_lerobot</h4><p>Enable training and deployment of imitation-learning policies on Unitree humanoid and dexterous-hand hardware using the LeRobot framework, with data conversion tools and real-world inference validation for G1 robot with Dex1/Dex3/BrainCo/Inspire1 hands.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

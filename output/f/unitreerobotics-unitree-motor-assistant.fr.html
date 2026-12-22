@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/Unitree-Motor-Assistant — Minerva (FR)</title>
-<meta name="description" content="Fournir un outil de débogage et de configuration Windows pour les actionneurs moteurs J288/S288 et IM6014 d&#x27;Unitree, permettant aux ingénieurs de tester les paramètres moteur, les mises à jour du mic…">
+<meta name="description" content="Fournir un outil de débogage et de configuration pour poste de travail Windows pour les contrôleurs de moteur Unitree (J288, S288, IM6014). Permet aux utilisateurs de tester les paramètres moteur, su…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-motor-assistant.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-motor-assistant.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-motor-assistant.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/Unitree-Motor-Assistant — Minerva (FR)">
-<meta property="og:description" content="Fournir un outil de débogage et de configuration Windows pour les actionneurs moteurs J288/S288 et IM6014 d&#x27;Unitree, permettant aux ingénieurs de tester les paramètres moteur, les mises à jour du mic…">
+<meta property="og:description" content="Fournir un outil de débogage et de configuration pour poste de travail Windows pour les contrôleurs de moteur Unitree (J288, S288, IM6014). Permet aux utilisateurs de tester les paramètres moteur, su…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-motor-assistant.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/Unitree-Motor-Assistant — Minerva (FR)">
-<meta name="twitter:description" content="Fournir un outil de débogage et de configuration Windows pour les actionneurs moteurs J288/S288 et IM6014 d&#x27;Unitree, permettant aux ingénieurs de tester les paramètres moteur, les mises à jour du mic…">
+<meta name="twitter:description" content="Fournir un outil de débogage et de configuration pour poste de travail Windows pour les contrôleurs de moteur Unitree (J288, S288, IM6014). Permet aux utilisateurs de tester les paramètres moteur, su…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir un outil de débogage et de configuration Windows pour les actionneurs moteurs J288/S288 et IM6014 d&#x27;Unitree, permettant aux ingénieurs de tester les paramètres moteur, les mises à jour du micrologiciel et la communication sans intégration dans une pile robotique complète.</p>
+      <p class="lede">Fournir un outil de débogage et de configuration pour poste de travail Windows pour les contrôleurs de moteur Unitree (J288, S288, IM6014). Permet aux utilisateurs de tester les paramètres moteur, surveiller la télémétrie en temps réel et configurer le micrologiciel sans intégration dans un système robotique complet.</p>
       <h2>Comment ça marche</h2>
-      <p>Application GUI de bureau construite avec Qt 6.6.3 (sous licence LGPLv3, liaison dynamique). S&#x27;exécute uniquement sur Windows. Communique avec les unités moteur Unitree (J288, S288, IM6014) via des interfaces série ou CAN/réseau. Aucune dépendance matérielle supplémentaire évidente du README ; l&#x27;outil agit comme un utilitaire autonome de configuration et de débogage indépendant des kits SDK robot (unitree_sdk2, unitree_legged_sdk).</p>
+      <p>Application de poste de travail basée sur Qt 6.6.3 (interface graphique) qui communique avec les moteurs Unitree via des protocoles série ou CAN/USB. Établit des liaisons dynamiques avec les bibliothèques Qt sous LGPLv3 ; le code de l&#x27;application lui-même est sous licence BSD 3-Clause. Aucune dépendance de cadre de robotique mentionnée ; cible Windows uniquement. Le code source des dépendances Qt (qtbase, qtserialport) est fourni via le dépôt officiel en amont.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes (Go1, Go2, A1, B1, B2), des humanoïdes (H1, G1), le bras Z1 et des actionneurs incluant les moteurs J288, S288 et IM6014 supportés par cet outil.</p>
+      <p>Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1) et leurs actionneurs associés ; cet outil est un utilitaire de débogage complémentaire pour les contrôleurs de moteur propriétaires d&#x27;Unitree utilisés sur ces plates-formes.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Maxon EPOS Studio (Maxon Motor), COPLEY Motion Control Configurator (Copley Electronics) et outils de mise en service moteur de fournisseurs d&#x27;actionneurs établis (Beckhoff, Faulhaber, Harmonic Drive)—bien qu&#x27;aucun équivalent open-source occidental unique n&#x27;existe pour une gamme moteur propriétaire</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Aucun — une interface graphique de réglage de moteur asservi en boucle fermée est spécifique au fournisseur ; les fabricants de robots occidentaux (Boston Dynamics, Clearpath) ne publient pas d&#x27;outils équivalents autonomes d&#x27;étalonnage de moteur.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-motor-debugging-assistant.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree-motor-debugging-assistant</h4><p>Fournir une interface graphique de bureau Windows pour l&#x27;accordage en temps réel, les diagnostics et les mises à jour de micrologiciel des actionneurs moteurs Unitree GO-M8010-6. Permet l&#x27;ajustement des paramètres moteur (couple, vitesse, position, gains de contrôle) et la surveillance de l&#x27;état sans outils en ligne de commande.</p></a>
-<a class="rc" href="unitreerobotics-z1-sdk.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/z1_sdk</h4><p>Fournit des API C++ et Python pour contrôler le bras robotique Z1 (bras collaboratif d&#x27;Unitree), gérant la cinématique, la planification de trajectoires, la cinématique inverse, et le contrôle de mouvement en temps réel via communication UDP avec le contrôleur embarqué du bras.</p></a>
-<a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/R1-7A</h4><p>Fournit un cadre de téléopération pour les bras monoaxe et biaxe Unitree R1-7A équipés de préhenseurs Dex1, commandés via des contrôleurs VR PICO, avec enregistrement multi-caméra synchronisé et relecture de trajectoire en simulation ou sur matériel réel.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-z1-sdk.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/z1_sdk</h4><p>Fournir une interface logicielle et des outils de contrôle pour le bras robotisé Z1, incluant les protocoles de communication bas niveau, les interrogations d&#x27;état et les abstractions de commandes de mouvement pour simplifier le développement d&#x27;applications sur la plateforme de bras Unitree.</p></a>
+<a class="rc" href="unitreerobotics-unitree-motor-debugging-assistant.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree-motor-debugging-assistant</h4><p>Fournir une interface graphique de bureau Windows pour le débogage en temps réel, l&#x27;inspection d&#x27;état et la configuration des actionneurs Unitree GO-M8010-6, incluant le contrôle du couple/vitesse/position, l&#x27;ajustement des paramètres (kp, kd), les mises à jour du firmware et la gestion des identifiants.</p></a>
+<a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit une interface de contrôleur C++ pour la main dextère RH56 d&#x27;Unitree (fabriquée par Inspire Robots), permettant la commande moteur au niveau des articulations et la télémétrie d&#x27;état sur communication série/DDS pour l&#x27;intégration avec les humanoïdes Unitree H1 et G1.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

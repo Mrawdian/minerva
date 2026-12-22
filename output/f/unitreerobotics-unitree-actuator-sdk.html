@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_actuator_sdk — Minerva</title>
-<meta name="description" content="Provides a C++ and Python SDK for direct serial communication and control of Unitree&#x27;s GO-M8010-6, A1, and B1 motors over UART/USB, with examples for position/velocity/torque commands and rotor-to-ou…">
+<meta name="description" content="Provide a C++ and Python SDK to command Unitree actuators (GO-M8010-6, A1, B1 motors) over serial communication, abstracting motor control parameters (stiffness, damping, torque) and handling rotor-t…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-actuator-sdk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-actuator-sdk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-actuator-sdk.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_actuator_sdk — Minerva">
-<meta property="og:description" content="Provides a C++ and Python SDK for direct serial communication and control of Unitree&#x27;s GO-M8010-6, A1, and B1 motors over UART/USB, with examples for position/velocity/torque commands and rotor-to-ou…">
+<meta property="og:description" content="Provide a C++ and Python SDK to command Unitree actuators (GO-M8010-6, A1, B1 motors) over serial communication, abstracting motor control parameters (stiffness, damping, torque) and handling rotor-t…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-actuator-sdk.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_actuator_sdk — Minerva">
-<meta name="twitter:description" content="Provides a C++ and Python SDK for direct serial communication and control of Unitree&#x27;s GO-M8010-6, A1, and B1 motors over UART/USB, with examples for position/velocity/torque commands and rotor-to-ou…">
+<meta name="twitter:description" content="Provide a C++ and Python SDK to command Unitree actuators (GO-M8010-6, A1, B1 motors) over serial communication, abstracting motor control parameters (stiffness, damping, torque) and handling rotor-t…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a C++ and Python SDK for direct serial communication and control of Unitree&#x27;s GO-M8010-6, A1, and B1 motors over UART/USB, with examples for position/velocity/torque commands and rotor-to-output side coordinate transformations.</p>
+      <p class="lede">Provide a C++ and Python SDK to command Unitree actuators (GO-M8010-6, A1, B1 motors) over serial communication, abstracting motor control parameters (stiffness, damping, torque) and handling rotor-to-output-side coordinate conversion.</p>
       <h2>How it works</h2>
-      <p>The SDK is a lightweight serial driver library written in C++ (with Python bindings) that encapsulates motor command and feedback structures, handles CRC-based frame serialization, and abstracts the protocol for A1/B1 quadruped actuators. It requires gcc 5.4+ (x86) or 7.5+ (ARM), builds via CMake, and runs on Linux. Examples demonstrate FOC mode control with stiffness/damping parameters (kp, kd) and velocity commands, accounting for the internal gear reduction factor between rotor and output shafts.</p>
+      <p>The SDK is a thin serial communication layer written in C++ and Python that wraps motor command/data structures. Users instantiate a serial port, populate a command struct with motor type, PID gains (kp, kd), desired position/velocity/torque, and call sendRecv() to query motor state. The library handles the distinction between rotor-side and output-side control parameters and provides conversion formulas; motor type determines the gear ratio and control mode (FOC). Builds with CMake (gcc ≥5.4 for x86, ≥7.5 for ARM).</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (Hangzhou) manufactures quadruped and humanoid robots (Go1, Go2, A1, B1, B2, H1, G1) and their own brushless actuators; this SDK targets Unitree&#x27;s proprietary motor interfaces and is part of the company&#x27;s open-source robotics software ecosystem.</p>
+      <p>Unitree Robotics (Hangzhou) manufactures quadruped and humanoid robots (Go1, Go2, A1, B1, B2, H1, G1) and their integrated actuators; this SDK is the control interface for Unitree&#x27;s proprietary motor lineup used across the robot platform.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">ROS motor controller packages (Open Robotics), PR2 gripper/arm driver (Willow Garage), Boston Dynamics Spot SDK (Boston Dynamics)—though the latter is proprietary and black-box; more directly comparable are open motor driver libraries like ODrive (ODrive Robotics), VESC (Benjamin Vedder)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Pico SDK (Raspberry Pi), nRF Connect SDK (Nordic Semiconductor)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-d2-arm.html"><div class="t"><span class="s tnum">score 62</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/D2-Arm</h4><p>Provide a unified control interface (Python SDK, upper machine Docker container, ROS URDF model) for the Unitree D2 robotic arm, supporting both UDP network and USB serial connectivity with motion primitives, state subscription, gripper control, and firmware upgrade.</p></a>
+  <h4>unitreerobotics/D2-Arm</h4><p>Provide a Python SDK and ROS integration for controlling the D2 robotic arm, alongside a web-based control interface (ArmEcho) that abstracts UDP and USB serial communication protocols.</p></a>
+<a class="rc" href="unitreerobotics-dfx-inspire-service.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Provides a C++ controller interface for Unitree&#x27;s RH56 dexterous hand (made by Inspire Robots), enabling joint-level motor command and state telemetry over serial/DDS communication for integration with Unitree H1 and G1 humanoids.</p></a>
 <a class="rc" href="unitreerobotics-r1-7a.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/R1-7A</h4><p>Provides a teleoperation framework for Unitree R1-7A single and dual 7-axis arms equipped with Dex1 grippers, controlled via PICO VR hand controllers, with synchronized multi-camera recording and trajectory replay in simulation or real hardware.</p></a>
-<a class="rc" href="unitreerobotics-uni-calib.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/uni_calib</h4><p>Streamline intrinsic, extrinsic, and hand-eye camera calibration for Unitree robots via a browser-based workbench that automates image capture, runs calibration algorithms, and deploys results directly to the robot without manual file transfer.</p></a></div></section>
+  <h4>unitreerobotics/R1-7A</h4><p>Enable teleoperation and imitation learning data collection for Unitree R1-7A single and dual-arm manipulators using PICO VR hand controllers, with synchronized multi-camera recording and trajectory replay in simulation or on real hardware.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-iot-bridge — Minerva (FR)</title>
-<meta name="description" content="Permettre aux microcontrôleurs Espressif (série ESP32) de relier plusieurs interfaces réseau—SPI, SDIO, USB, Wi-Fi, Ethernet et cellulaire—afin que les appareils edge puissent fonctionner comme passe…">
+<meta name="description" content="Fournit un framework permettant aux puces ESP32 de fonctionner comme passerelles réseau, acheminant de manière transparente le trafic entre plusieurs interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) pour…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-iot-bridge — Minerva (FR)">
-<meta property="og:description" content="Permettre aux microcontrôleurs Espressif (série ESP32) de relier plusieurs interfaces réseau—SPI, SDIO, USB, Wi-Fi, Ethernet et cellulaire—afin que les appareils edge puissent fonctionner comme passe…">
+<meta property="og:description" content="Fournit un framework permettant aux puces ESP32 de fonctionner comme passerelles réseau, acheminant de manière transparente le trafic entre plusieurs interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) pour…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-iot-bridge — Minerva (FR)">
-<meta name="twitter:description" content="Permettre aux microcontrôleurs Espressif (série ESP32) de relier plusieurs interfaces réseau—SPI, SDIO, USB, Wi-Fi, Ethernet et cellulaire—afin que les appareils edge puissent fonctionner comme passe…">
+<meta name="twitter:description" content="Fournit un framework permettant aux puces ESP32 de fonctionner comme passerelles réseau, acheminant de manière transparente le trafic entre plusieurs interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) pour…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Permettre aux microcontrôleurs Espressif (série ESP32) de relier plusieurs interfaces réseau—SPI, SDIO, USB, Wi-Fi, Ethernet et cellulaire—afin que les appareils edge puissent fonctionner comme passerelles réseau ou adaptateurs réseau sans fil/filaire pour les hôtes en aval (PC, MCU, appareils mobiles).</p>
+      <p class="lede">Fournit un framework permettant aux puces ESP32 de fonctionner comme passerelles réseau, acheminant de manière transparente le trafic entre plusieurs interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) pour permettre aux appareils IoT de partager la connectivité internet avec des hôtes ou d&#x27;agir comme points d&#x27;accès cellulaires/sans fil.</p>
       <h2>Comment ça marche</h2>
-      <p>ESP-IoT-Bridge est un framework firmware basé sur des composants fonctionnant sur les microcontrôleurs dual-core Xtensa LX6/LX7 ou RISC-V d&#x27;Espressif (ESP32, ESP32-S2/S3, ESP32-C2/C3/C5/C6, ESP32-P4). Il implémente la logique de traduction de protocoles et de pontage en C au-dessus d&#x27;ESP-IDF (le SDK du fournisseur) ; les exemples incluent le mode routeur Wi-Fi, l&#x27;émulation d&#x27;interfaces réseau USB/SPI/SDIO et l&#x27;agrégation de modem 4G. Le framework fournit les valeurs par défaut sdkconfig par cible et des exemples modulaires pour le prototypage rapide.</p>
+      <p>ESP-IoT-Bridge est un framework basé sur ESP-IDF offrant une architecture de composants réutilisables (`iot_bridge`) combinée à des applications exemple. Il supporte plusieurs scénarios de double connectivité : un appareil se connecte via une interface (p. ex. Wi-Fi ou Ethernet vers le WAN) tandis que les hôtes se connectent via une autre (USB, SPI, SDIO, ou Wi-Fi SoftAP). Les exemples ciblent ESP32, ESP32-C2, C3, C5, C6, C61, S2, S3, S31, et P4 (tous cœurs Xtensa ou RISC-V Espressif). Il intègre des modules optionnels tels que Wi-Fi Mesh Lite et Rainmaker, et gère le pontage de modems 4G via des modules cellulaires.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (Shanghai) conçoit la famille ESP32 de microcontrôleurs Wi-Fi 4 et Bluetooth ; ce framework est la solution de pontage de première partie optimisée pour les MCU Xtensa et RISC-V d&#x27;Espressif et leurs périphériques Wi-Fi/Ethernet/USB.</p>
+      <p>Espressif Systems (Shanghai) conçoit la famille de SoCs ESP32 (cœurs Xtensa et RISC-V avec radios Wi-Fi, Bluetooth et 802.15.4). Ce framework est spécifiquement optimisé pour le portefeuille de puces d&#x27;Espressif, y compris les appareils plus récents comme l&#x27;ESP32-P4 (RISC-V, compatible Ethernet) et l&#x27;ESP32-C6 (Wi-Fi 6).</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Zephyr avec le sous-système de mise en réseau (Linux Foundation), nRF Connect SDK (Nordic Semiconductor), STM32Cube avec MCU Expansion Package (STMicroelectronics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">OpenThread Border Router (Google), exemples nRF5340 DK avec pontage réseau, exemples Zephyr pour la connectivité multi-interfaces (Linux Foundation)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en IoT</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-rainmaker.fr.html"><div class="t"><span class="s tnum">score 55</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-rainmaker</h4><p>Fournir un framework firmware pour appareils ESP32 permettant le contrôle à distance et la surveillance via un backend cloud sans nécessiter de configuration côté cloud ; l&#x27;agent gère la définition de l&#x27;appareil, la gestion des paramètres et la fourniture de la connectivité cloud.</p></a>
+  <h4>EspressifSystems/esp-rainmaker</h4><p>Fournit le contrôle et la surveillance des appareils à distance pour les produits basés sur ESP32 sans configuration cloud manuelle. Abstrait l&#x27;approvisionnement appareil-vers-cloud, l&#x27;enregistrement et l&#x27;envoi de commandes en temps réel via un backend géré.</p></a>
 <a class="rc" href="bouffalolab-bl-iot-sdk.fr.html"><div class="t"><span class="s tnum">score 67</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/bl_iot_sdk</h4><p>Fournir un SDK léger pour le développement BLE et Zigbee sur les MCU sans fil à ressources limitées de Bouffalo Lab (série BL702/BL706), ciblant les appareils IoT avec une empreinte RAM réduite.</p></a>
+  <h4>bouffalolab/bl_iot_sdk</h4><p>Fournir un SDK léger pour le développement BLE et Zigbee sur les microcontrôleurs sans fil Bouffalo Lab avec ressources limitées (série BL702/BL706), optimisé pour une empreinte RAM réduite destiné aux appareils IoT intégrés où la taille du code et la mémoire sont des contraintes critiques.</p></a>
 <a class="rc" href="espressifsystems-esp-box.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-box</h4><p>Fournir un cadre unifié de microprogramme et d&#x27;application pour le prototypage de cas d&#x27;usage AIoT et AI embarquée sur la famille ESP32-S3, en regroupant les pilotes matériel, les intergiciels (voix/vision/connectivité) et les applications d&#x27;exemple pour réduire le délai de mise sur le marché des assistants vocaux hors ligne, des contrôleurs Matter et des passerelles de capteurs.</p></a></div></section>
+  <h4>EspressifSystems/esp-box</h4><p>Fournir un framework firmware et application unifié pour le prototypage et le déploiement d&#x27;applications AIoT (assistants vocaux, chatbots IA, contrôleurs Matter, interfaces HMI) sur la famille ESP32-S3. Abstrait les tâches communes comme l&#x27;approvisionnement Wi-Fi, la connectivité cloud et la gestion des périphériques.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

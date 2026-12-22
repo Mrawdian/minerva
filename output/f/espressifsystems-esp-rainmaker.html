@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-rainmaker — Minerva</title>
-<meta name="description" content="Provide a firmware framework for ESP32 devices to enable remote control and monitoring via a cloud backend without requiring cloud-side configuration; the agent handles device definition, parameter m…">
+<meta name="description" content="Provides remote device control and monitoring for ESP32-based products without manual cloud configuration. Abstracts device-to-cloud provisioning, claiming, and real-time command dispatch via a manag…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-rainmaker.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-rainmaker.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-rainmaker.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-rainmaker — Minerva">
-<meta property="og:description" content="Provide a firmware framework for ESP32 devices to enable remote control and monitoring via a cloud backend without requiring cloud-side configuration; the agent handles device definition, parameter m…">
+<meta property="og:description" content="Provides remote device control and monitoring for ESP32-based products without manual cloud configuration. Abstracts device-to-cloud provisioning, claiming, and real-time command dispatch via a manag…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-rainmaker.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-rainmaker — Minerva">
-<meta name="twitter:description" content="Provide a firmware framework for ESP32 devices to enable remote control and monitoring via a cloud backend without requiring cloud-side configuration; the agent handles device definition, parameter m…">
+<meta name="twitter:description" content="Provides remote device control and monitoring for ESP32-based products without manual cloud configuration. Abstracts device-to-cloud provisioning, claiming, and real-time command dispatch via a manag…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a firmware framework for ESP32 devices to enable remote control and monitoring via a cloud backend without requiring cloud-side configuration; the agent handles device definition, parameter management, and cloud connectivity provisioning.</p>
+      <p class="lede">Provides remote device control and monitoring for ESP32-based products without manual cloud configuration. Abstracts device-to-cloud provisioning, claiming, and real-time command dispatch via a managed backend.</p>
       <h2>How it works</h2>
-      <p>ESP RainMaker is a firmware agent library (C language, open-source Apache-2.0) that runs on ESP32-series SoCs (Xtensa LX6/LX7 and RISC-V variants: ESP32, ESP32-S2, ESP32-S3, ESP32-C2, ESP32-C3, ESP32-C6, ESP32-H2, etc.) and integrates with ESP-IDF. The agent exposes device metadata and parameters to a cloud backend (RainMaker Cloud), handles Wi-Fi/Bluetooth provisioning via a claiming service, and allows phone apps (iOS/Android) to dynamically render remote control UI. Dependencies are pulled via recursive Git submodules; the codebase requires ESP-IDF 4.1 or later.</p>
+      <p>Agent firmware library (C, in esp-rainmaker repo) that runs on ESP32 variants and communicates with Espressif&#x27;s RainMaker Cloud backend over MQTT/HTTPS for provisioning and remote control. Device firmware defines custom parameters and devices (lights, thermostats, etc.); the cloud and mobile apps (iOS/Android) dynamically render UI without server-side configuration. Depends on ESP-IDF (the ESP32 SDK) and pulls in components for MQTT, TLS, and claiming protocols as git submodules. Supports ESP32, ESP32-S2, ESP32-S3, ESP32-C2, ESP32-C3, ESP32-C6, ESP32-H2, and ESP32-C5 (preview).</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif (Shanghai, fabless) designs the ESP32 family and maintains this reference implementation; the agent targets all current ESP32 variants as the primary use case.</p>
+      <p>Espressif Systems (Shanghai, fabless) designed all supported SoCs: dual-core Xtensa LX6 or LX7 (ESP32/S-series) and RISC-V single/dual-core (C/H/C5-series), all with integrated Wi-Fi 4 and Bluetooth LE except ESP32-H2 and ESP32-P4. RainMaker Cloud is Espressif&#x27;s managed backend proprietary to its chip ecosystem.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">nRF Cloud SDK (Nordic Semiconductor), AWS IoT Embedded C SDK (Amazon), Azure IoT Embedded SDK (Microsoft)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Amazon FreeRTOS, Golioth, Azure IoT Hub SDK (Microsoft)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in IoT</div>
     <div class="rel-grid"><a class="rc" href="bouffalolab-zigpy-blz.html"><div class="t"><span class="s tnum">score 51</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/zigpy-blz</h4><p>Integrate Bouffalo Lab Zigbee radios into zigpy, an open-source Python Zigbee stack, enabling their use in Home Assistant ZHA and other Zigbee-based home automation systems.</p></a>
+  <h4>bouffalolab/zigpy-blz</h4><p>Integrate Bouffalo Lab&#x27;s BLZ Zigbee radios with the zigpy Python stack to enable Zigbee device communication and Home Assistant ZHA (Zigbee Home Automation) support using BLZ hardware.</p></a>
 <a class="rc" href="espressifsystems-esp-iot-bridge.html"><div class="t"><span class="s tnum">score 60</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-iot-bridge</h4><p>Enable Espressif microcontrollers (ESP32 series) to bridge multiple network interfaces—SPI, SDIO, USB, Wi-Fi, Ethernet, and cellular—so edge devices can act as network gateways or wireless/wired network adapters for downstream hosts (PCs, MCUs, mobile devices).</p></a>
+  <h4>EspressifSystems/esp-iot-bridge</h4><p>Provides a framework for ESP32 chips to function as network bridges, transparently forwarding traffic between multiple interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) to enable IoT devices to share internet connectivity with hosts or act as cellular/wireless hotspots.</p></a>
 <a class="rc" href="bouffalolab-bl-iot-sdk.html"><div class="t"><span class="s tnum">score 67</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/bl_iot_sdk</h4><p>Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), targeting IoT devices with low RAM footprint.</p></a></div></section>
+  <h4>bouffalolab/bl_iot_sdk</h4><p>Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), optimized for low RAM footprint to target embedded IoT devices where code size and memory are critical constraints.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

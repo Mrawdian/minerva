@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-insights — Minerva</title>
-<meta name="description" content="Enable remote diagnostics and observability for ESP32 devices deployed in the field by capturing error/warning logs, coredumps, metrics, and custom events, then uploading them to a cloud dashboard fo…">
+<meta name="description" content="Enable remote diagnostics and observability for ESP32 devices in production. Capture and upload firmware runtime data (logs, crashes, metrics, custom events) to a cloud dashboard for field debugging…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-insights.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-insights.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-insights.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-insights — Minerva">
-<meta property="og:description" content="Enable remote diagnostics and observability for ESP32 devices deployed in the field by capturing error/warning logs, coredumps, metrics, and custom events, then uploading them to a cloud dashboard fo…">
+<meta property="og:description" content="Enable remote diagnostics and observability for ESP32 devices in production. Capture and upload firmware runtime data (logs, crashes, metrics, custom events) to a cloud dashboard for field debugging…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-insights.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-insights — Minerva">
-<meta name="twitter:description" content="Enable remote diagnostics and observability for ESP32 devices deployed in the field by capturing error/warning logs, coredumps, metrics, and custom events, then uploading them to a cloud dashboard fo…">
+<meta name="twitter:description" content="Enable remote diagnostics and observability for ESP32 devices in production. Capture and upload firmware runtime data (logs, crashes, metrics, custom events) to a cloud dashboard for field debugging…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Enable remote diagnostics and observability for ESP32 devices deployed in the field by capturing error/warning logs, coredumps, metrics, and custom events, then uploading them to a cloud dashboard for health monitoring without physical access.</p>
+      <p class="lede">Enable remote diagnostics and observability for ESP32 devices in production. Capture and upload firmware runtime data (logs, crashes, metrics, custom events) to a cloud dashboard for field debugging without physical access.</p>
       <h2>How it works</h2>
-      <p>ESP Insights is a firmware agent (C/C++) integrated into ESP-IDF v5.1+ that hooks into the logging system (ESP_LOGE/ESP_LOGW macros) and diagnostic event API (ESP_DIAG_EVENT) to collect runtime data. It captures coredump summaries, memory metrics, Wi-Fi signal strength, and device state variables, then batches and uploads them via HTTPS to either the ESP Insights cloud or ESP RainMaker cloud. Configuration is managed through menuconfig and compiled into the application firmware for ESP8266, ESP32, ESP32-S2/S3/C3/C6/H2 and ESP32-P4 targets.</p>
+      <p>ESP Insights consists of a firmware agent that integrates into ESP-IDF v5.1+ applications via menuconfig. The agent hooks into the ESP logging framework (ESP_LOGE, ESP_LOGW) and captures diagnostic events (custom events via ESP_DIAG_EVENT), coredumps, reset reasons, and metrics (heap, Wi-Fi RSSI). Data is transported via HTTPS to either the ESP Insights cloud or ESP RainMaker cloud. The codebase is C/C++ and runs on Espressif Xtensa (ESP32, ESP32-S3) and RISC-V (ESP32-C3, ESP32-C6) variants.</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif Systems (Shanghai, fabless) designed all ESP32 chip variants that this diagnostics agent targets; the framework integrates with Espressif&#x27;s own ESP Insights cloud and ESP RainMaker cloud backend for Chinese and global IoT deployments.</p>
+      <p>Espressif Systems (Shanghai, fabless) designed the ESP32 and ESP32-S3 chips (Wi-Fi 4 + Bluetooth) and the ESP-IDF open-source SDK on which this diagnostics agent is built. ESP Insights integrates with Espressif&#x27;s own ESP RainMaker cloud platform for device cloud connectivity.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">AWS IoT Device Defender (Amazon Web Services), Azure IoT Hub monitoring (Microsoft), Google Cloud IoT monitoring (retired 2023)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">AWS IoT Device Defender (Amazon), Azure IoT Hub monitoring (Microsoft), Google Cloud IoT monitoring</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in IoT</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-at.html"><div class="t"><span class="s tnum">score 73</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-at</h4><p>Provide a standard AT command interface (Hayes protocol) over UART/SPI for Espressif Wi-Fi and Bluetooth SoCs, allowing resource-constrained host MCUs to offload wireless connectivity without running a full SDK. Enables integration of ESP32 family modules into existing embedded products via simple text commands.</p></a>
+  <h4>EspressifSystems/esp-at</h4><p>Provide a standardized AT command interface for integrating Espressif Wi-Fi and Bluetooth SoCs (ESP32, ESP32-C3, ESP32-C6, etc.) as wireless connectivity modules into host systems with minimal firmware development. Abstracts low-level radio control behind simple serial command-response protocols for UART-connected MCUs and embedded Linux devices.</p></a>
 <a class="rc" href="openluat-luatos.html"><div class="t"><span class="s tnum">score 72</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>openLuat/LuatOS</h4><p>Provide a Lua scripting runtime and development framework for cellular IoT modules, allowing developers to write business logic in Lua instead of C, with prebuilt libraries for networking, sensors, and device control.</p></a>
+  <h4>openLuat/LuatOS</h4><p>Enable Lua scripting on cellular and Wi-Fi modules (Air780, Air8000 series) and select MCUs to rapidly prototype IoT firmware without C/C++ development. Abstracts hardware heterogeneity via unified Lua APIs covering 74 core libraries and 55 extension libraries.</p></a>
 <a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Bridge communication between the RA4M1 application MCU on Arduino UNO R4 WiFi and a BL616CL wireless coprocessor, exposing a WiFiS3-compatible interface for Wi-Fi, BLE, and USB connectivity over a single board.</p></a></div></section>
+  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Expose Wi-Fi, BLE, and USB debug capabilities from a Bouffalo Lab BL616CL wireless coprocessor to an Arduino UNO R4 WiFi (RA4M1 MCU) with a WiFiS3-compatible API, enabling Arduino sketches to access network and BLE services over a unified serial bridge.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

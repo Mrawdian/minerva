@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Embedded
 **Relevance score:** 71/100
-**Problem solved:** Provides a collection of device drivers and application frameworks that extend ESP-IDF's capabilities for IoT systems, including sensor interfaces, display control, audio, low-power management, and storage without requiring developers to write these components from scratch.
-**How it works:** ESP-IoT-Solution is a component library built on top of ESP-IDF (the Espressif Systems SDK). It includes device drivers for sensors, displays, audio codecs, and input devices, alongside application frameworks for power management, security, and persistent storage. Code is written primarily in C. Supports all ESP32 family SoCs (dual-core Xtensa LX6 ESP32, single-core Xtensa LX7 ESP32-S2, dual-core Xtensa LX7 ESP32-S3, single-core RISC-V ESP32-C3, RISC-V ESP32-C6, and others). Development boards referenced in the documentation span all these architectures.
-**Chinese specificity:** Espressif Systems (乐鑫科技, Shanghai) designs the entire ESP32 family of SoCs (Xtensa and RISC-V based) and publishes this library as the official companion to its ESP-IDF SDK; the repository is the primary mirror for Espressif's open-source ESP32 ecosystem.
-**Western equivalent:** nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Zephyr Project (Linux Foundation)
+**Problem solved:** Provides a collection of device drivers (sensors, displays, audio, input, actuators) and framework code for low-power, security, and storage on ESP32 SoCs, extending ESP-IDF capabilities to reduce development time for IoT applications.
+**How it works:** ESP-IoT-Solution is a component library built on top of ESP-IDF (Espressif's official SDK). It includes pre-written drivers for common peripherals and sensors, middleware for power management and security, and documentation. The codebase is in C/C++, organized as reusable components, and supports the ESP32 family (Xtensa LX6/LX7, Wi-Fi 4, Bluetooth variants). Version 2.0+ uses a component manager and requires ESP-IDF 4.4–5.3; master branch targets ESP-IDF ≥5.3.
+**Chinese specificity:** Espressif Systems (Shanghai, fabless) designs the ESP32 family of SoCs for which this library is developed. The project targets Espressif's Wi-Fi + Bluetooth microcontrollers, which are widely adopted in Chinese IoT and smart home devices.
+**Western equivalent:** nRF Connect SDK (Nordic Semiconductor), STM32CubeL, Pico SDK (Raspberry Pi)
 **Maturity:** Active (★ 43 on Gitee, 5 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/EspressifSystems/esp-iot-solution

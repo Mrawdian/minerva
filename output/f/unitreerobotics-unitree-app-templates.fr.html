@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree-app-templates — Minerva (FR)</title>
-<meta name="description" content="Fournit des applications modèles et des directives d&#x27;empaquetage Docker permettant aux développeurs de déployer des logiciels personnalisés sur les robots Unitree (G1, Go2, B2, etc.) via l&#x27;Unitree Ap…">
+<meta name="description" content="Fournit des applications modèles et des scaffolding d&#x27;empaquetage pour les développeurs afin de construire et déployer rapidement des applications sur l&#x27;Unitree App Store pour les robots Unitree (G1,…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-app-templates.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-app-templates.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-app-templates.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree-app-templates — Minerva (FR)">
-<meta property="og:description" content="Fournit des applications modèles et des directives d&#x27;empaquetage Docker permettant aux développeurs de déployer des logiciels personnalisés sur les robots Unitree (G1, Go2, B2, etc.) via l&#x27;Unitree Ap…">
+<meta property="og:description" content="Fournit des applications modèles et des scaffolding d&#x27;empaquetage pour les développeurs afin de construire et déployer rapidement des applications sur l&#x27;Unitree App Store pour les robots Unitree (G1,…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-app-templates.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree-app-templates — Minerva (FR)">
-<meta name="twitter:description" content="Fournit des applications modèles et des directives d&#x27;empaquetage Docker permettant aux développeurs de déployer des logiciels personnalisés sur les robots Unitree (G1, Go2, B2, etc.) via l&#x27;Unitree Ap…">
+<meta name="twitter:description" content="Fournit des applications modèles et des scaffolding d&#x27;empaquetage pour les développeurs afin de construire et déployer rapidement des applications sur l&#x27;Unitree App Store pour les robots Unitree (G1,…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit des applications modèles et des directives d&#x27;empaquetage Docker permettant aux développeurs de déployer des logiciels personnalisés sur les robots Unitree (G1, Go2, B2, etc.) via l&#x27;Unitree App Store, en abstrayant la complexité du déploiement derrière une interface de service HTTP standardisée.</p>
+      <p class="lede">Fournit des applications modèles et des scaffolding d&#x27;empaquetage pour les développeurs afin de construire et déployer rapidement des applications sur l&#x27;Unitree App Store pour les robots Unitree (G1, H1, Go2, B2, etc.). Inclut un exemple concret de politiques de contrôle d&#x27;apprentissage par imitation pour la locomotion humanoïde.</p>
       <h2>Comment ça marche</h2>
-      <p>Structure de monorepo avec des projets d&#x27;exemple (G1 Mimic Learning Demo en C++ et Python) qui implémentent des stratégies de contrôle de robot ; les applications sont conteneurisées à l&#x27;aide de Docker et doivent exposer un service HTTP sur le port 80 avec des métadonnées définies en YAML. La démo G1 démontre l&#x27;apprentissage par imitation pour le contrôle des robots humanoïdes utilisant des stratégies entraînées hors ligne.</p>
+      <p>Monorepo contenant des modèles d&#x27;applications basés sur Docker avec des contrôleurs C++ et Python. Le g1_mimic_demo utilise Python pour exécuter un serveur de commandes interfaçant avec le robot humanoïde G1 d&#x27;Unitree via unitree_sdk2 (qui utilise DDS/CycloneDDS pour la communication). Les applications sont empaquetées comme des conteneurs Docker avec des manifestes metadata.yaml et doivent exposer un service HTTP sur le port 80. Les dépendances incluent unitree_sdk2 et l&#x27;environnement d&#x27;exécution Python; aucun composant d&#x27;inférence sur l&#x27;appareil ou d&#x27;Edge AI n&#x27;est décrit dans le README.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) développe des robots quadrupèdes (Go2, B2) et humanoïdes (G1, H1) qui communiquent via unitree_sdk2 sur DDS ; ce référentiel de modèles permet aux développeurs tiers de construire et déployer des applications pour l&#x27;écosystème de robots propriétaires d&#x27;Unitree.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique des robots quadrupèdes (Go1, Go2, B1, B2, A1) et des humanoïdes (H1, G1). Ce dépôt fournit des modèles spécifiquement pour l&#x27;écosystème propriétaire Unitree App Store et démontre le contrôle de l&#x27;humanoïde G1.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Boston Dynamics SDK (Boston Dynamics), pile de navigation ROS 2 (Open Robotics), MoveIt (PickNik Robotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Boston Dynamics SDK, paquets ROS Clearpath Robotics, pile logicielle ANYmal</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sdk2-rs.fr.html"><div class="t"><span class="s tnum">score 51</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_sdk2_rs</h4><p>Fournir des liaisons de langage Rust pour la bibliothèque C++ du SDK2 Unitree, permettant aux développeurs Rust d&#x27;écrire des logiciels de contrôle pour les robots Unitree (Go2, B2, H1, G1) en utilisant les mêmes types de messages DDS et mécanismes RPC que le SDK C++ officiel.</p></a>
+  <h4>unitreerobotics/unitree_sdk2_rs</h4><p>Fournir une interface Rust pour le SDK2 officiel d&#x27;Unitree (originellement en C++) permettant de communiquer avec les robots Unitree actuels (Go2, B2, H1, G1) via pub/sub DDS et RPC sans réécrire les liaisons ni porter la bibliothèque C++.</p></a>
 <a class="rc" href="unitreerobotics-unitree-slam.fr.html"><div class="t"><span class="s tnum">score 53</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_slam</h4><p>Fournit une interface C++ et un code d&#x27;exemple pour intégrer la fonctionnalité SLAM (Simultaneous Localization and Mapping) avec les robots Unitree (humanoid H1 présenté en démo). Abstrait la communication via le protocole réseau d&#x27;Unitree pour activer l&#x27;estimation de pose en temps réel et la cartographie sur la plateforme robotique.</p></a>
-<a class="rc" href="unitreerobotics-dex1-1-service.fr.html"><div class="t"><span class="s tnum">score 57</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/dex1_1_service</h4><p>Fournit un service de passerelle série-DDS pour la pince parallèle deux doigts Unitree Dex1-1, permettant le contrôle et la rétroaction d&#x27;état des moteurs M4010 duels sur le middleware ROS 2. Abstrait la communication moteur bas niveau en sujets DDS pour la téléopération multi-bras ou les systèmes de préhension autonomes.</p></a></div></section>
+  <h4>unitreerobotics/unitree_slam</h4><p>Fournit une interface C++ et un code d&#x27;exemple pour intégrer la fonctionnalité SLAM (Simultaneous Localization and Mapping) dans les robots humanoïdes et quadrupèdes Unitree via Ethernet. Démontre comment communiquer avec le matériel du robot via l&#x27;interface réseau et invoquer le traitement SLAM.</p></a>
+<a class="rc" href="unitreerobotics-z1-ros.fr.html"><div class="t"><span class="s tnum">score 57</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/z1_ros</h4><p>Fournit un pilote ROS et une interface matérielle pour le bras robotisé Unitree Z1, permettant l&#x27;intégration avec MoveIt pour la planification des mouvements et la commande via la communication UDP.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

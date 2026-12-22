@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/toolchain — Minerva (FR)</title>
-<meta name="description" content="Fournir des chaînes d&#x27;outils de compilation croisée GCC précompilées pour le développement RISC-V ciblant les MCU sans fil Bouffalo Lab, les processeurs XuanTie (平头哥) de T-Head et le RTOS Zephyr, éli…">
+<meta name="description" content="Fournir des chaînes d&#x27;outils GCC de compilation croisée précompilées ciblant les processeurs RISC-V (SoCs Bouffalo Lab et cœurs T-Head XuanTie) sur plusieurs plateformes hôtes (macOS ARM64, Linux ARM…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/bouffalolab-toolchain.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/bouffalolab-toolchain.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/bouffalolab-toolchain.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/toolchain — Minerva (FR)">
-<meta property="og:description" content="Fournir des chaînes d&#x27;outils de compilation croisée GCC précompilées pour le développement RISC-V ciblant les MCU sans fil Bouffalo Lab, les processeurs XuanTie (平头哥) de T-Head et le RTOS Zephyr, éli…">
+<meta property="og:description" content="Fournir des chaînes d&#x27;outils GCC de compilation croisée précompilées ciblant les processeurs RISC-V (SoCs Bouffalo Lab et cœurs T-Head XuanTie) sur plusieurs plateformes hôtes (macOS ARM64, Linux ARM…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/bouffalolab-toolchain.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/toolchain — Minerva (FR)">
-<meta name="twitter:description" content="Fournir des chaînes d&#x27;outils de compilation croisée GCC précompilées pour le développement RISC-V ciblant les MCU sans fil Bouffalo Lab, les processeurs XuanTie (平头哥) de T-Head et le RTOS Zephyr, éli…">
+<meta name="twitter:description" content="Fournir des chaînes d&#x27;outils GCC de compilation croisée précompilées ciblant les processeurs RISC-V (SoCs Bouffalo Lab et cœurs T-Head XuanTie) sur plusieurs plateformes hôtes (macOS ARM64, Linux ARM…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir des chaînes d&#x27;outils de compilation croisée GCC précompilées pour le développement RISC-V ciblant les MCU sans fil Bouffalo Lab, les processeurs XuanTie (平头哥) de T-Head et le RTOS Zephyr, éliminant la nécessité de compiler les chaînes d&#x27;outils à partir des sources.</p>
+      <p class="lede">Fournir des chaînes d&#x27;outils GCC de compilation croisée précompilées ciblant les processeurs RISC-V (SoCs Bouffalo Lab et cœurs T-Head XuanTie) sur plusieurs plateformes hôtes (macOS ARM64, Linux ARM64/x86_64, Windows x86_64), éliminant le besoin pour les développeurs de construire les chaînes d&#x27;outils à partir des sources.</p>
       <h2>Comment ça marche</h2>
-      <p>Le dépôt distribue les versions binaires de trois chaînes d&#x27;outils : GCC RISC-V 14.3.0 (norme actuelle), XuanTie GCC v2.10.2 et v2.6.1 dépréciés (ciblant les cœurs T-Head) et Zephyr GCC RISC-V déprécié. Chaque chaîne d&#x27;outils est empaquetée comme archive précompilée pour macOS ARM64, Linux ARM64, Linux x86_64 et Windows x86_64. Le dépôt lui-même contient uniquement les notes de version et les liens vers GitHub Releases ; les binaires réels sont hébergés séparément.</p>
+      <p>Le dépôt distribue des versions binaires de GCC 14.3.0 pour cibles RISC-V, XuanTie GCC hérité (v2.10.2, v2.6.1, maintenant obsolète), et Zephyr GCC RISC-V obsolète. La chaîne d&#x27;outils cible les variantes de processeurs RISC-V T-Head XuanTie et supporte le développement avec Zephyr RTOS et Bouffalo Lab SDK. Les artefacts de compilation sont publiés sous forme d&#x27;archives compressées (.tar.xz sur Unix, .7z sur Windows) via Versions GitHub ; le dépôt lui-même contient uniquement les notes de version et les tableaux de versions. Les plateformes hôtes supportées couvrent macOS ARM64, Linux ARM64, Linux x86_64, et Windows x86_64, avec les exigences de version du système d&#x27;exploitation documentées (Ubuntu 18.04+, Debian 10+, RHEL 8+, Windows 10/11).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Bouffalo Lab (博流智能), une entreprise fabless indépendante basée à Nankin, conçoit des MCU sans fil RISC-V (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808) et publie des chaînes d&#x27;outils pour le support de leur SDK et du RTOS Zephyr. Les variantes XuanTie GCC ciblent les extensions de processeur RISC-V de T-Head (平头哥, l&#x27;unité puce d&#x27;Alibaba).</p>
+      <p>Bouffalo Lab (博流智能), une entreprise fabless indépendante basée à Nanjing, conçoit des MCUs sans fil RISC-V (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808) et maintient cette distribution de chaîne d&#x27;outils. Le dépôt inclut le XuanTie GCC obsolète, qui cible les cœurs RISC-V T-Head (平头哥, unité de semi-conducteurs d&#x27;Alibaba) utilisés dans certains SoCs multi-cœurs Bouffalo Lab tels que le BL808.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">GCC RISC-V en amont (Free Software Foundation), SDK Zephyr (Linux Foundation)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Distribution de chaîne d&#x27;outils GCC RISC-V, arm-gnu-toolchain</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="rtthread-rtthread-manual-doc.fr.html"><div class="t"><span class="s tnum">score 43</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>rtthread/rtthread-manual-doc</h4><p>Fournir une documentation complète et collaborative pour le noyau temps réel RT-Thread, couvrant la programmation, l&#x27;architecture et l&#x27;utilisation du système d&#x27;exploitation embarqué.</p></a>
-<a class="rc" href="kendryte-k230-rtos-sdk.fr.html"><div class="t"><span class="s tnum">score 50</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>kendryte/k230_rtos_sdk</h4><p>Fournit un SDK complet et un environnement de compilation pour les SoCs RISC-V K230 exécutant l&#x27;RTOS RT-Smart, éliminant le besoin d&#x27;assembler les outils et la documentation séparément. Permet le prototypage rapide de MicroPython sur les cartes K230 via l&#x27;intégration CanMV_K230.</p></a>
+    <div class="rel-grid"><a class="rc" href="kendryte-k230-rtos-sdk.fr.html"><div class="t"><span class="s tnum">score 50</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>kendryte/k230_rtos_sdk</h4><p>Fournit un SDK complet et une chaîne d&#x27;outils pour construire des applications embarquées sur le SoC K230 (cœur RISC-V T-Head C908 avec accélérateur KPU) utilisant RT-Smart RTOS, incluant des images firmware de build quotidiens et stables, une documentation de compilation, et une couche d&#x27;intégration MicroPython pour le prototypage rapide.</p></a>
 <a class="rc" href="sophgo-ramdisk.fr.html"><div class="t"><span class="s tnum">score 53</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/ramdisk</h4><p>Fournit un framework de configuration rootfs personnalisable pour les SoCs de vision CV18xx, permettant la compilation croisée et l&#x27;assemblage de système de fichiers spécifique au périphérique par fusion de fichiers dépendant de la plateforme basée sur des superpositions.</p></a></div></section>
+  <h4>sophgo/ramdisk</h4><p>Construire et configurer des systèmes de fichiers racine pour les SoCs de vision Sophgo CV18xx, en automatisant l&#x27;assemblage des fichiers spécifiques à la plateforme et indépendants de la plateforme, des images du noyau et des binaires de device-tree en artefacts de ramdisk amorçables.</p></a>
+<a class="rc" href="sophgo-bootloader-arm64.fr.html"><div class="t"><span class="s tnum">score 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/bootloader-arm64</h4><p>Fournit le code du chargeur d&#x27;amorçage et du package de support de la carte (BSP) pour les puces IA Sophon de Sophgo (TPU SoCs BM1684/BM1684X/BM1688 et TPU SoCs de vision SG200x), permettant le démarrage complet du système d&#x27;exploitation sur les architectures ARM Cortex-A et RISC-V T-Head.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

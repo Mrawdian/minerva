@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-box — Minerva (FR)</title>
-<meta name="description" content="Fournir un cadre unifié de microprogramme et d&#x27;application pour le prototypage de cas d&#x27;usage AIoT et AI embarquée sur la famille ESP32-S3, en regroupant les pilotes matériel, les intergiciels (voix/…">
+<meta name="description" content="Fournir un framework firmware et application unifié pour le prototypage et le déploiement d&#x27;applications AIoT (assistants vocaux, chatbots IA, contrôleurs Matter, interfaces HMI) sur la famille ESP32…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-box.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-box.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-box.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-box — Minerva (FR)">
-<meta property="og:description" content="Fournir un cadre unifié de microprogramme et d&#x27;application pour le prototypage de cas d&#x27;usage AIoT et AI embarquée sur la famille ESP32-S3, en regroupant les pilotes matériel, les intergiciels (voix/…">
+<meta property="og:description" content="Fournir un framework firmware et application unifié pour le prototypage et le déploiement d&#x27;applications AIoT (assistants vocaux, chatbots IA, contrôleurs Matter, interfaces HMI) sur la famille ESP32…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-box.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-box — Minerva (FR)">
-<meta name="twitter:description" content="Fournir un cadre unifié de microprogramme et d&#x27;application pour le prototypage de cas d&#x27;usage AIoT et AI embarquée sur la famille ESP32-S3, en regroupant les pilotes matériel, les intergiciels (voix/…">
+<meta name="twitter:description" content="Fournir un framework firmware et application unifié pour le prototypage et le déploiement d&#x27;applications AIoT (assistants vocaux, chatbots IA, contrôleurs Matter, interfaces HMI) sur la famille ESP32…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir un cadre unifié de microprogramme et d&#x27;application pour le prototypage de cas d&#x27;usage AIoT et AI embarquée sur la famille ESP32-S3, en regroupant les pilotes matériel, les intergiciels (voix/vision/connectivité) et les applications d&#x27;exemple pour réduire le délai de mise sur le marché des assistants vocaux hors ligne, des contrôleurs Matter et des passerelles de capteurs.</p>
+      <p class="lede">Fournir un framework firmware et application unifié pour le prototypage et le déploiement d&#x27;applications AIoT (assistants vocaux, chatbots IA, contrôleurs Matter, interfaces HMI) sur la famille ESP32-S3. Abstrait les tâches communes comme l&#x27;approvisionnement Wi-Fi, la connectivité cloud et la gestion des périphériques.</p>
       <h2>Comment ça marche</h2>
-      <p>ESP-BOX est un SDK en couches construit sur l&#x27;ESP-IDF (SDK open-source d&#x27;Espressif). Il enveloppe les périphériques ESP32-S3 (double cœur Xtensa LX7, Wi-Fi 4 + Bluetooth 5 LE) (écran LCD, écran tactile, microphone, haut-parleur, boutons, IR, USB) via les pilotes C/C++ et les composants de haut niveau pour l&#x27;audio (I2S), l&#x27;affichage (LVGL), la mise en réseau (Wi-Fi, Matter). Les applications d&#x27;exemple démontrent la reconnaissance vocale hors ligne, l&#x27;inférence de modèles de langage locaux et les modèles d&#x27;interface homme-machine. Le référentiel comprend des images de microprogramme d&#x27;usine pré-compilées et la documentation matérielle pour trois variantes de carte (ESP32-S3-BOX, BOX-Lite, BOX-3).</p>
+      <p>ESP-BOX est un framework d&#x27;application et une collection d&#x27;exemples construits au-dessus d&#x27;ESP-IDF (le SDK Espressif). Il s&#x27;exécute sur ESP32-S3 (dual-core Xtensa LX7, Wi-Fi 4, Bluetooth 5 LE) dans le matériel de référence ESP32-S3-BOX-3. Le référentiel inclut les images firmware d&#x27;usine, les applications d&#x27;exemple (voix, chatbot, Matter, USB, HMI) et l&#x27;intégration optionnelle avec les plateformes cloud LLM (OpenAI). Le code est principalement en C/C++ avec LVGL pour l&#x27;interface utilisateur et utilise les API ESP-IDF standard pour la mise en réseau et les périphériques.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (Shanghai, fabless) a conçu le SoC ESP32-S3 ; ce référentiel est la plateforme de référence officielle pour cette famille de puces. Les cibles matérielles sont exclusivement les cartes de développement Espressif, et la documentation couvre les flux de travail de configuration en langue chinoise via les outils en ligne d&#x27;Espressif.</p>
+      <p>Espressif Systems (Shanghai, fabless) conçoit le SoC ESP32-S3 ; ce référentiel est l&#x27;implémentation de référence officielle pour les cartes de développement de la série ESP-BOX vendues par Espressif, y compris la ESP32-S3-BOX-3 activement commercialisée.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Pico SDK (Raspberry Pi), STM32Cube (STMicroelectronics), Arduino core + libraries</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Zephyr RTOS (Linux Foundation), Mbed OS (Arm), RIOT OS (communauté) — tous des frameworks RTOS indépendants de tout fournisseur avec des exemples d&#x27;applications et des couches de connectivité cloud. Pour les plateformes mono-fournisseur Wi-Fi+Bluetooth : nRF Connect SDK, STM32Cube avec STM32U5 et piles sans fil (STMicroelectronics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en IoT</div>
     <div class="rel-grid"><a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Établir une communication entre le microcontrôleur applicatif RA4M1 sur Arduino UNO R4 WiFi et un coprocesseur sans fil BL616CL, exposant une interface compatible WiFiS3 pour la connectivité Wi-Fi, BLE et USB sur une seule carte.</p></a>
+  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Exposer les capacités Wi-Fi, BLE et débogage USB d&#x27;un coprocesseur sans fil BL616CL de Bouffalo Lab vers un Arduino UNO R4 WiFi (MCU RA4M1) avec une API compatible WiFiS3, permettant aux croquis Arduino d&#x27;accéder aux services réseau et BLE via un pont série unifié.</p></a>
 <a class="rc" href="bouffalolab-bl-iot-sdk.fr.html"><div class="t"><span class="s tnum">score 67</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/bl_iot_sdk</h4><p>Fournir un SDK léger pour le développement BLE et Zigbee sur les MCU sans fil à ressources limitées de Bouffalo Lab (série BL702/BL706), ciblant les appareils IoT avec une empreinte RAM réduite.</p></a>
+  <h4>bouffalolab/bl_iot_sdk</h4><p>Fournir un SDK léger pour le développement BLE et Zigbee sur les microcontrôleurs sans fil Bouffalo Lab avec ressources limitées (série BL702/BL706), optimisé pour une empreinte RAM réduite destiné aux appareils IoT intégrés où la taille du code et la mémoire sont des contraintes critiques.</p></a>
 <a class="rc" href="openluat-luatos.fr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>openLuat/LuatOS</h4><p>Fournir un environnement d&#x27;exécution et un framework de développement pour scripts Lua destinés aux modules IoT cellulaires, permettant aux développeurs d&#x27;écrire la logique métier en Lua au lieu de C, avec des bibliothèques préconstruites pour la mise en réseau, les capteurs et la commande d&#x27;appareils.</p></a></div></section>
+  <h4>openLuat/LuatOS</h4><p>Activer les scripts Lua sur les modules cellulaires et Wi-Fi (série Air780, Air8000) et certains MCU pour prototyper rapidement les microprogrammes IoT sans développement C/C++. Abstrait l&#x27;hétérogénéité matérielle via des API Lua unifiées couvrant 74 bibliothèques principales et 55 bibliothèques d&#x27;extension.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

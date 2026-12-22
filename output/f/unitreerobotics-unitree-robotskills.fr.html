@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_robotskills — Minerva (FR)</title>
-<meta name="description" content="Permettre aux robots humanoïdes et mobiles Unitree (R1-D, R1-7a, G1-D) d&#x27;exécuter de manière autonome des tâches complexes de manipulation et de navigation en composant des agents basés sur LLM avec…">
+<meta name="description" content="Permettre aux robots humanoïdes et quadrupèdes Unitree d&#x27;exécuter des tâches complexes de manipulation et de locomotion multi-étapes en utilisant des modèles de langage volumineux et la vision, sans…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-robotskills.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-robotskills.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-robotskills.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_robotskills — Minerva (FR)">
-<meta property="og:description" content="Permettre aux robots humanoïdes et mobiles Unitree (R1-D, R1-7a, G1-D) d&#x27;exécuter de manière autonome des tâches complexes de manipulation et de navigation en composant des agents basés sur LLM avec…">
+<meta property="og:description" content="Permettre aux robots humanoïdes et quadrupèdes Unitree d&#x27;exécuter des tâches complexes de manipulation et de locomotion multi-étapes en utilisant des modèles de langage volumineux et la vision, sans…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-robotskills.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_robotskills — Minerva (FR)">
-<meta name="twitter:description" content="Permettre aux robots humanoïdes et mobiles Unitree (R1-D, R1-7a, G1-D) d&#x27;exécuter de manière autonome des tâches complexes de manipulation et de navigation en composant des agents basés sur LLM avec…">
+<meta name="twitter:description" content="Permettre aux robots humanoïdes et quadrupèdes Unitree d&#x27;exécuter des tâches complexes de manipulation et de locomotion multi-étapes en utilisant des modèles de langage volumineux et la vision, sans…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Permettre aux robots humanoïdes et mobiles Unitree (R1-D, R1-7a, G1-D) d&#x27;exécuter de manière autonome des tâches complexes de manipulation et de navigation en composant des agents basés sur LLM avec des primitives de contrôle robotique de bas niveau, sans nécessiter d&#x27;entraînement de modèle spécifique à la tâche ou de collecte de données.</p>
+      <p class="lede">Permettre aux robots humanoïdes et quadrupèdes Unitree d&#x27;exécuter des tâches complexes de manipulation et de locomotion multi-étapes en utilisant des modèles de langage volumineux et la vision, sans nécessiter d&#x27;entraînement spécifique aux tâches ni de collecte de données. Les compétences sont structurées comme des invites et des fonctions d&#x27;outils pilotées par la perception qui se composent avec des agents LLM.</p>
       <h2>Comment ça marche</h2>
-      <p>Une compétence (skill) se compose d&#x27;une spécification Markdown (SKILL.md) définissant la sémantique des tâches, les signatures des outils et les réponses LLM attendues, plus du code Python implémentant ces outils (contrôle de préhenseur, inférence de vision, planification de mouvement). Un agent LLM externe (Claude, GPT, DeepSeek, Qwen) appelle les outils de la compétence ; les modules de compétence interfacent les robots Unitree via le middleware DDS unitree_sdk2. Seize compétences publiées couvrent la navigation, la manipulation (peinture, assemblage, rangement, pliage) et le contrôle d&#x27;bras en temps réel sur le humanoïde R1-D à deux bras, la plateforme bras sept-DOF R1-7a et la base mobile G1-D.</p>
+      <p>Le référentiel contient 16 compétences de tâches organisées en répertoires, chacun avec une spécification SKILL.md et des implémentations d&#x27;outils Python. Les compétences interfacent avec les robots Unitree (G1-D, R1-D, R1-7a) via le unitree_sdk2 (qui utilise DDS/CycloneDDS pour la communication) ; elles acceptent les instructions en langage naturel acheminées via Claude Code, Codex, DeepSeek, Qwen ou d&#x27;autres harnais d&#x27;agents. Les outils invoquent les API de contrôle robotique, la fusion de capteurs (caméras de profondeur/RGB, retour proprioceptif) et les modèles de perception (modèles vision-langage pour la compréhension de scène, moteurs de jeux de plateau pour la logique). Le framework est agnostique par rapport au LLM de base ; les compétences sont testées contre GPT-6 Astra, Claude 3.5+, DeepSeek V4.1 Flash, Qwen 3.8 et modèles similaires.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique des robots humanoïdes (H1, G1), des bases mobiles (Go2, B2) et des bras dextres (Z1). Cette plateforme est une bibliothèque de compétences première partie pour les robots propres d&#x27;Unitree et ne cible pas les plateformes tierces.</p>
+      <p>Unitree Robotics (宇树科技), basée à Hangzhou, conçoit des robots quadrupèdes (Go2, B2, A1, B1, Go1) et des humanoïdes (H1, G1) qui forment les cibles matérielles. Le framework s&#x27;intègre avec plusieurs LLM courants sur le marché IA chinois (DeepSeek, Qwen, Claude), étendant l&#x27;écosystème SDK open-source existant d&#x27;Unitree (unitree_sdk2, unitree_legged_sdk).</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Isaac Lab (NVIDIA), LeRobot (Hugging Face)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">LeRobot (Hugging Face), Isaac Lab (NVIDIA)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-rl-mjlab.fr.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Entraîner des politiques d&#x27;apprentissage par renforcement pour les robots quadrupèdes Unitree (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) en simulation MuJoCo et les déployer sur du matériel réel via transfert sim-vers-réel. Fournit une alternative légère à NVIDIA Isaac Gym en combinant les abstractions RL modulaires de mjlab avec la physique MuJoCo-Warp.</p></a>
+  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Entraîner les politiques de locomotion et de suivi de mouvement pour les robots Unitree (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) en simulation MuJoCo et les déployer sur du matériel physique. Fournit des abstractions et des implémentations de référence pour les tâches de suivi de vélocité et d&#x27;imitation de mouvement à corps complet.</p></a>
 <a class="rc" href="unitreerobotics-xr-teleoperate.fr.html"><div class="t"><span class="s tnum">score 78</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/xr_teleoperate</h4><p>Activer la téléopération à distance de robots humanoïdes Unitree (H1, G1, H2, R1) à l&#x27;aide de casques XR (Apple Vision Pro, Meta Quest, PICO) comme interface d&#x27;entrée, transmettant la capture de mouvement de l&#x27;opérateur et recevant un retour vidéo en première personne via le réseau.</p></a>
-<a class="rc" href="unitreerobotics-unitree-rl-lab.fr.html"><div class="t"><span class="s tnum">score 76</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_rl_lab</h4><p>Fournit des environnements d&#x27;entraînement par apprentissage par renforcement pour les robots humanoides et quadrupèdes Unitree (Go2, H1, G1) construits sur le simulateur IsaacLab de NVIDIA, avec support de la validation sim-vers-sim via MuJoCo et du déploiement sim-vers-réel via unitree_sdk2.</p></a></div></section>
+  <h4>unitreerobotics/xr_teleoperate</h4><p>Activer la téléopération à distance des robots humanoïdes Unitree (H1, G1, H2, R1) à partir de dispositifs XR (Apple Vision Pro, Meta Quest 3, PICO 4) en reliant la pile de contrôle basée sur DDS du robot aux flux d&#x27;entrée XR et aux retours vidéo via WebRTC.</p></a>
+<a class="rc" href="unitreerobotics-unitree-lerobot.fr.html"><div class="t"><span class="s tnum">score 76</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree_lerobot</h4><p>Activer l&#x27;entraînement et le déploiement de politiques d&#x27;apprentissage par imitation sur le matériel humanoïde Unitree et les mains dextres à l&#x27;aide du framework LeRobot, avec des outils de conversion de données et validation d&#x27;inférence en conditions réelles pour le robot G1 avec les mains Dex1/Dex3/BrainCo/Inspire1.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

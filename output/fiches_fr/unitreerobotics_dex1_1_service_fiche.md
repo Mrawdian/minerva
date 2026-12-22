@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/dex1_1_service
-**Type :** Framework
+**Type :** Driver
 **Domaine :** Robotique
 **Score de pertinence :** 57/100
-**Problème résolu :** Fournit un service de passerelle série-DDS pour la pince parallèle deux doigts Unitree Dex1-1, permettant le contrôle et la rétroaction d'état des moteurs M4010 duels sur le middleware ROS 2. Abstrait la communication moteur bas niveau en sujets DDS pour la téléopération multi-bras ou les systèmes de préhension autonomes.
-**Comment ça marche :** Un service C++ qui s'exécute sur Ubuntu 22.04 (arm64 sur NVIDIA Jetson Orin NX, amd64 sur PC x86_64) et fait le pont entre la communication série et les moteurs M4010 de la pince Dex1-1 vers ROS 2 DDS. Chaque doigt de la pince (gauche/droite, ID moteur 0/1) expose des sujets de commande et d'état (rt/dex1/right/cmd, rt/dex1/right/state, etc.). Les dépendances incluent libserialport (pour l'E/S série) et CycloneDDS (middleware standard d'Unitree). Le service comprend des routines d'étalonnage et l'intégration autostart systemd.
-**Spécificité chinoise :** Unitree Robotics (Hangzhou) développe la pince Dex1-1 et l'actionneur M4010 ; ce service intègre la pince dans l'écosystème ROS 2 standard d'Unitree en utilisant CycloneDDS, cohérent avec leurs SDK de robots quadrupèdes et humanoïdes (unitree_sdk2).
-**Équivalent occidental :** MoveIt (PickNik Robotics), Universal Robots+ (URPlus), NVIDIA Isaac SDK (NVIDIA)
+**Problème résolu :** Expose la communication série de commandes/états avec le préhenseur à mâchoires parallèles Dex1-1 d'Unitree (moteurs doubles M4010) via le middleware DDS, permettant l'intégration dans des applications de robotique qui utilisent l'architecture SDK2 d'Unitree.
+**Comment ça marche :** Un daemon passerelle C++ série-vers-DDS (dex1_1_gripper_server) qui se connecte à deux contrôleurs de moteurs M4010 (ID moteurs 0 et 1 pour les préhenseurs droit et gauche) via libserialport et publie/s'abonne aux topics CycloneDDS (rt/dex1/right/cmd, rt/dex1/right/state, rt/dex1/left/cmd, rt/dex1/left/state). Comprend des outils d'étalonnage et une configuration de démarrage automatique systemd. Les paquets pré-compilés libserialport0 et libserialport-dev sont fournis pour arm64 (NVIDIA Jetson Orin NX) et amd64 (x86_64).
+**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) conçoit le préhenseur Dex1-1 et l'actionneur M4010 ; ce service intègre le préhenseur dans l'écosystème SDK2 basé sur DDS d'Unitree utilisé par leurs plateformes robotiques Go2, B2, H1 et G1.
+**Équivalent occidental :** Robotiq ROS driver, Universal Robots ROS driver (Universal Robots), Schunk gripper driver stack
 **Maturité :** Actif (★ 25, 9 forks, mis à jour 2026-09)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/dex1_1_service

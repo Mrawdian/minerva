@@ -3,10 +3,10 @@
 **Type :** Library
 **Domaine :** Edge AI
 **Score de pertinence :** 82/100
-**Problème résolu :** Déployer efficacement des modèles d'apprentissage profond sur des appareils mobiles, embarqués et de bureau sans dépendances d'exécution tierces. Fournit l'inférence CPU et GPU avec une empreinte mémoire minimale et des outils pour convertir les modèles PyTorch, ONNX et Caffe au format ncnn optimisé.
-**Comment ça marche :** ncnn est un moteur d'inférence C++ avec des API C et Python, ciblant ARM NEON (mobile), les CPU multicœurs et les backends GPU Vulkan. Il inclut pnnx, un convertisseur de modèles qui accepte les entrées PyTorch, ONNX et Caffe et produit les formats binaires .param et .bin de ncnn. Le framework supporte le stockage fp16, la quantification int8, les graphes multi-entrée/sortie et le chargement direct de modèles mappés en mémoire. Des compilations sont fournies pour Linux, Windows, macOS, Android, iOS, WebAssembly, HarmonyOS, Raspberry Pi, Jetson et les cibles embarquées.
-**Spécificité chinoise :** ncnn est le premier projet open source du Tencent Youtu Lab (优图实验室) et est déployé dans les applications grand public de Tencent incluant QQ, Qzone, WeChat et Pitu (天天 P 图). Il a été conçu spécifiquement pour l'inférence mobile sur les écosystèmes de smartphones chinois et est intégré à l'écosystème de Tencent.
-**Équivalent occidental :** TensorFlow Lite (Google), ONNX Runtime (Microsoft), CoreML (Apple)
+**Problème résolu :** Déployer efficacement des modèles de deep learning sur des appareils à ressources limitées (téléphones mobiles, systèmes embarqués, appareils edge) sans dépendances runtime tierces. ncnn fournit un moteur d'inférence léger optimisé pour l'exécution CPU et GPU Vulkan avec outils de conversion de modèles depuis PyTorch, ONNX et Caffe.
+**Comment ça marche :** ncnn est un framework d'inférence C++ avec API C et bindings Python. Le noyau supporte l'optimisation CPU ARM NEON, l'ordonnancement multi-cœur, l'accélération GPU Vulkan, la quantification int8/fp16 et l'allocation mémoire explicite. Le pipeline de conversion de modèles utilise pnnx (PyTorch vers ncnn), onnx2ncnn et caffe2ncnn. Les plates-formes supportées incluent Linux, Windows, macOS, Android, iOS, WebAssembly, HarmonyOS, Raspberry Pi et Jetson (cibles ARM et x86). Aucune dépendance BLAS ou NNPACK requise.
+**Spécificité chinoise :** ncnn est maintenu par le Tencent Youtu Lab (腾讯优图实验室), le groupe de recherche en vision par ordinateur de Tencent. Le framework est déployé en production dans plusieurs applications Tencent incluant WeChat (微信), QQ et Pitu (天天P图), et cible les appareils mobiles Android et iOS courants basés sur ARM largement utilisés en Chine.
+**Équivalent occidental :** TensorFlow Lite (Google), ONNX Runtime (Microsoft), PyTorch Mobile (Meta)
 **Maturité :** Actif (★ 308 sur Gitee, 3 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **Gitee :** https://gitee.com/Tencent/ncnn

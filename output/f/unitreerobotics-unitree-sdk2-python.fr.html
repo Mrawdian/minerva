@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_sdk2_python — Minerva (FR)</title>
-<meta name="description" content="Fournir une interface Python pour le SDK2 de Unitree permettant de contrôler et surveiller des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1) via la messagerie DDS (CycloneDDS). Active les comman…">
+<meta name="description" content="Fournit des liaisons Python pour le SDK2 Unitree, permettant le contrôle de robot haut et bas niveau (locomotion, commandes de couple articulaire, lecture de capteur) et l&#x27;entrée de contrôleur sans f…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2-python.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2-python.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2-python.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_sdk2_python — Minerva (FR)">
-<meta property="og:description" content="Fournir une interface Python pour le SDK2 de Unitree permettant de contrôler et surveiller des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1) via la messagerie DDS (CycloneDDS). Active les comman…">
+<meta property="og:description" content="Fournit des liaisons Python pour le SDK2 Unitree, permettant le contrôle de robot haut et bas niveau (locomotion, commandes de couple articulaire, lecture de capteur) et l&#x27;entrée de contrôleur sans f…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2-python.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_sdk2_python — Minerva (FR)">
-<meta name="twitter:description" content="Fournir une interface Python pour le SDK2 de Unitree permettant de contrôler et surveiller des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1) via la messagerie DDS (CycloneDDS). Active les comman…">
+<meta name="twitter:description" content="Fournit des liaisons Python pour le SDK2 Unitree, permettant le contrôle de robot haut et bas niveau (locomotion, commandes de couple articulaire, lecture de capteur) et l&#x27;entrée de contrôleur sans f…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir une interface Python pour le SDK2 de Unitree permettant de contrôler et surveiller des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1) via la messagerie DDS (CycloneDDS). Active les commandes de mouvement haut niveau (station debout, marche, contrôle d&#x27;attitude, suivi de trajectoire) et le contrôle moteur bas niveau (position/couple articulaire) sur Ethernet.</p>
+      <p class="lede">Fournit des liaisons Python pour le SDK2 Unitree, permettant le contrôle de robot haut et bas niveau (locomotion, commandes de couple articulaire, lecture de capteur) et l&#x27;entrée de contrôleur sans fil via DDS (CycloneDDS) pour les quadrupèdes et humanoïdes Unitree.</p>
       <h2>Comment ça marche</h2>
-      <p>Wrapper Python 3.8+ autour de unitree_sdk2 utilisant CycloneDDS 0.10.2 comme middleware pour la communication du robot. Le SDK expose des API de contrôle haut niveau (mode sport, contrôle de vélocité/attitude/trajectoire, mouvements spéciaux) et des interfaces bas niveau de statut/moteur (retour articulaire, IMU, état batterie, commandes de couple). Les utilisateurs définissent des types de messages DDS personnalisés en Python et communiquent avec les robots Unitree via leur interface réseau. OpenCV est inclus pour le streaming de la caméra frontale.</p>
+      <p>Enveloppe Python 3.8+ autour d&#x27;unitree_sdk2 utilisant CycloneDDS 0.10.2 pour la communication inter-processus. L&#x27;API haut niveau abstrait les modes sport (arrêt, contrôle de vitesse, suivi de trajectoire) ; l&#x27;API bas niveau expose le contrôle moteur direct (consignes d&#x27;angle/couple articulaire avec gains Kp/Kd) et la télémétrie IMU/état. Les exemples démontrent la messagerie pub/sub, le sondage d&#x27;état et la gestion d&#x27;entrée manette ; les utilisateurs configurent le nom d&#x27;interface réseau (Ethernet) en tant qu&#x27;argument CLI.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique des robots quadrupèdes (Go2, B2, A1, Go1, B1) et humanoïdes (H1, G1) ; ce SDK sont les liaisons Python officielles pour la génération actuelle de robots (Go2, B2, H1, G1) qui utilisent la pile de protocoles unitree_sdk2 basée sur DDS.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique des quadrupèdes (Go2, B2, A1, Go1, B1) et des humanoïdes (H1, G1) fonctionnant sur unitree_sdk2 ; ce dépôt est l&#x27;interface Python officielle pour contrôler ces robots via Ethernet DDS.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">SDK Boston Dynamics (Boston Dynamics), API Python HEBI Robotics (HEBI Robotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">ROS 2 (Open Robotics), bibliothèques robot_control, Spot SDK (Boston Dynamics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sdk2.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_sdk2</h4><p>Fournir un SDK C++ unifié pour communiquer avec et contrôler les robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1, G1, etc.) via DDS, en remplaçant les protocoles de communication spécifiques par robot et en permettant la télédirection multi-robot coordonnée et les comportements autonomes.</p></a>
-<a class="rc" href="unitreerobotics-unilidar-sdk2.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unilidar_sdk2</h4><p>Fournir un SDK C++ unifié et des packages d&#x27;intégration ROS/ROS2 pour acquérir des données de nuages de points et d&#x27;IMU à partir du LiDAR Unitree L2, incluant l&#x27;accès aux paramètres de configuration via les interfaces UDP et série.</p></a>
+  <h4>unitreerobotics/unitree_sdk2</h4><p>Fournir un SDK C++ unifié pour les robots quadrupèdes et humanoïdes de la génération actuelle d&#x27;Unitree (Go2, B2, H1, G1) utilisant une communication basée sur DDS, en abstrayant le contrôle matériel et les requêtes d&#x27;état dans une bibliothèque réutilisable.</p></a>
 <a class="rc" href="unitreerobotics-digital-servo.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/digital_servo</h4><p>Fournir des implémentations de référence pour le protocole de communication du servo numérique Unitree J288/S288, permettant les tests basés sur PC via Python et l&#x27;intégration STM32 embarquée sans outils propriétaires du fournisseur.</p></a></div></section>
+  <h4>unitreerobotics/digital_servo</h4><p>Fournir des implémentations de référence pour contrôler les actionneurs servomoteurs articulaires sans balais J288/S288 d&#x27;Unitree sur un bus TTL semi-duplex, avec des exemples de communication basés sur PC (Python) et embarqués (STM32).</p></a>
+<a class="rc" href="unitreerobotics-unilidar-sdk2.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unilidar_sdk2</h4><p>Fournir une interface unifiée pour acquérir des données de nuage de points et d&#x27;IMU à partir du LiDAR Unitree L2, et pour configurer ses paramètres de fonctionnement (mode de champ de vision, distance de portée, fréquence de balayage). Le SDK inclut des liaisons C++ natives plus des paquets d&#x27;intégration ROS1 et ROS2.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/Unitree-Motor-Assistant — Minerva</title>
-<meta name="description" content="Provide a Windows desktop debugging and configuration tool for Unitree&#x27;s J288/S288 and IM6014 motor actuators, allowing engineers to test motor parameters, firmware updates, and communication without…">
+<meta name="description" content="Provide a Windows desktop debugging and configuration tool for Unitree motor controllers (J288, S288, IM6014). Allows users to test motor parameters, monitor real-time telemetry, and configure firmwa…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-motor-assistant.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-motor-assistant.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-motor-assistant.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/Unitree-Motor-Assistant — Minerva">
-<meta property="og:description" content="Provide a Windows desktop debugging and configuration tool for Unitree&#x27;s J288/S288 and IM6014 motor actuators, allowing engineers to test motor parameters, firmware updates, and communication without…">
+<meta property="og:description" content="Provide a Windows desktop debugging and configuration tool for Unitree motor controllers (J288, S288, IM6014). Allows users to test motor parameters, monitor real-time telemetry, and configure firmwa…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-motor-assistant.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/Unitree-Motor-Assistant — Minerva">
-<meta name="twitter:description" content="Provide a Windows desktop debugging and configuration tool for Unitree&#x27;s J288/S288 and IM6014 motor actuators, allowing engineers to test motor parameters, firmware updates, and communication without…">
+<meta name="twitter:description" content="Provide a Windows desktop debugging and configuration tool for Unitree motor controllers (J288, S288, IM6014). Allows users to test motor parameters, monitor real-time telemetry, and configure firmwa…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a Windows desktop debugging and configuration tool for Unitree&#x27;s J288/S288 and IM6014 motor actuators, allowing engineers to test motor parameters, firmware updates, and communication without integrating into a full robot stack.</p>
+      <p class="lede">Provide a Windows desktop debugging and configuration tool for Unitree motor controllers (J288, S288, IM6014). Allows users to test motor parameters, monitor real-time telemetry, and configure firmware without integrating into a full robot system.</p>
       <h2>How it works</h2>
-      <p>Desktop GUI application built with Qt 6.6.3 (LGPLv3-licensed, dynamically linked). Runs on Windows only. Communicates with Unitree motor units (J288, S288, IM6014) via serial or CAN/network interfaces. No additional hardware dependencies are evident from the README; the tool acts as a standalone configuration and debugging utility separate from the robot SDKs (unitree_sdk2, unitree_legged_sdk).</p>
+      <p>Qt 6.6.3–based desktop application (GUI) that communicates with Unitree motors over serial or CAN/USB protocols. Dynamically links to Qt libraries under LGPLv3; the application code itself is BSD 3-Clause licensed. No robotics framework dependency mentioned; targets Windows only. Source code for Qt dependencies (qtbase, qtserialport) is provided via official upstream.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (Hangzhou) manufactures quadruped robots (Go1, Go2, A1, B1, B2), humanoids (H1, G1), the Z1 arm, and actuators including the J288, S288, and IM6014 motors supported by this tool.</p>
+      <p>Unitree Robotics (Hangzhou) manufactures quadruped and humanoid robots (Go2, B2, H1, G1) and their associated actuators; this tool is a companion debugging utility for Unitree&#x27;s proprietary motor controllers used in those platforms.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Maxon EPOS Studio (Maxon Motor), COPLEY Motion Control Configurator (Copley Electronics), and motor commissioning tools from established actuator vendors (Beckhoff, Faulhaber, Harmonic Drive)—though no single open-source Western equivalent exists for a proprietary motor line</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">None — a closed-loop servo motor tuning GUI is vendor-specific; Western robot makers (Boston Dynamics, Clearpath) do not publish equivalent standalone motor calibration tools.</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-motor-debugging-assistant.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree-motor-debugging-assistant</h4><p>Provide a Windows desktop GUI for real-time tuning, diagnostics, and firmware updates of Unitree GO-M8010-6 motor actuators. Enables motor parameter adjustment (torque, speed, position, control gains) and state monitoring without command-line tools.</p></a>
-<a class="rc" href="unitreerobotics-z1-sdk.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/z1_sdk</h4><p>Provides C++ and Python APIs to control the Z1 robotic arm (Unitree&#x27;s collaborative arm), handling kinematics, trajectory planning, inverse kinematics, and real-time motion control via UDP communication with the arm&#x27;s onboard controller.</p></a>
-<a class="rc" href="unitreerobotics-r1-7a.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/R1-7A</h4><p>Provides a teleoperation framework for Unitree R1-7A single and dual 7-axis arms equipped with Dex1 grippers, controlled via PICO VR hand controllers, with synchronized multi-camera recording and trajectory replay in simulation or real hardware.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-z1-sdk.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/z1_sdk</h4><p>Provide a software interface and control tools for the Z1 robotic arm, including low-level communication protocols, state queries, and motion command abstractions to simplify application development on Unitree&#x27;s arm platform.</p></a>
+<a class="rc" href="unitreerobotics-unitree-motor-debugging-assistant.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree-motor-debugging-assistant</h4><p>Provide a Windows desktop GUI for real-time debugging, state inspection, and configuration of Unitree GO-M8010-6 actuators, including torque/speed/position control, parameter tuning (kp, kd), firmware updates, and ID management.</p></a>
+<a class="rc" href="unitreerobotics-dfx-inspire-service.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Provides a C++ controller interface for Unitree&#x27;s RH56 dexterous hand (made by Inspire Robots), enabling joint-level motor command and state telemetry over serial/DDS communication for integration with Unitree H1 and G1 humanoids.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

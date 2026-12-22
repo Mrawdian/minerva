@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/zigpy-blz — Minerva</title>
-<meta name="description" content="Integrate Bouffalo Lab Zigbee radios into zigpy, an open-source Python Zigbee stack, enabling their use in Home Assistant ZHA and other Zigbee-based home automation systems.">
+<meta name="description" content="Integrate Bouffalo Lab&#x27;s BLZ Zigbee radios with the zigpy Python stack to enable Zigbee device communication and Home Assistant ZHA (Zigbee Home Automation) support using BLZ hardware.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/bouffalolab-zigpy-blz.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/bouffalolab-zigpy-blz.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/bouffalolab-zigpy-blz.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/zigpy-blz — Minerva">
-<meta property="og:description" content="Integrate Bouffalo Lab Zigbee radios into zigpy, an open-source Python Zigbee stack, enabling their use in Home Assistant ZHA and other Zigbee-based home automation systems.">
+<meta property="og:description" content="Integrate Bouffalo Lab&#x27;s BLZ Zigbee radios with the zigpy Python stack to enable Zigbee device communication and Home Assistant ZHA (Zigbee Home Automation) support using BLZ hardware.">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/bouffalolab-zigpy-blz.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/zigpy-blz — Minerva">
-<meta name="twitter:description" content="Integrate Bouffalo Lab Zigbee radios into zigpy, an open-source Python Zigbee stack, enabling their use in Home Assistant ZHA and other Zigbee-based home automation systems.">
+<meta name="twitter:description" content="Integrate Bouffalo Lab&#x27;s BLZ Zigbee radios with the zigpy Python stack to enable Zigbee device communication and Home Assistant ZHA (Zigbee Home Automation) support using BLZ hardware.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Integrate Bouffalo Lab Zigbee radios into zigpy, an open-source Python Zigbee stack, enabling their use in Home Assistant ZHA and other Zigbee-based home automation systems.</p>
+      <p class="lede">Integrate Bouffalo Lab&#x27;s BLZ Zigbee radios with the zigpy Python stack to enable Zigbee device communication and Home Assistant ZHA (Zigbee Home Automation) support using BLZ hardware.</p>
       <h2>How it works</h2>
-      <p>zigpy-blz is a Python adapter library that implements the Bouffalo Zigbee Serial Protocol (BZSP) to communicate with Bouffalo Lab BLZ Zigbee radios. It plugs into zigpy (the upstream Zigbee stack) as a radio driver, translating high-level Zigbee operations into serial commands sent to the radio firmware. The library supports installation via PyPI and integrates with Home Assistant&#x27;s ZHA (Zigbee Home Automation) component through a custom ZHA add-on. Dependencies include zigpy and the serial communication layer.</p>
+      <p>zigpy-blz is a Python library that wraps Bouffalo Lab Zigbee radios and exposes them to zigpy, an open-source Zigbee stack. It implements the Bouffalo Zigbee Serial Protocol (BZSP) to communicate with BLZ radio firmware on RISC-V MCUs (BL702/BL704/BL706 series). The library integrates with Home Assistant&#x27;s ZHA component via a custom ZHA adapter or as a standalone pip-installable module; test coverage via pytest is included.</p>
       <h2>Chinese specificity</h2>
-      <p>Bouffalo Lab (博流智能), a Nanjing-based fabless company, designs RISC-V wireless MCUs including the BL702/BL704/BL706 series which combine BLE and Zigbee; this library enables those SoCs to function as Zigbee coordinators and routers in home automation deployments.</p>
+      <p>Bouffalo Lab (博流智能), a Nanjing-based independent fabless company, designs RISC-V wireless MCUs including the BL702/BL704/BL706 Zigbee + BLE chipsets that this library targets. This project enables those BLZ radios to work in home automation stacks like Home Assistant.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">which is the upstream stack itself; for Zigbee radio adapters: zigpy-xbee (Xbee, Digi), zigpy-deconz (ConBee, Phoscon), zigpy-znp (TI Z-Stack)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in IoT</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-rainmaker.html"><div class="t"><span class="s tnum">score 55</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-rainmaker</h4><p>Provide a firmware framework for ESP32 devices to enable remote control and monitoring via a cloud backend without requiring cloud-side configuration; the agent handles device definition, parameter management, and cloud connectivity provisioning.</p></a>
+  <h4>EspressifSystems/esp-rainmaker</h4><p>Provides remote device control and monitoring for ESP32-based products without manual cloud configuration. Abstracts device-to-cloud provisioning, claiming, and real-time command dispatch via a managed backend.</p></a>
 <a class="rc" href="espressifsystems-esp-iot-bridge.html"><div class="t"><span class="s tnum">score 60</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-iot-bridge</h4><p>Enable Espressif microcontrollers (ESP32 series) to bridge multiple network interfaces—SPI, SDIO, USB, Wi-Fi, Ethernet, and cellular—so edge devices can act as network gateways or wireless/wired network adapters for downstream hosts (PCs, MCUs, mobile devices).</p></a>
+  <h4>EspressifSystems/esp-iot-bridge</h4><p>Provides a framework for ESP32 chips to function as network bridges, transparently forwarding traffic between multiple interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) to enable IoT devices to share internet connectivity with hosts or act as cellular/wireless hotspots.</p></a>
 <a class="rc" href="bouffalolab-bl-iot-sdk.html"><div class="t"><span class="s tnum">score 67</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/bl_iot_sdk</h4><p>Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), targeting IoT devices with low RAM footprint.</p></a></div></section>
+  <h4>bouffalolab/bl_iot_sdk</h4><p>Provide a lightweight SDK for BLE and Zigbee development on resource-constrained Bouffalo Lab wireless MCUs (BL702/BL706 series), optimized for low RAM footprint to target embedded IoT devices where code size and memory are critical constraints.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/dex1_1_service
-**Type:** Framework
+**Type:** Driver
 **Domain:** Robotics
 **Relevance score:** 57/100
-**Problem solved:** Provides a serial-to-DDS bridge service for the Unitree Dex1-1 parallel two-finger gripper, enabling control and state feedback of dual M4010 motors over ROS 2 middleware. Abstracts low-level motor communication into DDS topics for multi-arm teleoperation or autonomous grasping systems.
-**How it works:** A C++ service that runs on Ubuntu 22.04 (arm64 on NVIDIA Jetson Orin NX, amd64 on x86_64 PCs) and bridges serial communication with the Dex1-1 gripper's M4010 motors to ROS 2 DDS. Each gripper finger (left/right, motor IDs 0/1) exposes command and state topics (rt/dex1/right/cmd, rt/dex1/right/state, etc.). Dependencies include libserialport (for serial I/O) and CycloneDDS (Unitree's standard middleware). The service includes calibration routines and autostart systemd integration.
-**Chinese specificity:** Unitree Robotics (Hangzhou) develops the Dex1-1 gripper and M4010 actuator; this service integrates the gripper into Unitree's standard ROS 2 ecosystem using CycloneDDS, consistent with their quadruped and humanoid robot SDKs (unitree_sdk2).
-**Western equivalent:** MoveIt (PickNik Robotics), Universal Robots+ (URPlus), NVIDIA Isaac SDK (NVIDIA)
+**Problem solved:** Expose serial command/state communication with Unitree's Dex1-1 parallel-jaw gripper (dual M4010 motors) over DDS middleware, enabling integration into robotics applications that use Unitree's SDK2 architecture.
+**How it works:** A C++ serial-to-DDS bridge daemon (dex1_1_gripper_server) that connects to two M4010 motor controllers (motor IDs 0 and 1 for right and left grippers) via libserialport and publishes/subscribes to CycloneDDS topics (rt/dex1/right/cmd, rt/dex1/right/state, rt/dex1/left/cmd, rt/dex1/left/state). Includes calibration tooling and systemd autostart configuration. Pre-built libserialport0 and libserialport-dev packages are bundled for arm64 (NVIDIA Jetson Orin NX) and amd64 (x86_64).
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) designs the Dex1-1 gripper and M4010 actuator; this service integrates the gripper into Unitree's DDS-based SDK2 ecosystem used by their Go2, B2, H1, and G1 robot platforms.
+**Western equivalent:** Robotiq ROS driver, Universal Robots ROS driver (Universal Robots), Schunk gripper driver stack
 **Maturity:** Active (★ 25, 9 forks, updated 2026-09)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/dex1_1_service

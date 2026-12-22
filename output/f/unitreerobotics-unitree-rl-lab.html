@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_rl_lab — Minerva</title>
-<meta name="description" content="Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA&#x27;s IsaacLab simulator, with support for sim-to-sim validation via MuJoCo a…">
+<meta name="description" content="Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA IsaacLab, with support for sim-to-sim validation using MuJoCo and direct…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-lab.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-lab.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-lab.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_rl_lab — Minerva">
-<meta property="og:description" content="Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA&#x27;s IsaacLab simulator, with support for sim-to-sim validation via MuJoCo a…">
+<meta property="og:description" content="Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA IsaacLab, with support for sim-to-sim validation using MuJoCo and direct…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-lab.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_rl_lab — Minerva">
-<meta name="twitter:description" content="Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA&#x27;s IsaacLab simulator, with support for sim-to-sim validation via MuJoCo a…">
+<meta name="twitter:description" content="Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA IsaacLab, with support for sim-to-sim validation using MuJoCo and direct…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,11 +199,11 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA&#x27;s IsaacLab simulator, with support for sim-to-sim validation via MuJoCo and sim-to-real deployment via unitree_sdk2.</p>
+      <p class="lede">Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA IsaacLab, with support for sim-to-sim validation using MuJoCo and direct sim-to-real deployment via unitree_sdk2.</p>
       <h2>How it works</h2>
-      <p>Python-based RL environments built on IsaacLab (which wraps Isaac Sim); includes robot models for Go2, H1, and G1-29dof; trains policies using reinforcement learning; validates across MuJoCo simulator; deploys via C++ robot controllers (compiled with CMake) that communicate with hardware over DDS through unitree_sdk2. Dependencies: libyaml-cpp, libboost, Eigen, libspdlog, libfmt, unitree_sdk2, unitree_mujoco.</p>
+      <p>The project wraps NVIDIA IsaacLab (GPU-accelerated physics simulation) to define RL training tasks for Unitree robots. It includes Python-based task definitions and configurations for training policies, plus C++ robot controllers (using unitree_sdk2 for hardware communication over DDS and unitree_mujoco for MuJoCo simulation). Supported robots are the quadruped Go2, humanoids H1 and G1-29dof. Deployment uses CMake-compiled controllers that link against unitree_sdk2 to command the real robot via Ethernet.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) is the maker of Go2, H1, and G1 humanoid robots; this repository provides the official RL training framework for Unitree&#x27;s proprietary legged and humanoid platforms via their open-source unitree_sdk2.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures the Go2 quadruped, H1 and G1 humanoid robots, and their own actuators and sensors. The repository integrates Unitree&#x27;s unitree_sdk2 (which uses DDS for robot communication) and unitree_mujoco for physics-based training and validation.</p>
       <h2 class="key">Western equivalent</h2>
       <div class="keyblock"><p style="margin:0">legged_gym (ETH Zurich), Isaac Gym / Isaac Lab (NVIDIA)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-lerobot.html"><div class="t"><span class="s tnum">score 76</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_lerobot</h4><p>Enable training and inference of imitation learning policies on Unitree humanoid and dexterous-hand robots using the LeRobot framework, with dataset conversion utilities and real-world deployment validation for G1, Dex1, Dex3, and other Unitree end-effectors.</p></a>
-<a class="rc" href="unitreerobotics-unitree-robotskills.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_robotskills</h4><p>Enable Unitree humanoid and mobile-base robots (R1-D, R1-7a, G1-D) to autonomously execute complex manipulation and navigation tasks by composing LLM-based agents with low-level robot control primitives, without requiring task-specific model training or data collection.</p></a>
+  <h4>unitreerobotics/unitree_lerobot</h4><p>Enable training and deployment of imitation-learning policies on Unitree humanoid and dexterous-hand hardware using the LeRobot framework, with data conversion tools and real-world inference validation for G1 robot with Dex1/Dex3/BrainCo/Inspire1 hands.</p></a>
 <a class="rc" href="unitreerobotics-unitree-rl-mjlab.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Train reinforcement learning policies for Unitree legged robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to real hardware via sim-to-real transfer. Provides a lightweight alternative to NVIDIA Isaac Gym by combining mjlab&#x27;s modular RL abstractions with MuJoCo-Warp physics.</p></a></div></section>
+  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Train locomotion and motion-tracking policies for Unitree robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to physical hardware. Provides abstractions and reference implementations for velocity tracking and whole-body motion imitation tasks.</p></a>
+<a class="rc" href="unitreerobotics-unitree-robotskills.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_robotskills</h4><p>Enable Unitree humanoid and quadruped robots to execute complex multi-step manipulation and locomotion tasks using large language models and vision, without requiring task-specific training or data collection. Skills are structured as prompts and perception-driven tool functions that compose with LLM agents.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

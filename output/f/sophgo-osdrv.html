@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/osdrv — Minerva</title>
-<meta name="description" content="Provide kernel-space drivers for Sophgo&#x27;s CV18xx series SoCs, enabling Linux kernel integration and hardware abstraction for vision processors built on T-Head RISC-V cores and ARM Cortex-A53.">
+<meta name="description" content="Provide kernel-space drivers for the CV18xx vision SoC series to enable integration with Linux-based systems. The drivers abstract hardware control, memory management, and peripheral access for appli…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-osdrv.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-osdrv.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-osdrv.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/osdrv — Minerva">
-<meta property="og:description" content="Provide kernel-space drivers for Sophgo&#x27;s CV18xx series SoCs, enabling Linux kernel integration and hardware abstraction for vision processors built on T-Head RISC-V cores and ARM Cortex-A53.">
+<meta property="og:description" content="Provide kernel-space drivers for the CV18xx vision SoC series to enable integration with Linux-based systems. The drivers abstract hardware control, memory management, and peripheral access for appli…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-osdrv.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/osdrv — Minerva">
-<meta name="twitter:description" content="Provide kernel-space drivers for Sophgo&#x27;s CV18xx series SoCs, enabling Linux kernel integration and hardware abstraction for vision processors built on T-Head RISC-V cores and ARM Cortex-A53.">
+<meta name="twitter:description" content="Provide kernel-space drivers for the CV18xx vision SoC series to enable integration with Linux-based systems. The drivers abstract hardware control, memory management, and peripheral access for appli…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide kernel-space drivers for Sophgo&#x27;s CV18xx series SoCs, enabling Linux kernel integration and hardware abstraction for vision processors built on T-Head RISC-V cores and ARM Cortex-A53.</p>
+      <p class="lede">Provide kernel-space drivers for the CV18xx vision SoC series to enable integration with Linux-based systems. The drivers abstract hardware control, memory management, and peripheral access for applications targeting Sophgo&#x27;s RISC-V and ARM-based vision processors.</p>
       <h2>How it works</h2>
-      <p>This is a Linux kernel driver package targeting Sophgo&#x27;s CV180x/CV181x and SG200x (SG2000/SG2002) SoCs. The drivers run in kernel space and interface with hardware components on these heterogeneous processors that combine T-Head C906 RISC-V cores with ARM Cortex-A53 cores. Primary language is C. Dependencies include the Linux kernel headers and Sophgo&#x27;s firmware/bootloader stack.</p>
+      <p>This is a Linux kernel driver package for Sophgo&#x27;s CV180x and CV181x (and SG200x derivative) vision SoCs. Written in C, it implements device drivers for core peripherals and subsystems, exposing hardware capabilities through kernel interfaces (/dev, sysfs, or standard Linux kernel APIs). The CV18xx parts use T-Head C906 RISC-V cores with optional ARM Cortex-A53 support; drivers handle SoC-specific initialization, clock/power management, and I/O control required for media processing and sensor integration on Milk-V Duo and similar boards.</p>
       <h2>Chinese specificity</h2>
-      <p>Sophgo (算能科技), a Beijing-based fabless chip company, designs the CV18xx and SG200x vision SoCs that this driver package supports. These SoCs are used in boards like Milk-V Duo and target edge AI and embedded vision applications in the Chinese maker and industry ecosystem.</p>
+      <p>Sophgo (Beijing, fabless) designed the CV180x/CV181x/SG200x family as edge vision processors built on T-Head RISC-V cores. These SoCs are used in Milk-V Duo boards and other Chinese IoT/AI edge devices; this driver repository provides the Linux kernel integration layer those platforms require.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">None — no non-Chinese counterpart identified</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Linux kernel driver trees for SoC families, e.g. drivers for Raspberry Pi or similar ARM/RISC-V boards; NXP i.MX kernel drivers</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Driver</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="bouffalolab-bouffalo-sdk.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>bouffalolab/bouffalo_sdk</h4><p>Unify firmware development across four independent Bouffalo Lab RISC-V MCU families (BL602, BL702, BL616, BL618) by merging separate bl_mcu_sdk and bl_iot_sdk into a single source tree with common build system, peripheral driver API (LHAL), and wireless stacks.</p></a>
+  <h4>bouffalolab/bouffalo_sdk</h4><p>Unify firmware development across four Bouffalo Lab RISC-V wireless MCU families (BL602, BL702, BL616, BL618) by merging separate bl_mcu_sdk and bl_iot_sdk repositories into a single source tree with consistent HAL, build system, and middleware. Eliminates the need to maintain and port code to multiple separate SDKs.</p></a>
 <a class="rc" href="espressifsystems-esp-dev-kits.html"><div class="t"><span class="s tnum">score 68</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-dev-kits</h4><p>Provides unified hardware resources, user guides, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), enabling rapid prototyping and application deployment on these platforms.</p></a>
+  <h4>EspressifSystems/esp-dev-kits</h4><p>Provides unified documentation, hardware schematics, firmware examples, and user guides for Espressif development boards across multiple ESP32 SoC variants (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), enabling developers to quickly evaluate and prototype IoT applications on specific boards without assembling fragmented resources.</p></a>
 <a class="rc" href="espressifsystems-esp-iot-solution.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-iot-solution</h4><p>Provides a collection of device drivers and application frameworks that extend ESP-IDF&#x27;s capabilities for IoT systems, including sensor interfaces, display control, audio, low-power management, and storage without requiring developers to write these components from scratch.</p></a></div></section>
+  <h4>EspressifSystems/esp-iot-solution</h4><p>Provides a collection of device drivers (sensors, displays, audio, input, actuators) and framework code for low-power, security, and storage on ESP32 SoCs, extending ESP-IDF capabilities to reduce development time for IoT applications.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

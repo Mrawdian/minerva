@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-adf — Minerva (FR)</title>
-<meta name="description" content="Fournir un framework applicatif de haut niveau pour les produits audio, vidéo et IoT construits sur ESP32/ESP32-S2, en abstraisant les détails de bas niveau ESP-IDF avec des services modulaires, des…">
+<meta name="description" content="Fournir un framework d&#x27;application haut niveau pour les produits audio, vidéo et IoT sur ESP32 et ESP32-S2, en abstrayant les détails bas niveau d&#x27;ESP-IDF avec des services modulaires orientés produi…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-adf.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-adf.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-adf.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-adf — Minerva (FR)">
-<meta property="og:description" content="Fournir un framework applicatif de haut niveau pour les produits audio, vidéo et IoT construits sur ESP32/ESP32-S2, en abstraisant les détails de bas niveau ESP-IDF avec des services modulaires, des…">
+<meta property="og:description" content="Fournir un framework d&#x27;application haut niveau pour les produits audio, vidéo et IoT sur ESP32 et ESP32-S2, en abstrayant les détails bas niveau d&#x27;ESP-IDF avec des services modulaires orientés produi…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-adf.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-adf — Minerva (FR)">
-<meta name="twitter:description" content="Fournir un framework applicatif de haut niveau pour les produits audio, vidéo et IoT construits sur ESP32/ESP32-S2, en abstraisant les détails de bas niveau ESP-IDF avec des services modulaires, des…">
+<meta name="twitter:description" content="Fournir un framework d&#x27;application haut niveau pour les produits audio, vidéo et IoT sur ESP32 et ESP32-S2, en abstrayant les détails bas niveau d&#x27;ESP-IDF avec des services modulaires orientés produi…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir un framework applicatif de haut niveau pour les produits audio, vidéo et IoT construits sur ESP32/ESP32-S2, en abstraisant les détails de bas niveau ESP-IDF avec des services modulaires, des pipelines médias et des fonctionnalités orientées produit.</p>
+      <p class="lede">Fournir un framework d&#x27;application haut niveau pour les produits audio, vidéo et IoT sur ESP32 et ESP32-S2, en abstrayant les détails bas niveau d&#x27;ESP-IDF avec des services modulaires orientés produit (lecture audio/vidéo, surveillance de batterie, OTA). ADF v3.0 redesigne complètement l&#x27;architecture autour d&#x27;un General Multimedia Framework (ESP-GMF) pour réduire la consommation de ressources et permettre le développement multiplateforme (MicroPython, Arduino, C/C++).</p>
       <h2>Comment ça marche</h2>
-      <p>ESP-ADF v3.0 est un framework en couches au-dessus d&#x27;ESP-IDF v5.5.2+, restructuré autour d&#x27;ESP-GMF (General Multimedia Framework) pour la gestion des pipelines médias. Les composants principaux incluent la lecture audio, la lecture vidéo, la surveillance de batterie et les services OTA exposés comme modules appelables ; les composants peuvent fonctionner de manière autonome. Le développement est supporté en C/C++, MicroPython et Arduino. Les services produit sont appelables via le Model Context Protocol (MCP). Cible les ESP32 (Xtensa LX6 double cœur) et ESP32-S2 (Xtensa LX7 simple cœur).</p>
+      <p>ESP-ADF est construit au-dessus d&#x27;ESP-IDF (v5.5.2+) et intègre l&#x27;ESP-GMF (General Multimedia Framework) comme pipeline média central. Il offre des composants fonctionnels autonomes (playlist, gestionnaire de carte) et des services modulaires (lecture audio, lecture vidéo, Wi-Fi, surveillance de batterie) appelables via Model Context Protocol (MCP). Les langages de développement incluent C/C++, MicroPython et Arduino. Le framework cible les ESP32 et ESP32-S2 basés sur Xtensa d&#x27;Espressif (monocœur/double cœur Xtensa LX6/LX7, Wi-Fi 4, avec ou sans Bluetooth 4.2/5).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif (Shanghai, fabless) conçoit les SoC ESP32 et ESP32-S2 ; ESP-ADF est le framework officiel d&#x27;Espressif pour ces puces. Gitee héberge un miroir ; le développement principal s&#x27;effectue sur GitHub.</p>
+      <p>Espressif Systems (Shanghai, fabless) conçoit les SoC ESP32 et ESP32-S2 que l&#x27;ESP-ADF cible exclusivement. Il s&#x27;agit du framework officiel d&#x27;application audio/vidéo/IoT d&#x27;Espressif couche au-dessus de leur SDK ESP-IDF propriétaire.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Zephyr (Linux Foundation), FreeRTOS (Amazon), Azure RTOS (Microsoft), nRF Connect SDK (Nordic Semiconductor)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Zephyr (Linux Foundation)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-iot-solution.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-iot-solution</h4><p>Fournit une collection de pilotes de périphériques et de cadres applicatifs qui étendent les capacités d&#x27;ESP-IDF pour les systèmes IoT, incluant les interfaces de capteurs, la commande d&#x27;affichage, l&#x27;audio, la gestion basse consommation et le stockage sans exiger des développeurs qu&#x27;ils écrivent ces composants à partir de zéro.</p></a>
+  <h4>EspressifSystems/esp-iot-solution</h4><p>Fournit une collection de pilotes de périphériques (capteurs, affichages, audio, entrée, actionneurs) et code d&#x27;infrastructure pour la faible consommation, la sécurité et le stockage sur les SoC ESP32, étendant les capacités d&#x27;ESP-IDF pour réduire le temps de développement des applications IoT.</p></a>
 <a class="rc" href="sophgo-libsophon.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/libsophon</h4><p>Fournir les pilotes Linux et les bibliothèques d&#x27;exécution (modules noyau, TPU/VPU/JPU/VPP runtime, bibliothèques de codecs image/vidéo) pour activer les charges de travail d&#x27;inférence et de traitement multimédia sur les SoCs d&#x27;accélération IA Sophgo BM168x et SG200x.</p></a>
+  <h4>sophgo/libsophon</h4><p>Fournit les pilotes du noyau Linux et les bibliothèques d&#x27;exécution (bmlib, TPU runtime, bmcv) pour les SoCs d&#x27;inférence IA BM168x et SG200x de Sophgo, permettant au code applicatif d&#x27;invoquer les accélérateurs TPU, VPU, JPU et VPP.</p></a>
 <a class="rc" href="sophgo-sophpi.fr.html"><div class="t"><span class="s tnum">score 78</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/sophpi</h4><p>Fournir un BSP unifié (bootloader, noyau, pilotes, système de construction) pour les SoC de vision CV180x/CV181x/SG200x de Sophgo sur plusieurs serveurs de stockage (SPI-NOR, SPI-NAND, eMMC) et choix de systèmes d&#x27;exploitation (Linux, RT-Thread, AliOS).</p></a></div></section>
+  <h4>sophgo/sophpi</h4><p>Fournit un SDK unifié et un écosystème de paquets de support de carte pour les SoCs de vision CV180x/CV181x/SG200x de Sophgo, couvrant le bootloader, le noyau Linux, l&#x27;RTOS RT-Thread, AliOS, les pilotes de périphériques (capteurs, flash, panneaux d&#x27;affichage) et les bibliothèques TDL (inférence) pour accélérer la mise en place de dispositifs de vision embarquée et IoT.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

@@ -3,9 +3,9 @@
 **Type:** Framework
 **Domain:** Embedded
 **Relevance score:** 50/100
-**Problem solved:** Provides a complete SDK and build environment for K230 RISC-V SoCs running RT-Smart RTOS, eliminating the need to assemble tools and documentation separately. Enables MicroPython rapid prototyping on K230 boards via CanMV_K230 integration.
-**How it works:** The SDK is built on the K230 chip (dual T-Head C908 cores, RISC-V) and the RT-Smart real-time operating system. Development artifacts include pre-built daily and stable firmware images in gzip format, available from Canaan's download server and developer portal. Build can occur inside a Docker container (recommended for isolation) or on bare Ubuntu 20.04/22.04 LTS. Firmware flashing uses `dd` on Linux or vendor-supplied Windows tools; documentation references custom firmware compilation via a separate BUILD guide.
-**Chinese specificity:** Canaan Inc. (嘉楠科技) develops the K230 edge-AI RISC-V SoC with KPU accelerator for on-device inference; this SDK is the official Canaan framework for that chip family. The CanMV_K230 reference application demonstrates MicroPython on K230, linking the board to Canaan's model compiler (nncase) for quantized inference on the KPU.
+**Problem solved:** Provides a complete SDK and toolchain for building embedded applications on the K230 SoC (T-Head C908 RISC-V core with KPU accelerator) using RT-Smart RTOS, including daily-build and stable firmware images, build documentation, and a MicroPython integration layer for rapid prototyping.
+**How it works:** The SDK is built around RT-Smart, a real-time microkernel OS, targeting the K230 SoC with dual T-Head C908 RISC-V cores and integrated KPU (neural processing unit). Development is supported via two compilation methods: Docker-based build environment (recommended for reproducibility) and native Ubuntu 20.04/22.04 LTS. The CanMV_K230 project provides MicroPython bindings to simplify hardware evaluation. Pre-built images are available from daily builds and stable releases; flashing is performed via dd (Linux) or vendor tools (Windows).
+**Chinese specificity:** Canaan Inc. (嘉楠科技) develops the K230 SoC combining T-Head RISC-V cores with its own KPU accelerator for edge AI inference. The SDK is tightly coupled to RT-Smart, the Chinese RTOS from Shanghai, and integrates Canaan's nncase compiler ecosystem for the KPU.
 **Western equivalent:** nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)
 **Maturity:** Active (★ 20, 20 forks, updated 2026-12)
 **Language:** Bilingual CN-EN

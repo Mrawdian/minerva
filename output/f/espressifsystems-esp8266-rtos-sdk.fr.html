@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/ESP8266_RTOS_SDK — Minerva (FR)</title>
-<meta name="description" content="Fournit un SDK basé sur RTOS pour le MCU Wi-Fi Xtensa single-core ESP8266, permettant le développement de firmware avec le planificateur FreeRTOS, la pile Wi-Fi (lwIP) et les pilotes matériels. Le SD…">
+<meta name="description" content="Fournit un SDK RTOS hérité pour le microcontrôleur Wi-Fi Xtensa single-core ESP8266. Le dépôt maintient l&#x27;API et les pilotes spécifiques à l&#x27;ESP8266, bien qu&#x27;Espressif envisage une migration éventuel…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp8266-rtos-sdk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp8266-rtos-sdk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp8266-rtos-sdk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/ESP8266_RTOS_SDK — Minerva (FR)">
-<meta property="og:description" content="Fournit un SDK basé sur RTOS pour le MCU Wi-Fi Xtensa single-core ESP8266, permettant le développement de firmware avec le planificateur FreeRTOS, la pile Wi-Fi (lwIP) et les pilotes matériels. Le SD…">
+<meta property="og:description" content="Fournit un SDK RTOS hérité pour le microcontrôleur Wi-Fi Xtensa single-core ESP8266. Le dépôt maintient l&#x27;API et les pilotes spécifiques à l&#x27;ESP8266, bien qu&#x27;Espressif envisage une migration éventuel…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp8266-rtos-sdk.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/ESP8266_RTOS_SDK — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un SDK basé sur RTOS pour le MCU Wi-Fi Xtensa single-core ESP8266, permettant le développement de firmware avec le planificateur FreeRTOS, la pile Wi-Fi (lwIP) et les pilotes matériels. Le SD…">
+<meta name="twitter:description" content="Fournit un SDK RTOS hérité pour le microcontrôleur Wi-Fi Xtensa single-core ESP8266. Le dépôt maintient l&#x27;API et les pilotes spécifiques à l&#x27;ESP8266, bien qu&#x27;Espressif envisage une migration éventuel…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un SDK basé sur RTOS pour le MCU Wi-Fi Xtensa single-core ESP8266, permettant le développement de firmware avec le planificateur FreeRTOS, la pile Wi-Fi (lwIP) et les pilotes matériels. Le SDK est hérité ; Espressif migre les utilisateurs vers le framework esp-idf unifié avec une version intermédiaire v3.0 prévue pour adopter l&#x27;architecture esp-idf.</p>
+      <p class="lede">Fournit un SDK RTOS hérité pour le microcontrôleur Wi-Fi Xtensa single-core ESP8266. Le dépôt maintient l&#x27;API et les pilotes spécifiques à l&#x27;ESP8266, bien qu&#x27;Espressif envisage une migration éventuelle vers le framework ESP-IDF unifié après v3.0.</p>
       <h2>Comment ça marche</h2>
-      <p>Écrit en C, basé sur le noyau FreeRTOS et la pile TCP/IP lwIP. Inclut les pilotes Wi-Fi 4, mbedTLS pour TLS, cJSON pour l&#x27;analyse JSON, SPIFFS pour le stockage de fichiers et des projets d&#x27;exemple. La compilation nécessite la chaîne d&#x27;outils GCC xtensa-lx106-elf (v8.4.0 pour v3.0+, v4.8.5 pour v2.x). Cible le processeur Xtensa L106 single-core ESP8266. Le dépôt maintient les branches master (intégration) et release ; v3.0 prévue pour refactoriser le framework vers les conventions esp-idf et mettre à jour les bibliothèques principales.</p>
+      <p>ESP8266_RTOS_SDK est le SDK officiel de l&#x27;ESP8266 d&#x27;Espressif (single-core Xtensa L106, Wi-Fi 4). Il inclut une branche master pour l&#x27;intégration et des branches de publication pour les correctifs de production. Le dépôt regroupe FreeRTOS, lwIP, mbedTLS, SPIFFS et d&#x27;autres bibliothèques tierces ; la compilation nécessite la chaîne d&#x27;outils GCC Xtensa LX106 (v4.8.5 pour SDK &lt;3.0, v8.4.0 pour v3.0+). Le développement utilise un système de compilation basé sur Makefile (make menuconfig). V3.0 adoptera la structure du framework esp-idf pour s&#x27;aligner avec l&#x27;écosystème multi-core ESP32.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (Shanghai, fabless) a conçu l&#x27;ESP8266 et maintient ce SDK open-source officiel. Le projet est spécifique à la famille de MCU Wi-Fi basse consommation ESP8266 d&#x27;Espressif, largement utilisée dans les produits IoT et systèmes embarqués chinois sensibles aux coûts.</p>
+      <p>Espressif Systems (Shanghai, fabless) a conçu l&#x27;ESP8266 et maintient ce SDK open-source. L&#x27;ESP8266 est omniprésent dans les projets IoT et de loisir chinois ; ce dépôt est la source canonique pour le développement de firmware sur la puce.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Zephyr (Linux Foundation)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-idf.fr.html"><div class="t"><span class="s tnum">score 89</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-idf</h4><p>Fournit un framework de développement unifié et un SDK pour la programmation des SoCs de la famille Espressif ESP32 (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4) sur Windows, Linux et macOS, éliminant le besoin de documentation fournisseur fragmentée et de procédures de compilation bas niveau.</p></a>
+  <h4>EspressifSystems/esp-idf</h4><p>Fournit un SDK intégré et un système de compilation pour développer des micrologiciels sur les SoCs de la famille ESP32 d&#x27;Espressif. Abstrait l&#x27;accès aux registres spécifiques du matériel, les pilotes de périphériques et l&#x27;ordonnancement du RTOS derrière une API C unifiée et une chaîne d&#x27;outils de compilation.</p></a>
 <a class="rc" href="sophgo-sophpi.fr.html"><div class="t"><span class="s tnum">score 78</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/sophpi</h4><p>Fournir un BSP unifié (bootloader, noyau, pilotes, système de construction) pour les SoC de vision CV180x/CV181x/SG200x de Sophgo sur plusieurs serveurs de stockage (SPI-NOR, SPI-NAND, eMMC) et choix de systèmes d&#x27;exploitation (Linux, RT-Thread, AliOS).</p></a>
+  <h4>sophgo/sophpi</h4><p>Fournit un SDK unifié et un écosystème de paquets de support de carte pour les SoCs de vision CV180x/CV181x/SG200x de Sophgo, couvrant le bootloader, le noyau Linux, l&#x27;RTOS RT-Thread, AliOS, les pilotes de périphériques (capteurs, flash, panneaux d&#x27;affichage) et les bibliothèques TDL (inférence) pour accélérer la mise en place de dispositifs de vision embarquée et IoT.</p></a>
 <a class="rc" href="rtthread-rt-thread.fr.html"><div class="t"><span class="s tnum">score 100</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>rtthread/rt-thread</h4><p>Fournir un système d&#x27;exploitation temps réel scalable et open-source pour MCU à ressources limitées (ARM Cortex-M0 avec 3 KB Flash, 1,2 KB RAM) jusqu&#x27;aux systèmes ARM Cortex-A multi-cœurs 64 bits et RISC-V, avec une conception de noyau unifiée et des couches de composants standardisées (système de fichiers, réseautage, framework de périphériques).</p></a></div></section>
+  <h4>rtthread/rt-thread</h4><p>Fournir un RTOS open-source scalable pour MCUs à ressources limitées (3 KB Flash, 1,2 KB RAM minimum) jusqu&#x27;aux systèmes ARM 64-bit multi-cœurs et RISC-V, avec architecture de noyau unifiée et APIs standardisées (POSIX, CMSIS) sur toutes les cibles supportées.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/sophon-sail — Minerva</title>
-<meta name="description" content="Provides a unified C++ and Python API for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference. Eliminates…">
+<meta name="description" content="Provides a unified C++ and Python API layer for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-sophon-sail.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-sophon-sail.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-sophon-sail.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/sophon-sail — Minerva">
-<meta property="og:description" content="Provides a unified C++ and Python API for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference. Eliminates…">
+<meta property="og:description" content="Provides a unified C++ and Python API layer for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference.">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-sophon-sail.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/sophon-sail — Minerva">
-<meta name="twitter:description" content="Provides a unified C++ and Python API for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference. Eliminates…">
+<meta name="twitter:description" content="Provides a unified C++ and Python API layer for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a unified C++ and Python API for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference. Eliminates the need for direct libsophon calls and simplifies integration of vision pipelines on Sophgo&#x27;s BM-series and CV-series processors.</p>
+      <p class="lede">Provides a unified C++ and Python API layer for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference.</p>
       <h2>How it works</h2>
-      <p>SAIL wraps libsophon, sophon-ffmpeg, and sophon-opencv into a Tensor-based abstraction layer. The C++ frontend uses pybind11 for Python bindings; supports three deployment modes: PCIe (discrete TPU cards on x86 hosts), SoC (cross-compiled for ARM Cortex-A cores on Sophgo BM168x and CV180x/CV181x processors), and ARM PCIe (ARM hosts with discrete BM cards). Build system uses CMake with configurable compile targets; dependencies include spdlog for logging and prebuild third-party libraries. Python 3 and cross-compiler toolchains are required for non-x86 targets.</p>
+      <p>SAIL (SOPHON Artificial Intelligent Library) wraps libsophon, sophon-ffmpeg, and sophon-opencv, exposing hardware-accelerated video decoding, BMCV (bitmap compute) operations, and TPU inference through a Tensor-based memory management abstraction. Supports three build modes: PCIE (inference card in x86 host), SOC (cross-compilation for ARM embedded target), and ARM_PCIE (cross-compilation for ARM host with SOPHON card). Provides C++ bindings via pybind11 and optional Python interface; compiles to dynamic libraries and headers. Dependencies include CMake, pybind11, spdlog, and third-party prebuilts.</p>
       <h2>Chinese specificity</h2>
-      <p>Developed by Sophgo (算能), a Beijing-based fabless chip company. The library directly targets Sophgo&#x27;s BM1684/BM1684X/BM1688 TPU SoCs and CV180x/CV181x vision processors used in Milk-V Duo and other RISC-V/ARM embedded boards.</p>
+      <p>SAIL targets Sophgo&#x27;s BM1684/BM1684X/BM1688 TPU inference SoCs (ARM Cortex-A) and CV180x/CV181x/SG200x vision SoCs (T-Head C906 RISC-V cores), enabling deployment of deep-learning models on Sophgo&#x27;s proprietary accelerators for edge inference in Chinese embedded and industrial applications.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), TVM compiler stack (Apache Software Foundation), MediaPipe (Google)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">NVIDIA TensorRT, Qualcomm Snapdragon Neural Processing Engine SDK</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
     <div class="rel-grid"><a class="rc" href="alibaba-mnn.html"><div class="t"><span class="s tnum">score 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNN</h4><p>Deploy deep learning models for inference and training on mobile devices, embedded systems, and IoT platforms with minimal memory footprint and low latency. MNN-LLM extends this to run large language models locally on phones and edge devices without cloud connectivity.</p></a>
+  <h4>alibaba/MNN</h4><p>Provide an on-device inference engine for deep learning models on mobile and embedded systems, with support for LLM and diffusion model deployment without cloud dependency. MNN optimizes memory footprint and latency for resource-constrained devices (smartphones, IoT hardware).</p></a>
 <a class="rc" href="sophgo-cvikernel.html"><div class="t"><span class="s tnum">score 57</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/cvikernel</h4><p>Generate optimized TPU instruction sequences for Sophgo&#x27;s BM-series inference accelerators, eliminating manual assembly and providing a programmatic interface to encode tensor operations.</p></a>
+  <h4>sophgo/cvikernel</h4><p>Generate TPU instructions for Sophgo&#x27;s BM-series inference accelerators, functioning as an assembly layer to program the tensor processing unit without manual bytecode construction.</p></a>
 <a class="rc" href="sophgo-cviruntime.html"><div class="t"><span class="s tnum">score 56</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/cviruntime</h4><p>Execute compiled TPU models (BModel format) on Sophgo chips (BM1880v2 and others) via a C/C++ runtime library. Provides inference execution, profiling, and benchmarking tools for TPU-based vision and deep-learning applications.</p></a></div></section>
+  <h4>sophgo/cviruntime</h4><p>Provide a runtime library and testing tools for deploying trained neural networks on Sophgo TPU-based SoCs (BM1880v2 and others), supporting model loading, inference execution, and performance benchmarking.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

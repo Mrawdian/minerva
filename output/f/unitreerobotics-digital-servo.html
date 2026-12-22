@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/digital_servo — Minerva</title>
-<meta name="description" content="Provide reference implementations for the Unitree J288/S288 digital servo communication protocol, enabling PC-based testing via Python and embedded STM32 integration without proprietary vendor tools.">
+<meta name="description" content="Provide reference implementations for controlling Unitree&#x27;s J288/S288 brushless joint servo actuators over a half-duplex TTL bus, with both PC-based (Python) and embedded (STM32) communication exampl…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-digital-servo.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-digital-servo.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-digital-servo.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/digital_servo — Minerva">
-<meta property="og:description" content="Provide reference implementations for the Unitree J288/S288 digital servo communication protocol, enabling PC-based testing via Python and embedded STM32 integration without proprietary vendor tools.">
+<meta property="og:description" content="Provide reference implementations for controlling Unitree&#x27;s J288/S288 brushless joint servo actuators over a half-duplex TTL bus, with both PC-based (Python) and embedded (STM32) communication exampl…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-digital-servo.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/digital_servo — Minerva">
-<meta name="twitter:description" content="Provide reference implementations for the Unitree J288/S288 digital servo communication protocol, enabling PC-based testing via Python and embedded STM32 integration without proprietary vendor tools.">
+<meta name="twitter:description" content="Provide reference implementations for controlling Unitree&#x27;s J288/S288 brushless joint servo actuators over a half-duplex TTL bus, with both PC-based (Python) and embedded (STM32) communication exampl…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide reference implementations for the Unitree J288/S288 digital servo communication protocol, enabling PC-based testing via Python and embedded STM32 integration without proprietary vendor tools.</p>
+      <p class="lede">Provide reference implementations for controlling Unitree&#x27;s J288/S288 brushless joint servo actuators over a half-duplex TTL bus, with both PC-based (Python) and embedded (STM32) communication examples.</p>
       <h2>How it works</h2>
-      <p>The repository contains two independent implementations: a Python serial terminal (PC-based) for debugging and testing, and an STM32F413RGT6 Keil MDK project for embedded integration. Both follow the shared half-duplex TTL protocol (8N1, 6 Mbps) with 20-byte control packets and 26-byte feedback packets, documented in protocol.md. The STM32 target uses ARM Cortex-M4 with HAL driver integration.</p>
+      <p>The repository contains two independent implementations of the same communication protocol: a Python interactive serial terminal for testing and debugging on a PC, and an STM32F413RGT6 HAL-based Keil MDK project for embedded integration. The protocol uses half-duplex TTL at 6 Mbps with 20-byte control packets and 26-byte feedback packets, both with CRC32 checksums; fixed packet format and float-to-fixed conversion formulas are documented in `specs/protocol.md`. Up to 16 servos can be addressed on a single bus using 4-bit IDs.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) designs brushless joint actuators; the J288 and S288 digital servos are proprietary Unitree actuators used in their robot platforms (quadrupeds, humanoids, and robotic arms).</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) designs and manufactures brushless servo actuators and robotic systems; this repository provides official communication examples for their J288/S288 digital servo product line.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">None — no non-Chinese counterpart identified</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">ROS motor driver interfaces (Open Robotics), Arduino/PlatformIO Motor Shield examples, STM32Cube servo motor examples (STMicroelectronics)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sdk2.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_sdk2</h4><p>Provide a unified C++ SDK for communicating with and controlling Unitree quadruped and humanoid robots (Go2, B2, H1, G1, etc.) via DDS, replacing per-robot communication protocols and enabling coordinated multi-robot teleoperation and autonomous behaviors.</p></a>
+  <h4>unitreerobotics/unitree_sdk2</h4><p>Provide a unified C++ SDK for Unitree&#x27;s current generation quadruped and humanoid robots (Go2, B2, H1, G1) using DDS-based communication, abstracting hardware control and state queries into a reusable library.</p></a>
 <a class="rc" href="unitreerobotics-unitree-sdk2-python.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_sdk2_python</h4><p>Provide a Python interface to Unitree&#x27;s SDK2 for controlling and monitoring quadrupedal and humanoid robots (Go2, B2, H1, G1) via DDS (CycloneDDS) messaging. Enables high-level motion commands (stand, walk, attitude control, trajectory tracking) and low-level motor control (joint position/torque) over Ethernet.</p></a>
+  <h4>unitreerobotics/unitree_sdk2_python</h4><p>Provides Python bindings to Unitree SDK2, enabling high-level and low-level robot control (locomotion, joint torque commands, sensor readout) and wireless controller input over DDS (CycloneDDS) for Unitree quadrupeds and humanoids.</p></a>
 <a class="rc" href="unitreerobotics-unilidar-sdk2.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unilidar_sdk2</h4><p>Provide a unified C++ SDK and ROS/ROS2 integration packages to acquire point cloud and IMU data from the Unitree L2 LiDAR, including configuration parameter access via UDP and serial interfaces.</p></a></div></section>
+  <h4>unitreerobotics/unilidar_sdk2</h4><p>Provide a unified interface to acquire point-cloud and IMU data from the Unitree L2 LiDAR, and to configure its operating parameters (field-of-view mode, ranging distance, scan frequency). The SDK includes native C++ bindings plus ROS1 and ROS2 integration packages.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-iot-solution — Minerva</title>
-<meta name="description" content="Provides a collection of device drivers and application frameworks that extend ESP-IDF&#x27;s capabilities for IoT systems, including sensor interfaces, display control, audio, low-power management, and s…">
+<meta name="description" content="Provides a collection of device drivers (sensors, displays, audio, input, actuators) and framework code for low-power, security, and storage on ESP32 SoCs, extending ESP-IDF capabilities to reduce de…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-solution.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-solution.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-solution.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-iot-solution — Minerva">
-<meta property="og:description" content="Provides a collection of device drivers and application frameworks that extend ESP-IDF&#x27;s capabilities for IoT systems, including sensor interfaces, display control, audio, low-power management, and s…">
+<meta property="og:description" content="Provides a collection of device drivers (sensors, displays, audio, input, actuators) and framework code for low-power, security, and storage on ESP32 SoCs, extending ESP-IDF capabilities to reduce de…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-solution.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-iot-solution — Minerva">
-<meta name="twitter:description" content="Provides a collection of device drivers and application frameworks that extend ESP-IDF&#x27;s capabilities for IoT systems, including sensor interfaces, display control, audio, low-power management, and s…">
+<meta name="twitter:description" content="Provides a collection of device drivers (sensors, displays, audio, input, actuators) and framework code for low-power, security, and storage on ESP32 SoCs, extending ESP-IDF capabilities to reduce de…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -175,7 +175,7 @@ aside .src:hover{background:var(--signal-2)}
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">73 fiches</span>
+  <span class="seg">72 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a collection of device drivers and application frameworks that extend ESP-IDF&#x27;s capabilities for IoT systems, including sensor interfaces, display control, audio, low-power management, and storage without requiring developers to write these components from scratch.</p>
+      <p class="lede">Provides a collection of device drivers (sensors, displays, audio, input, actuators) and framework code for low-power, security, and storage on ESP32 SoCs, extending ESP-IDF capabilities to reduce development time for IoT applications.</p>
       <h2>How it works</h2>
-      <p>ESP-IoT-Solution is a component library built on top of ESP-IDF (the Espressif Systems SDK). It includes device drivers for sensors, displays, audio codecs, and input devices, alongside application frameworks for power management, security, and persistent storage. Code is written primarily in C. Supports all ESP32 family SoCs (dual-core Xtensa LX6 ESP32, single-core Xtensa LX7 ESP32-S2, dual-core Xtensa LX7 ESP32-S3, single-core RISC-V ESP32-C3, RISC-V ESP32-C6, and others). Development boards referenced in the documentation span all these architectures.</p>
+      <p>ESP-IoT-Solution is a component library built on top of ESP-IDF (Espressif&#x27;s official SDK). It includes pre-written drivers for common peripherals and sensors, middleware for power management and security, and documentation. The codebase is in C/C++, organized as reusable components, and supports the ESP32 family (Xtensa LX6/LX7, Wi-Fi 4, Bluetooth variants). Version 2.0+ uses a component manager and requires ESP-IDF 4.4–5.3; master branch targets ESP-IDF ≥5.3.</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif Systems (乐鑫科技, Shanghai) designs the entire ESP32 family of SoCs (Xtensa and RISC-V based) and publishes this library as the official companion to its ESP-IDF SDK; the repository is the primary mirror for Espressif&#x27;s open-source ESP32 ecosystem.</p>
+      <p>Espressif Systems (Shanghai, fabless) designs the ESP32 family of SoCs for which this library is developed. The project targets Espressif&#x27;s Wi-Fi + Bluetooth microcontrollers, which are widely adopted in Chinese IoT and smart home devices.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Zephyr Project (Linux Foundation)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32CubeL, Pico SDK (Raspberry Pi)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="sophgo-libsophon.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/libsophon</h4><p>Provide Linux drivers and runtime libraries (kernel modules, TPU/VPU/JPU/VPP runtime, image/video codec libraries) to enable inference and media processing workloads on Sophgo BM168x and SG200x AI acceleration SoCs.</p></a>
+  <h4>sophgo/libsophon</h4><p>Provides Linux kernel drivers and runtime libraries (bmlib, TPU runtime, bmcv) for Sophgo&#x27;s BM168x and SG200x AI inference SoCs, enabling application code to invoke TPU, VPU, JPU, and VPP accelerators.</p></a>
 <a class="rc" href="espressifsystems-esp-adf.html"><div class="t"><span class="s tnum">score 74</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-adf</h4><p>Provide a high-level application framework for audio, video, and IoT products built on ESP32/ESP32-S2, abstracting away low-level ESP-IDF details with modular services, media pipelines, and product-oriented functionality.</p></a>
+  <h4>EspressifSystems/esp-adf</h4><p>Provide a high-level application framework for audio, video, and IoT products on ESP32 and ESP32-S2, abstracting away low-level ESP-IDF details with modular product-oriented services (audio/video playback, battery monitoring, OTA). ADF v3.0 completely redesigns the architecture around a General Multimedia Framework (ESP-GMF) to reduce resource consumption and enable multiplatform development (MicroPython, Arduino, C/C++).</p></a>
 <a class="rc" href="espressifsystems-esp-dev-kits.html"><div class="t"><span class="s tnum">score 68</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-dev-kits</h4><p>Provides unified hardware resources, user guides, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), enabling rapid prototyping and application deployment on these platforms.</p></a></div></section>
+  <h4>EspressifSystems/esp-dev-kits</h4><p>Provides unified documentation, hardware schematics, firmware examples, and user guides for Espressif development boards across multiple ESP32 SoC variants (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), enabling developers to quickly evaluate and prototype IoT applications on specific boards without assembling fragmented resources.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

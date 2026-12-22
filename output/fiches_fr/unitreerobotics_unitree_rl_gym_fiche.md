@@ -3,10 +3,10 @@
 **Type :** Framework
 **Domaine :** Robotique
 **Score de pertinence :** 61/100
-**Problème résolu :** Entraîner des politiques de locomotion pour les robots quadrupèdes et humanoïdes Unitree (Go2, G1, H1) en utilisant l'apprentissage par renforcement dans NVIDIA Isaac Gym, puis déployer sur du matériel physique via un transfert sim-to-real ou une validation sim-to-sim à l'aide de MuJoCo.
-**Comment ça marche :** Le framework étend le simulateur legged_gym de l'ETH Zurich avec les modèles de robots Unitree (Go2, G1, H1, H1_2). L'entraînement utilise l'RL basé sur PPO dans NVIDIA Isaac Gym (Python). Le déploiement cible les robots réels via unitree_sdk2_python (DDS/CycloneDDS pour les robots actuels) ou l'ancien unitree_legged_sdk (UDP pour les anciennes plates-formes). La validation peut acheminer les politiques via MuJoCo pour les vérifications sim-to-sim. Le déploiement inclut également des liaisons C++ pour le contrôle direct du matériel sur les robots avec calcul embarqué.
-**Spécificité chinoise :** Unitree Robotics (Hangzhou) développe les robots Go2, B2, H1 et G1. Le référentiel fournit une infrastructure d'entraînement et de déploiement spécifiquement pour les actionneurs propriétaires Unitree, les interfaces de capteurs et la pile de communication basée sur DDS (unitree_sdk2).
-**Équivalent occidental :** Isaac Lab (NVIDIA), legged_gym (ETH Zurich), infrastructure d'entraînement DeepMimic (OpenAI/Google DeepMind)
+**Problème résolu :** Fournit un framework d'entraînement par apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree, permettant l'entraînement de politiques dans NVIDIA Isaac Gym et le déploiement sur simulateurs (MuJoCo) et robots physiques via le SDK Unitree.
+**Comment ça marche :** Basé sur legged_gym (ETH Zurich RSL), le framework utilise NVIDIA Isaac Gym pour l'entraînement RL avec algorithmes rsl_rl, MuJoCo pour la validation sim-to-sim, et unitree_sdk2_python pour le déploiement sur robot réel. L'entraînement cible les quadrupèdes (Go2) et humanoïdes (H1, G1) avec des scripts Python pour les phases train, play et deploy. Le déploiement supporte à la fois l'inférence basée sur Python sur les interfaces réseau DDS/UDP et les wrappers binaires C++ compilés via CMake.
+**Spécificité chinoise :** Unitree Robotics (Hangzhou) fabrique les robots quadrupèdes/humanoïdes Go2, B2, H1, G1 et autres ; ce dépôt fournit le pipeline officiel d'entraînement RL intégré au SDK2 propriétaire Unitree pour communiquer avec ces robots via DDS.
+**Équivalent occidental :** Workflows RL Isaac Sim (NVIDIA), frameworks Learning from Demonstrations dans MuJoCo
 **Maturité :** Expérimental (★ 3722, 627 forks, mis à jour 2025-07)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/unitree_rl_gym
