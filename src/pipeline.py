@@ -340,6 +340,19 @@ def _both_fiches_exist(repo_full_name: str) -> bool:
             and _fiche_path(repo_full_name, FICHES_FR_DIR).exists())
 
 
+def _fiche_is_fallback(repo_full_name: str) -> bool:
+    """True if the EN fiche on disk is a no-LLM fallback (enrichment failed)."""
+    path = _fiche_path(repo_full_name, FICHES_DIR)
+    try:
+        return translator.is_fallback_fiche(path.read_text(encoding="utf-8"))
+    except OSError:
+        return False
+
+
+def _llm_available() -> bool:
+    return bool(os.environ.get("ANTHROPIC_API_KEY"))
+
+
 def _add_modified_badge(fiche: str, full_name: str) -> str:
     """Adds [MODIFIÉ] in the H2 title of the fiche."""
     return fiche.replace(f"## {full_name}\n", f"## {full_name} [MODIFIÉ]\n", 1)
@@ -358,7 +371,8 @@ def _classify_only(score_info: dict, repo: dict, prev_pa: str | None,
       - SKIPPED_EMPTY    : already skipped on the previous run AND pushed_at unchanged (LLM saving)
       - BOOTSTRAP        : NEW but BOTH EN+FR fiches already on disk (skip LLM, keep state)
       - NEEDS_LLM        : to be processed in parallel (NEW with either fiche missing,
-                           or MODIFIED)
+                           MODIFIED, or REENRICH = unchanged repo whose fiche on
+                           disk is a no-LLM fallback)
     """
     full_name = score_info["repo_full_name"]
     if translator.is_archived(repo):
@@ -377,6 +391,13 @@ def _classify_only(score_info: dict, repo: dict, prev_pa: str | None,
     status = _classify(current_pa, prev_pa)
 
     if status == "UNCHANGED":
+        # Self-healing: a fiche stuck on the no-LLM fallback is re-enriched even
+        # though the repo did not move (only when a key is configured — offline
+        # runs keep their deliberate fallback fiches).
+        if _llm_available() and _fiche_is_fallback(full_name):
+            return {"full_name": full_name, "status": "NEEDS_LLM",
+                    "sub_status": "REENRICH",
+                    "current_pa": prev_pa or current_pa, "prev_pa": prev_pa}
         return {"full_name": full_name, "status": "UNCHANGED",
                 "pushed_at": prev_pa or current_pa}
 
@@ -431,6 +452,14 @@ def _process_llm(score_info: dict, repo: dict, sub_status: str,
         return {"full_name": full_name, "status": "SKIPPED_EMPTY",
                 "current_pa": current_pa, "prev_pa": prev_pa}
 
+    if _llm_available() and translator.is_fallback_fiche(fiche_en):
+        # The enrichment call failed for this repo. Do not write the fallback
+        # (it would overwrite a good fiche, or publish raw README text) and do
+        # not advance its pushed_at: the next run retries it.
+        log.warning(f"Enrichissement LLM en échec, fiche conservée telle quelle : {full_name}")
+        return {"full_name": full_name, "status": "LLM_FAILED",
+                "current_pa": current_pa, "prev_pa": prev_pa}
+
     if sub_status == "MODIFIED":
         fiche_en = _add_modified_badge(fiche_en, full_name)
         fiche_fr = _add_modified_badge(fiche_fr, full_name)
@@ -477,6 +506,8 @@ def _generate_fiches(
     new_list: list[str] = []
     modified_list: list[tuple[str, str | None, str | None]] = []
     error_count = 0
+    reenriched_count = 0
+    llm_failed_count = 0
 
     # ─── Phase 1: fast triage ────────────────────────────────────────────
     needs_llm: list[tuple[dict, dict, str, str, str | None]] = []
@@ -543,6 +574,15 @@ def _generate_fiches(
                     modified_count += 1
                     modified_list.append((res["full_name"], res["prev_pa"], res["current_pa"]))
                     new_state_repos[res["full_name"]] = res["current_pa"]
+                elif st == "REENRICH":
+                    reenriched_count += 1
+                    new_state_repos[res["full_name"]] = res["current_pa"]
+                elif st == "LLM_FAILED":
+                    llm_failed_count += 1
+                    # Keep the previous pushed_at so the repo is retried next run
+                    # (a NEW repo simply stays out of the state until it succeeds).
+                    if res.get("prev_pa"):
+                        new_state_repos[res["full_name"]] = res["prev_pa"]
                 elif st == "SKIPPED_EMPTY":
                     skipped_empty += 1
                     new_skipped_empty[res["full_name"]] = {
@@ -569,8 +609,14 @@ def _generate_fiches(
         log.info(f"{bootstrap_count} repos bootstrappés (fiches déjà sur disque, pas d'appel LLM)")
     if error_count:
         log.warning(f"{error_count} repos en erreur de traitement")
+    if reenriched_count:
+        log.info(f"{reenriched_count} fiches ré-enrichies (étaient sur le fallback sans LLM)")
+    if llm_failed_count:
+        log.warning(f"{llm_failed_count} repos en échec d'enrichissement LLM (fiches existantes conservées, retry au prochain run)")
 
     return {
+        "reenriched_count": reenriched_count,
+        "llm_failed_count": llm_failed_count,
         "fiches_count": fiches_count,
         "new_count": new_count,
         "modified_count": modified_count,
@@ -654,6 +700,25 @@ class CollectionCollapseError(RuntimeError):
             "presumed collection collapse (auth/API/network), refusing to write state"
         )
         self.deleted, self.prev = deleted, prev
+
+
+class LLMEnrichmentError(RuntimeError):
+    """The Claude enrichment calls mostly failed — refuse to publish the run."""
+
+    def __init__(self, ok: int, failed: int):
+        self.ok = ok
+        self.failed = failed
+        super().__init__(
+            f"enrichissement LLM en échec : {failed} appels échoués pour {ok} réussis "
+            f"— run refusé (state non sauvegardé, aucune fiche écrasée). "
+            f"Vérifier ANTHROPIC_API_KEY, le modèle et la version du SDK anthropic."
+        )
+
+
+def _llm_collapse(ok: int, failed: int) -> bool:
+    """True when enrichment is broken rather than flaky: at least 3 failed
+    calls AND more failures than successes."""
+    return failed >= 3 and failed > ok
 
 
 def _deletion_collapse(prev_count: int, deleted_count: int) -> bool:
@@ -762,7 +827,17 @@ def run_pipeline(token: str | None = None, dry_run: bool = False) -> dict:
     if prev_skipped:
         log.info(f"State précédent : {len(prev_skipped)} repos en skipped:empty_fiche")
 
+    translator.reset_llm_stats()
     stats = _generate_fiches(scored, repos, prev_repos_state, dry_run, prev_skipped=prev_skipped)
+
+    # LLM-health tripwire: if the enrichment calls mostly failed, stop BEFORE
+    # saving state or reporting success. A green run that quietly ships
+    # un-enriched fiches is the failure mode this guards against (it lasted
+    # from 2026-08-03 to 2026-12-21, see translator.LLM_STATS).
+    llm_ok = translator.LLM_STATS.get("ok", 0)
+    llm_failed = translator.LLM_STATS.get("failed", 0)
+    if _llm_collapse(llm_ok, llm_failed):
+        raise LLMEnrichmentError(llm_ok, llm_failed)
 
     # Carry-forward: the repos of the failed owners (incomplete pagination) stay
     # in state.json with their old pushed_at, otherwise they would be lost.
@@ -798,9 +873,13 @@ def run_pipeline(token: str | None = None, dry_run: bool = False) -> dict:
         f"=== Pipeline terminé : {stats['new_count']} nouveaux, "
         f"{stats['modified_count']} modifiés, {stats['skipped_unchanged']} inchangés, "
         f"{len(deleted_list)} supprimés, {stats['bootstrap_count']} bootstrappés, "
-        f"{stats['skipped_empty']} skipped:empty_fiche ==="
+        f"{stats['skipped_empty']} skipped:empty_fiche, "
+        f"{stats.get('reenriched_count', 0)} ré-enrichis, "
+        f"{stats.get('llm_failed_count', 0)} échecs LLM ==="
     )
     return {
+        "reenriched": stats.get("reenriched_count", 0),
+        "llm_failed": stats.get("llm_failed_count", 0),
         "total_repos": len(repos),
         "pertinents": len(scored),
         "new": stats["new_count"],
@@ -834,6 +913,9 @@ def main() -> int:
     except CollectionCollapseError as exc:
         log.error(f"Pipeline interrompu : {exc}")
         return 2
+    except LLMEnrichmentError as exc:
+        log.error(f"Pipeline interrompu : {exc}")
+        return 3
 
     print("\n" + json.dumps(stats, indent=2, ensure_ascii=False))
     return 0

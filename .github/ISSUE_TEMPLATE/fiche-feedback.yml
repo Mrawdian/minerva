@@ -1,0 +1,34 @@
+name: Fiche feedback
+description: A fiche is wrong, vague, or its "Western equivalent" is off.
+title: "[fiche] owner/repo — "
+labels: ["fiche-quality"]
+body:
+  - type: input
+    id: fiche
+    attributes:
+      label: Which fiche?
+      description: Repo name or the fiche URL on the site.
+      placeholder: sophgo/tpu-mlir
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: What is off?
+      multiple: true
+      options:
+        - Problem solved
+        - How it works
+        - Chinese specificity
+        - Western equivalent
+        - Type / domain
+        - Relevance score
+        - Maturity
+        - Should not be in the corpus
+  - type: textarea
+    id: detail
+    attributes:
+      label: What should it say?
+      description: One or two lines is enough. A source link helps.
+    validations:
+      required: true

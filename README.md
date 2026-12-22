@@ -2,7 +2,10 @@
 
 **Language:** 🇬🇧 English · [Français](README.fr.md)
 
-![tests](https://img.shields.io/badge/tests-96%20passing-brightgreen)
+[![CI](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml)
+[![Weekly run](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml)
+[![Live site](https://img.shields.io/badge/live-mrawdian.github.io%2Fminerva-2f5d5a)](https://mrawdian.github.io/minerva/)
+![tests](https://img.shields.io/badge/tests-126%20passing-brightgreen)
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![output](https://img.shields.io/badge/output-EN%20%2B%20FR-6b46c1)
@@ -16,11 +19,28 @@ Automated technology-watch pipeline over the Chinese open-source ecosystem
 collects, scores relevance semantically, enriches with an LLM, and produces
 structured bilingual **fiches** + an interactive dashboard + an email newsletter.
 
+**▶ Browse it now, nothing to install:**
+**[Live dashboard](https://mrawdian.github.io/minerva/dashboard.html)** ·
+[Site](https://mrawdian.github.io/minerva/) ·
+[Example fiche](https://mrawdian.github.io/minerva/f/sophgo-tpu-mlir.html) ·
+refreshed every Monday by a [hosted run](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml).
+
+[![Minerva dashboard](docs/assets/dashboard.png)](https://mrawdian.github.io/minerva/dashboard.html)
+
+> **Feedback wanted.** This is an early, one-person project and it has had no
+> outside review yet. If you work with embedded, RISC-V, robotics or edge-AI
+> parts: is a fiche wrong, is a "Western equivalent" off, is a vendor missing?
+> Two minutes in **[Discussions](https://github.com/Mrawdian/minerva/discussions)**
+> or an **[issue](https://github.com/Mrawdian/minerva/issues/new/choose)** helps
+> more than a star.
+
 ![Minerva pipeline](docs/assets/pipeline.svg)
 
 > **Status — working MVP.** The engine, a rigorously filtered corpus of
-> **106 bilingual fiches** (recalibrated 2026-07-30 to cut generic big-tech noise
-> — see [docs/SCORING.md](docs/SCORING.md)), the interactive dashboard, the
+> **about 100 bilingual fiches** (live count on the
+> [dashboard](https://mrawdian.github.io/minerva/dashboard.html); recalibrated
+> 2026-07-30 to cut generic big-tech noise — see
+> [docs/SCORING.md](docs/SCORING.md)), the interactive dashboard, the
 > newsletter and CI are functional today and reproducible from this repo. What's
 > next (hosted freshness, data feed, an AtomGit/GitCode connector) is tracked
 > honestly in the [roadmap](ROADMAP.md).
@@ -72,7 +92,7 @@ benchmarking.
 ## 🚀 30-second demo (no token required)
 
 ```bash
-git clone <repo-url> minerva && cd minerva
+git clone https://github.com/Mrawdian/minerva && cd minerva
 pip install -r requirements.txt
 
 # Open the pre-generated dashboard — no token needed
@@ -122,19 +142,22 @@ design.
 
 ## 📊 Key figures
 
-- **106 technical fiches** (bilingual EN/FR) across Gitee and GitHub — a
-  deliberately *quality-over-quantity* corpus: admission v2 cut generic big-tech
-  noise from **77% to 12%** of the corpus, putting hardware vendors and robotics
-  at the center (Unitree 31, Sophgo 24, Espressif 13, Bouffalo 9, Kendryte,
-  Sipeed, RT-Thread…).
-- **27 organizations watched** (22 Gitee + 5 GitHub), 15 represented in the
-  corpus · **4 domains** — Embedded 55, Edge AI 45, Robotics 9, IoT 2.
+*Snapshot of 2026-12-21 — the [dashboard](https://mrawdian.github.io/minerva/dashboard.html)
+always has the current numbers.*
+
+- **100 active technical fiches** (bilingual EN/FR) across Gitee and GitHub,
+  120 projects tracked since launch — a deliberately *quality-over-quantity*
+  corpus: admission v2 cut generic big-tech noise from **77% to 12%** of the
+  corpus, putting hardware vendors and robotics at the center (Unitree 34,
+  Sophgo 22, Espressif 13, Bouffalo 10, RT-Thread, Embedfire, Kendryte, Sipeed…).
+- **27 organizations watched** (22 Gitee + 5 GitHub), 14 represented in the
+  corpus · **4 domains** — Embedded 53, Edge AI 29, Robotics 15, IoT 3.
   *Coverage note: a 2026-07 full harvest showed 2,313/3,660 watched Gitee repos
   are stale >2 years (OpenHarmony migrated off Gitee) — the next coverage lever
   is an AtomGit/GitCode connector, tracked in the [roadmap](ROADMAP.md).*
 - **LLM cost** ~$0.01 per repo (EN+FR pair, Haiku 4.5); full bootstrap ~$2-4; incremental runs
   cost only for changed repos
-- **96 automated tests** + GitHub Actions CI; **$0** offline rescoring
+- **126 automated tests** + GitHub Actions CI; **$0** offline rescoring
 
 ## 📚 Documentation
 
