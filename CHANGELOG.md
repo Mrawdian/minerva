@@ -44,7 +44,7 @@ runtime (`checkout@v7`, `setup-python@v7`, `cache@v6`,
 
 Live dashboard link and screenshot at the top, workflow badges, a "feedback
 wanted" call, current corpus figures (100 active fiches) instead of the stale
-106. 103 tests.
+106. 126 tests.
 
 ## [0.25.2] — 2026-08-03
 

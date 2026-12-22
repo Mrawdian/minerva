@@ -5,7 +5,7 @@
 [![CI](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml)
 [![Weekly run](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml)
 [![Live site](https://img.shields.io/badge/live-mrawdian.github.io%2Fminerva-2f5d5a)](https://mrawdian.github.io/minerva/)
-![tests](https://img.shields.io/badge/tests-103%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-126%20passing-brightgreen)
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![output](https://img.shields.io/badge/output-EN%20%2B%20FR-6b46c1)
@@ -157,7 +157,7 @@ always has the current numbers.*
   is an AtomGit/GitCode connector, tracked in the [roadmap](ROADMAP.md).*
 - **LLM cost** ~$0.01 per repo (EN+FR pair, Haiku 4.5); full bootstrap ~$2-4; incremental runs
   cost only for changed repos
-- **103 automated tests** + GitHub Actions CI; **$0** offline rescoring
+- **126 automated tests** + GitHub Actions CI; **$0** offline rescoring
 
 ## 📚 Documentation
 

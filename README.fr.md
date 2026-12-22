@@ -5,7 +5,7 @@
 [![CI](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml)
 [![Run hebdo](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml)
 [![Site en ligne](https://img.shields.io/badge/en%20ligne-mrawdian.github.io%2Fminerva-2f5d5a)](https://mrawdian.github.io/minerva/)
-![tests](https://img.shields.io/badge/tests-103%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-126%20passing-brightgreen)
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![output](https://img.shields.io/badge/sortie-EN%20%2B%20FR-6b46c1)
@@ -65,7 +65,7 @@ Diff incrémental : `state.json` mémorise `pushed_at` par repo. À chaque run, 
 - **4 domaines** couverts (Embarqué, IoT, Robotique, Edge AI) avec scoring sémantique
 - **Coût LLM** : ~$0.01 par repo (paire EN+FR, Haiku 4.5), bootstrap complet ~$2-4
 - **Rescoring sans LLM** possible via `scripts/rescore.py` ($0)
-- **Tests automatisés** : 103 tests pytest, CI GitHub Actions
+- **Tests automatisés** : 126 tests pytest, CI GitHub Actions
 
 ## 🚀 Démo en 30 secondes
 
@@ -176,7 +176,7 @@ Définis dans `config/domains.json` avec des mots-clés bilingues CN/EN et des p
 
 - **Connecteur GitHub** pour les organisations chinoises absentes de Gitee (Bouffalo, Sophgo, Unitree, Kendryte, Allwinner) — `src/github_fetcher.py`, branché dans le pipeline, testé.
 - **Sortie bilingue native** — chaque run de `python src/pipeline.py` génère et maintient les deux jeux de fiches : anglais (par défaut) dans `output/fiches/`, français dans `output/fiches_fr/` — une seule génération de faits + traduction fidèle, zéro drift. README et CHANGELOG bilingues.
-- **Tests unitaires + CI GitHub Actions** — 103 tests pytest (`analyzer`, `translator`, `fetcher`, `github_fetcher`, `fiche_schema`).
+- **Tests unitaires + CI GitHub Actions** — 126 tests pytest (`analyzer`, `translator`, `fetcher`, `github_fetcher`, `fiche_schema`).
 - Filtrage des repos archivés / abandonnés (`translator.is_archived` : flag `archived`, statut `关闭`, staleness > 2 ans).
 
 ### Court terme

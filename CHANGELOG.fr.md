@@ -45,7 +45,7 @@ obsolète (`checkout@v7`, `setup-python@v7`, `cache@v6`,
 
 Lien et capture du tableau de bord en ligne en tête, badges des workflows, appel
 à retours, chiffres courants du corpus (100 fiches actives) à la place du 106
-périmé. 103 tests.
+périmé. 126 tests.
 
 ## [0.25.2] — 2026-08-03
 

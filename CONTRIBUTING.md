@@ -11,7 +11,7 @@ welcome. Please keep changes aligned with the project's scope (see
 ```bash
 git clone https://github.com/Mrawdian/minerva && cd minerva
 pip install -r requirements.txt
-python -m pytest -q          # 103 tests should pass
+python -m pytest -q          # 126 tests should pass
 ```
 
 For runs that hit the network you need a `.env` at the root (see the README):
