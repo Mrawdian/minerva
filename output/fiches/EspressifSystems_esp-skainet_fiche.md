@@ -3,11 +3,11 @@
 **Type:** Framework
 **Domain:** Edge AI
 **Relevance score:** 75/100
-**Problem solved:** Enable wake word detection and speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides offline inference for detecting custom wake words (e.g. 'Alexa', 'Hi ESP') and 200+ speech commands in Chinese/English with integrated audio preprocessing (AEC, VAD, noise suppression).
-**How it works:** ESP-Skainet is a C/C++ framework built on top of the ESP-IDF RTOS for ESP32 series. Core components include WakeNet (wake word detection engine), MultiNet (command recognition model), and Audio Front-End (AFE) module implementing AEC, VAD, BSS, and NS via fixed-point DSP. Models are deployed as quantized TensorFlow Lite or proprietary binary weights. Audio input streams from integrated PDM/I2S microphones or file storage (flash/SD card); output via serial/UART or local callbacks. Requires ESP-IDF toolchain and optionally ESP-SR documentation for model customization.
-**Chinese specificity:** Espressif Systems (Shanghai) is the fabless SoC vendor behind ESP32/ESP32-S3; this framework is part of Espressif's official speech recognition stack. Project targets Chinese voice assistants ('天猫精灵', 'Xiaomi') and Chinese command vocabularies as primary use cases. AFE qualified for Amazon Alexa Built-in certification, indicating compliance with international audio front-end standards rather than Chinese-specific ones.
-**Western equivalent:** Amazon Alexa Voice Service (AVS) Device SDK (C++, cloud-first), Edge Impulse ML (quantization and embedded deployment), Mozilla DeepSpeech (now discontinued), Mycroft OpenVoiceOS (open-source voice assistant, cloud optional)
-**Maturity:** Active (★ 25, 11 forks, updated 2026-10)
+**Problem solved:** Enable wake-word detection and offline speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides WakeNet (low-memory wake-word engine) and MultiNet (command recognition supporting up to 200 Chinese/English commands without model retraining).
+**How it works:** ESP-Skainet is an Espressif SDK built on top of ESP-IDF (the ESP32/ESP32-S3 framework) that integrates pre-trained neural-network models for speech tasks: WakeNet for wake-word detection and MultiNet for command classification. It includes an Audio Front-End (AFE) module that chains acoustic echo cancellation (AEC), voice activity detection (VAD), blind source separation (BSS), and noise suppression (NS). The code is C-based, runs on Xtensa cores (ESP32) and RISC-V cores (ESP32-S3), and accepts audio input from microphones or PCM/WAV files. ESP32-S3 is recommended because it has AI instructions and octal-SPI PSRAM for larger models.
+**Chinese specificity:** Espressif Systems (Shanghai) designed the ESP32 and ESP32-S3 SoCs. ESP-Skainet's WakeNet engine includes pre-trained wake words for Alexa, Tmall Genie (天猫精灵), and XiaoAI Assistant (小爱同学), reflecting localization to Chinese voice-interface use cases.
+**Western equivalent:** Amazon Alexa Voice Service SDK (Amazon), Google Speech-to-Text on-device models (Google), Porcupine wake-word engine (Picovoice)
+**Maturity:** Active (★ 25 on Gitee, 11 forks, updated 2026-10)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/EspressifSystems/esp-skainet
 ---

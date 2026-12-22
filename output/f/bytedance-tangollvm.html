@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ByteDance/tangollvm — Minerva</title>
-<meta name="description" content="Enable LLVM compiler optimizations (LTO, PGO) and advanced code generation for Go binaries without introducing runtime LLVM dependencies. Provides Go-aware LLVM IR lowering, ABI handling, and GC supp…">
+<meta name="description" content="Enable LLVM-based optimizations (LTO, PGO) for Go compilation by providing an LLVM fork with Go-specific ABIInternal calling conventions, GC/statepoint support, and runtime call patterns. This bridge…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/bytedance-tangollvm.html"><link rel="alternate" hreflang="fr" href="/f/bytedance-tangollvm.fr.html"><link rel="alternate" hreflang="en" href="/f/bytedance-tangollvm.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ByteDance/tangollvm — Minerva">
-<meta property="og:description" content="Enable LLVM compiler optimizations (LTO, PGO) and advanced code generation for Go binaries without introducing runtime LLVM dependencies. Provides Go-aware LLVM IR lowering, ABI handling, and GC supp…">
+<meta property="og:description" content="Enable LLVM-based optimizations (LTO, PGO) for Go compilation by providing an LLVM fork with Go-specific ABIInternal calling conventions, GC/statepoint support, and runtime call patterns. This bridge…">
 <meta property="og:url" content="/f/bytedance-tangollvm.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ByteDance/tangollvm — Minerva">
-<meta name="twitter:description" content="Enable LLVM compiler optimizations (LTO, PGO) and advanced code generation for Go binaries without introducing runtime LLVM dependencies. Provides Go-aware LLVM IR lowering, ABI handling, and GC supp…">
+<meta name="twitter:description" content="Enable LLVM-based optimizations (LTO, PGO) for Go compilation by providing an LLVM fork with Go-specific ABIInternal calling conventions, GC/statepoint support, and runtime call patterns. This bridge…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Enable LLVM compiler optimizations (LTO, PGO) and advanced code generation for Go binaries without introducing runtime LLVM dependencies. Provides Go-aware LLVM IR lowering, ABI handling, and GC support through a patched LLVM fork integrated into ByteDance&#x27;s Tango Go distribution.</p>
+      <p class="lede">Enable LLVM-based optimizations (LTO, PGO) for Go compilation by providing an LLVM fork with Go-specific ABIInternal calling conventions, GC/statepoint support, and runtime call patterns. This bridges ByteDance&#x27;s Tango Go distribution with LLVM&#x27;s compiler infrastructure.</p>
       <h2>How it works</h2>
-      <p>TangoLLVM is an LLVM monorepo fork (C++) that adds Go-specific passes and code generation: ABIInternal calling convention support, stack growth/morestack patterns, GC/statepoint utilities, and a minimal C API (llvm-c/TangoLLVM.h) consumed by Tango&#x27;s Go compiler frontend. The pipeline lowers Go SSA to LLVM IR, compiles to ELF/MachO relocatable objects, and merges results with standard Go toolchain outputs. Build requires C++17 toolchain, CMake ≥3.20, and Ninja; currently targets native Linux/amd64.</p>
+      <p>TangoLLVM is a fork of the upstream LLVM monorepo with Go-oriented enhancements: Go ABIInternal calling convention support in CodeGen, Go runtime utilities (stack growth, write barriers), GC/statepoint passes, and a small C API (llvm-c/TangoLLVM.h) consumed by the Tango Go frontend. The pipeline lowers Go SSA to LLVM IR, compiles to ELF/MachO relocatable objects, then merges with standard Go toolchain outputs. Written in C++ (LLVM standard); requires CMake ≥3.20, Ninja, and a C++17 toolchain; currently targets native Linux/x86-64.</p>
       <h2>Chinese specificity</h2>
-      <p>Hosted on Gitee/GitHub by ByteDance; no particular Chinese specificity beyond the author.</p>
+      <p>ByteDance (Beijing), a major Chinese internet company, developed this as the LLVM backbone of Tango, its enhanced Go distribution. The project targets integration with ByteDance&#x27;s internal Go compiler and toolchain infrastructure.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">LLVM upstream (llvm.org), Go compiler backend optimizations in upstream gc, Cilk compiler extensions</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">LLVM (LLVM Foundation), Go compiler upstream (Google)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-fsbl.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/fsbl</h4><p>Provide a First Stage Boot Loader (FSBL) implementation for CV18xx series SoCs that acts as ATF BL2, enabling boot of Linux and other operating systems on these Sophgo processors without relying on proprietary bootloader binaries.</p></a>
-<a class="rc" href="bouffalolab-bl-iot-sdk-components.html"><div class="t"><span class="s tnum">★ 59</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>bouffalolab/bl_iot_sdk-components</h4><p>Provides modular IoT components and drivers as a sub-module for the Bouffalo Lab IoT SDK, enabling developers to integrate wireless connectivity and embedded peripherals without reimplementing low-level hardware interfaces.</p></a>
-<a class="rc" href="unitreerobotics-unilidar-sdk2.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>unitreerobotics/unilidar_sdk2</h4><p>Provide a unified C++ SDK and ROS/ROS2 integration layer for the Unitree L2 LiDAR to acquire point cloud and IMU data, configure sensor parameters, and publish data to robotics middleware without proprietary closed-source drivers.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="sophgo-fsbl.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/fsbl</h4><p>Provide a First Stage Boot Loader (FSBL) that acts as ATF BL2 for Sophgo&#x27;s CV18xx series SoCs, enabling the boot sequence before higher-level firmware stages.</p></a>
+<a class="rc" href="rtthread-smart-build.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>rtthread/smart-build</h4><p>Build system to compile RT-Thread kernel, rootfs (via Busybox), and bootloader for RT-Thread &#x27;smart&#x27; using OpenEmbedded/Bitbake as the meta-layer, targeting emulated and real ARM64 platforms.</p></a>
+<a class="rc" href="sophgo-bootloader-arm64.html"><div class="t"><span class="s tnum">score 56</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/bootloader-arm64</h4><p>Provides a bootloader implementation for Sophgo&#x27;s Sophon AI chips (BM1684 family). Enables boot sequence initialization and kernel loading on ARM64-based inference SoCs.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20ByteDance/tangollvm%20%E2%80%94%20&amp;fiche=ByteDance/tangollvm">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

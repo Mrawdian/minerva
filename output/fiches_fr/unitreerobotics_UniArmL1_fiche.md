@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/UniArmL1
 **Type :** Framework
-**Domaine :** Edge AI
+**Domaine :** Robotique
 **Score de pertinence :** 74/100
-**Problème résolu :** Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec collecte de données standardisée (angles articulaires + images caméra à fréquence fixe) qui s'intègre directement avec les pipelines d'entraînement par apprentissage par imitation, comblant l'écart entre la téléopération matérielle et le flux de travail ML en aval.
-**Comment ça marche :** Framework basé sur Python supportant trois modes d'entrée (contrôleur VR via XRoboToolkit, clavier, leader-follower) commandant un bras 6-DDL sur ports série (par défaut /dev/ttyACM1, /dev/ttyACM2). L'enregistrement des données capture les états articulaires et les flux multi-caméra à Hz configurable (par défaut 50 Hz), générant des ensembles de données compatibles avec unitree_lerobot (fork Hugging Face LeRobot). Utilise des modèles URDF pour la cinématique et Meshcat pour la visualisation ; dépend des bibliothèques de robotique standard (scipy, numpy) et XRoboToolkit-PC-Service pour l'entrée VR.
-**Spécificité chinoise :** Hébergé sur GitHub par unitreerobotics (Unitree Robotics, entreprise chinoise de robotique) ; aucune affiliation particulière avec un fournisseur de chipset chinois ou une norme — purement un framework logiciel de téléopération/collecte de données indépendant de l'implémentation silicium.
-**Équivalent occidental :** LeRobot (Hugging Face), Mobile ALOHA (Stanford — téléopération Python + collecte de données pour apprentissage par imitation), PyBullet + scripts de téléopération personnalisés
+**Problème résolu :** Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec trois modes de contrôle (contrôleur VR, clavier, maître-esclave) et un pipeline standardisé de collecte de données qui s'intègre directement à l'entraînement par apprentissage par imitation via unitree_lerobot.
+**Comment ça marche :** Système de téléopération basé sur Python supportant l'entrée VR (via XRoboToolkit sur casques VR Pico), l'entrée clavier et le mirroring physique de bras maître. La collecte de données enregistre les angles articulaires et les images caméra à une fréquence configurable (50 Hz par défaut) sur disque. Utilise des modèles URDF pour la cinématique du bras et Meshcat pour la visualisation 3D optionnelle. La communication série (RS-232/USB-vers-série) connecte le matériel du bras UniArmL1 ; les ensembles de données collectés sont formatés pour consommation directe par unitree_lerobot (framework LeRobot HuggingFace).
+**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) est un fabricant chinois de robots quadrupèdes et humanoïdes. L'UniArmL1 est le propre bras 6-DDL open-source d'Unitree avec composants imprimables en 3D et intégration dans l'écosystème Unitree ; les ensembles de données collectés alimentent unitree_lerobot, le pipeline d'apprentissage par imitation d'Unitree.
+**Équivalent occidental :** PyBullet avec extensions de téléopération (CMU), liaisons robotiques Pybind11 (open-source), base de code de téléopération Mobile ALOHA (Stanford)
 **Maturité :** Actif (★ 39, 8 forks, mis à jour 2026-08)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/UniArmL1

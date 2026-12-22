@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/ramdisk — Minerva (FR)</title>
-<meta name="description" content="Générer des systèmes de fichiers racine pour les SoC SOPHGO de la série CV18xx en fusionnant des fichiers de configuration indépendants de la plateforme et spécifiques à la plateforme, réduisant les…">
+<meta name="description" content="Fournir une configuration rootfs standard et des outils de compilation pour les SoCs de vision CV18xx de Sophgo, permettant l&#x27;assemblage rapide du système de fichiers et le déploiement pour les appli…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-ramdisk.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-ramdisk.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-ramdisk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/ramdisk — Minerva (FR)">
-<meta property="og:description" content="Générer des systèmes de fichiers racine pour les SoC SOPHGO de la série CV18xx en fusionnant des fichiers de configuration indépendants de la plateforme et spécifiques à la plateforme, réduisant les…">
+<meta property="og:description" content="Fournir une configuration rootfs standard et des outils de compilation pour les SoCs de vision CV18xx de Sophgo, permettant l&#x27;assemblage rapide du système de fichiers et le déploiement pour les appli…">
 <meta property="og:url" content="/f/sophgo-ramdisk.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/ramdisk — Minerva (FR)">
-<meta name="twitter:description" content="Générer des systèmes de fichiers racine pour les SoC SOPHGO de la série CV18xx en fusionnant des fichiers de configuration indépendants de la plateforme et spécifiques à la plateforme, réduisant les…">
+<meta name="twitter:description" content="Fournir une configuration rootfs standard et des outils de compilation pour les SoCs de vision CV18xx de Sophgo, permettant l&#x27;assemblage rapide du système de fichiers et le déploiement pour les appli…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -185,7 +185,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">53<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
     <div class="rmeta">Board Support Package · Actif</div>
   </div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Générer des systèmes de fichiers racine pour les SoC SOPHGO de la série CV18xx en fusionnant des fichiers de configuration indépendants de la plateforme et spécifiques à la plateforme, réduisant les efforts manuels dans la compilation croisée et la création d&#x27;images Linux embarqué pour cette famille de puces.</p>
+      <p class="lede">Fournir une configuration rootfs standard et des outils de compilation pour les SoCs de vision CV18xx de Sophgo, permettant l&#x27;assemblage rapide du système de fichiers et le déploiement pour les applications de vision embarquée.</p>
       <h2>Comment ça marche</h2>
-      <p>Le projet organise les composants rootfs dans un répertoire prebuild (en-têtes/bibliothèques pour la compilation croisée), un répertoire target (fichiers communs indépendants de la plateforme et fichiers overlay spécifiques à la plateforme qui fusionnent lors de la construction), et des outils pour la génération rootfs. La gestion de la configuration utilise deux types de fichiers : des fichiers .txt listant le contenu du ramdisk et des fichiers .its pour la génération ITB (image tree blob). Les scripts de construction traitent ces configurations pour assembler l&#x27;image du système de fichiers final.</p>
+      <p>Le dépôt contient une structure de répertoires pour construire des systèmes de fichiers racine : un dossier &#x27;prebuild&#x27; avec des en-têtes de compilation croisée et des bibliothèques, un dossier &#x27;target&#x27; divisé en configurations indépendantes de la plateforme (common) et dépendantes de la plateforme (overlay) qui fusionnent pendant la compilation, un dossier &#x27;tools&#x27; avec des scripts et utilitaires pour la génération de rootfs, et un dossier &#x27;configs&#x27; contenant des manifestes de liste de fichiers (.txt) et des configurations d&#x27;image device-tree (.its). Les langages sont principalement des scripts shell et des fichiers de configuration. Il cible les SoCs de la série CV18xx construits sur des cœurs RISC-V T-Head C906.</p>
       <h2>Spécificité chinoise</h2>
-      <p>SOPHGO est un fournisseur de semi-conducteurs chinois spécialisé dans les processeurs d&#x27;IA en périphérie et CV18xx est leur gamme de produits SoC ; ce projet est l&#x27;infrastructure officielle de configuration rootfs et de construction pour les déploiements Linux embarqué de SOPHGO sur ces processeurs.</p>
+      <p>Sophgo (算能科技) est une fabless company chinoise qui fabrique les SoCs de vision CV18xx (dotés de cœurs RISC-V T-Head C906) pour lesquels cette configuration rootfs est conçue, ciblant particulièrement les cartes de vision embarquée telles que Milk-V Duo.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Buildroot (Linux Foundation), OpenEmbedded, Yocto Project — cadres génériques rootfs/BSP ; à confirmer si SOPHGO maintient des correctifs spécifiques au fournisseur ou s&#x27;il s&#x27;agit d&#x27;une version amont Linux inmodifiée.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Buildroot (Free Electrons / Communauté Buildroot), OpenEmbedded / meta-layers (Projet OpenEmbedded), Yocto Project (Fondation Linux)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-tpu-megatron-patch.fr.html"><div class="t"><span class="s tnum">★ 54</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/TPU-Megatron-Patch</h4><p>Adapter le framework d&#x27;entraînement distribué Megatron pour s&#x27;exécuter sur les accélérateurs TPU SOPHGO pour l&#x27;entraînement de modèles de langage volumineux (LLM) et de modèles de langage visuel (VLM), en remplaçant les pipelines d&#x27;entraînement centrés sur GPU par un entraînement distribué optimisé pour TPU.</p></a>
-<a class="rc" href="openharmony-device-board-hihope.fr.html"><div class="t"><span class="s tnum">★ 54</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>openharmony/device_board_hihope</h4><p>Aucun README ou description disponible ; le dépôt semble être un stub de package de support de carte pour OpenHarmony OS ciblant les cartes de développement HiHope, mais les problèmes techniques spécifiques ou les cibles matérielles ne peuvent pas être déterminés à partir des métadonnées accessibles.</p></a>
-<a class="rc" href="bouffalolab-bl-iot-sdk-customer-app.fr.html"><div class="t"><span class="s tnum">★ 55</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>bouffalolab/bl_iot_sdk-customer_app</h4><p>Fournit un module d&#x27;application client en tant que sous-composant du BL IoT SDK Tiny, ciblant les chipsets Bouffalo Lab pour le développement de firmware IoT avec mise en réseau intégrée et fonctionnement basse consommation.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="sophgo-bootloader-arm64.fr.html"><div class="t"><span class="s tnum">score 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/bootloader-arm64</h4><p>Fournit une implémentation de bootloader pour les puces IA Sophon de Sophgo (famille BM1684). Active l&#x27;initialisation de la séquence de démarrage et le chargement du noyau sur les SoCs d&#x27;inférence basés sur ARM64.</p></a>
+<a class="rc" href="kendryte-k230-rtos-sdk.fr.html"><div class="t"><span class="s tnum">score 50</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>kendryte/k230_rtos_sdk</h4><p>Fournir un SDK complet basé sur RTOS et un environnement de développement pour le SoC RISC-V K230, regroupant le noyau temps réel RT-Smart, la chaîne d&#x27;outils et l&#x27;infrastructure de compilation du micrologiciel pour accélérer le développement d&#x27;applications embarquées sur le processeur edge-AI de Canaan.</p></a>
+<a class="rc" href="bytedance-tangollvm.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>ByteDance/tangollvm</h4><p>Activer les optimisations basées sur LLVM (LTO, PGO) pour la compilation Go en fournissant un fork LLVM avec les conventions d&#x27;appel ABIInternal spécifiques à Go, le support GC/statepoint et les modèles d&#x27;appels d&#x27;exécution. Cela établit un pont entre la distribution Tango Go de ByteDance et l&#x27;infrastructure du compilateur LLVM.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20sophgo/ramdisk%20%E2%80%94%20&amp;fiche=sophgo/ramdisk">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

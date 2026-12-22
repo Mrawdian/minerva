@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/R1-7A — Minerva</title>
-<meta name="description" content="Enable teleoperation of single and dual 7-axis robot arms (R1-7A) using PICO VR controllers with synchronized multi-camera recording and trajectory replay in simulation or on real hardware.">
+<meta name="description" content="Enable teleoperation and imitation learning data collection for Unitree&#x27;s R1-7A robotic arm using VR hand controllers (PICO) with synchronized multi-camera recording and trajectory replay in simulati…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-r1-7a.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-r1-7a.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-r1-7a.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/R1-7A — Minerva">
-<meta property="og:description" content="Enable teleoperation of single and dual 7-axis robot arms (R1-7A) using PICO VR controllers with synchronized multi-camera recording and trajectory replay in simulation or on real hardware.">
+<meta property="og:description" content="Enable teleoperation and imitation learning data collection for Unitree&#x27;s R1-7A robotic arm using VR hand controllers (PICO) with synchronized multi-camera recording and trajectory replay in simulati…">
 <meta property="og:url" content="/f/unitreerobotics-r1-7a.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/R1-7A — Minerva">
-<meta name="twitter:description" content="Enable teleoperation of single and dual 7-axis robot arms (R1-7A) using PICO VR controllers with synchronized multi-camera recording and trajectory replay in simulation or on real hardware.">
+<meta name="twitter:description" content="Enable teleoperation and imitation learning data collection for Unitree&#x27;s R1-7A robotic arm using VR hand controllers (PICO) with synchronized multi-camera recording and trajectory replay in simulati…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -187,28 +187,28 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">61<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
-    <div class="rmeta">Application · Active</div>
+    <div class="rmeta">Framework · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/R1-7A</h1>
-    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Application</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Enable teleoperation of single and dual 7-axis robot arms (R1-7A) using PICO VR controllers with synchronized multi-camera recording and trajectory replay in simulation or on real hardware.</p>
+      <p class="lede">Enable teleoperation and imitation learning data collection for Unitree&#x27;s R1-7A robotic arm using VR hand controllers (PICO) with synchronized multi-camera recording and trajectory replay in simulation or real-time.</p>
       <h2>How it works</h2>
-      <p>Python-based teleoperation framework using PICO XR controllers for arm pose tracking via XRoboToolkit; records joint states and multi-camera feeds to MCAP format; supports MuJoCo simulation and real-time hardware replay at 90 Hz control loop and 30 Hz camera observation. Dependencies include Unitree SDK, MuJoCo, ROS2 (conda environment), and 4-channel USB-to-485 serial modules for hardware communication.</p>
+      <p>Python-based teleoperation framework that interfaces PICO XR hand controllers to single or dual R1-7A 7-DOF arms and Dex1 grippers over serial (USB-485 adapters). Records joint targets, motor states, and multi-view camera streams into MCAP format at 90 Hz control rate and 30 Hz observation rate. Supports MuJoCo simulation for trajectory visualization and real-hardware playback without VR hardware. Main entry point is `scripts/teleop.py` with mode flags (--right, --left, --dual, --sim) and optional recording (--record).</p>
       <h2>Chinese specificity</h2>
-      <p>Developed by Unitree Robotics, a Chinese manufacturer of quadruped and humanoid robotic systems; targets proprietary Unitree R1-7A arms and Dex1 grippers. No compliance with mainland standards cited; primary integration is with Unitree&#x27;s own motor SDK and hardware ecosystems.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) is the maker of R1-7A and Dex1 hardware. The framework integrates Unitree&#x27;s motor control SDK and gripper interface over proprietary serial protocols.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">No known direct equivalent — specific to Unitree hardware; loosely comparable to Teleoperation frameworks for UR / ABB arms via ROS, but Unitree&#x27;s integration with PICO XR and MCAP-based data capture is distinct.</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">ROS2 MoveIt Commander with Gazebo (Open Robotics), NVIDIA Isaac Sim with Isaac SDK (NVIDIA), Universal Robots URScript with URSim (Universal Robots)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Application</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
       <div class="r"><dt>Stars</dt><dd>13 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>0</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-uni-calib.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/uni_calib</h4><p>Streamline multi-camera calibration (intrinsic, extrinsic, hand-eye) for quadruped and humanoid robots by automating image capture, calibration computation, and result deployment through a browser-based interface, eliminating manual calibration workflows and reducing setup time.</p></a>
-<a class="rc" href="unitreerobotics-z1-ros.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/z1_ros</h4><p>Provide a ROS driver stack for the Unitree Z1 robotic arm, bridging the gap between the proprietary Z1 SDK (UDP-based communication) and MoveIt motion planning middleware through a hardware abstraction layer.</p></a>
-<a class="rc" href="unitreerobotics-d2-arm.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/D2-Arm</h4><p>Provides SDK, control software, and ROS integration for Unitree&#x27;s D2 robotic arm. Specifically addresses the lack of open delivery packages that bundle Python SDK (with UDP and USB serial support), Docker-based supervision interface (ArmEcho), and URDF models for simulation and motion planning.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-dfx-inspire-service.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Provides a middleware controller for Unitree&#x27;s RH56DFX dexterous hand (12-motor per hand) on H1 and G1 humanoid robots, translating high-level motor command messages into serial-based hardware control via the unitree_sdk2 DDS interface.</p></a>
+<a class="rc" href="unitreerobotics-uni-calib.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/uni_calib</h4><p>Streamline camera calibration (intrinsic, extrinsic, hand-eye) for Unitree robots by automating image capture, board detection, and coefficient computation in a browser-based interface, eliminating manual OpenCV workflows and enabling one-click deployment of calibration results to the robot.</p></a>
+<a class="rc" href="unitreerobotics-unitree-rl-gym.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_rl_gym</h4><p>Provides a reinforcement learning training and deployment framework for Unitree legged and humanoid robots (Go2, G1, H1). Enables training locomotion policies in a physics simulator (MuJoCo-based Gym environment) and deploying them to physical hardware via a sim-to-real workflow.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/R1-7A%20%E2%80%94%20&amp;fiche=unitreerobotics/R1-7A">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

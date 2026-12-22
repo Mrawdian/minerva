@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree-motor-debugging-assistant — Minerva (FR)</title>
-<meta name="description" content="Fournir une interface graphique Windows pour le débogage en temps réel, l&#x27;ajustement des paramètres et la gestion du micrologiciel des moteurs sans balais Unitree GO-M8010-6 via communication série,…">
+<meta name="description" content="Fournir une interface graphique Windows pour l&#x27;accordage en temps réel, les diagnostics et la gestion du micrologiciel des actionneurs moteurs Unitree GO-M8010-6 via communication série.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-motor-debugging-assistant.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-motor-debugging-assistant.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-motor-debugging-assistant.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree-motor-debugging-assistant — Minerva (FR)">
-<meta property="og:description" content="Fournir une interface graphique Windows pour le débogage en temps réel, l&#x27;ajustement des paramètres et la gestion du micrologiciel des moteurs sans balais Unitree GO-M8010-6 via communication série,…">
+<meta property="og:description" content="Fournir une interface graphique Windows pour l&#x27;accordage en temps réel, les diagnostics et la gestion du micrologiciel des actionneurs moteurs Unitree GO-M8010-6 via communication série.">
 <meta property="og:url" content="/f/unitreerobotics-unitree-motor-debugging-assistant.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree-motor-debugging-assistant — Minerva (FR)">
-<meta name="twitter:description" content="Fournir une interface graphique Windows pour le débogage en temps réel, l&#x27;ajustement des paramètres et la gestion du micrologiciel des moteurs sans balais Unitree GO-M8010-6 via communication série,…">
+<meta name="twitter:description" content="Fournir une interface graphique Windows pour l&#x27;accordage en temps réel, les diagnostics et la gestion du micrologiciel des actionneurs moteurs Unitree GO-M8010-6 via communication série.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,61 +183,58 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>unitree-motor-debugging-assistant</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-motor-debugging-assistant.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">63<span class="unit">/100</span></span></div>
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">60<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
+    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Tool · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree-motor-debugging-assistant</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Tool</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Tool</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir une interface graphique Windows pour le débogage en temps réel, l&#x27;ajustement des paramètres et la gestion du micrologiciel des moteurs sans balais Unitree GO-M8010-6 via communication série, éliminant le besoin d&#x27;outils en ligne de commande ou d&#x27;utilitaires propriétaires fermés.</p>
+      <p class="lede">Fournir une interface graphique Windows pour l&#x27;accordage en temps réel, les diagnostics et la gestion du micrologiciel des actionneurs moteurs Unitree GO-M8010-6 via communication série.</p>
       <h2>Comment ça marche</h2>
-      <p>Un frontal basé sur Electron (HTML/CSS/JavaScript) communique via HTTP et WebSocket avec un serveur backend local Node.js/C++ (server.exe) s&#x27;exécutant sur localhost:26565. Le backend gère l&#x27;énumération des ports série, l&#x27;analyse du protocole moteur (ID moteur, mode, couple, vitesse, position, température, drapeaux d&#x27;erreur), la distribution des commandes et le téléchargement du binaire du micrologiciel. Les opérations de configuration incluent la requête/modification d&#x27;ID, la récupération de mode, le contrôle d&#x27;auto-calibrage, l&#x27;effacement d&#x27;erreurs et le flashage du micrologiciel .bin. Les journaux sont écrits dans %APPDATA%\unitree-motor-debugging-assistant\logs\.</p>
+      <p>Application de bureau basée sur Electron (interface multilingue CN/EN) associée à un service backend local (server.exe) fonctionnant sous Windows. Le frontend communique avec le backend via HTTP et WebSocket sur localhost:26565. Prend en charge l&#x27;affichage de la télémétrie en temps réel (ID moteur, mode, couple, vitesse, position, température, état d&#x27;erreur), l&#x27;entrée de paramètres (couple/vitesse/position cible, gains de contrôle kp/kd, fréquence de communication) et les outils de configuration (requête/modification d&#x27;ID, mise à jour du micrologiciel à partir de fichiers .bin, contrôle de l&#x27;étalonnage automatique, effacement d&#x27;erreurs, journalisation). Journaux écrits dans %APPDATA%\unitree-motor-debugging-assistant\logs\.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, HangZhou YuShu TECHNOLOGY CO.,LTD.) est un fabricant chinois de robots quadrupèdes et humanoïdes ; cet outil est leur utilitaire officiel de débogage moteur pour leur gamme d&#x27;actionneurs GO-M8010-6. Aucune intégration avec les plateformes cloud chinoises ou les fournisseurs de puces n&#x27;est documentée.</p>
+      <p>Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1) et leurs propres actionneurs ; cet outil est un assistant de débogage propriétaire pour le moteur GO-M8010-6 intégré dans la plateforme robotique Unitree.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Aucun équivalent direct connu — spécifique au protocole moteur propriétaire et à l&#x27;écosystème matériel d&#x27;Unitree ; comparable aux interfaces graphiques d&#x27;ajustement moteur fournies par les fabricants (par exemple, Maxon EPOS Studio, Elmo Studio) mais fermées et spécifiques au moteur.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Interfaces graphiques de contrôle moteur ROS (par exemple, greffons rqt d&#x27;Open Robotics), outils d&#x27;accordage moteur du fabricant (par exemple, MAXON EPOS Studio, logiciel de mise en service Maxon motor)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>0 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>0</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>5 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>1</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-07</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree-motor-debugging-assistant" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="bouffalolab-bouffalo-sdk-drivers.fr.html"><div class="t"><span class="s tnum">★ 64</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>bouffalolab/bouffalo_sdk-drivers</h4><p>Fournir une couche d&#x27;abstraction matérielle (HAL) open-source, une gestion des paramètres RF et des pilotes système sur puce pour les plateformes de microcontrôleurs Bouffalo Lab, éliminant l&#x27;enfermement propriétaire aux distributions de pilotes.</p></a>
-<a class="rc" href="unitreerobotics-unilidar-sdk2.fr.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>unitreerobotics/unilidar_sdk2</h4><p>Fournir un SDK C++ unifié et une couche d&#x27;intégration ROS/ROS2 pour le LiDAR Unitree L2 afin d&#x27;acquérir les données de nuage de points et d&#x27;IMU, configurer les paramètres du capteur et publier les données vers le middleware de robotique sans pilotes propriétaires fermés.</p></a>
-<a class="rc" href="unitreerobotics-digital-servo.fr.html"><div class="t"><span class="s tnum">★ 65</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>unitreerobotics/digital_servo</h4><p>Fournir des implémentations de référence pour communiquer avec les servomoteurs articulaires sans balais Unitree J288/S288 sur un bus TTL semi-duplex (6 Mbps, 8N1). Permet à la fois les tests basés sur PC via terminal série et l&#x27;intégration embarquée sur microcontrôleurs STM32 sans dépendre de pilotes propriétaires fermés.</p></a></div></section>
+  <section class="related"><div class="lbl">Autres fiches en Robotique</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-z1-sdk.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/z1_sdk</h4><p>Fournir un SDK logiciel pour contrôler le bras robotique Z1 de Unitree, incluant les protocoles de communication bas niveau, la cinématique et les interfaces de contrôle de mouvement pour les applications C++ et Python.</p></a>
+<a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit un contrôleur middleware pour la main dextère RH56DFX d&#x27;Unitree (12 moteurs par main) sur les robots humanoïdes H1 et G1, traduisant les messages de commande moteur de haut niveau en contrôle matériel basé sur série via l&#x27;interface DDS du unitree_sdk2.</p></a>
+<a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/R1-7A</h4><p>Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour le bras robotique R1-7A de Unitree en utilisant des contrôleurs VR manuels (PICO) avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou en temps réel.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree-motor-debugging-assistant%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree-motor-debugging-assistant">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

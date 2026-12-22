@@ -1,12 +1,12 @@
 ---
 ## sophgo/sophon-sail
-**Type :** Library
+**Type :** Framework
 **Domaine :** Edge AI
 **Score de pertinence :** 60/100
-**Problème résolu :** Simplifier le déploiement de l'inférence deep-learning et du prétraitement de vision (décodage, redimensionnement, normalisation) sur les accélérateurs TPU SOPHON en fournissant des APIs C++ et Python unifiées qui encapsulent les bibliothèques bas niveau libsophon, bmcv, sophon-ffmpeg et sophon-opencv avec des chemins accélérés par le matériel pour chaque étape.
-**Comment ça marche :** SAIL (SOPHON Artificial Intelligent Library) encapsule quatre bibliothèques SOPHON essentielles (runtime libsophon, traitement d'images bmcv, décodage vidéo sophon-ffmpeg, E/S d'images sophon-opencv) dans des interfaces C++ et Python ; prend en charge trois modes de déploiement—PCIe (hôte x86), SOC (ARM SoC compilé de manière croisée) et ARM_PCIe (ARM compilé de manière croisée avec carte BM168x)—utilisant le système de compilation CMake avec PYTHON_EXECUTABLE, LIBSOPHON_BASIC_PATH, FFMPEG_BASIC_PATH et OPENCV_BASIC_PATH configurables ; fournit la gestion de la mémoire Tensor et une compilation optionnelle réservée au runtime (ONLY_RUNTIME=ON) qui exclut les modules multimédias.
-**Spécificité chinoise :** SOPHON est la ligne d'accélérateurs TPU propriétaires de SOPHGO ; SOPHGO est une entreprise de conception de puces IA basée à Pékin. La bibliothèque cible les produits TPU BM168x et BM1688 de SOPHGO, qui font partie de l'écosystème d'accélérateurs chinois en concurrence avec les cartes d'inférence NVIDIA.
-**Équivalent occidental :** TensorRT (NVIDIA), OpenVINO (Intel), TVM (Apache)
+**Problème résolu :** Fournit une couche API unifiée C++ et Python pour déployer l'inférence d'apprentissage profond sur les TPU SOPHON, en abstraisant l'accélération matérielle pour le décodage vidéo, le prétraitement d'images et l'inférence de modèles.
+**Comment ça marche :** SAIL (SOPHON Artificial Intelligent Library) encapsule les API de bas niveau libsophon, sophon-ffmpeg, sophon-opencv et bmruntime. Il offre des liaisons C++ (via le système de compilation CMake) et des liaisons Python (via pybind11) pour l'inférence, le décodage vidéo et le traitement d'images avec accélération matérielle sur les SoC SOPHON. Supporte les modes de compilation : PCIe (hôte x86), SOC (compilation croisée pour ARM Cortex-A sur les SoC SOPHON) et arm_PCIe (compilation croisée pour les hôtes ARM avec cartes TPU BM168x). La mémoire tensorielle est gérée automatiquement.
+**Spécificité chinoise :** SAIL cible les SoC équipés de TPU SOPHON de Sophgo (算能) (série BM1684/BM1684X/BM1688 avec cœurs ARM Cortex-A). La bibliothèque est conçue pour simplifier les flux de travail de déploiement sur le matériel d'inférence de Sophgo.
+**Équivalent occidental :** TensorFlow Lite (Google), ONNX Runtime (Microsoft), TVM (Apache)
 **Maturité :** Actif (★ 20, 3 forks, mis à jour 2026-10)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/sophgo/sophon-sail

@@ -3,10 +3,10 @@
 **Type :** Documentation
 **Domaine :** Embarqué
 **Score de pertinence :** 22/100
-**Problème résolu :** Fournit une documentation complète pour le SDK RTOS uniquement Canaan Kendryte K230, couvrant la compilation du SDK, le flashage du firmware, le développement d'applications, les API IA/multimédia et la compatibilité matérielle—éliminant la fragmentation entre les sources dispersées pour les développeurs K230.
-**Comment ça marche :** Référentiel de documentation bilingue (chinois/anglais) utilisant Markdown et génération HTML basée sur Sphinx. Couvre les procédures de construction du SDK, les outils de flashage, les API de développement d'applications C/C++, les cadres d'inférence IA, le support multimédia et les matrices de compatibilité matérielle. Nécessite Python 3, les dépendances Sphinx et un serveur de modèles distant (WEB_DOCS_BUILDER_URL) pour le rendu HTML. Documentation organisée en guides de démarrage rapide, références d'API, rubriques de développement avancé et sections FAQ.
-**Spécificité chinoise :** Maintenue par Canaan (嘉楠), fournisseur du SoC RISC-V Kendryte K230 ; il s'agit de la documentation officielle pour l'écosystème SDK RTOS K230, intégrale au positionnement de Canaan en IA embarquée et IoT sur le marché chinois.
-**Équivalent occidental :** Documentation Zephyr RTOS (Linux Foundation), documentation ESP-IDF (Espressif), documentation Nordic nRF SDK (Nordic Semiconductor)
+**Problème résolu :** Fournit une documentation bilingue complète (chinois–anglais) pour le SDK RTOS uniquement K230, couvrant la compilation du firmware, le flashage, le développement d'applications et d'IA, ainsi que la compatibilité matérielle.
+**Comment ça marche :** Référentiel de documentation couvrant le SDK RTOS Canaan K230, qui cible les SoCs K230 (cœurs RISC-V T-Head C908 duaux avec accélérateur KPU). Le contenu s'étend aux procédures de compilation du SDK, au flashage du bootloader/firmware, aux APIs de développement d'applications, à la compilation de modèles IA via nncase, au support multimédia et à la compatibilité matérielle. La documentation est rédigée en Markdown avec une structure bilingue (répertoires zh/ et en/) et peut être construite en HTML via Python et Sphinx ; le processus de compilation nécessite Python 3, les dépendances Sphinx et un serveur de modèles externe.
+**Spécificité chinoise :** Canaan Inc. (嘉楠科技) développe le SoC edge-AI K230 avec des cœurs RISC-V T-Head et un KPU propriétaire (Knowledge Processing Unit) pour l'accélération des réseaux de neurones ; nncase est le compilateur de Canaan pour la quantification et le mappage de modèles sur le KPU.
+**Équivalent occidental :** Documentation Pico SDK (Raspberry Pi), documentation nRF Connect SDK (Nordic Semiconductor), manuels de référence STM32 et documentation middleware (STMicroelectronics)
 **Maturité :** Actif (★ 3, 2 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/kendryte/k230_rtos_docs

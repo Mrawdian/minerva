@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_robotskills — Minerva</title>
-<meta name="description" content="Enable Unitree humanoid and quadrupedal robots (R1-D, R1-7a, G1-D) to execute complex manipulation and navigation tasks by chaining vision-based perception with LLM/reasoning model calls, without req…">
+<meta name="description" content="Enable Unitree humanoid and quadruped robots to perform complex manipulation and navigation tasks by integrating language-model agents with real-time robot control APIs, eliminating the need for per-…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-robotskills.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-robotskills.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-robotskills.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_robotskills — Minerva">
-<meta property="og:description" content="Enable Unitree humanoid and quadrupedal robots (R1-D, R1-7a, G1-D) to execute complex manipulation and navigation tasks by chaining vision-based perception with LLM/reasoning model calls, without req…">
+<meta property="og:description" content="Enable Unitree humanoid and quadruped robots to perform complex manipulation and navigation tasks by integrating language-model agents with real-time robot control APIs, eliminating the need for per-…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-robotskills.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_robotskills — Minerva">
-<meta name="twitter:description" content="Enable Unitree humanoid and quadrupedal robots (R1-D, R1-7a, G1-D) to execute complex manipulation and navigation tasks by chaining vision-based perception with LLM/reasoning model calls, without req…">
+<meta name="twitter:description" content="Enable Unitree humanoid and quadruped robots to perform complex manipulation and navigation tasks by integrating language-model agents with real-time robot control APIs, eliminating the need for per-…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,61 +183,58 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>unitree_robotskills</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-robotskills.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">77<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
     <div class="rmeta">Framework · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_robotskills</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Enable Unitree humanoid and quadrupedal robots (R1-D, R1-7a, G1-D) to execute complex manipulation and navigation tasks by chaining vision-based perception with LLM/reasoning model calls, without requiring task-specific training data or model fine-tuning.</p>
+      <p class="lede">Enable Unitree humanoid and quadruped robots to perform complex manipulation and navigation tasks by integrating language-model agents with real-time robot control APIs, eliminating the need for per-task data collection or model fine-tuning.</p>
       <h2>How it works</h2>
-      <p>A skill-based framework where each task (painting, chess, sandwich assembly, cloth folding, etc.) is defined by a SKILL.md specification and Python/C++ tool implementations that interface with Unitree robot SDKs (arm control, gripper actuation, wheel odometry, onboard cameras). Skills compose perception modules (image segmentation, pose estimation via LLM vision APIs), planning logic (stroke/trajectory generation, board state parsing), and low-level robot commands. Supports multiple LLM backends (GPT-6 Astra, Claude, DeepSeek, Qwen) via agent harnesses (Claude Code, DeepSeek-Harness, Codex) that call tool APIs exposed by each skill.</p>
+      <p>A skill consists of a task description file (SKILL.md) and Python code exposing tool functions that an LLM agent can call. Each skill wraps unitree_sdk2 (Unitree&#x27;s proprietary SDK using DDS/CycloneDDS for robot control) to send motion commands to R1-D, R1-7a, or G1-D humanoids and G1-D quadrupeds. The framework is model-agnostic: users connect any agent harness (Codex, Claude Code, DeepSeek-Harness) to the skills, and the agent orchestrates robot actions. Skills are written in Python and tested on physical robots.</p>
       <h2>Chinese specificity</h2>
-      <p>Hosted on GitHub by Unitree Robotics, a Beijing-based legged robot manufacturer. The project showcases Unitree&#x27;s R-series and G-series hardware platforms but has no mandatory dependency on Chinese chipsets or cloud services; model backends include both Chinese (DeepSeek, Qwen) and Western (GPT, Claude) alternatives.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) develops the R1-D, R1-7a and G1-D humanoid robots and B2 quadruped, all controlled via the company&#x27;s proprietary unitree_sdk2 and DDS middleware.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">No known direct equivalent — specific combination of embodied AI task framework + vendor robot SDK + multi-model backend abstraction targeting humanoid/quadrupedal platforms.</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">PyRobot (Facebook/Meta), Stretch-ROS (Hello Robot), Mobile-Manipulation-Kit (CMU), None — most Western robot manipulation SDKs do not natively integrate LLM agents for zero-shot task execution at this level of integration.</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
-      <div class="r"><dt>Stars</dt><dd>369 ★</dd></div>
+      <div class="r"><dt>Stars</dt><dd>370 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>47</dd></div>
       <div class="r"><dt>Last push</dt><dd>2026-12</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree_robotskills" target="_blank" rel="noopener">View on GitHub →</a>
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-lerobot.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_lerobot</h4><p>Enable training and deployment of imitation learning policies on Unitree G1 dual-arm robots using the LeRobot framework, with data conversion utilities for proprietary Unitree hand formats (Dex1, Dex3, BrainCo, Inspire1) into LeRobot-compatible datasets.</p></a>
-<a class="rc" href="unitreerobotics-unitree-rl-mjlab.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Provides a lightweight, modular reinforcement learning framework for training locomotion and motion control policies on Unitree humanoid and quadruped robots using MuJoCo physics simulation, with direct sim-to-real transfer pipeline avoiding dependency on proprietary Isaac Sim infrastructure.</p></a>
-<a class="rc" href="espressifsystems-esp-insights.html"><div class="t"><span class="s tnum">★ 78</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-insights</h4><p>Collect and transmit runtime diagnostics (error/warning logs, stack traces, metrics, coredumps) from ESP32/ESP8266 devices in the field to a cloud dashboard, enabling post-deployment debugging of environment-specific failures (Wi-Fi dropouts, crashes under particular usage patterns) without physical access.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Robotics</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-rl-mjlab.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Train and deploy reinforcement learning policies for Unitree quadruped and humanoid robots using MuJoCo physics simulation, with integrated sim-to-real transfer via mjlab (combining Isaac Lab&#x27;s API with MuJoCo). Supports whole-body motion tracking for humanoids like H2X via SuperMimic.</p></a>
+<a class="rc" href="unitreerobotics-xr-teleoperate.html"><div class="t"><span class="s tnum">score 78</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/xr_teleoperate</h4><p>Enable remote teleoperation of Unitree humanoid robots (H1, G1, H2, R1) from XR devices (Apple Vision Pro, Meta Quest 3, PICO 4 Ultra Enterprise) over network, translating head pose and hand controller input into robot joint commands.</p></a>
+<a class="rc" href="unitreerobotics-unitree-rl-lab.html"><div class="t"><span class="s tnum">score 76</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_rl_lab</h4><p>Provides reinforcement learning training environments and sim-to-real deployment tools for Unitree humanoid and quadruped robots (Go2, H1, G1). Bridges IsaacLab simulation with real robot control via unitree_sdk2 DDS communication.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_robotskills%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_robotskills">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

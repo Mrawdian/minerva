@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_rl_mjlab — Minerva (FR)</title>
-<meta name="description" content="Fournit un framework d&#x27;apprentissage par renforcement léger et modulaire pour l&#x27;entraînement de politiques de locomotion et de contrôle moteur sur les robots humanoïdes et quadrupèdes Unitree en util…">
+<meta name="description" content="Entraîner et déployer des politiques d&#x27;apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree en utilisant la simulation physique MuJoCo, avec transfert sim-to-real intégré…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-rl-mjlab.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-rl-mjlab.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-rl-mjlab.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_rl_mjlab — Minerva (FR)">
-<meta property="og:description" content="Fournit un framework d&#x27;apprentissage par renforcement léger et modulaire pour l&#x27;entraînement de politiques de locomotion et de contrôle moteur sur les robots humanoïdes et quadrupèdes Unitree en util…">
+<meta property="og:description" content="Entraîner et déployer des politiques d&#x27;apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree en utilisant la simulation physique MuJoCo, avec transfert sim-to-real intégré…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-rl-mjlab.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_rl_mjlab — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un framework d&#x27;apprentissage par renforcement léger et modulaire pour l&#x27;entraînement de politiques de locomotion et de contrôle moteur sur les robots humanoïdes et quadrupèdes Unitree en util…">
+<meta name="twitter:description" content="Entraîner et déployer des politiques d&#x27;apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree en utilisant la simulation physique MuJoCo, avec transfert sim-to-real intégré…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>unitree_rl_mjlab</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-rl-mjlab.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">77<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
+    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_rl_mjlab</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un framework d&#x27;apprentissage par renforcement léger et modulaire pour l&#x27;entraînement de politiques de locomotion et de contrôle moteur sur les robots humanoïdes et quadrupèdes Unitree en utilisant la simulation physique MuJoCo, avec un pipeline de transfert direct sim-vers-réel évitant la dépendance à l&#x27;infrastructure Isaac Sim propriétaire.</p>
+      <p class="lede">Entraîner et déployer des politiques d&#x27;apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree en utilisant la simulation physique MuJoCo, avec transfert sim-to-real intégré via mjlab (combinant l&#x27;API d&#x27;Isaac Lab avec MuJoCo). Supporte le suivi de mouvement corps entier pour les humanoïdes comme H2X via SuperMimic.</p>
       <h2>Comment ça marche</h2>
-      <p>Construit sur mjlab (sous-ensemble de l&#x27;API MuJoCo + Isaac Lab), intègre RSL-RL 5.4.2 pour l&#x27;optimisation de politique, et supporte 8 morphologies de robots Unitree (GO2, A2, AS2, G1, R1, H1_2, H2, H2X). L&#x27;entraînement s&#x27;exécute en simulation accélérée par GPU (MuJoCo-Warp 3.11) sur Python 3.10–3.13 ; les politiques se déploient sur des robots réels via le SDK Unitree propriétaire. Inclut l&#x27;exemple de suivi de mouvement SuperMimic (imitation corps entier H2X à partir de 100 clips de mouvement).</p>
+      <p>Framework d&#x27;entraînement RL basé sur Python construit sur mjlab v1.6.0 et MuJoCo-Warp 3.11, utilisant RSL-RL 5.4.2 pour l&#x27;optimisation de politiques. Flux de travail : entraîner l&#x27;agent en simulation MuJoCo via des méthodes de type PPO, rejouer les politiques, puis déployer directement sur les robots Unitree (GO2, A2, AS2, G1, R1, H1_2, H2, H2X) via unitree_sdk2 ou unitree_legged_sdk. Supporte l&#x27;entraînement multi-GPU via PyTorch ; Python 3.10–3.13 requis.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Hébergé par unitreerobotics (Unitree Robotics), un fabricant chinois de robotique humanoïde/quadrupède ; aucune dépendance à HiSilicon, Rockchip, ou autres écosystèmes de puces chinoises—cible l&#x27;infrastructure x86/NVIDIA GPU générale. Le projet est le framework de recherche RL propriétaire d&#x27;Unitree sans intégration à des normes chinoises plus larges.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) est le fabricant des robots quadrupèdes et humanoïdes cibles (GO2, G1, H1_2, H2, H2X). Le dépôt s&#x27;intègre avec les kits SDK natifs d&#x27;Unitree (unitree_sdk2 basé sur DDS pour les robots plus récents) pour le déploiement en conditions réelles.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Isaac Lab (NVIDIA), Dreamer (DeepMind), Legged-RL (CMU)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Isaac Lab (NVIDIA), Dreamer (DeepMind), environnements MuJoCo gym (Google DeepMind)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-lerobot.fr.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_lerobot</h4><p>Activer l&#x27;entraînement et le déploiement de politiques d&#x27;apprentissage par imitation sur les robots bi-bras Unitree G1 en utilisant le framework LeRobot, avec des utilitaires de conversion de données pour les formats propriétaires de mains Unitree (Dex1, Dex3, BrainCo, Inspire1) en datasets compatibles LeRobot.</p></a>
-<a class="rc" href="unitreerobotics-unitree-robotskills.fr.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_robotskills</h4><p>Permettre aux robots humanoïdes et quadrupèdes Unitree (R1-D, R1-7a, G1-D) d&#x27;exécuter des tâches complexes de manipulation et de navigation en chaînant la perception basée sur la vision avec des appels de modèles LLM/raisonnement, sans nécessiter de données d&#x27;entraînement spécifiques aux tâches ni d&#x27;ajustement fin de modèle.</p></a>
-<a class="rc" href="espressifsystems-esp-insights.fr.html"><div class="t"><span class="s tnum">★ 78</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-insights</h4><p>Collecter et transmettre les diagnostiques d&#x27;exécution (journaux d&#x27;erreurs/avertissements, traces de pile, métriques, vidages mémoire) depuis des dispositifs ESP32/ESP8266 déployés sur le terrain vers un tableau de bord cloud, permettant le débogage post-déploiement des défaillances spécifiques à l&#x27;environnement (interruptions Wi-Fi, plantages selon les modèles d&#x27;utilisation particuliers) sans accès physique.</p></a></div></section>
+  <section class="related"><div class="lbl">Autres fiches en Robotique</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-robotskills.fr.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree_robotskills</h4><p>Permettre aux robots humanoïdes et quadrupèdes Unitree d&#x27;effectuer des tâches de manipulation et de navigation complexes en intégrant des agents basés sur des modèles de langage avec des API de contrôle de robot en temps réel, éliminant le besoin de collecte de données par tâche ou d&#x27;ajustement de modèle.</p></a>
+<a class="rc" href="unitreerobotics-xr-teleoperate.fr.html"><div class="t"><span class="s tnum">score 78</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/xr_teleoperate</h4><p>Activer la téléopération à distance de robots humanoïdes Unitree (H1, G1, H2, R1) à partir de dispositifs XR (Apple Vision Pro, Meta Quest 3, PICO 4 Ultra Enterprise) sur réseau, traduisant la pose de la tête et l&#x27;entrée du contrôleur manuel en commandes articulaires du robot.</p></a>
+<a class="rc" href="unitreerobotics-unitree-rl-lab.fr.html"><div class="t"><span class="s tnum">score 76</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree_rl_lab</h4><p>Fournit des environnements d&#x27;entraînement en apprentissage par renforcement et des outils de déploiement sim-to-real pour les robots humanoïdes et quadrupèdes Unitree (Go2, H1, G1). Relie la simulation IsaacLab au contrôle du robot réel via la communication DDS unitree_sdk2.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_rl_mjlab%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_rl_mjlab">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree-app-templates — Minerva (FR)</title>
-<meta name="description" content="Fournir un modèle standardisé et un cadre d&#x27;empaquetage permettant aux développeurs de construire et déployer des applications sur les robots quadrupèdes Unitree (G1, etc.) sans réimplémenter l&#x27;infra…">
+<meta name="description" content="Fournit un modèle standardisé et un cadre d&#x27;empaquetage permettant aux développeurs de créer et déployer des applications pour les robots Unitree (G1, etc.) via une infrastructure de magasin d&#x27;applic…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-app-templates.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-app-templates.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-app-templates.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree-app-templates — Minerva (FR)">
-<meta property="og:description" content="Fournir un modèle standardisé et un cadre d&#x27;empaquetage permettant aux développeurs de construire et déployer des applications sur les robots quadrupèdes Unitree (G1, etc.) sans réimplémenter l&#x27;infra…">
+<meta property="og:description" content="Fournit un modèle standardisé et un cadre d&#x27;empaquetage permettant aux développeurs de créer et déployer des applications pour les robots Unitree (G1, etc.) via une infrastructure de magasin d&#x27;applic…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-app-templates.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree-app-templates — Minerva (FR)">
-<meta name="twitter:description" content="Fournir un modèle standardisé et un cadre d&#x27;empaquetage permettant aux développeurs de construire et déployer des applications sur les robots quadrupèdes Unitree (G1, etc.) sans réimplémenter l&#x27;infra…">
+<meta name="twitter:description" content="Fournit un modèle standardisé et un cadre d&#x27;empaquetage permettant aux développeurs de créer et déployer des applications pour les robots Unitree (G1, etc.) via une infrastructure de magasin d&#x27;applic…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -184,60 +184,57 @@ aside .src:hover{background:var(--signal-2)}
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>unitree-app-templates</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-app-templates.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">59<span class="unit">/100</span></span></div>
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">45<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
-    <div class="rmeta">Application · Actif</div>
+    <div class="rmeta">Framework · Expérimental</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree-app-templates</h1>
-    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Application</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Framework</span><span class="tag plain">Expérimental</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir un modèle standardisé et un cadre d&#x27;empaquetage permettant aux développeurs de construire et déployer des applications sur les robots quadrupèdes Unitree (G1, etc.) sans réimplémenter l&#x27;infrastructure de déploiement. Abstrait les API de contrôle du robot et la distribution d&#x27;applications basée sur Docker.</p>
+      <p class="lede">Fournit un modèle standardisé et un cadre d&#x27;empaquetage permettant aux développeurs de créer et déployer des applications pour les robots Unitree (G1, etc.) via une infrastructure de magasin d&#x27;applications basée sur Docker. Démontre l&#x27;intégration de politiques d&#x27;apprentissage par imitation avec les API de contrôle du robot.</p>
       <h2>Comment ça marche</h2>
-      <p>Structure monorepo avec des projets d&#x27;exemple (G1 Mimic Learning Demo) écrits en C++ pour la logique de contrôle et en Python pour les couches de service. Les applications sont conteneurisées via Docker et doivent exposer un service HTTP sur le port 80, avec les métadonnées définies en YAML. Les développeurs empaquettent les binaires/scripts dans un dossier `app/` et les téléchargent sur UniStore. L&#x27;exemple G1 démontre les politiques d&#x27;apprentissage par imitation pour le contrôle des mouvements en utilisant le SDK propriétaire d&#x27;Unitree.</p>
+      <p>Le référentiel contient des projets d&#x27;exemple (contrôleur C++ + service Python) qui communiquent avec les robots Unitree via la bibliothèque unitree_sdk2 sur le middleware DDS (CycloneDDS). Les applications sont conteneurisées à l&#x27;aide de Docker avec une configuration metadata.yaml ; le point d&#x27;entrée doit exposer un service HTTP sur le port 80. La démonstration G1 Mimic Learning montre le contrôle basé sur une politique en exécutant un serveur de commandes Python qui s&#x27;interface avec le SDK du robot.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics est un fabricant chinois de robots quadrupèdes ; ce référentiel sert de modèle officiel de distribution d&#x27;applications pour leur plateforme robotique. Aucune intégration avec les services cloud chinois (Baidu, Aliyun, WeChat) n&#x27;est documentée ; la spécificité réside principalement dans le rôle de l&#x27;organisation mère dans l&#x27;industrie robotique chinoise.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1). Ce référentiel fournit le cadre officiel du modèle d&#x27;application pour l&#x27;écosystème propriétaire App Store d&#x27;Unitree, ciblant leurs robots qui communiquent via unitree_sdk2 et les protocoles basés sur DDS.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Boston Dynamics Spot SDK (propriétaire), intégration ANYmal ROS2 (ANYbotics), cadres d&#x27;applications Clearpath Robotics Warthog/Husky</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">SDK Boston Dynamics (Boston Dynamics), Spot SDK (Boston Dynamics), Pile logicielle robot ANYmal (ANYbotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Application</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>16 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>5</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>22 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>8</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-06</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree-app-templates" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-python-unitree-demos.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/Python_unitree_demos</h4><p>Fournir des routines d&#x27;exemple Python pour intégrer les robots quadrupèdes Unitree avec les systèmes SLAM (Simultaneous Localization and Mapping) dans les applications industrielles, permettant aux développeurs de prototyper rapidement les pipelines de perception et de navigation sur le matériel Unitree.</p></a>
-<a class="rc" href="unitreerobotics-uni-calib.fr.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/uni_calib</h4><p>Rationalisez l&#x27;étalonnage multi-caméra (intrinsèque, extrinsèque, hand-eye) pour robots quadrupèdes et humanoïdes en automatisant la capture d&#x27;images, le calcul d&#x27;étalonnage et le déploiement des résultats via une interface basée sur navigateur, éliminant les flux de travail d&#x27;étalonnage manuel et réduisant le temps de configuration.</p></a>
-<a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/R1-7A</h4><p>Activer la téléopération de bras robot mono et dual 7-axes (R1-7A) à l&#x27;aide de contrôleurs PICO VR avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou sur matériel réel.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sdk2-rs.fr.html"><div class="t"><span class="s tnum">score 51</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree_sdk2_rs</h4><p>Fournir des liaisons de langage Rust pour le SDK C++ officiel unitree_sdk2 d&#x27;Unitree, permettant aux développeurs d&#x27;écrire du code de contrôle de robots en Rust tout en maintenant la compatibilité du protocole filaire avec le système de messagerie basé sur DDS utilisé sur les robots Unitree actuels (Go2, B2, H1, G1).</p></a>
+<a class="rc" href="unitreerobotics-unitree-slam.fr.html"><div class="t"><span class="s tnum">score 53</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree_slam</h4><p>Fournir une interface logicielle pour l&#x27;intégration SLAM (Simultaneous Localization and Mapping) sur les robots quadrupèdes et humanoïdes Unitree (H1, Go2, B2). Encapsule la communication perception-contrôle sur la couche de messagerie DDS standard du robot.</p></a>
+<a class="rc" href="unitreerobotics-dex1-1-service.fr.html"><div class="t"><span class="s tnum">score 57</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/dex1_1_service</h4><p>Expose la communication série avec la pince parallèle Unitree Dex1-1 (deux moteurs M4010 duaux) sur des sujets DDS pour l&#x27;intégration dans des applications robotiques. Fournit les interfaces d&#x27;étalonnage, de rétroaction d&#x27;état et de commande correspondant à l&#x27;écosystème Unitree SDK2.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree-app-templates%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree-app-templates">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

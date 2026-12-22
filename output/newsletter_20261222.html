@@ -49,34 +49,16 @@ footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid #e5e7eb;
 
 <h1>Minerva Newsletter</h1>
 <p class="subtitle">Open source China intelligence embedded/IoT/robotics/edge-AI · 2026-12-22<br>
-Last pipeline run: 2026-12-22T14:48:28+00:00</p>
+Last pipeline run: 2026-12-22T15:33:21+00:00</p>
 
 <div class="stats">
-  <div class="stat"><div class="num">100</div><div class="lbl">Active fiches</div></div>
+  <div class="stat"><div class="num">76</div><div class="lbl">Active fiches</div></div>
   <div class="stat"><div class="num">7</div><div class="lbl">Big tech (8 new orgs)</div></div>
-  <div class="stat"><div class="num">31</div><div class="lbl">Edge AI repos</div></div>
-  <div class="stat"><div class="num">14</div><div class="lbl">Monitored accounts</div></div>
+  <div class="stat"><div class="num">18</div><div class="lbl">Edge AI repos</div></div>
+  <div class="stat"><div class="num">12</div><div class="lbl">Monitored accounts</div></div>
 </div>
 
 <h2>🏆 Top 10 findings (by relevance score)</h2>
-
-<article class="card highlight">
-  <header>
-    <span class="score score-high">100</span>
-    <a href="https://gitee.com/EspressifSystems/ESP8266_RTOS_SDK" target="_blank" rel="noopener">
-      <strong>EspressifSystems/ESP8266_RTOS_SDK</strong>
-    </a>
-  </header>
-  <div class="tags">
-    <span class="tag">Board Support Package</span>
-    <span class="tag domain">Embedded</span>
-    <span class='tag stars'>★ 101</span>
-    <span class='tag date'>push 2026-07</span>
-  </div>
-  <p class="probleme">Provides an RTOS-based SDK for the ESP8266 microcontroller with FreeRTOS, lwIP, and Wi-Fi drivers integrated. Addresses the need for a complete development environment to build networked embedded applications on the ESP8266 without relying solely on the non-OS SDK.</p>
-  <p class="specificite"><em>Espressif Systems (乐鑫, Shanghai) is the manufacturer of the ESP8266 and ESP32 SoCs; this is the official SDK maintained by the vendor. No particular Chinese standard compliance or domestic ecosystem integration beyond the vendor&#x27;s role in the global IoT chipset market.</em></p>
-</article>
-
 
 <article class="card highlight">
   <header>
@@ -91,8 +73,8 @@ Last pipeline run: 2026-12-22T14:48:28+00:00</p>
     <span class='tag stars'>★ 5600</span>
     <span class='tag date'>push 2026-12</span>
   </div>
-  <p class="probleme">Provides a scalable real-time operating system for resource-constrained embedded systems (minimum 1.2 KB RAM, 3 KB Flash) through a modular kernel architecture, eliminating the need for proprietary RTOS licensing while maintaining support across ARM Cortex-M0 to Cortex-A and MIPS architectures.</p>
-  <p class="specificite"><em>Hosted on Gitee/GitHub by rtthread; no particular Chinese specificity beyond the author. The project is community-based and hardware-agnostic, with no documented ties to HiSilicon, Rockchip, Espressif, or other Chinese chipset vendors, nor compliance with Chinese standards.</em></p>
+  <p class="probleme">Provide a scalable, open-source RTOS for microcontrollers and IoT devices with minimal resource requirements (1.2 KB RAM, 3 KB Flash in Nano mode), supporting a wide range of mainstream MCU architectures from resource-constrained Cortex-M0 systems to multi-core 64-bit Cortex-A processors.</p>
+  <p class="specificite"><em>RT-Thread is maintained by Real-Thread (睿赛德科技), Shanghai, as an open-source project initiated in 2006. The RTOS has first-class board support for Chinese MCU vendors including GigaDevice GD32, WCH CH32, HPMicro RISC-V MCUs, Allwinner, Bouffalo Lab and Loongson processors.</em></p>
 </article>
 
 
@@ -105,12 +87,12 @@ Last pipeline run: 2026-12-22T14:48:28+00:00</p>
   </header>
   <div class="tags">
     <span class="tag">Framework</span>
-    <span class="tag domain edge-ai">Edge AI</span>
+    <span class="tag domain">Embedded</span>
     <span class='tag stars'>★ 900</span>
     <span class='tag date'>push 2026-12</span>
   </div>
-  <p class="probleme">Provides a development framework and build system for programming Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table generation, and flashing utilities. Abstracts hardware-specific register access and peripheral drivers behind a unified C API.</p>
-  <p class="specificite"><em>Espressif Systems (Shanghai) is the fabless SoC vendor designing ESP32/ESP32-S2 chips; this is the official framework. The Gitee mirror is synchronized daily from GitHub and serves the Chinese developer community as a convenience, but upstream development remains on GitHub.</em></p>
+  <p class="probleme">Provides a development framework for building firmware on Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table, and peripheral drivers, eliminating the need to implement low-level SoC initialization from scratch.</p>
+  <p class="specificite"><em>Espressif Systems (Shanghai) is the fabless designer of the ESP32 family and maintains ESP-IDF as the official development framework. The framework supports Espressif&#x27;s proprietary Xtensa and RISC-V-based SoCs, which are widely deployed in Chinese IoT and edge applications.</em></p>
 </article>
 
 
@@ -127,8 +109,26 @@ Last pipeline run: 2026-12-22T14:48:28+00:00</p>
     <span class='tag stars'>★ 171</span>
     <span class='tag date'>push 2026-10</span>
   </div>
-  <p class="probleme">Deploy deep learning models trained in PaddlePaddle to mobile, embedded, and edge devices with optimized inference performance. Provides model format conversion from frameworks like Caffe, TensorFlow, PyTorch via X2Paddle, and applies quantization, kernel fusion, and operator optimization to reduce model size and latency.</p>
-  <p class="specificite"><em>Developed by Baidu as the successor to Paddle-Mobile within the PaddlePaddle ecosystem. Integration with Huawei Kirin/Ascend NPUs and Kunlun XPU (Chinese chipset accelerators) reflects focus on Chinese hardware platforms; widely deployed in Baidu&#x27;s internal services and by Chinese enterprises.</em></p>
+  <p class="probleme">Deploy deep-learning inference models trained in PaddlePaddle to mobile, embedded, and edge devices with optimized performance. Provides model quantization, kernel fusion, and cross-platform runtime targeting phones, edge accelerators (Huawei Kirin/Ascend NPU, Qualcomm QNN), and CPU backends.</p>
+  <p class="specificite"><em>Developed by Baidu as the successor to Paddle-Mobile. Explicitly targets Chinese chip ecosystems: Huawei Kirin and Ascend NPU, Kunlun XPU (Kunlun chip), and Cambricon (寒武纪) accelerators.</em></p>
+</article>
+
+
+<article class="card highlight">
+  <header>
+    <span class="score score-high">87</span>
+    <a href="https://gitee.com/EspressifSystems/ESP8266_RTOS_SDK" target="_blank" rel="noopener">
+      <strong>EspressifSystems/ESP8266_RTOS_SDK</strong>
+    </a>
+  </header>
+  <div class="tags">
+    <span class="tag">Framework</span>
+    <span class="tag domain">Embedded</span>
+    <span class='tag stars'>★ 101</span>
+    <span class='tag date'>push 2026-07</span>
+  </div>
+  <p class="probleme">Provides an RTOS-based SDK for the ESP8266 Wi-Fi SoC, offering FreeRTOS kernel, lwIP network stack, and peripheral drivers as an alternative to the simpler non-RTOS ESP8266 SDK. The project is transitioning toward an esp-idf-compatible framework to unify the ESP8266 and ESP32 development experience.</p>
+  <p class="specificite"><em>Espressif Systems (Shanghai) designs the ESP8266 and distributes this official SDK. The repository is a mirror on Gitee of the GitHub original.</em></p>
 </article>
 
 
@@ -145,26 +145,8 @@ Last pipeline run: 2026-12-22T14:48:28+00:00</p>
     <span class='tag stars'>★ 308</span>
     <span class='tag date'>push 2026-12</span>
   </div>
-  <p class="probleme">Deploy deep learning models (PyTorch, ONNX, Caffe) to mobile, embedded, and edge devices with minimal footprint and no external runtime dependencies. Provides efficient CPU inference on ARM processors and GPU acceleration via Vulkan.</p>
-  <p class="specificite"><em>Developed by Tencent&#x27;s TuGraph Lab; deployed in production Tencent applications (WeChat, QQ, QZone, Pitu). No dependency on specific Chinese chipset vendors; targets standard ARM and Vulkan-capable hardware.</em></p>
-</article>
-
-
-<article class="card highlight">
-  <header>
-    <span class="score score-high">80</span>
-    <a href="https://gitee.com/EspressifSystems/esp-box" target="_blank" rel="noopener">
-      <strong>EspressifSystems/esp-box</strong>
-    </a>
-  </header>
-  <div class="tags">
-    <span class="tag">Framework</span>
-    <span class="tag domain">Embedded</span>
-    <span class='tag stars'>★ 62</span>
-    <span class='tag date'>push 2026-06</span>
-  </div>
-  <p class="probleme">Provide a unified development platform for ESP32-S3 SoC targeting AIoT and edge AI applications, bundling hardware reference designs (ESP32-S3-BOX series), firmware examples, and middleware for voice assistants, LLM chatbots, Matter controllers, and HMI interfaces without requiring separate integration of disparate components.</p>
-  <p class="specificite"><em>Espressif Systems (乐鑫) is a Shanghai-based fabless semiconductor company and primary designer of the ESP32-S3 SoC; this repository is the official development platform for their flagship edge AI chipset. No integration with Chinese cloud platforms (Baidu, Alibaba, Tencent) or WeChat/Alipay is mentioned in the provided context.</em></p>
+  <p class="probleme">Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with model conversion from PyTorch, ONNX, and Caffe formats via the pnnx tool.</p>
+  <p class="specificite"><em>Maintained by Tencent Youtu Lab (腾讯优图实验室), a Shenzhen-based AI research group. Currently deployed in Tencent consumer applications including QQ, WeChat, Qzone, and Pitu (天天P图), a photo-editing app.</em></p>
 </article>
 
 
@@ -181,8 +163,8 @@ Last pipeline run: 2026-12-22T14:48:28+00:00</p>
     <span class='tag stars'>★ 1763</span>
     <span class='tag date'>push 2026-11</span>
   </div>
-  <p class="probleme">Enable remote teleoperation of Unitree humanoid robots (H1, H1.2, H2, R1) from XR headsets (Apple Vision Pro, Meta Quest, PICO) by translating spatial input from extended reality controllers into robot joint commands via a Linux PC relay.</p>
-  <p class="specificite"><em>Hosted on GitHub by unitreerobotics (Unitree Robotics is a Chinese robotics company based in Hangzhou); no particular technical tie to Chinese chipset vendors or standards beyond the publisher&#x27;s geographic origin.</em></p>
+  <p class="probleme">Enable remote teleoperation of Unitree humanoid robots (H1, G1, H2, R1) from XR devices (Apple Vision Pro, Meta Quest 3, PICO 4 Ultra Enterprise) over network, translating head pose and hand controller input into robot joint commands.</p>
+  <p class="specificite"><em>Unitree Robotics (Hangzhou) manufactures the H1, G1, H2 and R1 humanoid robots that this repository teleoperate; the project extends Unitree&#x27;s proprietary unitree_sdk2_python to XR input streams.</em></p>
 </article>
 
 
@@ -199,8 +181,8 @@ Last pipeline run: 2026-12-22T14:48:28+00:00</p>
     <span class='tag stars'>★ 61</span>
     <span class='tag date'>push 2026-12</span>
   </div>
-  <p class="probleme">Provide an open-source SDK and BSP for the SOPHGO CV18xx/SG200x family of computer vision SoCs, enabling firmware development across multiple boot paths (SPI-NOR, SPI-NAND, eMMC) and OS choices (Linux, RT-Thread, AliOS) without reliance on proprietary toolchains.</p>
-  <p class="specificite"><em>SOPHGO is a Chinese semiconductor company designing the CV18xx vision processor family for edge AI applications; this is their official reference implementation SDK. The project demonstrates integration with Chinese ecosystem components: AliOS (Alibaba), RT-Thread (open-source RTOS popular in Chinese IoT/robotics), and Chinese sensors/peripherals (HiMax, GalaxyCore, SmartSens, Etron DDR3 KGDs).</em></p>
+  <p class="probleme">Provide a unified BSP and SDK for the Sophgo CV18xx/SG200x vision SoC family, bundling Linux kernel, U-Boot bootloader, RT-Thread RTOS ports, sensor/panel drivers, and AI inference libraries (tdl_sdk) to accelerate development of embedded vision applications.</p>
+  <p class="specificite"><em>Sophgo (算能科技) is a Chinese fabless chip company providing SDKs for its CV180x/CV181x/SG200x family of RISC-V-based vision SoCs (which contain T-Head C906 cores and optionally ARM Cortex-A53 cores). The repository targets embedded vision use cases common in Chinese IoT markets (smart doorbells, surveillance cameras) and integrates Chinese sensor manufacturers (CVSENS, Etron, GigaDevice for memory).</em></p>
 </article>
 
 
@@ -212,53 +194,53 @@ Last pipeline run: 2026-12-22T14:48:28+00:00</p>
     </a>
   </header>
   <div class="tags">
-    <span class="tag">Library</span>
-    <span class="tag domain edge-ai">Edge AI</span>
+    <span class="tag">Framework</span>
+    <span class="tag domain">IoT</span>
     <span class='tag stars'>★ 2</span>
     <span class='tag date'>push 2026-12</span>
   </div>
-  <p class="probleme">Collect and transmit runtime diagnostics (error/warning logs, stack traces, metrics, coredumps) from ESP32/ESP8266 devices in the field to a cloud dashboard, enabling post-deployment debugging of environment-specific failures (Wi-Fi dropouts, crashes under particular usage patterns) without physical access.</p>
-  <p class="specificite"><em>Maintained by Espressif Systems (乐鑫, Shanghai), the primary ESP32/ESP8266 SoC vendor; Gitee mirror synchronized with upstream GitHub. Natively targets Espressif chipsets; no Chinese-specific cloud integration beyond optional RainMaker cloud support.</em></p>
+  <p class="probleme">Enable remote diagnostics and observability for ESP devices deployed in the field by capturing and uploading error logs, warnings, metrics, coredumps, and reset reasons to a cloud dashboard, allowing developers to identify field-specific issues that cannot be reproduced in the lab.</p>
+  <p class="specificite"><em>ESP Insights is maintained by Espressif Systems (Shanghai), the fabless designer of the ESP32 Wi-Fi/Bluetooth SoC family. The framework is built for Espressif&#x27;s ESP32 ecosystem and integrates with ESP RainMaker (Espressif&#x27;s cloud IoT platform) for device telemetry aggregation.</em></p>
 </article>
 
 
 <article class="card highlight">
   <header>
     <span class="score score-high">77</span>
-    <a href="https://github.com/unitreerobotics/unitree_lerobot" target="_blank" rel="noopener">
-      <strong>unitreerobotics/unitree_lerobot</strong>
+    <a href="https://github.com/unitreerobotics/unitree_robotskills" target="_blank" rel="noopener">
+      <strong>unitreerobotics/unitree_robotskills</strong>
     </a>
   </header>
   <div class="tags">
     <span class="tag">Framework</span>
-    <span class="tag domain edge-ai">Edge AI</span>
-    <span class='tag stars'>★ 728</span>
-    <span class='tag date'>push 2026-05</span>
-  </div>
-  <p class="probleme">Enable training and deployment of imitation learning policies on Unitree G1 dual-arm robots using the LeRobot framework, with data conversion utilities for proprietary Unitree hand formats (Dex1, Dex3, BrainCo, Inspire1) into LeRobot-compatible datasets.</p>
-  <p class="specificite"><em>Unitree Robotics is a Chinese robotics manufacturer specializing in quadruped and humanoid platforms; this project directly integrates their proprietary G1 robot hardware and dexterous hand variants (Dex1, Dex3) with the open-source LeRobot framework, enabling Chinese roboticists to leverage imitation learning on Unitree platforms.</em></p>
-</article>
-
-<h2>🤖 Spotlight: new Edge AI domain (31 repos)</h2>
-<p>The <strong>Edge AI</strong> domain was added this week to capture Chinese mobile inference frameworks, NPU, and AI hardware acceleration.</p>
-
-<article class="card">
-  <header>
-    <span class="score score-high">89</span>
-    <a href="https://gitee.com/EspressifSystems/esp-idf" target="_blank" rel="noopener">
-      <strong>EspressifSystems/esp-idf</strong>
-    </a>
-  </header>
-  <div class="tags">
-    <span class="tag">Framework</span>
-    <span class="tag domain edge-ai">Edge AI</span>
-    <span class='tag stars'>★ 900</span>
+    <span class="tag domain">Robotics</span>
+    <span class='tag stars'>★ 370</span>
     <span class='tag date'>push 2026-12</span>
   </div>
-  <p class="probleme">Provides a development framework and build system for programming Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table generation, and flashing utilities. Abstracts hardware-specific register access and peripheral drivers behind a unified C API.</p>
-  <p class="specificite"><em>Espressif Systems (Shanghai) is the fabless SoC vendor designing ESP32/ESP32-S2 chips; this is the official framework. The Gitee mirror is synchronized daily from GitHub and serves the Chinese developer community as a convenience, but upstream development remains on GitHub.</em></p>
+  <p class="probleme">Enable Unitree humanoid and quadruped robots to perform complex manipulation and navigation tasks by integrating language-model agents with real-time robot control APIs, eliminating the need for per-task data collection or model fine-tuning.</p>
+  <p class="specificite"><em>Unitree Robotics (宇树科技, Hangzhou) develops the R1-D, R1-7a and G1-D humanoid robots and B2 quadruped, all controlled via the company&#x27;s proprietary unitree_sdk2 and DDS middleware.</em></p>
 </article>
 
+
+<article class="card highlight">
+  <header>
+    <span class="score score-high">77</span>
+    <a href="https://github.com/unitreerobotics/unitree_rl_mjlab" target="_blank" rel="noopener">
+      <strong>unitreerobotics/unitree_rl_mjlab</strong>
+    </a>
+  </header>
+  <div class="tags">
+    <span class="tag">Framework</span>
+    <span class="tag domain">Robotics</span>
+    <span class='tag stars'>★ 770</span>
+    <span class='tag date'>push 2026-12</span>
+  </div>
+  <p class="probleme">Train and deploy reinforcement learning policies for Unitree quadruped and humanoid robots using MuJoCo physics simulation, with integrated sim-to-real transfer via mjlab (combining Isaac Lab&#x27;s API with MuJoCo). Supports whole-body motion tracking for humanoids like H2X via SuperMimic.</p>
+  <p class="specificite"><em>Unitree Robotics (宇树科技, Hangzhou) is the maker of the target quadruped and humanoid robots (GO2, G1, H1_2, H2, H2X). The repository integrates with Unitree&#x27;s native robot SDKs (unitree_sdk2 DDS-based for newer robots) for real-world deployment.</em></p>
+</article>
+
+<h2>🤖 Spotlight: new Edge AI domain (18 repos)</h2>
+<p>The <strong>Edge AI</strong> domain was added this week to capture Chinese mobile inference frameworks, NPU, and AI hardware acceleration.</p>
 
 <article class="card">
   <header>
@@ -273,8 +255,8 @@ Last pipeline run: 2026-12-22T14:48:28+00:00</p>
     <span class='tag stars'>★ 171</span>
     <span class='tag date'>push 2026-10</span>
   </div>
-  <p class="probleme">Deploy deep learning models trained in PaddlePaddle to mobile, embedded, and edge devices with optimized inference performance. Provides model format conversion from frameworks like Caffe, TensorFlow, PyTorch via X2Paddle, and applies quantization, kernel fusion, and operator optimization to reduce model size and latency.</p>
-  <p class="specificite"><em>Developed by Baidu as the successor to Paddle-Mobile within the PaddlePaddle ecosystem. Integration with Huawei Kirin/Ascend NPUs and Kunlun XPU (Chinese chipset accelerators) reflects focus on Chinese hardware platforms; widely deployed in Baidu&#x27;s internal services and by Chinese enterprises.</em></p>
+  <p class="probleme">Deploy deep-learning inference models trained in PaddlePaddle to mobile, embedded, and edge devices with optimized performance. Provides model quantization, kernel fusion, and cross-platform runtime targeting phones, edge accelerators (Huawei Kirin/Ascend NPU, Qualcomm QNN), and CPU backends.</p>
+  <p class="specificite"><em>Developed by Baidu as the successor to Paddle-Mobile. Explicitly targets Chinese chip ecosystems: Huawei Kirin and Ascend NPU, Kunlun XPU (Kunlun chip), and Cambricon (寒武纪) accelerators.</em></p>
 </article>
 
 
@@ -291,98 +273,26 @@ Last pipeline run: 2026-12-22T14:48:28+00:00</p>
     <span class='tag stars'>★ 308</span>
     <span class='tag date'>push 2026-12</span>
   </div>
-  <p class="probleme">Deploy deep learning models (PyTorch, ONNX, Caffe) to mobile, embedded, and edge devices with minimal footprint and no external runtime dependencies. Provides efficient CPU inference on ARM processors and GPU acceleration via Vulkan.</p>
-  <p class="specificite"><em>Developed by Tencent&#x27;s TuGraph Lab; deployed in production Tencent applications (WeChat, QQ, QZone, Pitu). No dependency on specific Chinese chipset vendors; targets standard ARM and Vulkan-capable hardware.</em></p>
+  <p class="probleme">Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with model conversion from PyTorch, ONNX, and Caffe formats via the pnnx tool.</p>
+  <p class="specificite"><em>Maintained by Tencent Youtu Lab (腾讯优图实验室), a Shenzhen-based AI research group. Currently deployed in Tencent consumer applications including QQ, WeChat, Qzone, and Pitu (天天P图), a photo-editing app.</em></p>
 </article>
 
 
 <article class="card">
   <header>
-    <span class="score score-high">78</span>
-    <a href="https://gitee.com/EspressifSystems/esp-insights" target="_blank" rel="noopener">
-      <strong>EspressifSystems/esp-insights</strong>
-    </a>
-  </header>
-  <div class="tags">
-    <span class="tag">Library</span>
-    <span class="tag domain edge-ai">Edge AI</span>
-    <span class='tag stars'>★ 2</span>
-    <span class='tag date'>push 2026-12</span>
-  </div>
-  <p class="probleme">Collect and transmit runtime diagnostics (error/warning logs, stack traces, metrics, coredumps) from ESP32/ESP8266 devices in the field to a cloud dashboard, enabling post-deployment debugging of environment-specific failures (Wi-Fi dropouts, crashes under particular usage patterns) without physical access.</p>
-  <p class="specificite"><em>Maintained by Espressif Systems (乐鑫, Shanghai), the primary ESP32/ESP8266 SoC vendor; Gitee mirror synchronized with upstream GitHub. Natively targets Espressif chipsets; no Chinese-specific cloud integration beyond optional RainMaker cloud support.</em></p>
-</article>
-
-
-<article class="card">
-  <header>
-    <span class="score score-high">77</span>
-    <a href="https://github.com/unitreerobotics/unitree_lerobot" target="_blank" rel="noopener">
-      <strong>unitreerobotics/unitree_lerobot</strong>
+    <span class="score score-high">75</span>
+    <a href="https://github.com/sophgo/LLM-TPU" target="_blank" rel="noopener">
+      <strong>sophgo/LLM-TPU</strong>
     </a>
   </header>
   <div class="tags">
     <span class="tag">Framework</span>
     <span class="tag domain edge-ai">Edge AI</span>
-    <span class='tag stars'>★ 728</span>
-    <span class='tag date'>push 2026-05</span>
-  </div>
-  <p class="probleme">Enable training and deployment of imitation learning policies on Unitree G1 dual-arm robots using the LeRobot framework, with data conversion utilities for proprietary Unitree hand formats (Dex1, Dex3, BrainCo, Inspire1) into LeRobot-compatible datasets.</p>
-  <p class="specificite"><em>Unitree Robotics is a Chinese robotics manufacturer specializing in quadruped and humanoid platforms; this project directly integrates their proprietary G1 robot hardware and dexterous hand variants (Dex1, Dex3) with the open-source LeRobot framework, enabling Chinese roboticists to leverage imitation learning on Unitree platforms.</em></p>
-</article>
-
-
-<article class="card">
-  <header>
-    <span class="score score-high">77</span>
-    <a href="https://github.com/unitreerobotics/unitree_robotskills" target="_blank" rel="noopener">
-      <strong>unitreerobotics/unitree_robotskills</strong>
-    </a>
-  </header>
-  <div class="tags">
-    <span class="tag">Framework</span>
-    <span class="tag domain edge-ai">Edge AI</span>
-    <span class='tag stars'>★ 369</span>
+    <span class='tag stars'>★ 325</span>
     <span class='tag date'>push 2026-12</span>
   </div>
-  <p class="probleme">Enable Unitree humanoid and quadrupedal robots (R1-D, R1-7a, G1-D) to execute complex manipulation and navigation tasks by chaining vision-based perception with LLM/reasoning model calls, without requiring task-specific training data or model fine-tuning.</p>
-  <p class="specificite"><em>Hosted on GitHub by Unitree Robotics, a Beijing-based legged robot manufacturer. The project showcases Unitree&#x27;s R-series and G-series hardware platforms but has no mandatory dependency on Chinese chipsets or cloud services; model backends include both Chinese (DeepSeek, Qwen) and Western (GPT, Claude) alternatives.</em></p>
-</article>
-
-
-<article class="card">
-  <header>
-    <span class="score score-high">77</span>
-    <a href="https://github.com/unitreerobotics/unitree_rl_mjlab" target="_blank" rel="noopener">
-      <strong>unitreerobotics/unitree_rl_mjlab</strong>
-    </a>
-  </header>
-  <div class="tags">
-    <span class="tag">Framework</span>
-    <span class="tag domain edge-ai">Edge AI</span>
-    <span class='tag stars'>★ 770</span>
-    <span class='tag date'>push 2026-12</span>
-  </div>
-  <p class="probleme">Provides a lightweight, modular reinforcement learning framework for training locomotion and motion control policies on Unitree humanoid and quadruped robots using MuJoCo physics simulation, with direct sim-to-real transfer pipeline avoiding dependency on proprietary Isaac Sim infrastructure.</p>
-  <p class="specificite"><em>Hosted by unitreerobotics (Unitree Robotics), a Chinese humanoid/quadruped robotics manufacturer; no dependency on HiSilicon, Rockchip, or other Chinese chipset ecosystems—targets general x86/NVIDIA GPU infrastructure. Project is Unitree&#x27;s proprietary RL research framework with no wider Chinese standards tie-in.</em></p>
-</article>
-
-
-<article class="card">
-  <header>
-    <span class="score score-high">76</span>
-    <a href="https://github.com/unitreerobotics/unitree_rl_lab" target="_blank" rel="noopener">
-      <strong>unitreerobotics/unitree_rl_lab</strong>
-    </a>
-  </header>
-  <div class="tags">
-    <span class="tag">Framework</span>
-    <span class="tag domain edge-ai">Edge AI</span>
-    <span class='tag stars'>★ 1508</span>
-    <span class='tag date'>push 2026-12</span>
-  </div>
-  <p class="probleme">Provides reinforcement learning training environments and sim-to-real deployment pipelines for Unitree quadruped and humanoid robots (Go2, H1, G1-29dof), bridging IsaacLab simulation with real hardware control via UDP-based network communication.</p>
-  <p class="specificite"><em>Hosted on Gitee/GitHub by unitreerobotics; no particular Chinese specificity beyond the author.</em></p>
+  <p class="probleme">Deploy mainstream generative AI models (LLMs, vision-language models, embeddings, TTS, reranking) on Sophgo BM1684X/BM1688 TPU inference SoCs via automated model compilation from HuggingFace weights to bmodel format, with support for quantization and multi-chip inference.</p>
+  <p class="specificite"><em>Sophgo (算能科技) is a Chinese fabless AI-chip company whose BM1684X/BM1688 TPU lines are the target inference accelerators; the repository is officially maintained by Sophgo as the primary deployment framework for their tensor processor cores.</em></p>
 </article>
 
 
@@ -399,29 +309,119 @@ Last pipeline run: 2026-12-22T14:48:28+00:00</p>
     <span class='tag stars'>★ 25</span>
     <span class='tag date'>push 2026-10</span>
   </div>
-  <p class="probleme">Enable wake word detection and speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides offline inference for detecting custom wake words (e.g. &#x27;Alexa&#x27;, &#x27;Hi ESP&#x27;) and 200+ speech commands in Chinese/English with integrated audio preprocessing (AEC, VAD, noise suppression).</p>
-  <p class="specificite"><em>Espressif Systems (Shanghai) is the fabless SoC vendor behind ESP32/ESP32-S3; this framework is part of Espressif&#x27;s official speech recognition stack. Project targets Chinese voice assistants (&#x27;天猫精灵&#x27;, &#x27;Xiaomi&#x27;) and Chinese command vocabularies as primary use cases. AFE qualified for Amazon Alexa Built-in certification, indicating compliance with international audio front-end standards rather than Chinese-specific ones.</em></p>
+  <p class="probleme">Enable wake-word detection and offline speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides WakeNet (low-memory wake-word engine) and MultiNet (command recognition supporting up to 200 Chinese/English commands without model retraining).</p>
+  <p class="specificite"><em>Espressif Systems (Shanghai) designed the ESP32 and ESP32-S3 SoCs. ESP-Skainet&#x27;s WakeNet engine includes pre-trained wake words for Alexa, Tmall Genie (天猫精灵), and XiaoAI Assistant (小爱同学), reflecting localization to Chinese voice-interface use cases.</em></p>
 </article>
 
 
 <article class="card">
   <header>
-    <span class="score score-high">74</span>
-    <a href="https://github.com/unitreerobotics/UniArmL1" target="_blank" rel="noopener">
-      <strong>unitreerobotics/UniArmL1</strong>
+    <span class="score score-high">72</span>
+    <a href="https://gitee.com/paddlepaddle/PaddleOCR" target="_blank" rel="noopener">
+      <strong>paddlepaddle/PaddleOCR</strong>
+    </a>
+  </header>
+  <div class="tags">
+    <span class="tag">Library</span>
+    <span class="tag domain edge-ai">Edge AI</span>
+    <span class='tag stars'>★ 4374</span>
+    <span class='tag date'>push 2026-12</span>
+  </div>
+  <p class="probleme">Extract text and structured data from PDFs and images with multilingual OCR and document layout parsing, converting visual documents into LLM-ready JSON/Markdown output at inference time on edge/cloud hardware.</p>
+  <p class="specificite"><em>PaddleOCR is part of Baidu&#x27;s PaddlePaddle ecosystem. VL-1.8 adds native support for eight ethnic-minority scripts (Tibetan, Uyghur, Kazakh, Mongolian, Zhuang, Bai, Yi, and Korean), targeting document parsing benchmarks and use cases common in China and neighboring regions.</em></p>
+</article>
+
+
+<article class="card">
+  <header>
+    <span class="score score-high">70</span>
+    <a href="https://github.com/sophgo/tpu-mlir" target="_blank" rel="noopener">
+      <strong>sophgo/tpu-mlir</strong>
+    </a>
+  </header>
+  <div class="tags">
+    <span class="tag">Tool</span>
+    <span class="tag domain edge-ai">Edge AI</span>
+    <span class='tag stars'>★ 1037</span>
+    <span class='tag date'>push 2026-11</span>
+  </div>
+  <p class="probleme">Convert pre-trained neural networks from PyTorch, ONNX, TFLite, and Caffe into optimized bmodel binaries for execution on Sophgo TPU inference SoCs (BM1684/BM1684X/BM1688), with integrated quantization (INT8, BF16, F16), calibration, and LLM-specific compilation pipelines.</p>
+  <p class="specificite"><em>Sophgo (算能科技) is a Shanghai-based fabless semiconductor company that designs the BM1684/BM1684X/BM1688 TPU inference SoCs (ARM Cortex-A cores) for which TPU-MLIR generates optimized binaries. The toolkit includes one-shot conversion for HuggingFace LLMs (Qwen, MiniCPM-V) targeting these Sophgo accelerators.</em></p>
+</article>
+
+
+<article class="card">
+  <header>
+    <span class="score score-high">68</span>
+    <a href="https://gitee.com/EspressifSystems/esp-box" target="_blank" rel="noopener">
+      <strong>EspressifSystems/esp-box</strong>
     </a>
   </header>
   <div class="tags">
     <span class="tag">Framework</span>
     <span class="tag domain edge-ai">Edge AI</span>
-    <span class='tag stars'>★ 39</span>
-    <span class='tag date'>push 2026-08</span>
+    <span class='tag stars'>★ 62</span>
+    <span class='tag date'>push 2026-06</span>
   </div>
-  <p class="probleme">Provides a lightweight teleoperation framework for a 6-DOF robotic arm with standardized data collection (joint angles + camera frames at fixed frequency) that integrates directly with imitation learning training pipelines, addressing the gap between hardware teleoperation and downstream ML workflow.</p>
-  <p class="specificite"><em>Hosted on GitHub by unitreerobotics (Unitree Robotics, Chinese robotics company); no particular Chinese chipset vendor or standard tie—purely a software teleoperation/data-collection framework independent of silicon implementation.</em></p>
+  <p class="probleme">Provide a unified firmware and application development platform for Espressif&#x27;s ESP32-S3 boards to accelerate prototyping of AIoT applications, including offline voice assistants, online AI chatbots, Matter devices, and HMI systems.</p>
+  <p class="specificite"><em>Espressif Systems is a Shanghai-based fabless SoC designer that created the ESP32-S3 chip family; the ESP-BOX platform targets only Espressif&#x27;s own ESP32-S3 hardware and is the vendor&#x27;s official development ecosystem for that line.</em></p>
 </article>
 
-<p><em>+21 more Edge AI repos in the dashboard.</em></p>
+
+<article class="card">
+  <header>
+    <span class="score score-high">60</span>
+    <a href="https://gitee.com/alibaba/MNN" target="_blank" rel="noopener">
+      <strong>alibaba/MNN</strong>
+    </a>
+  </header>
+  <div class="tags">
+    <span class="tag">Framework</span>
+    <span class="tag domain edge-ai">Edge AI</span>
+    <span class='tag stars'>★ 11</span>
+    <span class='tag date'>push 2026-12</span>
+  </div>
+  <p class="probleme">Deploy deep learning models for inference on mobile devices and edge hardware with high throughput and low memory footprint. Provide a unified runtime that compiles models from multiple frameworks (ONNX, TensorFlow, PyTorch) and executes them on-device with hardware accelerators.</p>
+  <p class="specificite"><em>Developed by Alibaba&#x27;s Taobao technology team and deployed in over 30 Alibaba mobile applications (Taobao, Tmall, Youku, DingTalk). MNN-Pocket-0.3B is a co-designed 300M-parameter LLM for Chinese/English instruction following, optimized for smartphone inference with 173 MB INT4 footprint.</em></p>
+</article>
+
+
+<article class="card">
+  <header>
+    <span class="score score-high">60</span>
+    <a href="https://github.com/sophgo/sophon-sail" target="_blank" rel="noopener">
+      <strong>sophgo/sophon-sail</strong>
+    </a>
+  </header>
+  <div class="tags">
+    <span class="tag">Framework</span>
+    <span class="tag domain edge-ai">Edge AI</span>
+    <span class='tag stars'>★ 20</span>
+    <span class='tag date'>push 2026-10</span>
+  </div>
+  <p class="probleme">Provides a unified C++ and Python API layer for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference.</p>
+  <p class="specificite"><em>SAIL targets Sophgo (算能) SOPHON TPU-equipped SoCs (BM1684/BM1684X/BM1688 series with ARM Cortex-A cores). The library is designed to simplify deployment workflows on Sophgo&#x27;s inference hardware.</em></p>
+</article>
+
+
+<article class="card">
+  <header>
+    <span class="score score-high">57</span>
+    <a href="https://github.com/sophgo/cvikernel" target="_blank" rel="noopener">
+      <strong>sophgo/cvikernel</strong>
+    </a>
+  </header>
+  <div class="tags">
+    <span class="tag">Library</span>
+    <span class="tag domain edge-ai">Edge AI</span>
+    <span class='tag stars'>★ 2</span>
+    <span class='tag date'>push 2026-11</span>
+  </div>
+  <p class="probleme">Generate TPU instructions for Sophgo&#x27;s BM-series inference accelerators, analogous to assembly-level code generation for a processor instruction set. Provides a C/C++ API to programmatically emit TPU microcode without manual instruction encoding.</p>
+  <p class="specificite"><em>Sophgo (算能科技) is a Chinese fabless chip company specializing in AI-inference SoCs; this library targets Sophgo&#x27;s BM1684/BM1684X/BM1688 TPU-based inference accelerators, which are deployed in Chinese AI-edge devices and data centers.</em></p>
+</article>
+
+<p><em>+8 more Edge AI repos in the dashboard.</em></p>
 <h2>🏢 Focus: 8 new big-tech orgs added (7 repos)</h2>
 <p>This week, integration of the official Gitee accounts of the Chinese giants: Alibaba, ByteDance, Baidu, PaddlePaddle, Tencent, JD, plus DongshanPi and LicheePi (RISC-V boards).</p>
 <div class="owner-group"><h3>paddlepaddle (2 fiches)</h3>
@@ -431,32 +431,32 @@ Last pipeline run: 2026-12-22T14:48:28+00:00</p>
 </div></div>
 <div class="owner-group"><h3>alibaba (2 fiches)</h3>
 <div class="owner-list">
-<a href="https://gitee.com/alibaba/MNNKit" target="_blank">MNNKit (62)</a>
 <a href="https://gitee.com/alibaba/MNN" target="_blank">MNN (60)</a>
+<a href="https://gitee.com/alibaba/MNNKit" target="_blank">MNNKit (48)</a>
 </div></div>
 <div class="owner-group"><h3>bytedance (2 fiches)</h3>
 <div class="owner-list">
 <a href="https://gitee.com/ByteDance/tangollvm" target="_blank">tangollvm (60)</a>
-<a href="https://gitee.com/ByteDance/coap" target="_blank">coap (54)</a>
+<a href="https://gitee.com/ByteDance/coap" target="_blank">coap (51)</a>
 </div></div>
 <div class="owner-group"><h3>tencent (1 fiches)</h3>
 <div class="owner-list">
 <a href="https://gitee.com/Tencent/ncnn" target="_blank">ncnn (82)</a>
 </div></div>
 <h2>📊 Distribution by domain</h2>
-<div class="dist-row"><span>Embedded</span><span><strong>53</strong> (53.0%)</span></div>
-<div class="dist-row"><span>Edge AI</span><span><strong>31</strong> (31.0%)</span></div>
-<div class="dist-row"><span>Robotics</span><span><strong>15</strong> (15.0%)</span></div>
-<div class="dist-row"><span>IoT</span><span><strong>3</strong> (3.0%)</span></div>
+<div class="dist-row"><span>Robotics</span><span><strong>32</strong> (42.1%)</span></div>
+<div class="dist-row"><span>Embedded</span><span><strong>19</strong> (25.0%)</span></div>
+<div class="dist-row"><span>Edge AI</span><span><strong>18</strong> (23.7%)</span></div>
+<div class="dist-row"><span>IoT</span><span><strong>7</strong> (9.2%)</span></div>
 <h2>🧱 Distribution by type</h2>
-<div class="dist-row"><span>Framework</span><span><strong>26</strong> (26.0%)</span></div>
-<div class="dist-row"><span>Library</span><span><strong>22</strong> (22.0%)</span></div>
-<div class="dist-row"><span>Board Support Package</span><span><strong>16</strong> (16.0%)</span></div>
-<div class="dist-row"><span>Tool</span><span><strong>12</strong> (12.0%)</span></div>
-<div class="dist-row"><span>Application</span><span><strong>9</strong> (9.0%)</span></div>
-<div class="dist-row"><span>Documentation</span><span><strong>7</strong> (7.0%)</span></div>
-<div class="dist-row"><span>Driver</span><span><strong>7</strong> (7.0%)</span></div>
-<div class="dist-row"><span>RTOS</span><span><strong>1</strong> (1.0%)</span></div>
+<div class="dist-row"><span>Framework</span><span><strong>48</strong> (63.2%)</span></div>
+<div class="dist-row"><span>Library</span><span><strong>8</strong> (10.5%)</span></div>
+<div class="dist-row"><span>Board Support Package</span><span><strong>7</strong> (9.2%)</span></div>
+<div class="dist-row"><span>Tool</span><span><strong>6</strong> (7.9%)</span></div>
+<div class="dist-row"><span>Application</span><span><strong>3</strong> (3.9%)</span></div>
+<div class="dist-row"><span>Driver</span><span><strong>2</strong> (2.6%)</span></div>
+<div class="dist-row"><span>RTOS</span><span><strong>1</strong> (1.3%)</span></div>
+<div class="dist-row"><span>Documentation</span><span><strong>1</strong> (1.3%)</span></div>
 
 <footer>Generated automatically by Minerva — Chinese tech intelligence pipeline.
 See the interactive dashboard: <code>output/dashboard.html</code></footer>

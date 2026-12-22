@@ -1,13 +1,13 @@
 ---
 ## unitreerobotics/digital_servo
-**Type :** Documentation
-**Domaine :** Embarqué
-**Score de pertinence :** 65/100
-**Problème résolu :** Fournir des implémentations de référence pour communiquer avec les servomoteurs articulaires sans balais Unitree J288/S288 sur un bus TTL semi-duplex (6 Mbps, 8N1). Permet à la fois les tests basés sur PC via terminal série et l'intégration embarquée sur microcontrôleurs STM32 sans dépendre de pilotes propriétaires fermés.
-**Comment ça marche :** Deux implémentations indépendantes partagent une spécification de protocole commune (paquets de contrôle de 20 octets, paquets de rétroaction de 26 octets, validation CRC32, conversion en virgule fixe). L'implémentation Python fournit un terminal série interactif pour le débogage sur PC ; l'implémentation STM32 est un projet Keil MDK ciblant STM32F413RGT6 avec intégration HAL. Le protocole définit l'adressage de bus à 16 nœuds (0–15), un débit en bauds fixe de 6 Mbps et des formules de conversion de rapport de réduction 288.35:1.
-**Spécificité chinoise :** Hébergé sur Gitee par unitreerobotics, la division robotique d'Unitree Robotics (fabricant chinois de robots quadrupèdes). Cible le matériel de servo numérique propriétaire d'Unitree ; aucune intégration avec les plateformes cloud chinoises ou les organismes de normalisation détectée.
-**Équivalent occidental :** Aucun équivalent direct connu — spécifique au protocole de servo Unitree ; comparable en portée aux bibliothèques de communication fournies par le fournisseur pour les actionneurs propriétaires (par exemple, documentation du protocole Dynamixel par Robotis).
-**Maturité :** Actif (★ 1, mis à jour 2026-07)
+**Type :** Framework
+**Domaine :** Robotique
+**Score de pertinence :** 66/100
+**Problème résolu :** Fournir des implémentations de référence (firmware Python et STM32) pour contrôler les servomoteurs articulaires sans balais Unitree J288/S288 via un bus série TTL half-duplex, éliminant la nécessité de rétro-ingénierie du protocole de communication propriétaire.
+**Comment ça marche :** Le dépôt contient deux implémentations indépendantes du même protocole de contrôle de servomoteur : un module Python avec terminal série pour les tests et le débogage basés sur PC, et un projet de firmware basé sur HAL STM32F413RGT6 (Keil MDK) pour l'intégration embarquée. Les deux partagent une spécification de protocole (8N1, 6 Mbps half-duplex TTL, paquets de contrôle de 20 octets avec CRC32) documentée dans specs/protocol.md. Le protocole définit les en-têtes de paquets, les champs de mode, l'encodage des paramètres avec conversion virgule fixe, et un rapport de réduction de 288,35:1.
+**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) fabrique des robots quadrupèdes (Go1, Go2, B1, B2), des humanoïdes (H1, G1) et le bras Z1 avec des servomoteurs articulaires sans balais propriétaires ; ce dépôt fournit des exemples de communication officiels pour l'intégration avec leurs actionneurs numériques de servos J288/S288.
+**Équivalent occidental :** Bibliothèque de protocole Dynamixel (ROBOTIS), exemples de pilotes de moteurs pas à pas/servomoteurs Arduino (Arduino), pile de contrôle ROS avec abstractions hardware_interface (Open Robotics)
+**Maturité :** Actif (★ 9, 3 forks, mis à jour 2026-07)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/digital_servo
 ---

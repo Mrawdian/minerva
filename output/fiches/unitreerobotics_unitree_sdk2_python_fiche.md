@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/unitree_sdk2_python
-**Type:** Library
-**Domain:** Edge AI
+**Type:** Framework
+**Domain:** Robotics
 **Relevance score:** 66/100
-**Problem solved:** Provides a Python binding for Unitree SDK2, enabling high-level and low-level motor control, state telemetry, and sensor access on Unitree quadruped robots (e.g., Go1, Go2) without requiring C++ development.
-**How it works:** Python 3.8+ wrapper around Unitree SDK2 using Eclipse CycloneDDS (0.10.2) as the middleware for DDS-based inter-process communication. Exposes high-level APIs (stand, walk, attitude control, trajectory tracking) and low-level motor commands (joint PD control with configurable kp/kd gains). Dependencies include numpy and opencv-python. Network communication occurs over Ethernet to the robot via the specified interface name (e.g., enp2s0).
-**Chinese specificity:** Hosted on GitHub by unitreerobotics (Unitree Robotics, a Chinese quadruped robotics vendor). No particular Chinese chipset, standard, or ecosystem tie beyond the author's geographic origin.
-**Western equivalent:** ROS2 Python client libraries, Boston Dynamics Spot SDK (Python), Ghost Robotics SDK
+**Problem solved:** Provide a Python interface to Unitree SDK2, enabling control and state monitoring of Unitree quadruped and humanoid robots (Go2, B2, H1, G1) over CycloneDDS middleware. Abstracts DDS communication and motor/IMU/sensor APIs for high-level and low-level robot control.
+**How it works:** Python 3.8+ wrapper around Unitree SDK2 using CycloneDDS (Eclipse, version 0.10.2) as the underlying publish–subscribe middleware for robot communication. The package provides high-level APIs (locomotion modes: stand, velocity control, attitude control, trajectory tracking) and low-level motor control (joint PD gains, torque output). OpenCV is used for front-camera image acquisition. Installation can link against a pre-compiled CycloneDDS or build from source; examples demonstrate publisher–subscriber patterns, state queries, and motor commands via Ethernet interface.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures quadruped and humanoid robots (Go2, B2, H1, G1) and their own actuators; this SDK is the primary control interface for their current-generation robots, which communicate exclusively via CycloneDDS over Ethernet.
+**Western equivalent:** ROS 2 Python client library (Open Robotics), Spot SDK (Boston Dynamics)
 **Maturity:** Stable (★ 869, 357 forks, updated 2026-09)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/unitree_sdk2_python

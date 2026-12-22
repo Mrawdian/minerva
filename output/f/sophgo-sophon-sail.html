@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/sophon-sail — Minerva</title>
-<meta name="description" content="Streamline deployment of deep-learning inference and vision preprocessing (decode, resize, normalize) on SOPHON TPU accelerators by providing unified C++ and Python APIs that wrap low-level libsophon…">
+<meta name="description" content="Provides a unified C++ and Python API layer for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-sophon-sail.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-sophon-sail.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-sophon-sail.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/sophon-sail — Minerva">
-<meta property="og:description" content="Streamline deployment of deep-learning inference and vision preprocessing (decode, resize, normalize) on SOPHON TPU accelerators by providing unified C++ and Python APIs that wrap low-level libsophon…">
+<meta property="og:description" content="Provides a unified C++ and Python API layer for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference.">
 <meta property="og:url" content="/f/sophgo-sophon-sail.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/sophon-sail — Minerva">
-<meta name="twitter:description" content="Streamline deployment of deep-learning inference and vision preprocessing (decode, resize, normalize) on SOPHON TPU accelerators by providing unified C++ and Python APIs that wrap low-level libsophon…">
+<meta name="twitter:description" content="Provides a unified C++ and Python API layer for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -187,28 +187,28 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">60<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Library · Active</div>
+    <div class="rmeta">Framework · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/sophon-sail</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Streamline deployment of deep-learning inference and vision preprocessing (decode, resize, normalize) on SOPHON TPU accelerators by providing unified C++ and Python APIs that wrap low-level libsophon, bmcv, sophon-ffmpeg, and sophon-opencv libraries with hardware-accelerated paths for each stage.</p>
+      <p class="lede">Provides a unified C++ and Python API layer for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference.</p>
       <h2>How it works</h2>
-      <p>SAIL (SOPHON Artificial Intelligent Library) wraps four core SOPHON libraries (libsophon runtime, bmcv image processing, sophon-ffmpeg video decode, sophon-opencv image I/O) into C++ and Python interfaces; supports three deployment modes—PCIe (host x86), SOC (cross-compiled ARM SoC), and ARM_PCIe (cross-compiled ARM with BM168x card)—using CMake build system with configurable PYTHON_EXECUTABLE, LIBSOPHON_BASIC_PATH, FFMPEG_BASIC_PATH, and OPENCV_BASIC_PATH; provides Tensor memory management and optional runtime-only build (ONLY_RUNTIME=ON) that excludes multimedia modules.</p>
+      <p>SAIL (SOPHON Artificial Intelligent Library) wraps low-level libsophon, sophon-ffmpeg, sophon-opencv, and bmruntime APIs. It offers C++ bindings (via CMake build system) and Python bindings (via pybind11) for inference, video decoding, and image processing with hardware acceleration on SOPHON SoCs. Supports compilation modes: PCIe (x86 host), SOC (cross-compile for ARM Cortex-A on SOPHON SoCs), and arm_PCIe (cross-compile for ARM hosts with BM168x TPU cards). Tensor memory is auto-managed.</p>
       <h2>Chinese specificity</h2>
-      <p>SOPHON is SOPHGO&#x27;s proprietary in-house TPU accelerator line; SOPHGO is a Beijing-based AI chip design company. The library targets SOPHGO&#x27;s BM168x and BM1688 TPU products, which are part of China&#x27;s accelerator ecosystem competing with NVIDIA inference cards.</p>
+      <p>SAIL targets Sophgo (算能) SOPHON TPU-equipped SoCs (BM1684/BM1684X/BM1688 series with ARM Cortex-A cores). The library is designed to simplify deployment workflows on Sophgo&#x27;s inference hardware.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">TensorRT (NVIDIA), OpenVINO (Intel), TVM (Apache)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), TVM (Apache)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
       <div class="r"><dt>Stars</dt><dd>20 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>3</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-iot-bridge.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-iot-bridge</h4><p>Enable Espressif SoCs (ESP32 and variants) to function as network bridges connecting multiple interface types (SPI, SDIO, USB, Wi-Fi, Ethernet, cellular) to provide transparent Internet access to hosts or other networked devices.</p></a>
-<a class="rc" href="alibaba-mnn.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNN</h4><p>Deploy deep learning models (LLMs, diffusion models, vision transformers) with low latency and memory footprint on mobile devices, embedded systems, and IoT hardware; enable local inference without cloud dependency across heterogeneous chipsets (mobile SoCs, Qualcomm Hexagon DSPs, embedded CPUs).</p></a>
-<a class="rc" href="unitreerobotics-unitree-slam.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_slam</h4><p>Provide a C++ interface and example code for integrating Unitree&#x27;s proprietary SLAM system with Unitree quadruped robots (H1 series) over Ethernet, enabling developers to access localization and mapping data from the robot&#x27;s onboard SLAM module.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="alibaba-mnn.html"><div class="t"><span class="s tnum">score 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>alibaba/MNN</h4><p>Deploy deep learning models for inference on mobile devices and edge hardware with high throughput and low memory footprint. Provide a unified runtime that compiles models from multiple frameworks (ONNX, TensorFlow, PyTorch) and executes them on-device with hardware accelerators.</p></a>
+<a class="rc" href="sophgo-cvikernel.html"><div class="t"><span class="s tnum">score 57</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/cvikernel</h4><p>Generate TPU instructions for Sophgo&#x27;s BM-series inference accelerators, analogous to assembly-level code generation for a processor instruction set. Provides a C/C++ API to programmatically emit TPU microcode without manual instruction encoding.</p></a>
+<a class="rc" href="sophgo-cviruntime.html"><div class="t"><span class="s tnum">score 56</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/cviruntime</h4><p>Provides a C/C++ runtime library and testing tools for deploying neural network models on Sophgo&#x27;s TPU inference SoCs (BM1684/BM1684X/BM1688 and CV180x/CV181x). Abstracts hardware complexity so developers can load and execute .bmodel compiled inference graphs without direct TPU programming.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20sophgo/sophon-sail%20%E2%80%94%20&amp;fiche=sophgo/sophon-sail">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

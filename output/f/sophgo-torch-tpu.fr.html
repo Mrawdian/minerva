@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/torch-tpu — Minerva (FR)</title>
-<meta name="description" content="Activer l&#x27;exécution de modèles PyTorch sur les dispositifs TPU Sophgo (SG2260, TPU1686) avec support des frameworks d&#x27;entraînement distribué (DeepSpeed, Megatron) et des grands modèles de langage, co…">
+<meta name="description" content="Permettre aux modèles PyTorch d&#x27;exécuter l&#x27;inférence sur les dispositifs TPU Sophgo (séries BM1684/BM1684X/BM1688/SG2260) via une extension PyTorch supportant les modes d&#x27;exécution JIT et eager, avec…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-torch-tpu.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-torch-tpu.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-torch-tpu.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/torch-tpu — Minerva (FR)">
-<meta property="og:description" content="Activer l&#x27;exécution de modèles PyTorch sur les dispositifs TPU Sophgo (SG2260, TPU1686) avec support des frameworks d&#x27;entraînement distribué (DeepSpeed, Megatron) et des grands modèles de langage, co…">
+<meta property="og:description" content="Permettre aux modèles PyTorch d&#x27;exécuter l&#x27;inférence sur les dispositifs TPU Sophgo (séries BM1684/BM1684X/BM1688/SG2260) via une extension PyTorch supportant les modes d&#x27;exécution JIT et eager, avec…">
 <meta property="og:url" content="/f/sophgo-torch-tpu.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/torch-tpu — Minerva (FR)">
-<meta name="twitter:description" content="Activer l&#x27;exécution de modèles PyTorch sur les dispositifs TPU Sophgo (SG2260, TPU1686) avec support des frameworks d&#x27;entraînement distribué (DeepSpeed, Megatron) et des grands modèles de langage, co…">
+<meta name="twitter:description" content="Permettre aux modèles PyTorch d&#x27;exécuter l&#x27;inférence sur les dispositifs TPU Sophgo (séries BM1684/BM1684X/BM1688/SG2260) via une extension PyTorch supportant les modes d&#x27;exécution JIT et eager, avec…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,61 +183,58 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=sophgo">sophgo</a><span class="sep">/</span><span>torch-tpu</span><span style="margin-left:auto"><a href="sophgo-torch-tpu.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">56<span class="unit">/100</span></span></div>
+  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">36<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">Library · Expérimental</div>
+    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
+    <div class="rmeta">Framework · Expérimental</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/torch-tpu</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Library</span><span class="tag plain">Expérimental</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Expérimental</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Activer l&#x27;exécution de modèles PyTorch sur les dispositifs TPU Sophgo (SG2260, TPU1686) avec support des frameworks d&#x27;entraînement distribué (DeepSpeed, Megatron) et des grands modèles de langage, comblant le fossé entre l&#x27;écosystème CPU/GPU de PyTorch et le matériel TPU propriétaire de Sophgo.</p>
+      <p class="lede">Permettre aux modèles PyTorch d&#x27;exécuter l&#x27;inférence sur les dispositifs TPU Sophgo (séries BM1684/BM1684X/BM1688/SG2260) via une extension PyTorch supportant les modes d&#x27;exécution JIT et eager, avec intégration pour les frameworks d&#x27;entraînement distribué comme DeepSpeed et Megatron.</p>
       <h2>Comment ça marche</h2>
-      <p>Torch-TPU est une extension C++ PyTorch qui fournit les modes d&#x27;exécution JIT et Eager pour l&#x27;inférence et l&#x27;entraînement sur TPU Sophgo. Il s&#x27;intègre avec tpuv7-runtime (runtime TPU de Sophgo), firmware_core (compilation de noyau pour SG2260/TPU1686) et tpu-train (support d&#x27;entraînement distribué). Le projet utilise Docker pour l&#x27;isolation de l&#x27;environnement, CMake pour les compilations, et supporte DeepSpeed Zero Stage 1/2 avec déchargement CPU et parallélisme tensoriel Megatron pour des modèles comme Qwen2.</p>
+      <p>Torch-TPU est une extension PyTorch (backend C++) qui mappe les opérations PyTorch sur le matériel TPU Sophgo. Le runtime inclut un mode compilateur JIT (SG2260 uniquement) et un chemin d&#x27;exécution eager ; il s&#x27;intègre avec DeepSpeed Zero Stage 1/2 et Megatron tensor parallelism pour l&#x27;entraînement de grands modèles comme Qwen2. La construction dépend des dépôts tpuv7-runtime, firmware TPU1686 et tpu-train ; déploiement via des wheels installables par pip dans un conteneur Docker. Le matériel cible est les TPUs Sophgo SG2260 et BM1686 hérités.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Sophgo est une entreprise chinoise de semi-conducteurs spécialisée dans les accélérateurs IA et la conception de TPU. Torch-TPU cible directement les dispositifs TPU propriétaires de Sophgo (SG2260, TPU1686) et s&#x27;intègre avec la pile runtime et firmware fermée de Sophgo, ce qui en fait une infrastructure essentielle pour déployer les charges de travail PyTorch sur le matériel Sophgo dans l&#x27;écosystème IA chinois.</p>
+      <p>Sophgo (算能科技), une fabless company basée à Shanghai, fabrique les BM1684/BM1684X/BM1688 et les SoCs TPU/vision de la série SG. Cette extension cible les lignes de TPU d&#x27;inférence et d&#x27;entraînement de Sophgo, permettant l&#x27;exécution de charges de travail PyTorch sur le silicium Sophgo.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">PyTorch XPU (Intel), backends PyTorch CUDA/ROCm, TensorRT (NVIDIA), OpenVINO (Intel) — bien qu&#x27;aucun ne cible directement les TPU Sophgo ; l&#x27;analogue fonctionnel le plus proche est la couche d&#x27;abstraction de dispositif de PyTorch pour les accélérateurs personnalisés.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">PyTorch Neuron (AWS Trainium/Inferentia), TensorRT (NVIDIA), TVM (Apache), Intel OpenVINO</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>12 ★</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>14 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>0</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-01</dd></div>
       <a class="src" href="https://github.com/sophgo/torch-tpu" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-build.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/build</h4><p>Fournir la configuration de compilation et l&#x27;infrastructure de compilation pour le SoC série CV18xx (une famille de processeurs vision/multimédia de Sophgo). Les développeurs ont besoin d&#x27;un système de compilation standardisé pour compiler le bootloader, le noyau, les pilotes et les applications ciblant cette puce.</p></a>
-<a class="rc" href="sophgo-bootloader-arm64.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/bootloader-arm64</h4><p>Fournir un bootloader pour les puces IA Sophon (famille de SoC BM1684) qui initialise le matériel, charge le noyau Linux et active la pile logicielle complète, incluant les bibliothèques d&#x27;inférence IA et les frameworks multimédias.</p></a>
-<a class="rc" href="sophgo-cviruntime.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/cviruntime</h4><p>Fournir une bibliothèque d&#x27;exécution et un SDK pour développer des applications ciblant le TPU SOPHGO (spécifiquement BM1880v2), permettant l&#x27;inférence de modèles sans accès direct aux chaînes d&#x27;outils de compilation propriétaires. Inclut des outils de test, d&#x27;évaluation comparative et de profilage pour les charges de travail accélérées par TPU.</p></a></div></section>
+  <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
+    <div class="rel-grid"><a class="rc" href="sophgo-vllm-tpu.fr.html"><div class="t"><span class="s tnum">score 43</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/vllm-tpu</h4><p>Activer l&#x27;inférence de grands modèles de langage (LLaMa, Qwen, DeepSeek) sur l&#x27;accélérateur TPU Sophon SG2260 de Sophgo en adaptant vLLM v0.11.0 pour supporter le backend TPU propriétaire et les schémas de quantification (w4a16, FP8, BF16).</p></a>
+<a class="rc" href="sipeed-maixcdk.fr.html"><div class="t"><span class="s tnum">score 45</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>Sipeed/MaixCDK</h4><p>Fournir un SDK C/C++ unifié pour construire des applications de vision et d&#x27;IA sur les cartes Sipeed Maix (SG2002, K210), regroupant l&#x27;accélération matérielle, les algorithmes CV courants (détection QR, AprilTag, suivi de ligne) et les abstractions de périphériques (caméra, affichage, UART, I2C, SPI, GPIO, PWM, ADC).</p></a>
+<a class="rc" href="sipeed-maixpy.fr.html"><div class="t"><span class="s tnum">score 47</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>Sipeed/MaixPy</h4><p>Fournir des liaisons Python et un environnement de développement intégré pour le développement rapide d&#x27;applications de vision par IA et audio sur du matériel embarqué compact (cartes MaixCAM) sans nécessiter une expertise approfondie en C/C++ ou systèmes embarqués ; inclut la formation en ligne et le pipeline de déploiement de modèles.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20sophgo/torch-tpu%20%E2%80%94%20&amp;fiche=sophgo/torch-tpu">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

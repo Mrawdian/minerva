@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_lerobot — Minerva</title>
-<meta name="description" content="Enable training and deployment of imitation learning policies on Unitree G1 dual-arm robots using the LeRobot framework, with data conversion utilities for proprietary Unitree hand formats (Dex1, Dex…">
+<meta name="description" content="Enable training and deployment of imitation learning policies for Unitree dual-arm robots (G1, Dex1, Dex3) using the LeRobot framework; convert Unitree proprietary dataset formats to LeRobot v3.0 sta…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-lerobot.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-lerobot.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-lerobot.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_lerobot — Minerva">
-<meta property="og:description" content="Enable training and deployment of imitation learning policies on Unitree G1 dual-arm robots using the LeRobot framework, with data conversion utilities for proprietary Unitree hand formats (Dex1, Dex…">
+<meta property="og:description" content="Enable training and deployment of imitation learning policies for Unitree dual-arm robots (G1, Dex1, Dex3) using the LeRobot framework; convert Unitree proprietary dataset formats to LeRobot v3.0 sta…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-lerobot.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_lerobot — Minerva">
-<meta name="twitter:description" content="Enable training and deployment of imitation learning policies on Unitree G1 dual-arm robots using the LeRobot framework, with data conversion utilities for proprietary Unitree hand formats (Dex1, Dex…">
+<meta name="twitter:description" content="Enable training and deployment of imitation learning policies for Unitree dual-arm robots (G1, Dex1, Dex3) using the LeRobot framework; convert Unitree proprietary dataset formats to LeRobot v3.0 sta…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,61 +183,58 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>unitree_lerobot</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-lerobot.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">77<span class="unit">/100</span></span></div>
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">76<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_lerobot</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Enable training and deployment of imitation learning policies on Unitree G1 dual-arm robots using the LeRobot framework, with data conversion utilities for proprietary Unitree hand formats (Dex1, Dex3, BrainCo, Inspire1) into LeRobot-compatible datasets.</p>
+      <p class="lede">Enable training and deployment of imitation learning policies for Unitree dual-arm robots (G1, Dex1, Dex3) using the LeRobot framework; convert Unitree proprietary dataset formats to LeRobot v3.0 standard and validate models on physical hardware.</p>
       <h2>How it works</h2>
-      <p>The project wraps the LeRobot training framework (commit 0878c68) with Unitree-specific extensions: a `utils` module for dataset conversion from Unitree robots to LeRobot v3.0 format, an `eval_robot` module for real-world inference validation via unitree_sdk2_python (DDS-based communication), and support for multiple policy architectures (PI05, GROOT). Dependencies include PyTorch, LeRobot core, and unitree_sdk2_python for robot control; primary languages are Python and YAML for configuration.</p>
+      <p>A fork of the HuggingFace LeRobot framework (Python-based imitation learning training stack using PyTorch) integrated with Unitree&#x27;s SDK for robot communication via DDS. The repository provides: (1) LeRobot training pipeline adapted for Unitree G1 humanoid with dual dexterous hands, (2) dataset conversion tools to map Unitree teleoperation logs to LeRobot v3.0 format, (3) real-robot inference verification module (eval_robot) for model deployment. Supported policies include PI05 and GROOT. Dependencies include PyTorch, transformers (HuggingFace), and unitree_sdk2_python for DDS-based robot control.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics is a Chinese robotics manufacturer specializing in quadruped and humanoid platforms; this project directly integrates their proprietary G1 robot hardware and dexterous hand variants (Dex1, Dex3) with the open-source LeRobot framework, enabling Chinese roboticists to leverage imitation learning on Unitree platforms.</p>
+      <p>Unitree Robotics (Hangzhou) manufactures the G1 humanoid and Dex1/Dex3 dexterous hands (actuators and sensors designed in-house); this repository bridges their proprietary teleoperation data formats and robot control APIs to an open-source training framework.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">LeRobot (Hugging Face), Mobile ALOHA (Stanford), Diffusion Policy (UC Berkeley) — all imitation learning frameworks, but unitree_lerobot is a hardware-specific adapter rather than a standalone policy architecture.</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">PyBullet with imitation learning modules (NVIDIA/open-source), Dreamer v2 (Google), Mobile ALOHA training stack (Lowe et al./open-source)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
-      <div class="r"><dt>Stars</dt><dd>728 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>133</dd></div>
+      <div class="r"><dt>Stars</dt><dd>797 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>147</dd></div>
       <div class="r"><dt>Last push</dt><dd>2026-05</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree_lerobot" target="_blank" rel="noopener">View on GitHub →</a>
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-robotskills.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_robotskills</h4><p>Enable Unitree humanoid and quadrupedal robots (R1-D, R1-7a, G1-D) to execute complex manipulation and navigation tasks by chaining vision-based perception with LLM/reasoning model calls, without requiring task-specific training data or model fine-tuning.</p></a>
-<a class="rc" href="unitreerobotics-unitree-rl-mjlab.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Provides a lightweight, modular reinforcement learning framework for training locomotion and motion control policies on Unitree humanoid and quadruped robots using MuJoCo physics simulation, with direct sim-to-real transfer pipeline avoiding dependency on proprietary Isaac Sim infrastructure.</p></a>
-<a class="rc" href="espressifsystems-esp-insights.html"><div class="t"><span class="s tnum">★ 78</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-insights</h4><p>Collect and transmit runtime diagnostics (error/warning logs, stack traces, metrics, coredumps) from ESP32/ESP8266 devices in the field to a cloud dashboard, enabling post-deployment debugging of environment-specific failures (Wi-Fi dropouts, crashes under particular usage patterns) without physical access.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Robotics</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-rl-lab.html"><div class="t"><span class="s tnum">score 76</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_rl_lab</h4><p>Provides reinforcement learning training environments and sim-to-real deployment tools for Unitree humanoid and quadruped robots (Go2, H1, G1). Bridges IsaacLab simulation with real robot control via unitree_sdk2 DDS communication.</p></a>
+<a class="rc" href="unitreerobotics-unitree-robotskills.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_robotskills</h4><p>Enable Unitree humanoid and quadruped robots to perform complex manipulation and navigation tasks by integrating language-model agents with real-time robot control APIs, eliminating the need for per-task data collection or model fine-tuning.</p></a>
+<a class="rc" href="unitreerobotics-unitree-rl-mjlab.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Train and deploy reinforcement learning policies for Unitree quadruped and humanoid robots using MuJoCo physics simulation, with integrated sim-to-real transfer via mjlab (combining Isaac Lab&#x27;s API with MuJoCo). Supports whole-body motion tracking for humanoids like H2X via SuperMimic.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_lerobot%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_lerobot">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

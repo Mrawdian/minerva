@@ -1,13 +1,13 @@
 ---
-## EspressifSystems/ESP8266_RTOS_SDK [MODIFIÉ]
-**Type :** Board Support Package
+## EspressifSystems/ESP8266_RTOS_SDK
+**Type :** Framework
 **Domaine :** Embarqué
-**Score de pertinence :** 100/100
-**Problème résolu :** Fournit un SDK basé sur RTOS pour le microcontrôleur ESP8266 avec FreeRTOS, lwIP et les pilotes Wi-Fi intégrés. Répond au besoin d'un environnement de développement complet pour construire des applications embarquées en réseau sur l'ESP8266 sans dépendre uniquement du SDK non-OS.
-**Comment ça marche :** SDK basé sur C construit sur le noyau FreeRTOS avec pile TCP/IP lwIP intégrée, mbedTLS pour TLS/SSL et bibliothèques Wi-Fi propriétaires (libmain). La compilation utilise la chaîne d'outils Xtensa LX106 GCC (v8.4.0 ou v4.8.5 selon la version du SDK). Supporte la configuration de compilation pilotée par menuconfig. Les composants principaux incluent le système de fichiers SPIFFS, cJSON, libcoap et la bibliothèque WebSocket noPoll. Cible le SoC ESP8266 basé sur Xtensa monocœur.
-**Spécificité chinoise :** Espressif Systems (乐鑫, Shanghai) est le fabricant des SoC ESP8266 et ESP32 ; il s'agit du SDK officiel maintenu par le fournisseur. Aucune conformité particulière aux normes chinoises ou intégration à l'écosystème domestique au-delà du rôle du fournisseur sur le marché mondial des puces IoT.
-**Équivalent occidental :** ESP-IDF (framework plus récent d'Espressif pour ESP32), FreeRTOS avec pile lwIP sur d'autres microcontrôleurs, noyau Arduino pour ESP8266
-**Maturité :** Actif (★ 101, 66 forks, mis à jour 2026-07)
+**Score de pertinence :** 87/100
+**Problème résolu :** Fournit un SDK basé sur RTOS pour le SoC Wi-Fi ESP8266, offrant le noyau FreeRTOS, la pile réseau lwIP et les pilotes périphériques comme alternative au SDK ESP8266 plus simple sans RTOS. Le projet effectue une transition vers un framework compatible esp-idf pour unifier l'expérience de développement ESP8266 et ESP32.
+**Comment ça marche :** Construit sur FreeRTOS et lwIP, ciblant l'ESP8266 (cœur Xtensa LX106). Inclut les bibliothèques Wi-Fi, les pilotes périphériques et les bibliothèques système essentielles ; le système de compilation utilise make/menuconfig. La chaîne d'outils est xtensa-lx106-elf-gcc (versions 4.8.5 pour SDK <3.0, v8.4.0 pour v3.0+). Le SDK existe dans une branche master pour l'intégration et les branches de version pour la maintenance en production. v3.0 prévoit d'adopter l'architecture du framework esp-idf.
+**Spécificité chinoise :** Espressif Systems (Shanghai) conçoit l'ESP8266 et distribue ce SDK officiel. Le référentiel est un miroir sur Gitee de l'original GitHub.
+**Équivalent occidental :** nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)
+**Maturité :** Actif (★ 101 sur Gitee, 67 forks, mis à jour 2026-07)
 **Langue :** Bilingue CN-EN
 **Gitee :** https://gitee.com/EspressifSystems/ESP8266_RTOS_SDK
 ---

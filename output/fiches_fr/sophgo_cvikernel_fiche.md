@@ -1,13 +1,13 @@
 ---
 ## sophgo/cvikernel
 **Type :** Library
-**Domaine :** Embarqué
-**Score de pertinence :** 51/100
-**Problème résolu :** Générer des instructions TPU pour les unités de traitement tensoriel de SOPHGO sans écrire d'assembleur brut. Fournit une API C/C++ pour construire et émettre programmatiquement des séquences d'instructions TPU, remplaçant le codage assembleur manuel.
-**Comment ça marche :** cvikernel est une bibliothèque C/C++ qui traduit les définitions d'instructions de haut niveau en code machine TPU pour les puces SOPHGO (familles cv181x et bm1880v2). Construite avec CMake et Ninja, elle produit une bibliothèque partagée (libbmkernel.so) et une archive statique (libbmkernel-static.a), plus un utilitaire readcmdbuf pour l'inspection du tampon de commandes. La bibliothèque expose des en-têtes (bm_kernel.h, variantes spécifiques aux puces) et sert de couche intermédiaire entre le code applicatif et l'exécution matérielle TPU.
-**Spécificité chinoise :** SOPHGO est une entreprise chinoise de semi-conducteurs spécialisée dans les accélérateurs IA et les SoCs informatique en périphérie. cvikernel supporte directement l'architecture d'ensemble d'instructions TPU de SOPHGO (cv181x, bm1880v2), ce qui la rend intégrale à l'écosystème IA embarqué SOPHGO.
-**Équivalent occidental :** NVIDIA CUDA (compilation de noyaux GPU), Qualcomm Hexagon SDK (génération d'instructions DSP), génération de code TensorFlow Lite Micro — aucun équivalent direct unique pour l'assemblage d'instructions spécifiques à TPU.
-**Maturité :** Expérimental (★ 2, 8 forks, mis à jour 2024-10)
-**Langue :** Bilingue CN-EN
+**Domaine :** Edge AI
+**Score de pertinence :** 57/100
+**Problème résolu :** Générer des instructions TPU pour les accélérateurs d'inférence de la série BM de Sophgo, par analogie avec la génération de code au niveau assembleur pour un jeu d'instructions de processeur. Fournit une API C/C++ pour émettre programmatiquement du microcode TPU sans encodage manuel d'instructions.
+**Comment ça marche :** bmkernel est une bibliothèque C++ qui accepte des descriptions TPU d'opérations haut niveau et génère des binaires d'instructions bas niveau pour l'exécution sur les TPU Sophgo de la série BM (BM1880v2 est la cible principale supportée). Elle se compile via CMake et produit à la fois des bibliothèques partagées et statiques (libbmkernel.so, libbmkernel-static.a), sans dépendances externes. La sortie inclut un utilitaire lecteur de tampon de commandes (readcmdbuf) et des fichiers d'en-tête exposant l'API du noyau ; le README indique le support de plusieurs variantes de puces, bien que l'exemple de compilation montre BM1880v2.
+**Spécificité chinoise :** Sophgo (算能科技) est une société de puces fabless chinoise spécialisée dans les SoC d'inférence IA ; cette bibliothèque cible les accélérateurs d'inférence basés sur TPU BM1684/BM1684X/BM1688 de Sophgo, qui sont déployés dans les appareils IA périphériques et les centres de données chinois.
+**Équivalent occidental :** Compilateur NVDLA (NVIDIA), TVM (Apache Software Foundation) — bien que ces derniers ciblent des architectures d'accélérateurs différentes ou des piles de compilation ML plus larges plutôt qu'un jeu d'instructions TPU d'un seul fournisseur.
+**Maturité :** Actif (★ 2, 7 forks, mis à jour 2026-11)
+**Langue :** Anglais
 **GitHub :** https://github.com/sophgo/cvikernel
 ---

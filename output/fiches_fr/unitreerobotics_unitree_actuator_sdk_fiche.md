@@ -1,13 +1,13 @@
 ---
 ## unitreerobotics/unitree_actuator_sdk
-**Type :** Library
-**Domaine :** Edge AI
-**Score de pertinence :** 64/100
-**Problème résolu :** Fournir un SDK C++/Python pour contrôler les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via communication série, en gérant les transformations de coordonnées côté moteur par rapport au côté sortie et les conversions de rapport de réduction qui ne sont pas triviales pour les applications de robotique.
-**Comment ça marche :** Le SDK expose le contrôle moteur via des classes C++ et des liaisons Python, supportant la communication série avec les moteurs Unitree. Les composants principaux incluent les énumérations de type moteur (MotorType::A1, MotorType::B1), les modes de contrôle (FOC), et les structures de commande (cmd, data) avec des champs pour les gains proportionnel/dérivé (kp, kd), la position (q), la vitesse (dq), et le couple (tau). Le système de construction utilise CMake ; nécessite gcc ≥5.4.0 (x86) ou ≥7.5.0 (ARM). Les exemples démontrent la conversion de coordonnées rotor-vers-sortie en utilisant des formules de mise à l'échelle du rapport de réduction.
-**Spécificité chinoise :** Hébergé sur Gitee/GitHub par unitreerobotics ; aucune spécificité chinoise particulière au-delà de l'auteur. Unitree Robotics est une entreprise chinoise de robotique, mais le SDK cible leur matériel moteur propriétaire plutôt qu'un fournisseur de chipset chinois ou une norme.
-**Équivalent occidental :** Aucun équivalent direct connu — combinaison spécifique d'un SDK de contrôle moteur basé sur série avec transformation de coordonnées côté rotor/sortie pour les actionneurs de robots quadrupèdes/à pattes.
-**Maturité :** Expérimental (★ 132, 39 forks, mis à jour 2025-01)
+**Type :** Framework
+**Domaine :** Robotique
+**Score de pertinence :** 62/100
+**Problème résolu :** Fournit un SDK C++ et Python pour communiquer avec et piloter les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via protocole série. Abstrait les structures de commande moteur, les conversions de rapport de réduction et les paramètres du mode FOC pour simplifier l'intégration dans les applications robotiques.
+**Comment ça marche :** Le SDK offre une couche de communication série (sendRecv) pour l'échange bidirectionnel de commandes moteur et de télémétrie. Les types de moteurs et les modes de commande sont énumérés ; les exemples démontrent les conversions de repère rotor par rapport au repère en sortie et la mise à l'échelle des gains PD selon le rapport de réduction. Construit avec CMake ; supporte les plateformes x86 (gcc ≥5.4.0) et ARM (gcc ≥7.5.0). Inclut les liaisons C++ et Python pour les structures de commande/données.
+**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go1, Go2, A1, B1, B2, H1, G1) et sa propre gamme d'actionneurs ; ce SDK pilote les moteurs de marque Unitree intégrés à ces plateformes.
+**Équivalent occidental :** SDK Boston Dynamics (Boston Dynamics), SDK Ghost Robotics (Ghost Robotics), ROS Open Robotics (Open Robotics)
+**Maturité :** Expérimental (★ 153, 48 forks, mis à jour 2025-01)
 **Langue :** Anglais
 **GitHub :** https://github.com/unitreerobotics/unitree_actuator_sdk
 ---

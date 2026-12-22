@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>paddlepaddle/PaddleOCR — Minerva (FR)</title>
-<meta name="description" content="Convertir les documents PDF et les images en données structurées prêtes pour les LLM (JSON/Markdown) pour les applications RAG et agents. Fournir une reconnaissance optique de caractères multilingue…">
+<meta name="description" content="Extraire du texte et des données structurées de fichiers PDF et images avec OCR multilingue et analyse de mise en page de documents, convertissant les documents visuels en sortie JSON/Markdown prête…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/paddlepaddle-paddleocr.fr.html"><link rel="alternate" hreflang="en" href="/f/paddlepaddle-paddleocr.html"><link rel="alternate" hreflang="fr" href="/f/paddlepaddle-paddleocr.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="paddlepaddle/PaddleOCR — Minerva (FR)">
-<meta property="og:description" content="Convertir les documents PDF et les images en données structurées prêtes pour les LLM (JSON/Markdown) pour les applications RAG et agents. Fournir une reconnaissance optique de caractères multilingue…">
+<meta property="og:description" content="Extraire du texte et des données structurées de fichiers PDF et images avec OCR multilingue et analyse de mise en page de documents, convertissant les documents visuels en sortie JSON/Markdown prête…">
 <meta property="og:url" content="/f/paddlepaddle-paddleocr.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="paddlepaddle/PaddleOCR — Minerva (FR)">
-<meta name="twitter:description" content="Convertir les documents PDF et les images en données structurées prêtes pour les LLM (JSON/Markdown) pour les applications RAG et agents. Fournir une reconnaissance optique de caractères multilingue…">
+<meta name="twitter:description" content="Extraire du texte et des données structurées de fichiers PDF et images avec OCR multilingue et analyse de mise en page de documents, convertissant les documents visuels en sortie JSON/Markdown prête…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=paddlepaddle">paddlepaddle</a><span class="sep">/</span><span>PaddleOCR</span><span style="margin-left:auto"><a href="paddlepaddle-paddleocr.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">72<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
+    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Library · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>paddlepaddle/PaddleOCR</h1>
-    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Library</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Convertir les documents PDF et les images en données structurées prêtes pour les LLM (JSON/Markdown) pour les applications RAG et agents. Fournir une reconnaissance optique de caractères multilingue (100+ langues) et une analyse de mise en page de documents avec une haute précision et une empreinte de calcul réduite pour le déploiement en périphérie.</p>
+      <p class="lede">Extraire du texte et des données structurées de fichiers PDF et images avec OCR multilingue et analyse de mise en page de documents, convertissant les documents visuels en sortie JSON/Markdown prête pour LLM au moment de l&#x27;inférence sur du matériel edge/cloud.</p>
       <h2>Comment ça marche</h2>
-      <p>PaddleOCR comprend PP-OCRv6 (détection et reconnaissance de texte dans 50 langues dans un seul modèle), PaddleOCR-VL-1.8 (VLM de documents 0.9B combinant l&#x27;analyse de mise en page PP-DocLayoutV4 avec la reconnaissance au niveau des régions et le post-traitement multipages), et PP-StructureV3 (extraction de coordonnées à grain fin incluant les cellules de tableau). Construit sur PaddlePaddle (un framework d&#x27;apprentissage profond de Baidu similaire à PyTorch), il prend en charge l&#x27;inférence sur GPU NVIDIA, CPU Intel, XPU Kunlunxin et autres accélérateurs IA ; génère Markdown ou JSON. Les dépendances principales sont les modèles de réseau de neurones et les analyseurs de structure de document.</p>
+      <p>PaddleOCR comprend PP-OCRv6 (détection et reconnaissance de texte de scène, 50 langues dans un modèle unifié), PP-StructureV3 (analyse de tableau/mise en page avec coordonnées de cellules), et PaddleOCR-VL-1.8 (VLM de documents 0.9B combinant l&#x27;analyse de mise en page PP-DocLayoutV4 avec reconnaissance au niveau des régions). Construit sur le framework d&#x27;apprentissage profond PaddlePaddle de Baidu; les backends d&#x27;inférence ciblent GPU NVIDIA, CPU Intel, XPU Kunlunxin, et accélérateurs IA non spécifiés; le langage d&#x27;implémentation principal est Python avec noyaux d&#x27;inférence C++.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Développé par Baidu dans le cadre de son écosystème PaddlePaddle ; le support natif de huit scripts de minorités ethniques (tibétain, ouïghour, kazakh, mongol, zhuang, bai, yi, coréen) reflète la priorité accordée à la diversité linguistique chinoise. Les intégrations avec Dify (plateforme d&#x27;application LLM open-source chinoise) et RAGFlow (affiliée à Baidu) indiquent l&#x27;intégration dans l&#x27;écosystème des agents IA chinois.</p>
+      <p>PaddleOCR fait partie de l&#x27;écosystème PaddlePaddle de Baidu. VL-1.8 ajoute un support natif pour huit écritures de minorités ethniques (tibétain, ouïghour, kazakh, mongol, zhuang, bai, yi et coréen), ciblant les benchmarks d&#x27;analyse de documents et les cas d&#x27;usage courants en Chine et régions voisines.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Tesseract OCR (reconnaissance de texte open-source), LayoutLM/DocLayNet (compréhension de la structure de document), EasyOCR (moteur de reconnaissance multilingue)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">EasyOCR (Jaided AI), Tesseract OCR (Google), Surya (AI2)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Autres fiches en Robotique</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-qmini.fr.html"><div class="t"><span class="s tnum">★ 72</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/Qmini</h4><p>Fournir une plateforme de robot bipède entièrement open-source et imprimable en 3D avec documentation matérielle (nomenclature, fichiers STEP, schémas électriques), pile logicielle (URDF, intégration ROS via RoboTamer4Qmini) et procédures d&#x27;assemblage pour réduire les barrières à l&#x27;entrée pour les amateurs de robotique, les éducateurs et les chercheurs.</p></a>
-<a class="rc" href="unitreerobotics-unitree-rl-gym.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_rl_gym</h4><p>Fournit un pipeline d&#x27;entraînement par apprentissage par renforcement et un cadre de déploiement sim-to-real pour le contrôle de la locomotion des robots à pattes, comblant l&#x27;écart entre l&#x27;entraînement des politiques en simulation Isaac Gym et l&#x27;exécution sur des robots quadrupèdes et humanoïdes Unitree physiques (Go2, G1, H1).</p></a>
-<a class="rc" href="espressifsystems-esp-drone.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>EspressifSystems/esp-drone</h4><p>Fournit une pile de contrôle de vol légère et open-source pour microcontrôleurs ESP32/ESP32-S2 permettant de construire de petits drones autonomes avec télécommande Wi-Fi, répondant au besoin de plates-formes de drones abordables pour l&#x27;éducation STEAM sans dépendances de firmware propriétaire.</p></a></div></section>
+  <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
+    <div class="rel-grid"><a class="rc" href="sophgo-tpu-mlir.fr.html"><div class="t"><span class="s tnum">score 70</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/tpu-mlir</h4><p>Convertir des réseaux de neurones pré-entraînés de PyTorch, ONNX, TFLite et Caffe en binaires bmodel optimisés pour l&#x27;exécution sur les SoCs d&#x27;inférence Sophgo TPU (BM1684/BM1684X/BM1688), avec quantification intégrée (INT8, BF16, F16), calibrage et pipelines de compilation spécifiques aux LLM.</p></a>
+<a class="rc" href="sophgo-llm-tpu.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative courants (LLMs, modèles vision-langage, embeddings, TTS, reranking) sur les SoCs TPU d&#x27;inférence Sophgo BM1684X/BM1688 via une compilation de modèle automatisée à partir des poids HuggingFace vers le format bmodel, avec support de la quantification et de l&#x27;inférence multi-puce.</p></a>
+<a class="rc" href="espressifsystems-esp-skainet.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>EspressifSystems/esp-skainet</h4><p>Activer la détection de mot de réveil et la reconnaissance de commandes vocales hors ligne sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit WakeNet (moteur de mot de réveil à faible consommation mémoire) et MultiNet (reconnaissance de commandes prenant en charge jusqu&#x27;à 200 commandes en chinois/anglais sans réentraînement du modèle).</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20paddlepaddle/PaddleOCR%20%E2%80%94%20&amp;fiche=paddlepaddle/PaddleOCR">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

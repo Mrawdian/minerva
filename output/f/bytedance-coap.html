@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ByteDance/coap — Minerva</title>
-<meta name="description" content="Reduce memory consumption during training of large deep learning models without degrading final performance.">
+<meta name="description" content="COAP reduces memory consumption and training time during gradient-based optimization by projecting gradient updates into a low-rank subspace, while maintaining or improving convergence on vision, lan…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/bytedance-coap.html"><link rel="alternate" hreflang="fr" href="/f/bytedance-coap.fr.html"><link rel="alternate" hreflang="en" href="/f/bytedance-coap.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ByteDance/coap — Minerva">
-<meta property="og:description" content="Reduce memory consumption during training of large deep learning models without degrading final performance.">
+<meta property="og:description" content="COAP reduces memory consumption and training time during gradient-based optimization by projecting gradient updates into a low-rank subspace, while maintaining or improving convergence on vision, lan…">
 <meta property="og:url" content="/f/bytedance-coap.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ByteDance/coap — Minerva">
-<meta name="twitter:description" content="Reduce memory consumption during training of large deep learning models without degrading final performance.">
+<meta name="twitter:description" content="COAP reduces memory consumption and training time during gradient-based optimization by projecting gradient updates into a low-rank subspace, while maintaining or improving convergence on vision, lan…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -184,32 +184,32 @@ aside .src:hover{background:var(--signal-2)}
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=ByteDance">ByteDance</a><span class="sep">/</span><span>coap</span><span style="margin-left:auto"><a href="bytedance-coap.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">54<span class="unit">/100</span></span></div>
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">51<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Framework · Experimental</div>
+    <div class="rmeta">Library · Experimental</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>ByteDance/coap</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Experimental</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Experimental</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Reduce memory consumption during training of large deep learning models without degrading final performance.</p>
+      <p class="lede">COAP reduces memory consumption and training time during gradient-based optimization by projecting gradient updates into a low-rank subspace, while maintaining or improving convergence on vision, language, and multimodal models.</p>
       <h2>How it works</h2>
-      <p>COAP uses correlation-based gradient projection to identify and eliminate redundant gradients during backpropagation. The method projects gradients into a low-rank subspace while accounting for correlations between parameters, thereby reducing computational overhead. The approach is validated on computer vision tasks, natural language processing, and multimodal models, demonstrating training acceleration with improved convergence.</p>
+      <p>COAP is a PyTorch-based training optimizer library providing drop-in replacements for AdamW and Adafactor. The method uses correlation-aware gradient projection with configurable rank ratios for matrix and CNN layers, an update interval parameter, and a reprojection factor. It is implemented in Python and integrates with standard PyTorch training loops; examples are provided for DDPM, ControlNet-SDXL, and LLAMA model training.</p>
       <h2>Chinese specificity</h2>
-      <p>Developed by ByteDance, a Chinese leader in mobile applications and AI, in collaboration with Rutgers University. Represents ByteDance&#x27;s effort to optimize large-scale model training in a context of computational constraints.</p>
+      <p>ByteDance (Beijing) is a large Chinese internet company. The repository targets no specific Chinese hardware or chipset; it is a general-purpose training optimization method for language and vision models trainable in PyTorch.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">LoRA (Low-Rank Adaptation), QLoRA, and other memory-efficient fine-tuning methods (Hugging Face, Meta)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">PyTorch Gradient Compression techniques (Facebook/Meta), FSDP memory optimization (Meta), DeepSpeed (Microsoft)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
-      <div class="r"><dt>Language</dt><dd>EN</dd></div>
+      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Language</dt><dd>English</dd></div>
       <div class="r"><dt>Stars</dt><dd>0 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>0</dd></div>
       <div class="r"><dt>Last push</dt><dd>2025-03</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="bouffalolab-bl-iot-sdk-tiny.html"><div class="t"><span class="s tnum">★ 55</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>bouffalolab/bl_iot_sdk_tiny</h4><p>Provide a lightweight IoT SDK specifically tailored for Matter protocol implementation, eliminating the need for a full embedded toolchain while focusing on Matter-specific functionality for constrained devices.</p></a>
-<a class="rc" href="espressifsystems-esp-gitee-tools.html"><div class="t"><span class="s tnum">★ 52</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-gitee-tools</h4><p>Automates Git submodule management and development tool installation for ESP-IDF projects hosted on Gitee.</p></a>
-<a class="rc" href="unitreerobotics-dfx-inspire-service.html"><div class="t"><span class="s tnum">★ 57</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/dfx_inspire_service</h4><p>Provides a controller interface for the Unitree RH56DFX Inspire dexterous hand (12 motors across both hands) over serial connection, translating high-level motor command messages (MotorCmds_) into low-level hardware control and exposing motor state feedback (MotorStates_) via DDS middleware.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="sophgo-tpu-megatron-patch.html"><div class="t"><span class="s tnum">score 53</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/TPU-Megatron-Patch</h4><p>Enable efficient distributed training of large language models (LLMs) and visual language models (VLMs) on Sophgo TPU hardware by adapting the Megatron-LM framework, reducing training time compared to standard deep-learning frameworks on TPU accelerators.</p></a>
+<a class="rc" href="alibaba-mnnkit.html"><div class="t"><span class="s tnum">score 48</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>alibaba/MNNKit</h4><p>Provide pre-trained, production-ready computer vision and face/gesture models as Android/iOS SDKs, eliminating the need for developers to integrate deep learning models or the MNN inference engine directly.</p></a>
+<a class="rc" href="sipeed-maixpy.html"><div class="t"><span class="s tnum">score 47</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>Sipeed/MaixPy</h4><p>Provide Python bindings and an integrated IDE for rapid development of AI vision and audio applications on compact edge hardware (MaixCAM boards) without requiring deep expertise in C/C++ or embedded systems; includes online training and model deployment pipeline.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20ByteDance/coap%20%E2%80%94%20&amp;fiche=ByteDance/coap">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

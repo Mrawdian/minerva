@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/unitree_ros
 **Type :** Framework
-**Domaine :** Edge AI
+**Domaine :** Robotique
 **Score de pertinence :** 70/100
-**Problème résolu :** Fournit des descriptions de robots URDF et des paquets de simulation Gazebo pour les plateformes quadrupèdes, humanoïdes et manipulatrices Unitree (A1, Go1, Go2, B1, B2, G1, H1, H2, R1, Z1, etc.), permettant un contrôle articulaire bas niveau (couple, position, vitesse angulaire) en simulation ainsi qu'un pont vers le contrôle de robot réel via le paquet unitree_ros_to_real.
-**Comment ça marche :** Collection de paquets ROS organisés par type de robot, avec des fichiers de modèles URDF/XACRO, des contrôleurs articulaires Gazebo et des scripts de lancement pour chaque plateforme Unitree. Supporte les quadrupèdes 12-DOF, les humanoïdes 19–75 DOF, les manipulateurs mobiles et les mains dextres ; inclut également une variante B2 basée sur MuJoCo. Aucun composant d'inférence ou IA ; purement cinématique/simulation et contrôle moteur bas niveau via les topics et services ROS.
-**Spécificité chinoise :** Hébergé par Unitree Robotics, un fabricant chinois leader en robotique quadrupède et humanoïde ; le dépôt fournit des interfaces de simulation publiques et ROS pour les plateformes matérielles propriétaires de Unitree vendues principalement sur les marchés Asie-Pacifique.
-**Équivalent occidental :** Enveloppe ROS Boston Dynamics Spot (source fermée), paquets OpenRobotics IHMC pour humanoïdes Atlas/Valkyrie, paquets Clearpath Open Robotics pour plateformes de recherche
+**Problème résolu :** Fournit les interfaces de simulation ROS et de contrôle pour robots quadrupèdes, humanoïdes et manipulateurs Unitree dans Gazebo, permettant le contrôle articulaire bas niveau (couple, position, vitesse) sur un portefeuille diversifié de morphologies de robot sans nécessiter l'accès à du matériel réel.
+**Comment ça marche :** Le dépôt contient des descriptions de robot URDF/SDF et des fichiers de lancement pour plus de 30 modèles de robots Unitree organisés dans le répertoire `robots/`. Chaque modèle définit la cinématique (les comptages DDL vont de 6 à 75 selon la configuration), les contrôleurs articulaires et les paramètres de simulation Gazebo. Il s'intègre à ROS via les contrôleurs articulaires standard; il est complémentaire à `unitree_ros_to_real` pour contrôler les robots réels via DDS (CycloneDDS sur les unités plus récentes) ou UDP (Go1/A1/B1 plus anciens). Écrit en Python et XML (URDF), il n'a pas de contraintes CPU/RTOS spécifiques car il s'exécute sur tout hôte compatible ROS (généralement Linux sur x86-64 ou ARM).
+**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) fabrique les plates-formes robotiques (Go1, Go2, A1, B1, B2, H1, G1, Z1, etc.) dont ce dépôt fournit les modèles et interfaces de contrôle; le dépôt est la couche d'intégration ROS officielle pour l'écosystème Unitree.
+**Équivalent occidental :** Boston Dynamics SDK, paquets ANYmal ROS (ANYbotics), paquets de simulation HyQ (IIT)
 **Maturité :** Stable (★ 1678, 470 forks, mis à jour 2026-12)
 **Langue :** Anglais
 **GitHub :** https://github.com/unitreerobotics/unitree_ros

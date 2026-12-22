@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/bootloader-arm64 — Minerva</title>
-<meta name="description" content="Provide a bootloader for Sophon AI chips (BM1684 SoC family) that initializes hardware, loads the Linux kernel, and enables the full software stack including AI inference libraries and multimedia fra…">
+<meta name="description" content="Provides a bootloader implementation for Sophgo&#x27;s Sophon AI chips (BM1684 family). Enables boot sequence initialization and kernel loading on ARM64-based inference SoCs.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-bootloader-arm64.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-bootloader-arm64.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-bootloader-arm64.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/bootloader-arm64 — Minerva">
-<meta property="og:description" content="Provide a bootloader for Sophon AI chips (BM1684 SoC family) that initializes hardware, loads the Linux kernel, and enables the full software stack including AI inference libraries and multimedia fra…">
+<meta property="og:description" content="Provides a bootloader implementation for Sophgo&#x27;s Sophon AI chips (BM1684 family). Enables boot sequence initialization and kernel loading on ARM64-based inference SoCs.">
 <meta property="og:url" content="/f/sophgo-bootloader-arm64.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/bootloader-arm64 — Minerva">
-<meta name="twitter:description" content="Provide a bootloader for Sophon AI chips (BM1684 SoC family) that initializes hardware, loads the Linux kernel, and enables the full software stack including AI inference libraries and multimedia fra…">
+<meta name="twitter:description" content="Provides a bootloader implementation for Sophgo&#x27;s Sophon AI chips (BM1684 family). Enables boot sequence initialization and kernel loading on ARM64-based inference SoCs.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a bootloader for Sophon AI chips (BM1684 SoC family) that initializes hardware, loads the Linux kernel, and enables the full software stack including AI inference libraries and multimedia frameworks.</p>
+      <p class="lede">Provides a bootloader implementation for Sophgo&#x27;s Sophon AI chips (BM1684 family). Enables boot sequence initialization and kernel loading on ARM64-based inference SoCs.</p>
       <h2>How it works</h2>
-      <p>Written in C and assembly (aarch64), built with gcc-linaro 6.3.1 cross-toolchain targeting ARM64 architecture. Integrates device-tree compilation, U-Boot tools, and kernel image loading. Build process depends on libsophon (AI runtime library), sophon-ffmpeg, sophon-opencv, and a Debian focal-based rootfs. Outputs bootable images and .deb packages for the BM1684 SoC.</p>
+      <p>Written in C with ARM64 architecture targeting Sophgo BM1684-class TPU SoCs. Build system uses shell scripts and makefiles, depending on gcc-linaro-6.3.1 (aarch64 cross-compiler), device-tree-compiler, and u-boot-tools. Integrates with a Linux kernel build (linux-arm64) and userspace distribution (Ubuntu focal). The build process generates bootloader binaries and packages kernel/driver/library .deb artifacts for deployment on the SoC.</p>
       <h2>Chinese specificity</h2>
-      <p>Developed by Sophgo, a Chinese AI chip vendor specializing in edge inference processors. BM1684 is their primary datacenter and edge AI accelerator. Bootloader is essential for bringing up Sophgo&#x27;s proprietary SoC ecosystem in production deployments.</p>
+      <p>Sophgo (算能科技) is a Chinese fabless company that manufactures the BM1684/BM1684X/BM1688 family of ARM Cortex-A-based TPU inference SoCs; this bootloader is the official boot firmware for these chips.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">U-Boot (ARM/RISC-V bootloader), Barebox (embedded bootloader framework), Tianocore EDK2 (UEFI firmware)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">U-Boot (Denx), Das U-Boot customizations for ARM SoCs (ARM/Linaro)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-torch-tpu.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/torch-tpu</h4><p>Enable execution of PyTorch models on Sophgo TPU devices (SG2260, TPU1686) with support for distributed training frameworks (DeepSpeed, Megatron) and large language models, bridging the gap between PyTorch&#x27;s CPU/GPU ecosystem and Sophgo&#x27;s proprietary TPU hardware.</p></a>
-<a class="rc" href="sophgo-build.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/build</h4><p>Provide build configuration and compilation infrastructure for the CV18xx series SoC (a family of vision/multimedia processors from Sophgo). Developers need a standardized build system to compile bootloader, kernel, drivers, and applications targeting this chipset.</p></a>
-<a class="rc" href="sophgo-cviruntime.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/cviruntime</h4><p>Provide a runtime library and SDK for developing applications targeting the SOPHGO TPU (specifically BM1880v2), enabling model inference without direct access to proprietary compiler toolchains. Includes testing, benchmarking, and profiling tools for TPU-accelerated workloads.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="sophgo-ramdisk.html"><div class="t"><span class="s tnum">score 53</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/ramdisk</h4><p>Provide a standard rootfs configuration and build tooling for Sophgo&#x27;s CV18xx vision SoCs, enabling rapid filesystem assembly and deployment for embedded vision applications.</p></a>
+<a class="rc" href="bytedance-tangollvm.html"><div class="t"><span class="s tnum">score 60</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>ByteDance/tangollvm</h4><p>Enable LLVM-based optimizations (LTO, PGO) for Go compilation by providing an LLVM fork with Go-specific ABIInternal calling conventions, GC/statepoint support, and runtime call patterns. This bridges ByteDance&#x27;s Tango Go distribution with LLVM&#x27;s compiler infrastructure.</p></a>
+<a class="rc" href="sophgo-fsbl.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/fsbl</h4><p>Provide a First Stage Boot Loader (FSBL) that acts as ATF BL2 for Sophgo&#x27;s CV18xx series SoCs, enabling the boot sequence before higher-level firmware stages.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20sophgo/bootloader-arm64%20%E2%80%94%20&amp;fiche=sophgo/bootloader-arm64">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

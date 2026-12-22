@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sipeed/MaixPy — Minerva</title>
-<meta name="description" content="Provide a Python-based programming interface for edge AI vision on resource-constrained embedded systems (MaixCAM boards with K210/v831/newer SoCs), bundled with model training (MaixHub) and an IDE (…">
+<meta name="description" content="Provide Python bindings and an integrated IDE for rapid development of AI vision and audio applications on compact edge hardware (MaixCAM boards) without requiring deep expertise in C/C++ or embedded…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sipeed-maixpy.html"><link rel="alternate" hreflang="fr" href="/f/sipeed-maixpy.fr.html"><link rel="alternate" hreflang="en" href="/f/sipeed-maixpy.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Sipeed/MaixPy — Minerva">
-<meta property="og:description" content="Provide a Python-based programming interface for edge AI vision on resource-constrained embedded systems (MaixCAM boards with K210/v831/newer SoCs), bundled with model training (MaixHub) and an IDE (…">
+<meta property="og:description" content="Provide Python bindings and an integrated IDE for rapid development of AI vision and audio applications on compact edge hardware (MaixCAM boards) without requiring deep expertise in C/C++ or embedded…">
 <meta property="og:url" content="/f/sipeed-maixpy.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sipeed/MaixPy — Minerva">
-<meta name="twitter:description" content="Provide a Python-based programming interface for edge AI vision on resource-constrained embedded systems (MaixCAM boards with K210/v831/newer SoCs), bundled with model training (MaixHub) and an IDE (…">
+<meta name="twitter:description" content="Provide Python bindings and an integrated IDE for rapid development of AI vision and audio applications on compact edge hardware (MaixCAM boards) without requiring deep expertise in C/C++ or embedded…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=Sipeed">Sipeed</a><span class="sep">/</span><span>MaixPy</span><span style="margin-left:auto"><a href="sipeed-maixpy.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">47<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Framework · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>Sipeed/MaixPy</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a Python-based programming interface for edge AI vision on resource-constrained embedded systems (MaixCAM boards with K210/v831/newer SoCs), bundled with model training (MaixHub) and an IDE (MaixVision) to reduce development friction from training to deployment.</p>
+      <p class="lede">Provide Python bindings and an integrated IDE for rapid development of AI vision and audio applications on compact edge hardware (MaixCAM boards) without requiring deep expertise in C/C++ or embedded systems; includes online training and model deployment pipeline.</p>
       <h2>How it works</h2>
-      <p>MaixPy is a Python framework wrapping C/C++ bindings for Sipeed&#x27;s MaixCAM hardware (K210, v831, MaixCAM2 with unspecified SoC). Core modules expose camera, display, UART, neural network inference (via .mud model format), and audio processing. The project includes MaixVision IDE (desktop workstation), MaixHub cloud training service, and a parallel C/C++ SDK with identical APIs. Hardware targets are Sipeed&#x27;s proprietary boards; standard protocols used are UART for serial communication.</p>
+      <p>MaixPy v4 is a Python framework layered on top of hardware abstractions for Sophgo SG2002 (MaixCAM) and legacy Kendryte K210. It exposes camera capture, display output, neural network inference (via nn.Classifier and other operators), UART/I2C/SPI peripherals, and audio processing through high-level Python APIs. The runtime is paired with MaixVision (a development workstation) and MaixHub (cloud-based model training and optimization service). Underlying inference likely uses a custom or Sophgo-provided engine; the README references .mud model format and MobileNetV2 compatibility.</p>
       <h2>Chinese specificity</h2>
-      <p>Developed by Sipeed, a Chinese semiconductor ecosystem company specializing in RISC-V and edge AI hardware design. MaixCAM boards use Kendryte K210 (RISC-V NPU) and v831 (older generation); newer variants use unspecified SoCs. MaixHub integrates with Sipeed&#x27;s training infrastructure. No integration with WeChat, Alipay, or Baidu Cloud is mentioned; focus is on hardware verticalization rather than cloud service integration.</p>
+      <p>Sipeed (矽速科技, Shenzhen) manufactures the MaixCAM hardware family built on Sophgo SG2002 SoC; MaixPy targets this board exclusively and integrates with Sipeed&#x27;s MaixHub cloud training platform for on-device deployment workflows.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">OpenMV (ARM Cortex-M), Edge Impulse SDK (generic embedded ML), TensorFlow Lite Micro (TensorFlow Foundation) — though MaixPy differentiates by coupling a proprietary hardware platform, cloud training service, and IDE.</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">MicroPython (Damien George), CircuitPython (Adafruit), OpenMV IDE (OpenMV)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-bootloader-riscv.html"><div class="t"><span class="s tnum">★ 46</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/bootloader-riscv</h4><p>Bootstrap and initialize RISC-V based SoCs by providing bootloader firmware that handles CPU startup, memory initialization, and handoff to the main OS or application.</p></a>
-<a class="rc" href="sipeed-maixcdk.html"><div class="t"><span class="s tnum">★ 45</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>Sipeed/MaixCDK</h4><p>Provide a unified C/C++ SDK for edge AI inference, machine vision, and IoT on Sipeed Maix-series boards and Linux, abstracting hardware-specific peripheral interfaces (camera, display, accelerators) and offering pre-built wrappers for common algorithms (object detection, segmentation, QR/AprilTag recognition).</p></a>
-<a class="rc" href="kendryte-k230-rtos-sdk.html"><div class="t"><span class="s tnum">★ 50</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>kendryte/k230_rtos_sdk</h4><p>Provide a complete SDK for the Kendryte K230 SoC based on RT-Smart RTOS, enabling developers to build embedded applications with integrated MicroPython support for rapid prototyping without proprietary toolchain dependencies.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Edge AI</div>
+    <div class="rel-grid"><a class="rc" href="alibaba-mnnkit.html"><div class="t"><span class="s tnum">score 48</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>alibaba/MNNKit</h4><p>Provide pre-trained, production-ready computer vision and face/gesture models as Android/iOS SDKs, eliminating the need for developers to integrate deep learning models or the MNN inference engine directly.</p></a>
+<a class="rc" href="sipeed-maixcdk.html"><div class="t"><span class="s tnum">score 45</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>Sipeed/MaixCDK</h4><p>Provide a unified C/C++ SDK for building vision and AI applications on Sipeed Maix boards (SG2002, K210), bundling hardware acceleration, common CV algorithms (QR detection, AprilTag, line following), and peripheral abstractions (camera, display, UART, I2C, SPI, GPIO, PWM, ADC).</p></a>
+<a class="rc" href="bytedance-coap.html"><div class="t"><span class="s tnum">score 51</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>ByteDance/coap</h4><p>COAP reduces memory consumption and training time during gradient-based optimization by projecting gradient updates into a low-rank subspace, while maintaining or improving convergence on vision, language, and multimodal models.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20Sipeed/MaixPy%20%E2%80%94%20&amp;fiche=Sipeed/MaixPy">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

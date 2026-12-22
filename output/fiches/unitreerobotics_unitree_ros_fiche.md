@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/unitree_ros
 **Type:** Framework
-**Domain:** Edge AI
+**Domain:** Robotics
 **Relevance score:** 70/100
-**Problem solved:** Provides URDF robot descriptions and Gazebo simulation packages for Unitree quadruped, humanoid, and manipulator platforms (A1, Go1, Go2, B1, B2, G1, H1, H2, R1, Z1, etc.), enabling low-level joint control (torque, position, angular velocity) in simulation alongside a bridge to real-robot control via the unitree_ros_to_real package.
-**How it works:** Collection of ROS packages organized by robot type, with URDF/XACRO model files, Gazebo joint controllers, and launch scripts for each Unitree platform. Supports 12-DOF quadrupeds, 19–75 DOF humanoids, mobile manipulators, and dexterous hands; also includes MuJoCo-based B2 variant. No inference or AI components; purely kinematic/simulation and low-level motor control via ROS topics and services.
-**Chinese specificity:** Hosted by Unitree Robotics, a leading Chinese quadruped and humanoid robotics manufacturer; the repository provides public simulation and ROS interfaces for Unitree's proprietary hardware platforms sold primarily in Asia-Pacific markets.
-**Western equivalent:** Boston Dynamics Spot ROS wrapper (closed-source), IHMC OpenRobotics packages for Atlas/Valkyrie humanoids, Open Robotics Clearpath packages for research platforms
+**Problem solved:** Provides ROS simulation and control interfaces for Unitree quadruped, humanoid, and manipulator robots in Gazebo, enabling low-level joint control (torque, position, velocity) across a diverse portfolio of robot morphologies without requiring access to real hardware.
+**How it works:** The repository contains URDF/SDF robot descriptions and launch files for 30+ Unitree robot models organized under `robots/` directory. Each model defines kinematics (DOF counts range from 6 to 75 depending on configuration), joint controllers, and Gazebo simulation parameters. It integrates with ROS via standard joint controllers; it is complementary to `unitree_ros_to_real` for controlling actual robots over DDS (CycloneDDS on newer units) or UDP (older Go1/A1/B1). Written in Python and XML (URDF), it has no specific CPU/RTOS constraints as it runs on any ROS-capable host (typically Linux on x86-64 or ARM).
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures the robot platforms (Go1, Go2, A1, B1, B2, H1, G1, Z1, etc.) whose models and control interfaces this repository provides; the repository is the official ROS integration layer for the Unitree ecosystem.
+**Western equivalent:** Boston Dynamics SDK, ANYmal ROS packages (ANYbotics), HyQ simulation packages (IIT)
 **Maturity:** Stable (★ 1678, 470 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/unitree_ros

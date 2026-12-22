@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/ESP8266_RTOS_SDK — Minerva (FR)</title>
-<meta name="description" content="Fournit un SDK basé sur RTOS pour le microcontrôleur ESP8266 avec FreeRTOS, lwIP et les pilotes Wi-Fi intégrés. Répond au besoin d&#x27;un environnement de développement complet pour construire des applic…">
+<meta name="description" content="Fournit un SDK basé sur RTOS pour le SoC Wi-Fi ESP8266, offrant le noyau FreeRTOS, la pile réseau lwIP et les pilotes périphériques comme alternative au SDK ESP8266 plus simple sans RTOS. Le projet e…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/espressifsystems-esp8266-rtos-sdk.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp8266-rtos-sdk.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp8266-rtos-sdk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/ESP8266_RTOS_SDK — Minerva (FR)">
-<meta property="og:description" content="Fournit un SDK basé sur RTOS pour le microcontrôleur ESP8266 avec FreeRTOS, lwIP et les pilotes Wi-Fi intégrés. Répond au besoin d&#x27;un environnement de développement complet pour construire des applic…">
+<meta property="og:description" content="Fournit un SDK basé sur RTOS pour le SoC Wi-Fi ESP8266, offrant le noyau FreeRTOS, la pile réseau lwIP et les pilotes périphériques comme alternative au SDK ESP8266 plus simple sans RTOS. Le projet e…">
 <meta property="og:url" content="/f/espressifsystems-esp8266-rtos-sdk.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/ESP8266_RTOS_SDK — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un SDK basé sur RTOS pour le microcontrôleur ESP8266 avec FreeRTOS, lwIP et les pilotes Wi-Fi intégrés. Répond au besoin d&#x27;un environnement de développement complet pour construire des applic…">
+<meta name="twitter:description" content="Fournit un SDK basé sur RTOS pour le SoC Wi-Fi ESP8266, offrant le noyau FreeRTOS, la pile réseau lwIP et les pilotes périphériques comme alternative au SDK ESP8266 plus simple sans RTOS. Le projet e…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -184,60 +184,57 @@ aside .src:hover{background:var(--signal-2)}
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=EspressifSystems">EspressifSystems</a><span class="sep">/</span><span>ESP8266_RTOS_SDK</span><span style="margin-left:auto"><a href="espressifsystems-esp8266-rtos-sdk.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">100<span class="unit">/100</span></span></div>
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">87<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">Board Support Package · Actif</div>
+    <div class="rmeta">Framework · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>EspressifSystems/ESP8266_RTOS_SDK</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Board Support Package</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un SDK basé sur RTOS pour le microcontrôleur ESP8266 avec FreeRTOS, lwIP et les pilotes Wi-Fi intégrés. Répond au besoin d&#x27;un environnement de développement complet pour construire des applications embarquées en réseau sur l&#x27;ESP8266 sans dépendre uniquement du SDK non-OS.</p>
+      <p class="lede">Fournit un SDK basé sur RTOS pour le SoC Wi-Fi ESP8266, offrant le noyau FreeRTOS, la pile réseau lwIP et les pilotes périphériques comme alternative au SDK ESP8266 plus simple sans RTOS. Le projet effectue une transition vers un framework compatible esp-idf pour unifier l&#x27;expérience de développement ESP8266 et ESP32.</p>
       <h2>Comment ça marche</h2>
-      <p>SDK basé sur C construit sur le noyau FreeRTOS avec pile TCP/IP lwIP intégrée, mbedTLS pour TLS/SSL et bibliothèques Wi-Fi propriétaires (libmain). La compilation utilise la chaîne d&#x27;outils Xtensa LX106 GCC (v8.4.0 ou v4.8.5 selon la version du SDK). Supporte la configuration de compilation pilotée par menuconfig. Les composants principaux incluent le système de fichiers SPIFFS, cJSON, libcoap et la bibliothèque WebSocket noPoll. Cible le SoC ESP8266 basé sur Xtensa monocœur.</p>
+      <p>Construit sur FreeRTOS et lwIP, ciblant l&#x27;ESP8266 (cœur Xtensa LX106). Inclut les bibliothèques Wi-Fi, les pilotes périphériques et les bibliothèques système essentielles ; le système de compilation utilise make/menuconfig. La chaîne d&#x27;outils est xtensa-lx106-elf-gcc (versions 4.8.5 pour SDK &lt;3.0, v8.4.0 pour v3.0+). Le SDK existe dans une branche master pour l&#x27;intégration et les branches de version pour la maintenance en production. v3.0 prévoit d&#x27;adopter l&#x27;architecture du framework esp-idf.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (乐鑫, Shanghai) est le fabricant des SoC ESP8266 et ESP32 ; il s&#x27;agit du SDK officiel maintenu par le fournisseur. Aucune conformité particulière aux normes chinoises ou intégration à l&#x27;écosystème domestique au-delà du rôle du fournisseur sur le marché mondial des puces IoT.</p>
+      <p>Espressif Systems (Shanghai) conçoit l&#x27;ESP8266 et distribue ce SDK officiel. Le référentiel est un miroir sur Gitee de l&#x27;original GitHub.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">ESP-IDF (framework plus récent d&#x27;Espressif pour ESP32), FreeRTOS avec pile lwIP sur d&#x27;autres microcontrôleurs, noyau Arduino pour ESP8266</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>101 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>66</dd></div>
+      <div class="r"><dt>Forks</dt><dd>67</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-07</dd></div>
       <a class="src" href="https://gitee.com/EspressifSystems/ESP8266_RTOS_SDK" target="_blank" rel="noopener">Voir sur Gitee →</a>
     </aside>
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="rtthread-rt-thread.fr.html"><div class="t"><span class="s tnum">★ 100</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>rtthread/rt-thread</h4><p>Fournit un système d&#x27;exploitation temps réel évolutif pour les systèmes embarqués à ressources limitées (minimum 1,2 KB RAM, 3 KB Flash) via une architecture de noyau modulaire, éliminant le besoin de licences RTOS propriétaires tout en maintenant le support sur les architectures ARM Cortex-M0 à Cortex-A et MIPS.</p></a>
-<a class="rc" href="espressifsystems-esp-box.fr.html"><div class="t"><span class="s tnum">★ 80</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-box</h4><p>Fournir une plateforme de développement unifiée pour le SoC ESP32-S3 ciblant les applications AIoT et d&#x27;IA en périphérie, regroupant les conceptions de référence matérielle (série ESP32-S3-BOX), les exemples de firmware et les intergiciels pour les assistants vocaux, les chatbots LLM, les contrôleurs Matter et les interfaces HMI sans nécessiter l&#x27;intégration séparée de composants disparates.</p></a>
-<a class="rc" href="sophgo-sophpi.fr.html"><div class="t"><span class="s tnum">★ 78</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/sophpi</h4><p>Fournir un SDK open-source et un BSP pour la famille de SoC de vision par ordinateur SOPHGO CV18xx/SG200x, permettant le développement de micrologiciel sur plusieurs chemins d&#x27;amorçage (SPI-NOR, SPI-NAND, eMMC) et choix de système d&#x27;exploitation (Linux, RT-Thread, AliOS) sans dépendre de chaînes d&#x27;outils propriétaires.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-idf.fr.html"><div class="t"><span class="s tnum">score 89</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>EspressifSystems/esp-idf</h4><p>Fournit un framework de développement pour construire le firmware sur les SoCs Espressif ESP32 et ESP32-S2, incluant le bootloader, la table de partitions et les pilotes périphériques, éliminant le besoin d&#x27;implémenter l&#x27;initialisation bas niveau du SoC à partir de zéro.</p></a>
+<a class="rc" href="sophgo-sophpi.fr.html"><div class="t"><span class="s tnum">score 78</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/sophpi</h4><p>Fournir un BSP et un SDK unifiés pour la famille de SoC vision Sophgo CV18xx/SG200x, regroupant le noyau Linux, le chargeur d&#x27;amorçage U-Boot, les portages RT-Thread RTOS, les pilotes de capteurs/panneaux et les bibliothèques d&#x27;inférence IA (tdl_sdk) pour accélérer le développement d&#x27;applications de vision embarquée.</p></a>
+<a class="rc" href="rtthread-rt-thread.fr.html"><div class="t"><span class="s tnum">score 100</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>rtthread/rt-thread</h4><p>Fournir un RTOS open-source évolutif pour microcontrôleurs et appareils IoT avec des exigences minimales en ressources (1,2 KB RAM, 3 KB Flash en mode Nano), supportant une large gamme d&#x27;architectures MCU courantes, des systèmes Cortex-M0 avec ressources limitées aux processeurs Cortex-A 64 bits multi-cœurs.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20EspressifSystems/ESP8266_RTOS_SDK%20%E2%80%94%20&amp;fiche=EspressifSystems/ESP8266_RTOS_SDK">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

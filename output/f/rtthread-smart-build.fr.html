@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rtthread/smart-build — Minerva (FR)</title>
-<meta name="description" content="Automatiser la compilation croisée du noyau RT-Thread, du rootfs (busybox) et du bootloader pour cibles ARM (qemuarm64, etc.) via une chaîne Bitbake/OpenEmbedded, en évitant la configuration manuelle…">
+<meta name="description" content="Système de compilation pour compiler le noyau RT-Thread, rootfs (via Busybox) et bootloader pour RT-Thread &#x27;smart&#x27; en utilisant OpenEmbedded/Bitbake comme couche meta, ciblant les plates-formes ARM64…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/rtthread-smart-build.fr.html"><link rel="alternate" hreflang="en" href="/f/rtthread-smart-build.html"><link rel="alternate" hreflang="fr" href="/f/rtthread-smart-build.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="rtthread/smart-build — Minerva (FR)">
-<meta property="og:description" content="Automatiser la compilation croisée du noyau RT-Thread, du rootfs (busybox) et du bootloader pour cibles ARM (qemuarm64, etc.) via une chaîne Bitbake/OpenEmbedded, en évitant la configuration manuelle…">
+<meta property="og:description" content="Système de compilation pour compiler le noyau RT-Thread, rootfs (via Busybox) et bootloader pour RT-Thread &#x27;smart&#x27; en utilisant OpenEmbedded/Bitbake comme couche meta, ciblant les plates-formes ARM64…">
 <meta property="og:url" content="/f/rtthread-smart-build.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="rtthread/smart-build — Minerva (FR)">
-<meta name="twitter:description" content="Automatiser la compilation croisée du noyau RT-Thread, du rootfs (busybox) et du bootloader pour cibles ARM (qemuarm64, etc.) via une chaîne Bitbake/OpenEmbedded, en évitant la configuration manuelle…">
+<meta name="twitter:description" content="Système de compilation pour compiler le noyau RT-Thread, rootfs (via Busybox) et bootloader pour RT-Thread &#x27;smart&#x27; en utilisant OpenEmbedded/Bitbake comme couche meta, ciblant les plates-formes ARM64…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -184,7 +184,7 @@ aside .src:hover{background:var(--signal-2)}
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=rtthread">rtthread</a><span class="sep">/</span><span>smart-build</span><span style="margin-left:auto"><a href="rtthread-smart-build.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">71<span class="unit">/100</span></span></div>
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">61<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
     <div class="rmeta">Board Support Package · Expérimental</div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Automatiser la compilation croisée du noyau RT-Thread, du rootfs (busybox) et du bootloader pour cibles ARM (qemuarm64, etc.) via une chaîne Bitbake/OpenEmbedded, en évitant la configuration manuelle répétitive des toolchains et des étapes de build.</p>
+      <p class="lede">Système de compilation pour compiler le noyau RT-Thread, rootfs (via Busybox) et bootloader pour RT-Thread &#x27;smart&#x27; en utilisant OpenEmbedded/Bitbake comme couche meta, ciblant les plates-formes ARM64 émulées et réelles.</p>
       <h2>Comment ça marche</h2>
-      <p>Smart-build est une couche (layer) OpenEmbedded/Bitbake qui orchestre la compilation via des recettes Bitbake. Le flux télécharge smart-gcc (toolchain croisé), compile busybox en rootfs ext4, puis compile le noyau RT-Thread en rtthread.bin. Les dépendances incluent openembedded-core, bitbake, Python 3 (scons, kconfiglib, tqdm), et des outils hôte (bison, flex, cpio, qemu-system-arm). Les cibles supportées incluent qemuarm64 et d&#x27;autres architectures ARM via la variable MACHINE.</p>
+      <p>meta-smart est une couche OpenEmbedded qui dépend d&#x27;openembedded-core et bitbake. Le flux de compilation télécharge une chaîne d&#x27;outils croisée smart-gcc (déployée dans build/toolchain/), compile Busybox en rootfs ext4.img, puis compile le noyau RT-Thread en produisant rtthread.bin. Configuration de l&#x27;environnement via source smart-env ; compilation des cibles qemuarm64 et autres machines ARM64. Des conteneurs Docker (Ubuntu 24.04) sont fournis pour isoler l&#x27;environnement de compilation. Langages : scripts shell, Python (kconfiglib, scons) ; les recettes Bitbake pilotent la compilation.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Hébergé sur Gitee par rtthread (RT-Thread Microsystems, éditeur chinois du RTOS RT-Thread) ; pas de spécificité chinoise particulière au-delà de l&#x27;auteur — aucun chipset vendor chinois cité, aucune intégration d&#x27;écosystème local détectée.</p>
+      <p>RT-Thread (睿赛德科技, Shanghai) est le RTOS en cours de compilation ; ce dépôt est l&#x27;infrastructure officielle de compilation de RT-Thread, hébergée sur le miroir de l&#x27;organisation Gitee de RT-Thread.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Yocto Project (Linux Foundation), Buildroot, OpenWrt (pour systèmes embarqués Linux)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Yocto/OpenEmbedded (Linux Foundation) avec couches BSP fournisseur, Buildroot (open-source, utilisé par de nombreux fournisseurs d&#x27;appareils embarqués)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="embedfire-ebf-c144-stm32f103ze.fr.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>Embedfire/ebf_c144_stm32f103ze</h4><p>Fournit un schéma, un routage et un squelette de micrologiciel pour la carte de développement STM32F103ZET6 (Cortex-M3) avec interfaces USB doubles pour le prototypage pédagogique et embarqué. Aucun énoncé de problème technique spécifique n&#x27;est documenté dans l&#x27;extrait README fourni.</p></a>
-<a class="rc" href="sophgo-sensorsupportlist.fr.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/SensorSupportList</h4><p>Fournir des pilotes capteurs pour la famille de SoC CV18xx, permettant l&#x27;intégration de capteurs d&#x27;image et d&#x27;autres périphériques avec cette gamme de processeurs Sophgo utilisée dans les applications d&#x27;IA en périphérie et de vision embarquée.</p></a>
-<a class="rc" href="espressifsystems-esp-iot-solution.fr.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-iot-solution</h4><p>Fournit une collection de pilotes de périphériques testés et de frameworks bas niveau pour les SoC de la série ESP32 afin d&#x27;accélérer le développement IoT sans réimplémenter les périphériques courants (capteurs, affichages, audio, actionneurs) et les aspects système (modes basse consommation, sécurité, stockage) à partir de zéro.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="sophgo-fsbl.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/fsbl</h4><p>Fournir un First Stage Boot Loader (FSBL) qui agit comme ATF BL2 pour les SoCs de la série CV18xx de Sophgo, permettant la séquence de démarrage avant les étapes de firmware de niveau supérieur.</p></a>
+<a class="rc" href="bytedance-tangollvm.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>ByteDance/tangollvm</h4><p>Activer les optimisations basées sur LLVM (LTO, PGO) pour la compilation Go en fournissant un fork LLVM avec les conventions d&#x27;appel ABIInternal spécifiques à Go, le support GC/statepoint et les modèles d&#x27;appels d&#x27;exécution. Cela établit un pont entre la distribution Tango Go de ByteDance et l&#x27;infrastructure du compilateur LLVM.</p></a>
+<a class="rc" href="bouffalolab-bouffalo-sdk.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>bouffalolab/bouffalo_sdk</h4><p>Unifier le développement du firmware sur plusieurs familles de MCU sans fil RISC-V (BL602, BL702, BL616, BL618) sous un seul SDK, une base de code unique et une couche d&#x27;abstraction périphérique (LHAL), éliminant le besoin de maintenir séparément les référentiels bl_mcu_sdk et bl_iot_sdk.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20rtthread/smart-build%20%E2%80%94%20&amp;fiche=rtthread/smart-build">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

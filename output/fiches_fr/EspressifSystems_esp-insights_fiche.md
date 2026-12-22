@@ -1,13 +1,13 @@
 ---
 ## EspressifSystems/esp-insights
-**Type :** Library
-**Domaine :** Edge AI
+**Type :** Framework
+**Domaine :** IoT
 **Score de pertinence :** 78/100
-**Problème résolu :** Collecter et transmettre les diagnostiques d'exécution (journaux d'erreurs/avertissements, traces de pile, métriques, vidages mémoire) depuis des dispositifs ESP32/ESP8266 déployés sur le terrain vers un tableau de bord cloud, permettant le débogage post-déploiement des défaillances spécifiques à l'environnement (interruptions Wi-Fi, plantages selon les modèles d'utilisation particuliers) sans accès physique.
-**Comment ça marche :** Un composant micrologiciel agent (C, intégré à ESP-IDF v5.1+) capture les journaux console ESP_LOGE/ESP_LOGW, les résumés de vidage mémoire, les raisons de réinitialisation et les événements personnalisés via l'API ESP_DIAG_EVENT; transmet via HTTPS (par défaut) ou un transport configurable vers Insights Espressif ou le cloud RainMaker. Le tableau de bord web visualise les journaux d'erreurs, les métriques (heap, force du signal), les variables et l'analytique de groupe de dispositifs. Nécessite l'activation de menuconfig et une clé d'authentification.
-**Spécificité chinoise :** Maintenu par Espressif Systems (乐鑫, Shanghai), le fournisseur principal de SoC ESP32/ESP8266; le miroir Gitee est synchronisé avec le dépôt GitHub en amont. Cible nativement les puces Espressif; aucune intégration cloud spécifique à la Chine au-delà du support facultatif du cloud RainMaker.
-**Équivalent occidental :** AWS IoT Device Defender (AWS), Azure IoT Device Telemetry (Microsoft), diagnostiques Google Cloud IoT Core Stackdriver. Aucun équivalent entièrement open-source offrant un vidage mémoire intégré + télémétrie multi-canal pour microcontrôleurs.
-**Maturité :** Actif (★ 2, mis à jour 2026-12)
+**Problème résolu :** Activer les diagnostics à distance et l'observabilité des appareils ESP déployés sur le terrain en capturant et téléchargeant les journaux d'erreurs, avertissements, métriques, coredumps et raisons de réinitialisation vers un tableau de bord cloud, permettant aux développeurs d'identifier les problèmes spécifiques au terrain qui ne peuvent pas être reproduits en laboratoire.
+**Comment ça marche :** ESP Insights est un agent firmware (C/C++) intégré dans ESP-IDF v5.1+ qui se connecte au système de journalisation (macros ESP_LOGE, ESP_LOGW), capture les événements de diagnostic (via ESP_DIAG_EVENT), les résumés de coredump, les raisons de réinitialisation et les métriques d'exécution (heap, Wi-Fi RSSI). Il transmet cette télémétrie via HTTPS vers soit le cloud ESP Insights, soit le cloud ESP RainMaker. L'agent s'exécute sur les appareils de la famille ESP32 (cœurs Xtensa et cœurs RISC-V de la série ESP32-C/H/P) et est configuré via menuconfig.
+**Spécificité chinoise :** ESP Insights est maintenu par Espressif Systems (Shanghai), le concepteur fabless de la famille de SoC Wi-Fi/Bluetooth ESP32. Le framework est conçu pour l'écosystème ESP32 d'Espressif et s'intègre avec ESP RainMaker (plateforme cloud IoT d'Espressif) pour l'agrégation de télémétrie des appareils.
+**Équivalent occidental :** AWS IoT Device Defender (Amazon), Azure Insights (Microsoft), Memfault (indépendant), Golioth cloud SDK (indépendant)
+**Maturité :** Actif (★ 2 sur Gitee, mis à jour 2026-12)
 **Langue :** Anglais
 **Gitee :** https://gitee.com/EspressifSystems/esp-insights
 ---

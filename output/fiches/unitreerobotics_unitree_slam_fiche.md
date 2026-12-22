@@ -1,13 +1,13 @@
 ---
 ## unitreerobotics/unitree_slam
 **Type:** Library
-**Domain:** Edge AI
-**Relevance score:** 61/100
-**Problem solved:** Provide a C++ interface and example code for integrating Unitree's proprietary SLAM system with Unitree quadruped robots (H1 series) over Ethernet, enabling developers to access localization and mapping data from the robot's onboard SLAM module.
-**How it works:** The project is a thin C++ wrapper and CMake-based build system that links against Unitree's precompiled SLAM library (located in unitree_robotics/lib/). It includes a demo application (demo_h1) that connects to the robot via a specified Ethernet interface (e.g., eth0 on subnet 123.x.x.x) and presumably exposes SLAM pose/map outputs. Build relies on standard CMake and requires LD_LIBRARY_PATH configuration to locate the closed-source Unitree SLAM binary.
-**Chinese specificity:** Hosted on Gitee by unitreerobotics (Unitree Robotics, a Chinese quadruped robotics manufacturer). The project is tightly coupled to Unitree's proprietary H1 humanoid robot platform and its closed-source SLAM stack; no integration with HiSilicon, Rockchip, or other Chinese chipset vendors is evident.
-**Western equivalent:** ROS 2 Nav2 SLAM stack (Open Robotics), Cartographer (Google), LOAM (Ji Zhang et al.) — though those are open-source and hardware-agnostic, whereas this is a proprietary interface to Unitree's closed SLAM.
-**Maturity:** Active (updated 2026-07)
+**Domain:** Robotics
+**Relevance score:** 53/100
+**Problem solved:** Provide a software interface for SLAM (Simultaneous Localization and Mapping) integration on Unitree quadruped and humanoid robots (H1, Go2, B2). Encapsulates perception-to-control communication over the robot's standard DDS messaging layer.
+**How it works:** C++ library wrapping SLAM node interfaces compatible with Unitree's unitree_sdk2, which uses CycloneDDS for inter-process communication. Build system is CMake; binary dependencies are pre-compiled for x86_64 and ARM64 (detected via uname -m). Network interface selection (e.g., eth0) is exposed at demo startup. No explicit GPU/NPU or vision codec is mentioned; to be confirmed whether visual odometry or loop closure runs on-robot or offboard.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures quadruped (Go1, Go2, B1, B2) and humanoid (H1, G1) robots. This repository integrates SLAM perception into their current robotics SDK stack, which communicates via DDS and UDP protocols specific to Unitree platforms.
+**Western equivalent:** ROS 2 Navigation Stack (Open Robotics), LOAM/LIO-SAM (CMU/MIT, university reference), Cartographer (Google)
+**Maturity:** Active (★ 2, 3 forks, updated 2026-07)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/unitree_slam
 ---

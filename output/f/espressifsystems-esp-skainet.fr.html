@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-skainet — Minerva (FR)</title>
-<meta name="description" content="Activer la détection de mot-clé et la reconnaissance de commandes vocales sur des microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit l&#x27;inférence hors ligne pour dé…">
+<meta name="description" content="Activer la détection de mot de réveil et la reconnaissance de commandes vocales hors ligne sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit WakeNet (mote…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/espressifsystems-esp-skainet.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-skainet.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-skainet.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-skainet — Minerva (FR)">
-<meta property="og:description" content="Activer la détection de mot-clé et la reconnaissance de commandes vocales sur des microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit l&#x27;inférence hors ligne pour dé…">
+<meta property="og:description" content="Activer la détection de mot de réveil et la reconnaissance de commandes vocales hors ligne sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit WakeNet (mote…">
 <meta property="og:url" content="/f/espressifsystems-esp-skainet.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-skainet — Minerva (FR)">
-<meta name="twitter:description" content="Activer la détection de mot-clé et la reconnaissance de commandes vocales sur des microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit l&#x27;inférence hors ligne pour dé…">
+<meta name="twitter:description" content="Activer la détection de mot de réveil et la reconnaissance de commandes vocales hors ligne sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit WakeNet (mote…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Activer la détection de mot-clé et la reconnaissance de commandes vocales sur des microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit l&#x27;inférence hors ligne pour détecter les mots-clés personnalisés (par exemple « Alexa », « Hi ESP ») et plus de 200 commandes vocales en chinois/anglais avec prétraitement audio intégré (AEC, VAD, suppression du bruit).</p>
+      <p class="lede">Activer la détection de mot de réveil et la reconnaissance de commandes vocales hors ligne sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit WakeNet (moteur de mot de réveil à faible consommation mémoire) et MultiNet (reconnaissance de commandes prenant en charge jusqu&#x27;à 200 commandes en chinois/anglais sans réentraînement du modèle).</p>
       <h2>Comment ça marche</h2>
-      <p>ESP-Skainet est un framework C/C++ construit sur l&#x27;RTOS ESP-IDF pour la série ESP32. Les composants principaux incluent WakeNet (moteur de détection de mot-clé), MultiNet (modèle de reconnaissance de commande) et le module Audio Front-End (AFE) implémentant AEC, VAD, BSS et NS via DSP en virgule fixe. Les modèles sont déployés en tant que poids TensorFlow Lite quantifiés ou binaires propriétaires. L&#x27;entrée audio provient de microphones PDM/I2S intégrés ou du stockage de fichiers (flash/carte SD) ; la sortie via liaison série/UART ou rappels locaux. Nécessite la chaîne d&#x27;outils ESP-IDF et optionnellement la documentation ESP-SR pour la personnalisation des modèles.</p>
+      <p>ESP-Skainet est un SDK Espressif construit sur ESP-IDF (le framework ESP32/ESP32-S3) qui intègre des modèles de réseaux de neurones pré-entraînés pour les tâches de parole : WakeNet pour la détection de mot de réveil et MultiNet pour la classification de commandes. Il inclut un module Audio Front-End (AFE) qui enchaîne l&#x27;annulation d&#x27;écho acoustique (AEC), la détection d&#x27;activité vocale (VAD), la séparation de source aveugle (BSS) et la suppression du bruit (NS). Le code est basé sur le C, s&#x27;exécute sur les cœurs Xtensa (ESP32) et les cœurs RISC-V (ESP32-S3), et accepte les entrées audio des microphones ou des fichiers PCM/WAV. ESP32-S3 est recommandé car il dispose d&#x27;instructions IA et de PSRAM SPI octal pour les modèles plus volumineux.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (Shanghai) est le fournisseur de SoC fabless derrière ESP32/ESP32-S3 ; ce framework fait partie de la pile de reconnaissance vocale officielle d&#x27;Espressif. Le projet cible les assistants vocaux chinois (« 天猫精灵 », « Xiaomi ») et les vocabulaires de commandes chinoises comme cas d&#x27;usage principaux. AFE qualifié pour la certification Amazon Alexa Built-in, indiquant la conformité aux normes internationales de front-end audio plutôt qu&#x27;aux normes spécifiques au chinois.</p>
+      <p>Espressif Systems (Shanghai) a conçu les SoC ESP32 et ESP32-S3. Le moteur WakeNet d&#x27;ESP-Skainet inclut des mots de réveil pré-entraînés pour Alexa, Tmall Genie (天猫精灵) et XiaoAI Assistant (小爱同学), reflétant la localisation aux cas d&#x27;usage d&#x27;interface vocale en chinois.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Amazon Alexa Voice Service (AVS) Device SDK (C++, cloud-first), Edge Impulse ML (quantification et déploiement embarqué), Mozilla DeepSpeech (désormais abandonné), Mycroft OpenVoiceOS (assistant vocal open-source, cloud optionnel)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Amazon Alexa Voice Service SDK (Amazon), Google Speech-to-Text modèles on-device (Google), moteur de mot de réveil Porcupine (Picovoice)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-rl-lab.fr.html"><div class="t"><span class="s tnum">★ 76</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_rl_lab</h4><p>Fournit des environnements d&#x27;entraînement par apprentissage par renforcement et des pipelines de déploiement sim-vers-réel pour les robots quadrupèdes et humanoïdes Unitree (Go2, H1, G1-29dof), reliant la simulation IsaacLab au contrôle du matériel réel via communication réseau basée sur UDP.</p></a>
-<a class="rc" href="unitreerobotics-uniarml1.fr.html"><div class="t"><span class="s tnum">★ 74</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/UniArmL1</h4><p>Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec collecte de données standardisée (angles articulaires + images caméra à fréquence fixe) qui s&#x27;intègre directement avec les pipelines d&#x27;entraînement par apprentissage par imitation, comblant l&#x27;écart entre la téléopération matérielle et le flux de travail ML en aval.</p></a>
-<a class="rc" href="unitreerobotics-unitree-lerobot.fr.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_lerobot</h4><p>Activer l&#x27;entraînement et le déploiement de politiques d&#x27;apprentissage par imitation sur les robots bi-bras Unitree G1 en utilisant le framework LeRobot, avec des utilitaires de conversion de données pour les formats propriétaires de mains Unitree (Dex1, Dex3, BrainCo, Inspire1) en datasets compatibles LeRobot.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="sophgo-llm-tpu.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative courants (LLMs, modèles vision-langage, embeddings, TTS, reranking) sur les SoCs TPU d&#x27;inférence Sophgo BM1684X/BM1688 via une compilation de modèle automatisée à partir des poids HuggingFace vers le format bmodel, avec support de la quantification et de l&#x27;inférence multi-puce.</p></a>
+<a class="rc" href="paddlepaddle-paddleocr.fr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>paddlepaddle/PaddleOCR</h4><p>Extraire du texte et des données structurées de fichiers PDF et images avec OCR multilingue et analyse de mise en page de documents, convertissant les documents visuels en sortie JSON/Markdown prête pour LLM au moment de l&#x27;inférence sur du matériel edge/cloud.</p></a>
+<a class="rc" href="sophgo-tpu-mlir.fr.html"><div class="t"><span class="s tnum">score 70</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/tpu-mlir</h4><p>Convertir des réseaux de neurones pré-entraînés de PyTorch, ONNX, TFLite et Caffe en binaires bmodel optimisés pour l&#x27;exécution sur les SoCs d&#x27;inférence Sophgo TPU (BM1684/BM1684X/BM1688), avec quantification intégrée (INT8, BF16, F16), calibrage et pipelines de compilation spécifiques aux LLM.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20EspressifSystems/esp-skainet%20%E2%80%94%20&amp;fiche=EspressifSystems/esp-skainet">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

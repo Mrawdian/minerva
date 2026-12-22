@@ -3,10 +3,10 @@
 **Type:** Board Support Package
 **Domain:** Embedded
 **Relevance score:** 53/100
-**Problem solved:** Generate root filesystems for SOPHGO CV18xx series SoCs by merging platform-independent and platform-specific configuration files, reducing manual effort in cross-compilation and embedded Linux image creation for this chipset family.
-**How it works:** The project organizes rootfs components into a prebuild directory (headers/libraries for cross-compilation), a target directory (common platform-independent files and overlay platform-specific files that merge during build), and tools for rootfs generation. Configuration management uses two file types: .txt files listing ramdisk contents and .its files for ITB (image tree blob) generation. Build scripts process these configurations to assemble the final filesystem image.
-**Chinese specificity:** SOPHGO is a Chinese semiconductor vendor specializing in edge AI processors and CV18xx is their SoC product line; this project is the official rootfs configuration and build infrastructure for SOPHGO's embedded Linux deployments on these processors.
-**Western equivalent:** Buildroot (Linux Foundation), OpenEmbedded, Yocto Project — generic rootfs/BSP frameworks; to be confirmed if SOPHGO maintains vendor-specific patches or if this is unmodified upstream Linux.
+**Problem solved:** Provide a standard rootfs configuration and build tooling for Sophgo's CV18xx vision SoCs, enabling rapid filesystem assembly and deployment for embedded vision applications.
+**How it works:** The repository contains a directory structure for building root filesystems: a 'prebuild' folder with cross-compilation headers and libraries, a 'target' folder split into platform-independent (common) and platform-dependent (overlay) configurations that merge during build, a 'tools' folder with scripts and utilities for rootfs generation, and a 'configs' folder holding file-list manifests (.txt) and device-tree image configurations (.its). Languages are primarily shell scripting and configuration files. It targets CV18xx series SoCs built on T-Head C906 RISC-V cores.
+**Chinese specificity:** Sophgo (算能科技) is a Chinese fabless chip company that manufactures the CV18xx vision SoCs (featuring T-Head C906 RISC-V cores) for which this rootfs configuration is designed, particularly targeting embedded vision boards such as Milk-V Duo.
+**Western equivalent:** Buildroot (Free Electrons / Buildroot community), OpenEmbedded / meta-layers (OpenEmbedded project), Yocto Project (Linux Foundation)
 **Maturity:** Active (★ 1, 12 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/sophgo/ramdisk

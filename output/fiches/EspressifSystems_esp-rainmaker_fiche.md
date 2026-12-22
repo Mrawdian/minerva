@@ -1,13 +1,13 @@
 ---
-## EspressifSystems/esp-rainmaker [MODIFIÉ]
+## EspressifSystems/esp-rainmaker
 **Type:** Framework
-**Domain:** Embedded
+**Domain:** IoT
 **Relevance score:** 55/100
-**Problem solved:** Provides firmware agent and cloud connectivity infrastructure to enable remote control and monitoring of ESP32-based IoT devices without manual cloud configuration. Abstracts device definition (custom devices/parameters) and handles claiming, authentication, and bidirectional communication with Espressif's RainMaker Cloud backend.
-**How it works:** Agent-based architecture written in C, built on ESP-IDF (requires v4.1+), integrating claiming service for credential provisioning and runtime device abstraction layer. Core components include parameter definition API, secure cloud communication (TLS), and dynamic UI rendering support via metadata exchange. Targets ESP32 SoC variants (ESP32, ESP32-S2, ESP32-S3, ESP32-C2, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-C5); depends on ESP-IDF build system, mbedTLS, and optional Android/iOS client apps (separate repositories).
-**Chinese specificity:** Espressif Systems (Shanghai, 乐鑫) manufactures the ESP32 SoC family; this project is their proprietary cloud IoT platform for ESP devices. No integration with Chinese cloud providers (Baidu, Alibaba, Tencent) or WeChat/Alipay—represents Western-oriented IoT ecosystem despite Chinese corporate origin.
-**Western equivalent:** Amazon FreeRTOS (AWS IoT Core integration), Azure IoT Hub RTOS SDK, Google Cloud IoT Python libraries—but no direct 1:1 equivalent combining zero-config cloud onboarding with dynamic device metadata and official mobile apps.
-**Maturity:** Active (★ 11, updated 2026-12)
+**Problem solved:** Provides a firmware SDK and cloud-connected provisioning system for ESP32 devices to enable remote control and monitoring without manual cloud configuration. Abstracts device definition and parameter management so that phone apps can dynamically render UI based on firmware-declared capabilities.
+**How it works:** ESP RainMaker is a firmware agent library (C language, built on ESP-IDF) that runs on ESP32-series SoCs (Xtensa cores and RISC-V cores on ESP32-C/H variants). It includes a claiming service for credential provisioning, communicates with an Espressif-hosted RainMaker Cloud backend, and works with Android/iOS companion apps. The repo uses git submodules to manage dependencies and requires ESP-IDF 4.1 or later; examples demonstrate integration patterns for device drivers and parameter definitions.
+**Chinese specificity:** Espressif Systems (Shanghai) designed the ESP32 and ESP32-C6/H2/C5 families around which this framework is built; the solution targets these Espressif SoCs and routes all device-cloud connectivity through Espressif's RainMaker Cloud service.
+**Western equivalent:** AWS IoT Device SDK (Amazon), Azure IoT SDK (Microsoft), Google Cloud IoT Core libraries (Google)
+**Maturity:** Active (★ 11 on Gitee, updated 2026-12)
 **Language:** English
 **Gitee:** https://gitee.com/EspressifSystems/esp-rainmaker
 ---

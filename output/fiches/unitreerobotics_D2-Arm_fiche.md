@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/D2-Arm
-**Type:** Application
+**Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 62/100
-**Problem solved:** Provides SDK, control software, and ROS integration for Unitree's D2 robotic arm. Specifically addresses the lack of open delivery packages that bundle Python SDK (with UDP and USB serial support), Docker-based supervision interface (ArmEcho), and URDF models for simulation and motion planning.
-**How it works:** The package comprises four main components: (1) ArmEcho — a Docker-containerized web interface (available as x86_64 and ARM64 tar archives) with motion visualization and system configuration over HTTP; (2) Python SDK delivered as `cp310-abi3` wheels for CPython 3.10–3.12 on manylinux2014 (x86_64 and aarch64), supporting both UDP (default: 192.168.123.2:2000) and USB serial (pyserial optional) transports; (3) ROS catkin package `D2_URDF` with URDF, meshes, and launch configs; (4) API documentation and 13 Python example scripts covering enable/disable, joint/Cartesian motion, gripper control, firmware upgrade, teach-and-replay, and expert MIT-style raw control. Mutual exclusion enforced at connection time.
-**Chinese specificity:** Hosted on Gitee/GitHub by unitreerobotics; no particular Chinese specificity beyond the author.
-**Western equivalent:** MoveIt (Picknik Robotics / ROS ecosystem) for motion planning, Franka Emika's Python SDK for robotic arm control, ABB RobotStudio for arm simulation and offline programming.
+**Problem solved:** Provide a unified control interface and ROS integration for the D2 robotic arm. The SDK abstracts joint motion planning, gripper control, firmware updates, and payload identification into a Python API; ArmEcho is a web-based supervisory interface; the URDF package enables simulation and planning in ROS ecosystems.
+**How it works:** The delivery package contains four main components: (1) Python SDK distributed as architecture-specific cp310-abi3 wheels for x86_64 and aarch64 (covering Python 3.10–3.12), communicating via UDP (default) or USB serial; (2) ArmEcho, a web supervisory control application delivered as Docker images (x86_64/aarch64 tar archives) listening on port 8000; (3) URDF model package for ROS (catkin) with meshes and launch files; (4) API documentation and 13 runnable examples (minimal setup, state subscription, gripper control, firmware upgrade, MIT raw control, Cartesian motion, servo control, teach/replay, payload identification, motion modes, TCP reading, error handling). The arm connects to a Linux control host (Ubuntu 22.04 recommended) and supports 7 DOF joint control with parallel gripper.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures this D2 arm as part of its humanoid and quadruped robot ecosystem. The SDK delivery targets standard Linux x86_64/ARM64 hosts without dependency on proprietary Chinese cloud services or chipsets.
+**Western equivalent:** MoveIt (Open Robotics), Universal Robots SDK (Universal Robots), Rethink Robotics' Baxter/Sawyer SDK (archived), ABB RobotStudio API (ABB)
 **Maturity:** Active (★ 1, updated 2026-11)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/D2-Arm

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rtthread/rt-thread — Minerva</title>
-<meta name="description" content="Provides a scalable real-time operating system for resource-constrained embedded systems (minimum 1.2 KB RAM, 3 KB Flash) through a modular kernel architecture, eliminating the need for proprietary R…">
+<meta name="description" content="Provide a scalable, open-source RTOS for microcontrollers and IoT devices with minimal resource requirements (1.2 KB RAM, 3 KB Flash in Nano mode), supporting a wide range of mainstream MCU architect…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/rtthread-rt-thread.html"><link rel="alternate" hreflang="fr" href="/f/rtthread-rt-thread.fr.html"><link rel="alternate" hreflang="en" href="/f/rtthread-rt-thread.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="rtthread/rt-thread — Minerva">
-<meta property="og:description" content="Provides a scalable real-time operating system for resource-constrained embedded systems (minimum 1.2 KB RAM, 3 KB Flash) through a modular kernel architecture, eliminating the need for proprietary R…">
+<meta property="og:description" content="Provide a scalable, open-source RTOS for microcontrollers and IoT devices with minimal resource requirements (1.2 KB RAM, 3 KB Flash in Nano mode), supporting a wide range of mainstream MCU architect…">
 <meta property="og:url" content="/f/rtthread-rt-thread.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="rtthread/rt-thread — Minerva">
-<meta name="twitter:description" content="Provides a scalable real-time operating system for resource-constrained embedded systems (minimum 1.2 KB RAM, 3 KB Flash) through a modular kernel architecture, eliminating the need for proprietary R…">
+<meta name="twitter:description" content="Provide a scalable, open-source RTOS for microcontrollers and IoT devices with minimal resource requirements (1.2 KB RAM, 3 KB Flash in Nano mode), supporting a wide range of mainstream MCU architect…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,45 +199,42 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a scalable real-time operating system for resource-constrained embedded systems (minimum 1.2 KB RAM, 3 KB Flash) through a modular kernel architecture, eliminating the need for proprietary RTOS licensing while maintaining support across ARM Cortex-M0 to Cortex-A and MIPS architectures.</p>
+      <p class="lede">Provide a scalable, open-source RTOS for microcontrollers and IoT devices with minimal resource requirements (1.2 KB RAM, 3 KB Flash in Nano mode), supporting a wide range of mainstream MCU architectures from resource-constrained Cortex-M0 systems to multi-core 64-bit Cortex-A processors.</p>
       <h2>How it works</h2>
-      <p>RT-Thread consists of three layers: a preemptive multithreading kernel written in C with primitives (semaphore, mailbox, message queue, memory management, timer); a component layer providing virtual file systems, FinSH CLI, network frameworks, and device abstraction; and an optional package ecosystem (450+ packages) installable via online management tools. Supports GCC, Keil, and IAR toolchains. Demonstrated targets include STM32F103 and broader ARM/MIPS SoC families.</p>
+      <p>RT-Thread is a C-based RTOS kernel with object-oriented design principles, comprising a kernel layer (threading, scheduling, semaphores, message queues, memory management, timers), a components/services layer (virtual file systems, FinSH CLI, network frameworks, device frameworks), and a software package ecosystem (450+ packages). It includes libcpu and BSP layers for hardware porting to ARM Cortex-M/R/A, RISC-V and MIPS architectures, supports POSIX and CMSIS standard interfaces, and can be compiled with GCC, Keil and IAR.</p>
       <h2>Chinese specificity</h2>
-      <p>Hosted on Gitee/GitHub by rtthread; no particular Chinese specificity beyond the author. The project is community-based and hardware-agnostic, with no documented ties to HiSilicon, Rockchip, Espressif, or other Chinese chipset vendors, nor compliance with Chinese standards.</p>
+      <p>RT-Thread is maintained by Real-Thread (睿赛德科技), Shanghai, as an open-source project initiated in 2006. The RTOS has first-class board support for Chinese MCU vendors including GigaDevice GD32, WCH CH32, HPMicro RISC-V MCUs, Allwinner, Bouffalo Lab and Loongson processors.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">FreeRTOS (Amazon), Zephyr (Linux Foundation), RIOT OS</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">FreeRTOS (Amazon), Zephyr (Linux Foundation), RIOT OS (Freie Universität Berlin)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>RTOS</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
       <div class="r"><dt>Stars</dt><dd>5 600 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>2 279</dd></div>
+      <div class="r"><dt>Forks</dt><dd>2 278</dd></div>
       <div class="r"><dt>Last push</dt><dd>2026-12</dd></div>
       <a class="src" href="https://gitee.com/rtthread/rt-thread" target="_blank" rel="noopener">View on Gitee →</a>
     </aside>
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="espressifsystems-esp8266-rtos-sdk.html"><div class="t"><span class="s tnum">★ 100</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/ESP8266_RTOS_SDK</h4><p>Provides an RTOS-based SDK for the ESP8266 microcontroller with FreeRTOS, lwIP, and Wi-Fi drivers integrated. Addresses the need for a complete development environment to build networked embedded applications on the ESP8266 without relying solely on the non-OS SDK.</p></a>
-<a class="rc" href="espressifsystems-esp-box.html"><div class="t"><span class="s tnum">★ 80</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-box</h4><p>Provide a unified development platform for ESP32-S3 SoC targeting AIoT and edge AI applications, bundling hardware reference designs (ESP32-S3-BOX series), firmware examples, and middleware for voice assistants, LLM chatbots, Matter controllers, and HMI interfaces without requiring separate integration of disparate components.</p></a>
-<a class="rc" href="sophgo-sophpi.html"><div class="t"><span class="s tnum">★ 78</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/sophpi</h4><p>Provide an open-source SDK and BSP for the SOPHGO CV18xx/SG200x family of computer vision SoCs, enabling firmware development across multiple boot paths (SPI-NOR, SPI-NAND, eMMC) and OS choices (Linux, RT-Thread, AliOS) without reliance on proprietary toolchains.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-idf.html"><div class="t"><span class="s tnum">score 89</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>EspressifSystems/esp-idf</h4><p>Provides a development framework for building firmware on Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table, and peripheral drivers, eliminating the need to implement low-level SoC initialization from scratch.</p></a>
+<a class="rc" href="espressifsystems-esp8266-rtos-sdk.html"><div class="t"><span class="s tnum">score 87</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>EspressifSystems/ESP8266_RTOS_SDK</h4><p>Provides an RTOS-based SDK for the ESP8266 Wi-Fi SoC, offering FreeRTOS kernel, lwIP network stack, and peripheral drivers as an alternative to the simpler non-RTOS ESP8266 SDK. The project is transitioning toward an esp-idf-compatible framework to unify the ESP8266 and ESP32 development experience.</p></a>
+<a class="rc" href="sophgo-sophpi.html"><div class="t"><span class="s tnum">score 78</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/sophpi</h4><p>Provide a unified BSP and SDK for the Sophgo CV18xx/SG200x vision SoC family, bundling Linux kernel, U-Boot bootloader, RT-Thread RTOS ports, sensor/panel drivers, and AI inference libraries (tdl_sdk) to accelerate development of embedded vision applications.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20rtthread/rt-thread%20%E2%80%94%20&amp;fiche=rtthread/rt-thread">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

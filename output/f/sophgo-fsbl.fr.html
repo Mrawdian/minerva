@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/fsbl — Minerva (FR)</title>
-<meta name="description" content="Fournir une implémentation de First Stage Boot Loader (FSBL) pour les SoCs de la série CV18xx agissant comme ATF BL2, permettant le démarrage de Linux et d&#x27;autres systèmes d&#x27;exploitation sur ces proc…">
+<meta name="description" content="Fournir un First Stage Boot Loader (FSBL) qui agit comme ATF BL2 pour les SoCs de la série CV18xx de Sophgo, permettant la séquence de démarrage avant les étapes de firmware de niveau supérieur.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-fsbl.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-fsbl.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-fsbl.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/fsbl — Minerva (FR)">
-<meta property="og:description" content="Fournir une implémentation de First Stage Boot Loader (FSBL) pour les SoCs de la série CV18xx agissant comme ATF BL2, permettant le démarrage de Linux et d&#x27;autres systèmes d&#x27;exploitation sur ces proc…">
+<meta property="og:description" content="Fournir un First Stage Boot Loader (FSBL) qui agit comme ATF BL2 pour les SoCs de la série CV18xx de Sophgo, permettant la séquence de démarrage avant les étapes de firmware de niveau supérieur.">
 <meta property="og:url" content="/f/sophgo-fsbl.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/fsbl — Minerva (FR)">
-<meta name="twitter:description" content="Fournir une implémentation de First Stage Boot Loader (FSBL) pour les SoCs de la série CV18xx agissant comme ATF BL2, permettant le démarrage de Linux et d&#x27;autres systèmes d&#x27;exploitation sur ces proc…">
+<meta name="twitter:description" content="Fournir un First Stage Boot Loader (FSBL) qui agit comme ATF BL2 pour les SoCs de la série CV18xx de Sophgo, permettant la séquence de démarrage avant les étapes de firmware de niveau supérieur.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir une implémentation de First Stage Boot Loader (FSBL) pour les SoCs de la série CV18xx agissant comme ATF BL2, permettant le démarrage de Linux et d&#x27;autres systèmes d&#x27;exploitation sur ces processeurs Sophgo sans dépendre de binaires de bootloader propriétaires.</p>
+      <p class="lede">Fournir un First Stage Boot Loader (FSBL) qui agit comme ATF BL2 pour les SoCs de la série CV18xx de Sophgo, permettant la séquence de démarrage avant les étapes de firmware de niveau supérieur.</p>
       <h2>Comment ça marche</h2>
-      <p>FSBL est un bootloader bare-metal écrit en C et en assembleur qui initialise le CPU, la mémoire et les horloges, puis charge et transfère le contrôle à l&#x27;étape ATF (Arm Trusted Firmware) BL2. Il s&#x27;exécute sur les SoCs CV18xx (processeurs RISC-V ou Arm de Sophgo) et crée un pont entre la réinitialisation matérielle et l&#x27;exécution du micrologiciel sécurisé. Aucune dépendance d&#x27;OS externe; compilé avec des chaînes d&#x27;outils standard (GCC pour RISC-V ou Arm).</p>
+      <p>FSBL est un bootloader minimal écrit en C/assembleur pour les SoCs CV18xx (qui utilisent des cœurs RISC-V T-Head C906 et ARM Cortex-A53). Il initialise le matériel, charge et exécute l&#x27;étape de démarrage suivante (BL3), et gère l&#x27;horloge précoce et la configuration de la mémoire. Le dépôt contient le code source du bootloader, les scripts de compilation et l&#x27;intégration à l&#x27;écosystème firmware de Sophgo.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Hébergé sur Gitee par Sophgo, une entreprise chinoise de semi-conducteurs spécialisée dans les accélérateurs d&#x27;IA et les SoCs. La série CV18xx est la ligne de processeurs propriétaires de Sophgo destinée aux applications d&#x27;IA en bordure de réseau et multimédia; ce FSBL est le bootloader de référence pour l&#x27;écosystème de Sophgo.</p>
+      <p>Sophgo (算能科技), une entreprise de puces sans fonderie basée à Shanghai, conçoit les SoCs de vision CV18xx / SG200x ciblés par ce bootloader ; ces SoCs sont construits sur l&#x27;architecture RISC-V T-Head C906 et sont utilisés dans des cartes open-source telles que Milk-V Duo.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">U-Boot (Denx), Das U-Boot, implémentations de référence Arm Trusted Firmware BL2 pour d&#x27;autres SoCs ARM</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">U-Boot (Denx), Das U-Boot community, Arm Trusted Firmware (Arm Holdings)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unilidar-sdk2.fr.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>unitreerobotics/unilidar_sdk2</h4><p>Fournir un SDK C++ unifié et une couche d&#x27;intégration ROS/ROS2 pour le LiDAR Unitree L2 afin d&#x27;acquérir les données de nuage de points et d&#x27;IMU, configurer les paramètres du capteur et publier les données vers le middleware de robotique sans pilotes propriétaires fermés.</p></a>
-<a class="rc" href="bytedance-tangollvm.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>ByteDance/tangollvm</h4><p>Activer les optimisations du compilateur LLVM (LTO, PGO) et la génération de code avancée pour les binaires Go sans introduire de dépendances runtime LLVM. Fournit l&#x27;abaissement IR LLVM conscient de Go, la gestion ABI et le support GC via une branche LLVM corrigée intégrée à la distribution Tango Go de ByteDance.</p></a>
-<a class="rc" href="unitreerobotics-unitree-motor-debugging-assistant.fr.html"><div class="t"><span class="s tnum">★ 63</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>unitreerobotics/unitree-motor-debugging-assistant</h4><p>Fournir une interface graphique Windows pour le débogage en temps réel, l&#x27;ajustement des paramètres et la gestion du micrologiciel des moteurs sans balais Unitree GO-M8010-6 via communication série, éliminant le besoin d&#x27;outils en ligne de commande ou d&#x27;utilitaires propriétaires fermés.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="rtthread-smart-build.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>rtthread/smart-build</h4><p>Système de compilation pour compiler le noyau RT-Thread, rootfs (via Busybox) et bootloader pour RT-Thread &#x27;smart&#x27; en utilisant OpenEmbedded/Bitbake comme couche meta, ciblant les plates-formes ARM64 émulées et réelles.</p></a>
+<a class="rc" href="bytedance-tangollvm.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>ByteDance/tangollvm</h4><p>Activer les optimisations basées sur LLVM (LTO, PGO) pour la compilation Go en fournissant un fork LLVM avec les conventions d&#x27;appel ABIInternal spécifiques à Go, le support GC/statepoint et les modèles d&#x27;appels d&#x27;exécution. Cela établit un pont entre la distribution Tango Go de ByteDance et l&#x27;infrastructure du compilateur LLVM.</p></a>
+<a class="rc" href="bouffalolab-bouffalo-sdk.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>bouffalolab/bouffalo_sdk</h4><p>Unifier le développement du firmware sur plusieurs familles de MCU sans fil RISC-V (BL602, BL702, BL616, BL618) sous un seul SDK, une base de code unique et une couche d&#x27;abstraction périphérique (LHAL), éliminant le besoin de maintenir séparément les référentiels bl_mcu_sdk et bl_iot_sdk.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20sophgo/fsbl%20%E2%80%94%20&amp;fiche=sophgo/fsbl">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

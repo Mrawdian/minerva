@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_rl_gym — Minerva (FR)</title>
-<meta name="description" content="Fournit un pipeline d&#x27;entraînement par apprentissage par renforcement et un cadre de déploiement sim-to-real pour le contrôle de la locomotion des robots à pattes, comblant l&#x27;écart entre l&#x27;entraîneme…">
+<meta name="description" content="Fournit un framework d&#x27;entraînement et de déploiement d&#x27;apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree (Go2, G1, H1). Permet d&#x27;entraîner des politiques de locomotion…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-rl-gym.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-rl-gym.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-rl-gym.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_rl_gym — Minerva (FR)">
-<meta property="og:description" content="Fournit un pipeline d&#x27;entraînement par apprentissage par renforcement et un cadre de déploiement sim-to-real pour le contrôle de la locomotion des robots à pattes, comblant l&#x27;écart entre l&#x27;entraîneme…">
+<meta property="og:description" content="Fournit un framework d&#x27;entraînement et de déploiement d&#x27;apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree (Go2, G1, H1). Permet d&#x27;entraîner des politiques de locomotion…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-rl-gym.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_rl_gym — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un pipeline d&#x27;entraînement par apprentissage par renforcement et un cadre de déploiement sim-to-real pour le contrôle de la locomotion des robots à pattes, comblant l&#x27;écart entre l&#x27;entraîneme…">
+<meta name="twitter:description" content="Fournit un framework d&#x27;entraînement et de déploiement d&#x27;apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree (Go2, G1, H1). Permet d&#x27;entraîner des politiques de locomotion…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -184,7 +184,7 @@ aside .src:hover{background:var(--signal-2)}
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>unitree_rl_gym</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-rl-gym.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">73<span class="unit">/100</span></span></div>
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">61<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Framework · Expérimental</div>
@@ -199,45 +199,42 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un pipeline d&#x27;entraînement par apprentissage par renforcement et un cadre de déploiement sim-to-real pour le contrôle de la locomotion des robots à pattes, comblant l&#x27;écart entre l&#x27;entraînement des politiques en simulation Isaac Gym et l&#x27;exécution sur des robots quadrupèdes et humanoïdes Unitree physiques (Go2, G1, H1).</p>
+      <p class="lede">Fournit un framework d&#x27;entraînement et de déploiement d&#x27;apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree (Go2, G1, H1). Permet d&#x27;entraîner des politiques de locomotion dans un simulateur physique (environnement Gym basé sur MuJoCo) et de les déployer sur du matériel physique via un workflow sim-to-real.</p>
       <h2>Comment ça marche</h2>
-      <p>Construit sur legged_gym (ETH Zurich) pour l&#x27;environnement d&#x27;entraînement RL, rsl_rl pour l&#x27;optimisation des politiques, et MuJoCo pour la simulation physique. Les scripts d&#x27;entraînement basés sur Python génèrent des politiques de contrôle ; les modules de déploiement ciblent le transfert sim-to-sim MuJoCo et le matériel réel via unitree_sdk2_python (communication basée sur UDP). Inclut des binaires de déploiement C++ pour le robot G1 compilés avec CMake. Supporte le mode d&#x27;entraînement sans interface graphique et le chargement de modèles basé sur des points de contrôle.</p>
+      <p>Construit sur legged_gym (simulation de quadrupède ETH Zurich), rsl_rl (algorithmes d&#x27;apprentissage par renforcement) et le moteur physique MuJoCo. Le pipeline d&#x27;entraînement exécute des scripts Python pour optimiser les politiques de réseau de neurones avec façonnage de récompense; les modèles entraînés sont exportés et déployés sur les robots via unitree_sdk2_python sur DDS. Le déploiement supporte à la fois l&#x27;inférence Python et les binaires C++ pour le contrôle temps réel. Aucune architecture CPU spécifique mentionnée; le déploiement cible le matériel robot propriétaire de Unitree avec communication basée sur le réseau.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Hébergé sur Gitee/GitHub par unitreerobotics ; aucune spécificité chinoise particulière au-delà de l&#x27;auteur. Unitree Robotics est un fabricant chinois de robots à pattes, mais le cadre lui-même est construit sur des fondations open-source occidentales (legged_gym d&#x27;ETH Zurich, MuJoCo de Google DeepMind) sans intégration de plateformes cloud chinoises ou de fournisseurs de puces.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) est un fabricant chinois de robots quadrupèdes et humanoïdes. Le framework est adapté pour entraîner et déployer des politiques sur les robots de génération actuelle de Unitree (Go2, B2, H1, G1) via son interface unitree_sdk2_python et communique avec les robots via middleware DDS.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">legged_gym (ETH Zurich), Isaac Gym (NVIDIA), Gazebo avec ROS (Open Robotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">legged_gym (Robotique ETH Zurich / Leggedrobotics), Isaac Sim + Isaac Manipulator (NVIDIA), MoveIt (Open Robotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>3 461 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>570</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>3 722 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>627</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2025-07</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree_rl_gym" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
-    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-drone.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>EspressifSystems/esp-drone</h4><p>Fournit une pile de contrôle de vol légère et open-source pour microcontrôleurs ESP32/ESP32-S2 permettant de construire de petits drones autonomes avec télécommande Wi-Fi, répondant au besoin de plates-formes de drones abordables pour l&#x27;éducation STEAM sans dépendances de firmware propriétaire.</p></a>
-<a class="rc" href="unitreerobotics-qmini.fr.html"><div class="t"><span class="s tnum">★ 72</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/Qmini</h4><p>Fournir une plateforme de robot bipède entièrement open-source et imprimable en 3D avec documentation matérielle (nomenclature, fichiers STEP, schémas électriques), pile logicielle (URDF, intégration ROS via RoboTamer4Qmini) et procédures d&#x27;assemblage pour réduire les barrières à l&#x27;entrée pour les amateurs de robotique, les éducateurs et les chercheurs.</p></a>
-<a class="rc" href="paddlepaddle-paddleocr.fr.html"><div class="t"><span class="s tnum">★ 72</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>paddlepaddle/PaddleOCR</h4><p>Convertir les documents PDF et les images en données structurées prêtes pour les LLM (JSON/Markdown) pour les applications RAG et agents. Fournir une reconnaissance optique de caractères multilingue (100+ langues) et une analyse de mise en page de documents avec une haute précision et une empreinte de calcul réduite pour le déploiement en périphérie.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit un contrôleur middleware pour la main dextère RH56DFX d&#x27;Unitree (12 moteurs par main) sur les robots humanoïdes H1 et G1, traduisant les messages de commande moteur de haut niveau en contrôle matériel basé sur série via l&#x27;interface DDS du unitree_sdk2.</p></a>
+<a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/R1-7A</h4><p>Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour le bras robotique R1-7A de Unitree en utilisant des contrôleurs VR manuels (PICO) avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou en temps réel.</p></a>
+<a class="rc" href="unitreerobotics-uni-calib.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/uni_calib</h4><p>Simplifier l&#x27;étalonnage de caméra (intrinsèque, extrinsèque, main-œil) pour robots Unitree en automatisant la capture d&#x27;images, la détection de tableau et le calcul de coefficients dans une interface basée sur navigateur, éliminant les workflows OpenCV manuels et permettant un déploiement en un clic des résultats d&#x27;étalonnage sur le robot.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_rl_gym%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_rl_gym">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

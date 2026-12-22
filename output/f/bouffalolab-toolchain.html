@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/toolchain — Minerva</title>
-<meta name="description" content="Provides pre-compiled GCC cross-compiler toolchains for RISC-V targets, specifically supporting Bouffalo Lab MCUs, XuanTie (T-Head) RISC-V processors, and Zephyr RTOS development across multiple host…">
+<meta name="description" content="Distribute pre-built RISC-V cross-compiler toolchains (GCC 14.3, legacy XuanTie GCC, Zephyr GCC) for Bouffalo Lab MCUs and T-Head RISC-V processors across multiple host platforms (macOS ARM64, Linux…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/bouffalolab-toolchain.html"><link rel="alternate" hreflang="fr" href="/f/bouffalolab-toolchain.fr.html"><link rel="alternate" hreflang="en" href="/f/bouffalolab-toolchain.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/toolchain — Minerva">
-<meta property="og:description" content="Provides pre-compiled GCC cross-compiler toolchains for RISC-V targets, specifically supporting Bouffalo Lab MCUs, XuanTie (T-Head) RISC-V processors, and Zephyr RTOS development across multiple host…">
+<meta property="og:description" content="Distribute pre-built RISC-V cross-compiler toolchains (GCC 14.3, legacy XuanTie GCC, Zephyr GCC) for Bouffalo Lab MCUs and T-Head RISC-V processors across multiple host platforms (macOS ARM64, Linux…">
 <meta property="og:url" content="/f/bouffalolab-toolchain.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/toolchain — Minerva">
-<meta name="twitter:description" content="Provides pre-compiled GCC cross-compiler toolchains for RISC-V targets, specifically supporting Bouffalo Lab MCUs, XuanTie (T-Head) RISC-V processors, and Zephyr RTOS development across multiple host…">
+<meta name="twitter:description" content="Distribute pre-built RISC-V cross-compiler toolchains (GCC 14.3, legacy XuanTie GCC, Zephyr GCC) for Bouffalo Lab MCUs and T-Head RISC-V processors across multiple host platforms (macOS ARM64, Linux…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=bouffalolab">bouffalolab</a><span class="sep">/</span><span>toolchain</span><span style="margin-left:auto"><a href="bouffalolab-toolchain.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">31<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
     <div class="rmeta">Tool · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>bouffalolab/toolchain</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Tool</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Tool</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides pre-compiled GCC cross-compiler toolchains for RISC-V targets, specifically supporting Bouffalo Lab MCUs, XuanTie (T-Head) RISC-V processors, and Zephyr RTOS development across multiple host platforms (macOS ARM64, Linux ARM64/x86_64, Windows x86_64).</p>
+      <p class="lede">Distribute pre-built RISC-V cross-compiler toolchains (GCC 14.3, legacy XuanTie GCC, Zephyr GCC) for Bouffalo Lab MCUs and T-Head RISC-V processors across multiple host platforms (macOS ARM64, Linux ARM64/x86_64, Windows x86_64), eliminating the need for developers to build from source.</p>
       <h2>How it works</h2>
-      <p>Repository distributes binary GCC 14.3.0 RISC-V toolchain builds via GitHub Releases, targeting RISC-V ISA compilation. Deprecates earlier XuanTie GCC (v2.10.2, v2.6.1) and Zephyr GCC variants, consolidating on upstream GCC 14.3. Supports host platforms: macOS ARM64, Linux ARM64, Linux x86_64, Windows x86_64. Verification documented on Ubuntu 18.04+, Debian 10+, RHEL 8+, Windows 10/11.</p>
+      <p>The repository acts as a release hub for GCC-based cross-compilation toolchains targeting RISC-V ISA. It provides pre-compiled binaries in tar.xz/7z archives for GCC 14.3 (current recommended), XuanTie GCC v2.10.2 and v2.6.1 (deprecated T-Head variants), and Zephyr GCC 1.0.0-rc1 (deprecated). The toolchain is host-agnostic, supporting macOS ARM64, Linux ARM64, Linux x86_64, and Windows x86_64. The repository contains release notes and links to binaries hosted on GitHub Releases; no source code or build scripts are included.</p>
       <h2>Chinese specificity</h2>
-      <p>Bouffalo Lab is T-Head (平头哥) subsidiary, Alibaba&#x27;s RISC-V chip design division. Project historically supported XuanTie RISC-V processor family and Bouffalo Lab MCU ecosystem; migration to GCC 14.3 reflects industry consolidation away from proprietary toolchain variants.</p>
+      <p>Bouffalo Lab (博流智能, Nanjing) is an independent fabless maker of RISC-V wireless MCUs (BL602/BL604, BL702–BL706, BL616/BL618, BL808). The toolchain supports compilation for Bouffalo&#x27;s own RISC-V MCU line and includes a deprecated XuanTie GCC variant for T-Head (平头哥, Alibaba&#x27;s chip unit) RISC-V processors.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">GCC (GNU Compiler Collection) upstream, LLVM/Clang RISC-V backend, SiFive GNU Toolchain</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">GCC ARM Embedded (Arm), riscv-gnu-toolchain (RISC-V International), xPack GNU RISC-V Embedded GCC (Liviu Ionescu)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-gitee-tools.html"><div class="t"><span class="s tnum">★ 52</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-gitee-tools</h4><p>Automates Git submodule management and development tool installation for ESP-IDF projects hosted on Gitee.</p></a>
-<a class="rc" href="bytedance-coap.html"><div class="t"><span class="s tnum">★ 54</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>ByteDance/coap</h4><p>Reduce memory consumption during training of large deep learning models without degrading final performance.</p></a>
-<a class="rc" href="bouffalolab-bl-iot-sdk-tiny.html"><div class="t"><span class="s tnum">★ 55</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>bouffalolab/bl_iot_sdk_tiny</h4><p>Provide a lightweight IoT SDK specifically tailored for Matter protocol implementation, eliminating the need for a full embedded toolchain while focusing on Matter-specific functionality for constrained devices.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Embedded</div>
+    <div class="rel-grid"><a class="rc" href="kendryte-k230-rtos-docs.html"><div class="t"><span class="s tnum">score 22</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>kendryte/k230_rtos_docs</h4><p>Provides comprehensive bilingual (Chinese–English) documentation for the K230 RTOS-only SDK, covering firmware compilation, flashing, application and AI development, and hardware compatibility.</p></a>
+<a class="rc" href="kendryte-k230-rtos-sdk.html"><div class="t"><span class="s tnum">score 50</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>kendryte/k230_rtos_sdk</h4><p>Provide a complete RTOS-based SDK and development environment for the K230 RISC-V SoC, bundling the RT-Smart real-time kernel, toolchain, and firmware build infrastructure to accelerate embedded application development on Canaan&#x27;s edge-AI processor.</p></a>
+<a class="rc" href="sophgo-ramdisk.html"><div class="t"><span class="s tnum">score 53</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/ramdisk</h4><p>Provide a standard rootfs configuration and build tooling for Sophgo&#x27;s CV18xx vision SoCs, enabling rapid filesystem assembly and deployment for embedded vision applications.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20bouffalolab/toolchain%20%E2%80%94%20&amp;fiche=bouffalolab/toolchain">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

@@ -1,13 +1,13 @@
 ---
 ## unitreerobotics/dfx_inspire_service
-**Type:** Application
-**Domain:** Edge AI
-**Relevance score:** 57/100
-**Problem solved:** Provides a controller interface for the Unitree RH56DFX Inspire dexterous hand (12 motors across both hands) over serial connection, translating high-level motor command messages (MotorCmds_) into low-level hardware control and exposing motor state feedback (MotorStates_) via DDS middleware.
-**How it works:** C++ application built on top of unitree_sdk2, using Cyclone DDS for inter-process communication over topics (rt/inspire/cmd for commands, rt/inspire/state for telemetry). Depends on Boost and spdlog libraries. Communicates with H1 or G1 robot platforms via serial port (/dev/ttyUSB*), serializing/deserializing IDL-defined message structures (MotorCmds_, MotorStates_) using xcdr_v2 encoding from Eclipse Cyclone DDS.
-**Chinese specificity:** Hosted on GitHub by unitreerobotics; no particular Chinese specificity beyond the author. Unitree Robotics is a Chinese robotics company, but this project is a standard controller interface without ties to Chinese chipset vendors, standards, or cloud platforms.
-**Western equivalent:** No known direct equivalent — specific combination of Unitree SDK integration, DDS-based middleware, and dexterous hand motor control.
-**Maturity:** Experimental (★ 50, 15 forks, updated 2025-09)
+**Type:** Framework
+**Domain:** Robotics
+**Relevance score:** 61/100
+**Problem solved:** Provides a middleware controller for Unitree's RH56DFX dexterous hand (12-motor per hand) on H1 and G1 humanoid robots, translating high-level motor command messages into serial-based hardware control via the unitree_sdk2 DDS interface.
+**How it works:** C++ application built on unitree_sdk2 (which uses CycloneDDS for message passing) and communicates with the dexterous hand over serial (USB/UART). Accepts MotorCmds_ messages on rt/inspire/cmd topic and publishes MotorStates_ status on rt/inspire/state topic. Dependencies: libboost, libspdlog. Supports Unitree H1 and G1 humanoid robots with separate build paths for each platform.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures H1 and G1 humanoid robots that integrate this controller; the hand is part of Unitree's integrated actuator ecosystem and communicates through CycloneDDS, the standard middleware in Unitree's current robot SDK2 architecture.
+**Western equivalent:** ROS2 control stack (Open Robotics), MoveIt (PickNik Robotics)
+**Maturity:** Experimental (★ 57, 23 forks, updated 2025-09)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/dfx_inspire_service
 ---

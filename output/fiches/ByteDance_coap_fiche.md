@@ -1,13 +1,13 @@
 ---
 ## ByteDance/coap
-**Type:** Framework
+**Type:** Library
 **Domain:** Edge AI
-**Relevance score:** 54/100
-**Problem solved:** Reduce memory consumption during training of large deep learning models without degrading final performance.
-**How it works:** COAP uses correlation-based gradient projection to identify and eliminate redundant gradients during backpropagation. The method projects gradients into a low-rank subspace while accounting for correlations between parameters, thereby reducing computational overhead. The approach is validated on computer vision tasks, natural language processing, and multimodal models, demonstrating training acceleration with improved convergence.
-**Chinese specificity:** Developed by ByteDance, a Chinese leader in mobile applications and AI, in collaboration with Rutgers University. Represents ByteDance's effort to optimize large-scale model training in a context of computational constraints.
-**Western equivalent:** LoRA (Low-Rank Adaptation), QLoRA, and other memory-efficient fine-tuning methods (Hugging Face, Meta)
+**Relevance score:** 51/100
+**Problem solved:** COAP reduces memory consumption and training time during gradient-based optimization by projecting gradient updates into a low-rank subspace, while maintaining or improving convergence on vision, language, and multimodal models.
+**How it works:** COAP is a PyTorch-based training optimizer library providing drop-in replacements for AdamW and Adafactor. The method uses correlation-aware gradient projection with configurable rank ratios for matrix and CNN layers, an update interval parameter, and a reprojection factor. It is implemented in Python and integrates with standard PyTorch training loops; examples are provided for DDPM, ControlNet-SDXL, and LLAMA model training.
+**Chinese specificity:** ByteDance (Beijing) is a large Chinese internet company. The repository targets no specific Chinese hardware or chipset; it is a general-purpose training optimization method for language and vision models trainable in PyTorch.
+**Western equivalent:** PyTorch Gradient Compression techniques (Facebook/Meta), FSDP memory optimization (Meta), DeepSpeed (Microsoft)
 **Maturity:** Experimental (updated 2025-03)
-**Language:** EN
+**Language:** English
 **Gitee:** https://gitee.com/ByteDance/coap
 ---

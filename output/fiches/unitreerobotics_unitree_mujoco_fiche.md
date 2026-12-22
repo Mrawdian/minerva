@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/unitree_mujoco
-**Type:** Tool
-**Domain:** Edge AI
+**Type:** Framework
+**Domain:** Robotics
 **Relevance score:** 68/100
-**Problem solved:** Enable seamless transfer of control algorithms from simulation to physical Unitree quadruped robots (Go2, B2, H1, G1, AS2) by providing a MuJoCo-based simulator that natively speaks Unitree's low-level SDK2 message protocol (LowCmd, LowState, SportModeState, IMUState), eliminating manual controller porting.
-**How it works:** The simulator bridges Unitree SDK2 (C++), unitree_sdk2_python, and unitree_ros2 with MuJoCo physics engine via MJCF robot descriptions and DDS-based message exchange. Two implementations provided: C++ (compiled against unitree_sdk2 and MuJoCo 3.3.6+ linked in ~/.mujoco) and Python (wrapping unitree_sdk2_python). Supports motor-level commands (LowCmd), state feedback (LowState), pose/velocity data (SportModeState), and IMU telemetry. Includes terrain generation utilities and example programs for validation.
-**Chinese specificity:** Hosted on GitHub by unitreerobotics (Unitree Robotics, a leading Chinese quadruped robot manufacturer); no particular tie to open-source Chinese standards, chipset vendors, or ecosystems — the project is a simulation bridge for Unitree's proprietary SDK.
-**Western equivalent:** Boston Dynamics' Spot simulator (proprietary), Ghost Robotics' simulators (closed-source), Clearpath Robotics' Gazebo integrations for quadrupeds — no direct open-source equivalent combining MuJoCo with low-level motor protocol fidelity to a commercial platform.
+**Problem solved:** Provides a MuJoCo-based simulator that accepts Unitree SDK2 control programs (LowCmd, LowState, SportModeState, IMUState messages) without modification, enabling validation of motor controllers and state observers before deployment to physical Unitree robots.
+**How it works:** The simulator bridges Unitree SDK2 (a DDS-based control framework for Unitree robots) with MuJoCo physics engine. It includes C++ and Python implementations; the C++ version (recommended) uses unitree_sdk2 and mujoco (linked from ~/.mujoco), while the Python version uses unitree_sdk2_python. Robots (Go2, B2, H1, G1, AS2) are described in MJCF format; motor commands are sent via LowCmd messages and state is returned as LowState/SportModeState/IMUState. Currently supports low-level motor control only, with two message IDL schemes: unitree_go (Go2, B2, H1, B2w, Go2w) and unitree_hg (G1, H1-2, AS2).
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures quadruped robots (Go2, B2) and humanoids (H1, G1) that communicate via its own DDS-based unitree_sdk2 framework; this simulator is the official tool for validating controllers against Unitree robot models before physical testing.
+**Western equivalent:** Gazebo (Open Robotics), CoppeliaSim (Coppelia Robotics), webots (Cyberbotics)
 **Maturity:** Stable (★ 1352, 450 forks, updated 2026-09)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/unitree_mujoco

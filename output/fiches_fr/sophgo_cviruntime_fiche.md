@@ -1,12 +1,12 @@
 ---
 ## sophgo/cviruntime
-**Type :** Library
-**Domaine :** Embarqué
+**Type :** Framework
+**Domaine :** Edge AI
 **Score de pertinence :** 56/100
-**Problème résolu :** Fournir une bibliothèque d'exécution et un SDK pour développer des applications ciblant le TPU SOPHGO (spécifiquement BM1880v2), permettant l'inférence de modèles sans accès direct aux chaînes d'outils de compilation propriétaires. Inclut des outils de test, d'évaluation comparative et de profilage pour les charges de travail accélérées par TPU.
-**Comment ça marche :** cviruntime est une bibliothèque C/C++ qui se lie aux fichiers BMODEL compilés (format de modèle SOPHGO) générés en amont par cvibuilder. Il supporte deux modes d'exécution : exécution directe TPU via bmkernel, ou simulation de référence via cmodel. Le runtime s'intègre aux systèmes de construction basés sur cmake et fournit des utilitaires de test (test_cvimodel, test_bmnet_bmodel) pour valider l'inférence sur le SoC BM1880v2. Les dépendances incluent cvibuilder (génération d'en-têtes), bmkernel (appels de noyau TPU) et optionnellement cmodel (implémentation de référence CPU).
-**Spécificité chinoise :** SOPHGO est un fournisseur de semi-conducteurs basé à Pékin spécialisé dans les accélérateurs IA/ML et la conception de TPU. Ce projet est le runtime officiel du SoC BM1880v2 de SOPHGO, profondément intégré dans leur pipeline de déploiement d'inférence et représentatif des efforts chinois d'accélération IA en périphérie industrielle.
-**Équivalent occidental :** TensorFlow Lite (Google), TVM Runtime (Apache), NVIDIA TensorRT (sous-ensemble inférence uniquement)
+**Problème résolu :** Fournit une bibliothèque runtime C/C++ et des outils de test pour déployer des modèles de réseaux de neurones sur les SoCs d'inférence TPU de Sophgo (BM1684/BM1684X/BM1688 et CV180x/CV181x). Abstrait la complexité matérielle pour que les développeurs puissent charger et exécuter des graphes d'inférence compilés .bmodel sans programmation TPU directe.
+**Comment ça marche :** cviruntime est un SDK runtime écrit en C/C++ qui s'interface avec les fichiers .bmodel générés par le compilateur de Sophgo et les bibliothèques de noyaux TPU (bmkernel). Il comprend des utilitaires de test (test_cvimodel, test_bmnet_bmodel) pour la validation et l'évaluation des modèles sur des SoCs spécifiques (par ex. BM1880v2). La compilation supporte plusieurs modes d'exécution : exécution TPU native via bmkernel, ou simulation de jeu d'instructions via cmodel. Les dépendances incluent cvibuilder (génération d'en-tête de modèle) et soit bmkernel soit cmodel pour l'exécution.
+**Spécificité chinoise :** Sophgo (算能科技) est une fabless company basée à Shanghai qui fabrique des SoCs d'inférence TPU BM1684/BM1684X/BM1688 (cœurs ARM Cortex-A) et des SoCs de vision CV180x/CV181x (cœurs RISC-V T-Head C906). Ce runtime est le SDK officiel pour déployer des modèles sur le matériel d'inférence accéléré par TPU de Sophgo.
+**Équivalent occidental :** TensorFlow Lite (Google), ONNX Runtime (Microsoft), Apache TVM (open-source)
 **Maturité :** Actif (★ 5, 12 forks, mis à jour 2026-11)
 **Langue :** Anglais
 **GitHub :** https://github.com/sophgo/cviruntime

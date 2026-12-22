@@ -1,13 +1,13 @@
 ---
-## EspressifSystems/ESP8266_RTOS_SDK [MODIFIÉ]
-**Type:** Board Support Package
+## EspressifSystems/ESP8266_RTOS_SDK
+**Type:** Framework
 **Domain:** Embedded
-**Relevance score:** 100/100
-**Problem solved:** Provides an RTOS-based SDK for the ESP8266 microcontroller with FreeRTOS, lwIP, and Wi-Fi drivers integrated. Addresses the need for a complete development environment to build networked embedded applications on the ESP8266 without relying solely on the non-OS SDK.
-**How it works:** C-based SDK built on FreeRTOS kernel with integrated lwIP TCP/IP stack, mbedTLS for TLS/SSL, and proprietary Wi-Fi libraries (libmain). Compilation uses the Xtensa LX106 GCC toolchain (v8.4.0 or v4.8.5 depending on SDK version). Supports menuconfig-driven build configuration. Core components include SPIFFS filesystem, cJSON, libcoap, and noPoll WebSocket library. Targets the single-core Xtensa-based ESP8266 SoC.
-**Chinese specificity:** Espressif Systems (乐鑫, Shanghai) is the manufacturer of the ESP8266 and ESP32 SoCs; this is the official SDK maintained by the vendor. No particular Chinese standard compliance or domestic ecosystem integration beyond the vendor's role in the global IoT chipset market.
-**Western equivalent:** ESP-IDF (Espressif's newer framework for ESP32), FreeRTOS with lwIP stack on other microcontrollers, Arduino core for ESP8266
-**Maturity:** Active (★ 101, 66 forks, updated 2026-07)
+**Relevance score:** 87/100
+**Problem solved:** Provides an RTOS-based SDK for the ESP8266 Wi-Fi SoC, offering FreeRTOS kernel, lwIP network stack, and peripheral drivers as an alternative to the simpler non-RTOS ESP8266 SDK. The project is transitioning toward an esp-idf-compatible framework to unify the ESP8266 and ESP32 development experience.
+**How it works:** Built on FreeRTOS and lwIP, targeting the ESP8266 (Xtensa LX106 core). Includes Wi-Fi libraries, peripheral drivers, and core system libraries; build system uses make/menuconfig. Toolchain is xtensa-lx106-elf-gcc (versions 4.8.5 for SDK <3.0, v8.4.0 for v3.0+). The SDK exists in a master branch for integration and release branches for production maintenance. v3.0 plans to adopt the esp-idf framework architecture.
+**Chinese specificity:** Espressif Systems (Shanghai) designs the ESP8266 and distributes this official SDK. The repository is a mirror on Gitee of the GitHub original.
+**Western equivalent:** nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)
+**Maturity:** Active (★ 101 on Gitee, 67 forks, updated 2026-07)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/EspressifSystems/ESP8266_RTOS_SDK
 ---

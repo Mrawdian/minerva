@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/UniArmL1 — Minerva (FR)</title>
-<meta name="description" content="Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec collecte de données standardisée (angles articulaires + images caméra à fréquence fixe) qui s&#x27;intègre directement avec le…">
+<meta name="description" content="Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec trois modes de contrôle (contrôleur VR, clavier, maître-esclave) et un pipeline standardisé de collecte de données qui s&#x27;…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-uniarml1.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-uniarml1.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-uniarml1.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/UniArmL1 — Minerva (FR)">
-<meta property="og:description" content="Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec collecte de données standardisée (angles articulaires + images caméra à fréquence fixe) qui s&#x27;intègre directement avec le…">
+<meta property="og:description" content="Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec trois modes de contrôle (contrôleur VR, clavier, maître-esclave) et un pipeline standardisé de collecte de données qui s&#x27;…">
 <meta property="og:url" content="/f/unitreerobotics-uniarml1.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/UniArmL1 — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec collecte de données standardisée (angles articulaires + images caméra à fréquence fixe) qui s&#x27;intègre directement avec le…">
+<meta name="twitter:description" content="Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec trois modes de contrôle (contrôleur VR, clavier, maître-esclave) et un pipeline standardisé de collecte de données qui s&#x27;…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>UniArmL1</span><span style="margin-left:auto"><a href="unitreerobotics-uniarml1.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">74<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
+    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Framework · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/UniArmL1</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec collecte de données standardisée (angles articulaires + images caméra à fréquence fixe) qui s&#x27;intègre directement avec les pipelines d&#x27;entraînement par apprentissage par imitation, comblant l&#x27;écart entre la téléopération matérielle et le flux de travail ML en aval.</p>
+      <p class="lede">Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec trois modes de contrôle (contrôleur VR, clavier, maître-esclave) et un pipeline standardisé de collecte de données qui s&#x27;intègre directement à l&#x27;entraînement par apprentissage par imitation via unitree_lerobot.</p>
       <h2>Comment ça marche</h2>
-      <p>Framework basé sur Python supportant trois modes d&#x27;entrée (contrôleur VR via XRoboToolkit, clavier, leader-follower) commandant un bras 6-DDL sur ports série (par défaut /dev/ttyACM1, /dev/ttyACM2). L&#x27;enregistrement des données capture les états articulaires et les flux multi-caméra à Hz configurable (par défaut 50 Hz), générant des ensembles de données compatibles avec unitree_lerobot (fork Hugging Face LeRobot). Utilise des modèles URDF pour la cinématique et Meshcat pour la visualisation ; dépend des bibliothèques de robotique standard (scipy, numpy) et XRoboToolkit-PC-Service pour l&#x27;entrée VR.</p>
+      <p>Système de téléopération basé sur Python supportant l&#x27;entrée VR (via XRoboToolkit sur casques VR Pico), l&#x27;entrée clavier et le mirroring physique de bras maître. La collecte de données enregistre les angles articulaires et les images caméra à une fréquence configurable (50 Hz par défaut) sur disque. Utilise des modèles URDF pour la cinématique du bras et Meshcat pour la visualisation 3D optionnelle. La communication série (RS-232/USB-vers-série) connecte le matériel du bras UniArmL1 ; les ensembles de données collectés sont formatés pour consommation directe par unitree_lerobot (framework LeRobot HuggingFace).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Hébergé sur GitHub par unitreerobotics (Unitree Robotics, entreprise chinoise de robotique) ; aucune affiliation particulière avec un fournisseur de chipset chinois ou une norme — purement un framework logiciel de téléopération/collecte de données indépendant de l&#x27;implémentation silicium.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) est un fabricant chinois de robots quadrupèdes et humanoïdes. L&#x27;UniArmL1 est le propre bras 6-DDL open-source d&#x27;Unitree avec composants imprimables en 3D et intégration dans l&#x27;écosystème Unitree ; les ensembles de données collectés alimentent unitree_lerobot, le pipeline d&#x27;apprentissage par imitation d&#x27;Unitree.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">LeRobot (Hugging Face), Mobile ALOHA (Stanford — téléopération Python + collecte de données pour apprentissage par imitation), PyBullet + scripts de téléopération personnalisés</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">PyBullet avec extensions de téléopération (CMU), liaisons robotiques Pybind11 (open-source), base de code de téléopération Mobile ALOHA (Stanford)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-skainet.fr.html"><div class="t"><span class="s tnum">★ 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-skainet</h4><p>Activer la détection de mot-clé et la reconnaissance de commandes vocales sur des microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit l&#x27;inférence hors ligne pour détecter les mots-clés personnalisés (par exemple « Alexa », « Hi ESP ») et plus de 200 commandes vocales en chinois/anglais avec prétraitement audio intégré (AEC, VAD, suppression du bruit).</p></a>
-<a class="rc" href="unitreerobotics-unitree-rl-lab.fr.html"><div class="t"><span class="s tnum">★ 76</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_rl_lab</h4><p>Fournit des environnements d&#x27;entraînement par apprentissage par renforcement et des pipelines de déploiement sim-vers-réel pour les robots quadrupèdes et humanoïdes Unitree (Go2, H1, G1-29dof), reliant la simulation IsaacLab au contrôle du matériel réel via communication réseau basée sur UDP.</p></a>
-<a class="rc" href="unitreerobotics-unitree-lerobot.fr.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_lerobot</h4><p>Activer l&#x27;entraînement et le déploiement de politiques d&#x27;apprentissage par imitation sur les robots bi-bras Unitree G1 en utilisant le framework LeRobot, avec des utilitaires de conversion de données pour les formats propriétaires de mains Unitree (Dex1, Dex3, BrainCo, Inspire1) en datasets compatibles LeRobot.</p></a></div></section>
+  <section class="related"><div class="lbl">Autres fiches en Robotique</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-televuer.fr.html"><div class="t"><span class="s tnum">score 74</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/televuer</h4><p>Activer la téléopération immersive des robots quadrupèdes et humanoïdes Unitree à l&#x27;aide de dispositifs XR (Apple Vision Pro, Meta Quest 3, Pico 4) avec suivi des mains et des contrôleurs, en intégrant la diffusion vidéo et les retours d&#x27;état du mouvement dans une interface XR unique.</p></a>
+<a class="rc" href="espressifsystems-esp-drone.fr.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>EspressifSystems/esp-drone</h4><p>Fournit un firmware de contrôle de vol open-source complet et une conception matérielle pour petits drones quadrotor basés sur ESP32-S2/ESP32, contrôlables via Wi-Fi par application mobile ou manette, destinés à l&#x27;éducation STEAM et au prototypage.</p></a>
+<a class="rc" href="unitreerobotics-qmini.fr.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/Qmini</h4><p>Fournir une plateforme de robot bipède complètement open-source, peu coûteuse et imprimable en 3D, qui peut être assemblée par des amateurs et des chercheurs sans fabrication personnalisée, réduisant ainsi les barrières à l&#x27;entrée du développement et de l&#x27;expérimentation en robotique.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/UniArmL1%20%E2%80%94%20&amp;fiche=unitreerobotics/UniArmL1">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

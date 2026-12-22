@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/dex1_1_service — Minerva</title>
-<meta name="description" content="Provides a serial-to-DDS bridge for the Unitree Dex1-1 parallel gripper (dual M4010 motor configuration), enabling ROS 2 control via standardized DDS topics (rt/dex1/right/cmd, rt/dex1/left/cmd) with…">
+<meta name="description" content="Expose serial communication with the Unitree Dex1-1 parallel gripper (dual M4010 motors) over DDS topics for integration into robot applications. Provides calibration, state feedback, and command int…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-dex1-1-service.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-dex1-1-service.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-dex1-1-service.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/dex1_1_service — Minerva">
-<meta property="og:description" content="Provides a serial-to-DDS bridge for the Unitree Dex1-1 parallel gripper (dual M4010 motor configuration), enabling ROS 2 control via standardized DDS topics (rt/dex1/right/cmd, rt/dex1/left/cmd) with…">
+<meta property="og:description" content="Expose serial communication with the Unitree Dex1-1 parallel gripper (dual M4010 motors) over DDS topics for integration into robot applications. Provides calibration, state feedback, and command int…">
 <meta property="og:url" content="/f/unitreerobotics-dex1-1-service.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/dex1_1_service — Minerva">
-<meta name="twitter:description" content="Provides a serial-to-DDS bridge for the Unitree Dex1-1 parallel gripper (dual M4010 motor configuration), enabling ROS 2 control via standardized DDS topics (rt/dex1/right/cmd, rt/dex1/left/cmd) with…">
+<meta name="twitter:description" content="Expose serial communication with the Unitree Dex1-1 parallel gripper (dual M4010 motors) over DDS topics for integration into robot applications. Provides calibration, state feedback, and command int…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>dex1_1_service</span><span style="margin-left:auto"><a href="unitreerobotics-dex1-1-service.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">57<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
     <div class="rmeta">Driver · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/dex1_1_service</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Driver</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Driver</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a serial-to-DDS bridge for the Unitree Dex1-1 parallel gripper (dual M4010 motor configuration), enabling ROS 2 control via standardized DDS topics (rt/dex1/right/cmd, rt/dex1/left/cmd) with motor calibration and automated system startup.</p>
+      <p class="lede">Expose serial communication with the Unitree Dex1-1 parallel gripper (dual M4010 motors) over DDS topics for integration into robot applications. Provides calibration, state feedback, and command interfaces matching the Unitree SDK2 ecosystem.</p>
       <h2>How it works</h2>
-      <p>Written in C++ with libserialport for serial communication to the M4010 motors; exposes gripper state/command over DDS middleware; includes calibration utility (dex1_1_gripper_server) for motor ID mapping and zero-point setup; targets arm64 (NVIDIA Jetson Orin NX) and amd64 architectures; bundles offline libserialport0/libserialport-dev .deb packages (v0.1.1) for Ubuntu 22.04 to avoid dependency resolution issues.</p>
+      <p>A serial-to-DDS bridge service written in C++ that communicates with two M4010 motors (motor IDs 0 and 1, controlling right and left fingers) via libserialport over serial port. Publishes gripper state and accepts motion commands via CycloneDDS topics (rt/dex1/right/cmd, rt/dex1/left/cmd, etc.). Includes calibration utility and systemd autostart setup. Supports both arm64 (NVIDIA Jetson Orin NX) and amd64 (x86_64) with precompiled libserialport dependency packages.</p>
       <h2>Chinese specificity</h2>
-      <p>Developed by Unitree Robotics, a Chinese quadruped/gripper robotics manufacturer; the Dex1-1 is a Unitree-designed parallel gripper product line. No integration with Chinese cloud platforms (Baidu, Ali, Tencent) or proprietary Chinese standards detected.</p>
+      <p>Unitree Robotics (Hangzhou) is the developer of the Dex1-1 gripper and the M4010 motor it drives. This service integrates the gripper into Unitree&#x27;s unitree_sdk2, which uses CycloneDDS for robot control communication.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">MoveIt 2 gripper controllers, Universal Robots gripper ROS packages</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">ROS2 hardware interface driver (Open Robotics), Universal Robots gripper interface (Universal Robots)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Driver</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-vllm-tpu.html"><div class="t"><span class="s tnum">★ 57</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/vllm-tpu</h4><p>Enable inference of large language models (LLaMa, Qwen, DeepSeek) on Sophon TPU SG2260 accelerators by porting vLLM v0.11.0 to support TPU-specific execution paths, quantization formats (w4a16, FP8, BF16), and multi-chip topologies.</p></a>
-<a class="rc" href="sophgo-isp-tuning.html"><div class="t"><span class="s tnum">★ 58</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/isp_tuning</h4><p>Tune and configure Image Signal Processor (ISP) parameters for CV18xx SoC series, enabling optimization of image capture pipelines without modifying low-level driver code.</p></a>
-<a class="rc" href="sophgo-torch-tpu.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/torch-tpu</h4><p>Enable execution of PyTorch models on Sophgo TPU devices (SG2260, TPU1686) with support for distributed training frameworks (DeepSpeed, Megatron) and large language models, bridging the gap between PyTorch&#x27;s CPU/GPU ecosystem and Sophgo&#x27;s proprietary TPU hardware.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Robotics</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-z1-ros.html"><div class="t"><span class="s tnum">score 57</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/z1_ros</h4><p>Provides a ROS driver and hardware abstraction layer for the Unitree Z1 robot arm, enabling control via MoveIt motion planning and gripper actuation through UDP communication with the robot&#x27;s firmware.</p></a>
+<a class="rc" href="unitreerobotics-unitree-motor-assistant.html"><div class="t"><span class="s tnum">score 59</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/Unitree-Motor-Assistant</h4><p>Provides a Windows-based GUI assistant for debugging, configuring, and testing Unitree motor models (J288, S288, IM6014) over serial communication, eliminating the need for custom low-level protocol implementations during development.</p></a>
+<a class="rc" href="unitreerobotics-z1-sdk.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/z1_sdk</h4><p>Provide a software SDK for controlling the Z1 robotic arm from Unitree, including low-level communication protocols, kinematics, and motion control interfaces for C++ and Python applications.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/dex1_1_service%20%E2%80%94%20&amp;fiche=unitreerobotics/dex1_1_service">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/dex1_1_service — Minerva (FR)</title>
-<meta name="description" content="Fournit un pont série-DDS pour la pince parallèle Unitree Dex1-1 (configuration double moteur M4010), permettant la commande ROS 2 via des sujets DDS standardisés (rt/dex1/right/cmd, rt/dex1/left/cmd…">
+<meta name="description" content="Expose la communication série avec la pince parallèle Unitree Dex1-1 (deux moteurs M4010 duaux) sur des sujets DDS pour l&#x27;intégration dans des applications robotiques. Fournit les interfaces d&#x27;étalon…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-dex1-1-service.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-dex1-1-service.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-dex1-1-service.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/dex1_1_service — Minerva (FR)">
-<meta property="og:description" content="Fournit un pont série-DDS pour la pince parallèle Unitree Dex1-1 (configuration double moteur M4010), permettant la commande ROS 2 via des sujets DDS standardisés (rt/dex1/right/cmd, rt/dex1/left/cmd…">
+<meta property="og:description" content="Expose la communication série avec la pince parallèle Unitree Dex1-1 (deux moteurs M4010 duaux) sur des sujets DDS pour l&#x27;intégration dans des applications robotiques. Fournit les interfaces d&#x27;étalon…">
 <meta property="og:url" content="/f/unitreerobotics-dex1-1-service.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/dex1_1_service — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un pont série-DDS pour la pince parallèle Unitree Dex1-1 (configuration double moteur M4010), permettant la commande ROS 2 via des sujets DDS standardisés (rt/dex1/right/cmd, rt/dex1/left/cmd…">
+<meta name="twitter:description" content="Expose la communication série avec la pince parallèle Unitree Dex1-1 (deux moteurs M4010 duaux) sur des sujets DDS pour l&#x27;intégration dans des applications robotiques. Fournit les interfaces d&#x27;étalon…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>dex1_1_service</span><span style="margin-left:auto"><a href="unitreerobotics-dex1-1-service.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">57<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
+    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Driver · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/dex1_1_service</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Driver</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Driver</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un pont série-DDS pour la pince parallèle Unitree Dex1-1 (configuration double moteur M4010), permettant la commande ROS 2 via des sujets DDS standardisés (rt/dex1/right/cmd, rt/dex1/left/cmd) avec étalonnage du moteur et démarrage automatique du système.</p>
+      <p class="lede">Expose la communication série avec la pince parallèle Unitree Dex1-1 (deux moteurs M4010 duaux) sur des sujets DDS pour l&#x27;intégration dans des applications robotiques. Fournit les interfaces d&#x27;étalonnage, de rétroaction d&#x27;état et de commande correspondant à l&#x27;écosystème Unitree SDK2.</p>
       <h2>Comment ça marche</h2>
-      <p>Écrit en C++ avec libserialport pour la communication série vers les moteurs M4010 ; expose l&#x27;état/commande de la pince via le middleware DDS ; inclut l&#x27;utilitaire d&#x27;étalonnage (dex1_1_gripper_server) pour le mappage des identifiants de moteur et la configuration du point zéro ; cible les architectures arm64 (NVIDIA Jetson Orin NX) et amd64 ; regroupe les paquets .deb hors ligne libserialport0/libserialport-dev (v0.1.1) pour Ubuntu 22.04 afin d&#x27;éviter les problèmes de résolution des dépendances.</p>
+      <p>Un service de passerelle série-vers-DDS écrit en C++ qui communique avec deux moteurs M4010 (IDs moteur 0 et 1, commandant les doigts droit et gauche) via libserialport sur port série. Publie l&#x27;état de la pince et accepte les commandes de mouvement via les sujets CycloneDDS (rt/dex1/right/cmd, rt/dex1/left/cmd, etc.). Inclut un utilitaire d&#x27;étalonnage et une configuration de démarrage automatique systemd. Supporte à la fois arm64 (NVIDIA Jetson Orin NX) et amd64 (x86_64) avec paquets de dépendance libserialport précompilés.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Développé par Unitree Robotics, un fabricant chinois de robotique quadrupède/pince ; le Dex1-1 est une gamme de pinces parallèles conçue par Unitree. Aucune intégration détectée avec les plateformes nuagiques chinoises (Baidu, Ali, Tencent) ou les normes chinoises propriétaires.</p>
+      <p>Unitree Robotics (Hangzhou) est le développeur de la pince Dex1-1 et du moteur M4010 qu&#x27;elle actionne. Ce service intègre la pince dans unitree_sdk2, qui utilise CycloneDDS pour la communication de contrôle des robots.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Contrôleurs de pince MoveIt 2, paquets ROS de pince Universal Robots</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Pilote d&#x27;interface matérielle ROS2 (Open Robotics), Interface de pince Universal Robots (Universal Robots)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Driver</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-vllm-tpu.fr.html"><div class="t"><span class="s tnum">★ 57</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/vllm-tpu</h4><p>Activer l&#x27;inférence de grands modèles de langage (LLaMa, Qwen, DeepSeek) sur les accélérateurs Sophon TPU SG2260 en portant vLLM v0.11.0 pour supporter les chemins d&#x27;exécution spécifiques aux TPU, les formats de quantification (w4a16, FP8, BF16) et les topologies multi-puces.</p></a>
-<a class="rc" href="sophgo-isp-tuning.fr.html"><div class="t"><span class="s tnum">★ 58</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/isp_tuning</h4><p>Régler et configurer les paramètres du processeur de signal d&#x27;image (ISP) pour la série SoC CV18xx, permettant l&#x27;optimisation des pipelines de capture d&#x27;image sans modifier le code du pilote bas niveau.</p></a>
-<a class="rc" href="sophgo-torch-tpu.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/torch-tpu</h4><p>Activer l&#x27;exécution de modèles PyTorch sur les dispositifs TPU Sophgo (SG2260, TPU1686) avec support des frameworks d&#x27;entraînement distribué (DeepSpeed, Megatron) et des grands modèles de langage, comblant le fossé entre l&#x27;écosystème CPU/GPU de PyTorch et le matériel TPU propriétaire de Sophgo.</p></a></div></section>
+  <section class="related"><div class="lbl">Autres fiches en Robotique</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-z1-ros.fr.html"><div class="t"><span class="s tnum">score 57</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/z1_ros</h4><p>Fournit un pilote ROS et une couche d&#x27;abstraction matérielle pour le bras robotique Unitree Z1, permettant la commande via la planification de mouvement MoveIt et l&#x27;actionnement du préhenseur par communication UDP avec le micrologiciel du robot.</p></a>
+<a class="rc" href="unitreerobotics-unitree-motor-assistant.fr.html"><div class="t"><span class="s tnum">score 59</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/Unitree-Motor-Assistant</h4><p>Fournit un assistant GUI basé sur Windows pour le débogage, la configuration et les tests des modèles de moteurs Unitree (J288, S288, IM6014) via communication série, éliminant le besoin d&#x27;implémentations de protocoles bas niveau personnalisées lors du développement.</p></a>
+<a class="rc" href="unitreerobotics-z1-sdk.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/z1_sdk</h4><p>Fournir un SDK logiciel pour contrôler le bras robotique Z1 de Unitree, incluant les protocoles de communication bas niveau, la cinématique et les interfaces de contrôle de mouvement pour les applications C++ et Python.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/dex1_1_service%20%E2%80%94%20&amp;fiche=unitreerobotics/dex1_1_service">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

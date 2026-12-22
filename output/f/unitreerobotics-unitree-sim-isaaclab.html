@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_sim_isaaclab — Minerva</title>
-<meta name="description" content="Provide a simulation environment for Unitree robots (H2-D, R1-A7-D, R1-7A, G1-D, G1 29-DoF) that replicates real robot DDS communication interfaces, enabling code reuse between simulation and hardwar…">
+<meta name="description" content="Provide a simulation environment for Unitree humanoid and mobile-manipulation robots (G1, H2-D, R1 series) that mirrors real-robot DDS communication and control interfaces, enabling code reuse betwee…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-sim-isaaclab.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-sim-isaaclab.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-sim-isaaclab.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_sim_isaaclab — Minerva">
-<meta property="og:description" content="Provide a simulation environment for Unitree robots (H2-D, R1-A7-D, R1-7A, G1-D, G1 29-DoF) that replicates real robot DDS communication interfaces, enabling code reuse between simulation and hardwar…">
+<meta property="og:description" content="Provide a simulation environment for Unitree humanoid and mobile-manipulation robots (G1, H2-D, R1 series) that mirrors real-robot DDS communication and control interfaces, enabling code reuse betwee…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-sim-isaaclab.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_sim_isaaclab — Minerva">
-<meta name="twitter:description" content="Provide a simulation environment for Unitree robots (H2-D, R1-A7-D, R1-7A, G1-D, G1 29-DoF) that replicates real robot DDS communication interfaces, enabling code reuse between simulation and hardwar…">
+<meta name="twitter:description" content="Provide a simulation environment for Unitree humanoid and mobile-manipulation robots (G1, H2-D, R1 series) that mirrors real-robot DDS communication and control interfaces, enabling code reuse betwee…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>unitree_sim_isaaclab</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-sim-isaaclab.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">71<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_sim_isaaclab</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a simulation environment for Unitree robots (H2-D, R1-A7-D, R1-7A, G1-D, G1 29-DoF) that replicates real robot DDS communication interfaces, enabling code reuse between simulation and hardware, teleoperation-based data collection, and reinforcement learning validation without modifying control code.</p>
+      <p class="lede">Provide a simulation environment for Unitree humanoid and mobile-manipulation robots (G1, H2-D, R1 series) that mirrors real-robot DDS communication and control interfaces, enabling code reuse between simulation and hardware during algorithm development and teleoperation-based data collection.</p>
       <h2>How it works</h2>
-      <p>Built on NVIDIA Isaac Lab 3.0 and Isaac Sim 6.2, implemented in Python 3.12 with PyTorch 2.1.1 (CUDA 13.0). Supports multiple Unitree robot morphologies with URDF-to-USD conversion, end-effector variants (Dex1/Dex2-5/Dex3 grippers, LinkerHand O6), and CycloneDDS topic mirroring (`rt/lowcmd`, `rt/highcmd`) matching real robot DDS domain 1. Includes task definitions for home, supermarket, and factory scenes; integrates with xr_teleoperate for teleoperation data collection and teleimager (image server submodule) for visual feedback.</p>
+      <p>Built on NVIDIA Isaac Lab 3.0 and Isaac Sim 6.2, the project wraps Unitree robots (H2-D, R1-A7-D, R1-7A, G1-D, G1 29-DoF) as simulation tasks with matching DDS topic subscriptions/publications. Python 3.12, PyTorch 2.11.0 (CUDA 13.0), and CycloneDDS 0.10.x handle communication. Supports multiple end-effectors (Dex1/Dex2-5/Dex3 grippers, LinkerHand) and scene variants (home, supermarket, factory); includes motion replay, data generation, and integration hooks for teleoperation via xr_teleoperate and agent-based learning frameworks.</p>
       <h2>Chinese specificity</h2>
-      <p>Hosted by unitreerobotics (Unitree subsidiary); no particular Chinese chipset or standard compliance beyond the author being a Chinese robotics company. The project targets general Linux/CUDA infrastructure rather than Chinese-specific components or compliance frameworks.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) produces the target hardware: wheeled-base and humanoid platforms (G1, H2-D, R1 series) and their custom actuators. The simulator uses CycloneDDS, the same middleware deployed on current Unitree robots (Go2, B2, H1, G1) for real-time control.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">NVIDIA Omniverse Isaac Sim (vendor reference implementation), Gazebo (open-source robot simulator), V-REP/CoppeliaSim</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Spot Sim (Boston Dynamics), Gazebo (Open Robotics), PyBullet (Bullet Physics), MuJoCo (DeepMind)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-point-lio-unilidar.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/point_lio_unilidar</h4><p>Adapt the Point-LIO lidar-inertial odometry algorithm to work with Unitree&#x27;s L1 and L2 LiDAR sensors (360° × 90° FOV, non-repetitive scanning) for low-speed mobile robot localization and mapping under vibration and aggressive motion.</p></a>
-<a class="rc" href="unitreerobotics-unitree-ros.html"><div class="t"><span class="s tnum">★ 70</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_ros</h4><p>Provides URDF robot descriptions and Gazebo simulation packages for Unitree quadruped, humanoid, and manipulator platforms (A1, Go1, Go2, B1, B2, G1, H1, H2, R1, Z1, etc.), enabling low-level joint control (torque, position, angular velocity) in simulation alongside a bridge to real-robot control via the unitree_ros_to_real package.</p></a>
-<a class="rc" href="unitreerobotics-uniarml1.html"><div class="t"><span class="s tnum">★ 74</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/UniArmL1</h4><p>Provides a lightweight teleoperation framework for a 6-DOF robotic arm with standardized data collection (joint angles + camera frames at fixed frequency) that integrates directly with imitation learning training pipelines, addressing the gap between hardware teleoperation and downstream ML workflow.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Robotics</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-ros.html"><div class="t"><span class="s tnum">score 70</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_ros</h4><p>Provides ROS simulation and control interfaces for Unitree quadruped, humanoid, and manipulator robots in Gazebo, enabling low-level joint control (torque, position, velocity) across a diverse portfolio of robot morphologies without requiring access to real hardware.</p></a>
+<a class="rc" href="espressifsystems-esp-drone.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>EspressifSystems/esp-drone</h4><p>Provides a complete open-source flight-control firmware and hardware design for small quadrotor drones based on ESP32-S2/ESP32, controllable via Wi-Fi over mobile app or gamepad, targeting STEAM education and prototyping.</p></a>
+<a class="rc" href="unitreerobotics-qmini.html"><div class="t"><span class="s tnum">score 73</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/Qmini</h4><p>Provide a fully open-source, low-cost, 3D-printable bipedal robot platform that can be assembled by hobbyists and researchers without custom fabrication, lowering barriers to entry for robotics development and experimentation.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_sim_isaaclab%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_sim_isaaclab">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

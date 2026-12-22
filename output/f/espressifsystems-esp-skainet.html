@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-skainet — Minerva</title>
-<meta name="description" content="Enable wake word detection and speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides offline inference for detecting custom wake word…">
+<meta name="description" content="Enable wake-word detection and offline speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides WakeNet (low-memory wake-word engine) an…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/espressifsystems-esp-skainet.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-skainet.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-skainet.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-skainet — Minerva">
-<meta property="og:description" content="Enable wake word detection and speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides offline inference for detecting custom wake word…">
+<meta property="og:description" content="Enable wake-word detection and offline speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides WakeNet (low-memory wake-word engine) an…">
 <meta property="og:url" content="/f/espressifsystems-esp-skainet.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-skainet — Minerva">
-<meta name="twitter:description" content="Enable wake word detection and speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides offline inference for detecting custom wake word…">
+<meta name="twitter:description" content="Enable wake-word detection and offline speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides WakeNet (low-memory wake-word engine) an…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Enable wake word detection and speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides offline inference for detecting custom wake words (e.g. &#x27;Alexa&#x27;, &#x27;Hi ESP&#x27;) and 200+ speech commands in Chinese/English with integrated audio preprocessing (AEC, VAD, noise suppression).</p>
+      <p class="lede">Enable wake-word detection and offline speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides WakeNet (low-memory wake-word engine) and MultiNet (command recognition supporting up to 200 Chinese/English commands without model retraining).</p>
       <h2>How it works</h2>
-      <p>ESP-Skainet is a C/C++ framework built on top of the ESP-IDF RTOS for ESP32 series. Core components include WakeNet (wake word detection engine), MultiNet (command recognition model), and Audio Front-End (AFE) module implementing AEC, VAD, BSS, and NS via fixed-point DSP. Models are deployed as quantized TensorFlow Lite or proprietary binary weights. Audio input streams from integrated PDM/I2S microphones or file storage (flash/SD card); output via serial/UART or local callbacks. Requires ESP-IDF toolchain and optionally ESP-SR documentation for model customization.</p>
+      <p>ESP-Skainet is an Espressif SDK built on top of ESP-IDF (the ESP32/ESP32-S3 framework) that integrates pre-trained neural-network models for speech tasks: WakeNet for wake-word detection and MultiNet for command classification. It includes an Audio Front-End (AFE) module that chains acoustic echo cancellation (AEC), voice activity detection (VAD), blind source separation (BSS), and noise suppression (NS). The code is C-based, runs on Xtensa cores (ESP32) and RISC-V cores (ESP32-S3), and accepts audio input from microphones or PCM/WAV files. ESP32-S3 is recommended because it has AI instructions and octal-SPI PSRAM for larger models.</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif Systems (Shanghai) is the fabless SoC vendor behind ESP32/ESP32-S3; this framework is part of Espressif&#x27;s official speech recognition stack. Project targets Chinese voice assistants (&#x27;天猫精灵&#x27;, &#x27;Xiaomi&#x27;) and Chinese command vocabularies as primary use cases. AFE qualified for Amazon Alexa Built-in certification, indicating compliance with international audio front-end standards rather than Chinese-specific ones.</p>
+      <p>Espressif Systems (Shanghai) designed the ESP32 and ESP32-S3 SoCs. ESP-Skainet&#x27;s WakeNet engine includes pre-trained wake words for Alexa, Tmall Genie (天猫精灵), and XiaoAI Assistant (小爱同学), reflecting localization to Chinese voice-interface use cases.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Amazon Alexa Voice Service (AVS) Device SDK (C++, cloud-first), Edge Impulse ML (quantization and embedded deployment), Mozilla DeepSpeech (now discontinued), Mycroft OpenVoiceOS (open-source voice assistant, cloud optional)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Amazon Alexa Voice Service SDK (Amazon), Google Speech-to-Text on-device models (Google), Porcupine wake-word engine (Picovoice)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-rl-lab.html"><div class="t"><span class="s tnum">★ 76</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_rl_lab</h4><p>Provides reinforcement learning training environments and sim-to-real deployment pipelines for Unitree quadruped and humanoid robots (Go2, H1, G1-29dof), bridging IsaacLab simulation with real hardware control via UDP-based network communication.</p></a>
-<a class="rc" href="unitreerobotics-uniarml1.html"><div class="t"><span class="s tnum">★ 74</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/UniArmL1</h4><p>Provides a lightweight teleoperation framework for a 6-DOF robotic arm with standardized data collection (joint angles + camera frames at fixed frequency) that integrates directly with imitation learning training pipelines, addressing the gap between hardware teleoperation and downstream ML workflow.</p></a>
-<a class="rc" href="unitreerobotics-unitree-lerobot.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_lerobot</h4><p>Enable training and deployment of imitation learning policies on Unitree G1 dual-arm robots using the LeRobot framework, with data conversion utilities for proprietary Unitree hand formats (Dex1, Dex3, BrainCo, Inspire1) into LeRobot-compatible datasets.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="sophgo-llm-tpu.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/LLM-TPU</h4><p>Deploy mainstream generative AI models (LLMs, vision-language models, embeddings, TTS, reranking) on Sophgo BM1684X/BM1688 TPU inference SoCs via automated model compilation from HuggingFace weights to bmodel format, with support for quantization and multi-chip inference.</p></a>
+<a class="rc" href="paddlepaddle-paddleocr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>paddlepaddle/PaddleOCR</h4><p>Extract text and structured data from PDFs and images with multilingual OCR and document layout parsing, converting visual documents into LLM-ready JSON/Markdown output at inference time on edge/cloud hardware.</p></a>
+<a class="rc" href="sophgo-tpu-mlir.html"><div class="t"><span class="s tnum">score 70</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/tpu-mlir</h4><p>Convert pre-trained neural networks from PyTorch, ONNX, TFLite, and Caffe into optimized bmodel binaries for execution on Sophgo TPU inference SoCs (BM1684/BM1684X/BM1688), with integrated quantization (INT8, BF16, F16), calibration, and LLM-specific compilation pipelines.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20EspressifSystems/esp-skainet%20%E2%80%94%20&amp;fiche=EspressifSystems/esp-skainet">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

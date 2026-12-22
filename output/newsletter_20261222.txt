@@ -5,54 +5,54 @@ Subject: Minerva — Open Source China Intelligence — 2026-12-22
   Open source China intelligence: embedded / IoT / robotics / edge-AI
 ========================================================================
 
-Last pipeline run: 2026-12-22T14:48:28+00:00
+Last pipeline run: 2026-12-22T15:33:21+00:00
 
 ------------------------------------------------------------------------
 TOP 5 FINDINGS (by relevance score)
 ------------------------------------------------------------------------
 
-1. [100/100] EspressifSystems/ESP8266_RTOS_SDK  (★101)
-   Provides an RTOS-based SDK for the ESP8266 microcontroller with FreeRTOS, lwIP, and Wi-Fi drivers integrated. Addresses the need for a complete development environment to build networked embedded app…
-   https://gitee.com/EspressifSystems/ESP8266_RTOS_SDK
-
-2. [100/100] rtthread/rt-thread  (★5600)
-   Provides a scalable real-time operating system for resource-constrained embedded systems (minimum 1.2 KB RAM, 3 KB Flash) through a modular kernel architecture, eliminating the need for proprietary R…
+1. [100/100] rtthread/rt-thread  (★5600)
+   Provide a scalable, open-source RTOS for microcontrollers and IoT devices with minimal resource requirements (1.2 KB RAM, 3 KB Flash in Nano mode), supporting a wide range of mainstream MCU architect…
    https://gitee.com/rtthread/rt-thread
 
-3. [ 89/100] EspressifSystems/esp-idf  (★900)
-   Provides a development framework and build system for programming Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table generation, and flashing utilities. Abstracts hardware-speci…
+2. [ 89/100] EspressifSystems/esp-idf  (★900)
+   Provides a development framework for building firmware on Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table, and peripheral drivers, eliminating the need to implement low-level…
    https://gitee.com/EspressifSystems/esp-idf
 
-4. [ 88/100] paddlepaddle/paddle-lite  (★171)
-   Deploy deep learning models trained in PaddlePaddle to mobile, embedded, and edge devices with optimized inference performance. Provides model format conversion from frameworks like Caffe, TensorFlow…
+3. [ 88/100] paddlepaddle/paddle-lite  (★171)
+   Deploy deep-learning inference models trained in PaddlePaddle to mobile, embedded, and edge devices with optimized performance. Provides model quantization, kernel fusion, and cross-platform runtime…
    https://gitee.com/paddlepaddle/paddle-lite
 
+4. [ 87/100] EspressifSystems/ESP8266_RTOS_SDK  (★101)
+   Provides an RTOS-based SDK for the ESP8266 Wi-Fi SoC, offering FreeRTOS kernel, lwIP network stack, and peripheral drivers as an alternative to the simpler non-RTOS ESP8266 SDK. The project is transi…
+   https://gitee.com/EspressifSystems/ESP8266_RTOS_SDK
+
 5. [ 82/100] Tencent/ncnn  (★308)
-   Deploy deep learning models (PyTorch, ONNX, Caffe) to mobile, embedded, and edge devices with minimal footprint and no external runtime dependencies. Provides efficient CPU inference on ARM processor…
+   Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and GPU inference with model conversion from PyTorch, ONNX, and…
    https://gitee.com/Tencent/ncnn
 
 ------------------------------------------------------------------------
 KEY STATS
 ------------------------------------------------------------------------
 
-  Active fiches         : 100
-  Monitored accounts    : 14
-  Edge AI repos         : 31
+  Active fiches         : 76
+  Monitored accounts    : 12
+  Edge AI repos         : 18
   Big tech repos (8 orgs): 7
 
   Distribution by domain:
-    - Embedded                 53  (53.0%)
-    - Edge AI                  31  (31.0%)
-    - Robotics                 15  (15.0%)
-    - IoT                       3  (3.0%)
+    - Robotics                 32  (42.1%)
+    - Embedded                 19  (25.0%)
+    - Edge AI                  18  (23.7%)
+    - IoT                       7  (9.2%)
 
   Distribution by type:
-    - Framework                26  (26.0%)
-    - Library                  22  (22.0%)
-    - Board Support Package    16  (16.0%)
-    - Tool                     12  (12.0%)
-    - Application               9  (9.0%)
-    - Documentation             7  (7.0%)
+    - Framework                48  (63.2%)
+    - Library                   8  (10.5%)
+    - Board Support Package     7  (9.2%)
+    - Tool                      6  (7.9%)
+    - Application               3  (3.9%)
+    - Driver                    2  (2.6%)
 
 ------------------------------------------------------------------------
 See the interactive dashboard: output/dashboard.html

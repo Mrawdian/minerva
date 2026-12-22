@@ -3,10 +3,10 @@
 **Type:** Tool
 **Domain:** Robotics
 **Relevance score:** 61/100
-**Problem solved:** Streamline multi-camera calibration (intrinsic, extrinsic, hand-eye) for quadruped and humanoid robots by automating image capture, calibration computation, and result deployment through a browser-based interface, eliminating manual calibration workflows and reducing setup time.
-**How it works:** Browser-based workbench for Unitree robots (G1, H2, R1, etc.) supporting intrinsic calibration (OpenCV pinhole k1/k2/p1/p2/k3, Kannala-Brandt KB4 fisheye), extrinsic (stereo pairs), and hand-eye calibration (eye-in-hand and eye-to-hand modes). Accepts chessboard or ChArUco boards; performs real-time focus guidance, board parameter validation, blur/glare detection, and corner localization. Results (JSON/YAML) deployable to robot via one-click copy. Bilingual UI (Chinese/English). No explicit external library list provided in README.
-**Chinese specificity:** Hosted on Gitee/GitHub by unitreerobotics (Unitree Robotics, a Chinese quadruped/humanoid robot manufacturer); no particular Chinese specificity beyond the author beyond targeting their proprietary robot platforms.
-**Western equivalent:** OpenCV calibration tools (cv2.calibrateCamera, cv2.fisheye.calibrate), Kalibr (ETH Zurich, multi-camera extrinsic), ROS industrial hand-eye calibration packages
+**Problem solved:** Streamline camera calibration (intrinsic, extrinsic, hand-eye) for Unitree robots by automating image capture, board detection, and coefficient computation in a browser-based interface, eliminating manual OpenCV workflows and enabling one-click deployment of calibration results to the robot.
+**How it works:** UNICALIB is a browser-based workbench that guides users through camera calibration tasks (intrinsic, extrinsic, hand-eye) with live image capture from supported Unitree robot models (G1_D, G1, R1-A7-D, H2-D via their native protocol) or custom image folders. It supports pinhole and fisheye (Kannala-Brandt KB4) camera models, plain chessboard and ChArUco boards, automatic stillness/focus/blur detection during capture, and exports calibration coefficients in a format copy-able to the robot. The interface is bilingual (Mandarin Chinese / English) and runs entirely client-side in the browser.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures quadruped and humanoid robots (Go2, B2, H1, G1 series); UNICALIB is purpose-built to calibrate their on-board camera arrays via native robot communication protocols.
+**Western equivalent:** ROS camera_calibration package (Open Robotics), Kalibr (Autonomous Systems Lab ETH Zurich)
 **Maturity:** Active (★ 7, updated 2026-11)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/uni_calib

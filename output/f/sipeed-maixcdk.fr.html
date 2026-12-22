@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sipeed/MaixCDK — Minerva (FR)</title>
-<meta name="description" content="Fournir un SDK unifié C/C++ pour l&#x27;inférence IA en périphérie, la vision par machine et l&#x27;IoT sur les cartes Sipeed Maix-series et Linux, en abstrayant les interfaces périphériques spécifiques au mat…">
+<meta name="description" content="Fournir un SDK C/C++ unifié pour construire des applications de vision et d&#x27;IA sur les cartes Sipeed Maix (SG2002, K210), regroupant l&#x27;accélération matérielle, les algorithmes CV courants (détection…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sipeed-maixcdk.fr.html"><link rel="alternate" hreflang="en" href="/f/sipeed-maixcdk.html"><link rel="alternate" hreflang="fr" href="/f/sipeed-maixcdk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Sipeed/MaixCDK — Minerva (FR)">
-<meta property="og:description" content="Fournir un SDK unifié C/C++ pour l&#x27;inférence IA en périphérie, la vision par machine et l&#x27;IoT sur les cartes Sipeed Maix-series et Linux, en abstrayant les interfaces périphériques spécifiques au mat…">
+<meta property="og:description" content="Fournir un SDK C/C++ unifié pour construire des applications de vision et d&#x27;IA sur les cartes Sipeed Maix (SG2002, K210), regroupant l&#x27;accélération matérielle, les algorithmes CV courants (détection…">
 <meta property="og:url" content="/f/sipeed-maixcdk.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sipeed/MaixCDK — Minerva (FR)">
-<meta name="twitter:description" content="Fournir un SDK unifié C/C++ pour l&#x27;inférence IA en périphérie, la vision par machine et l&#x27;IoT sur les cartes Sipeed Maix-series et Linux, en abstrayant les interfaces périphériques spécifiques au mat…">
+<meta name="twitter:description" content="Fournir un SDK C/C++ unifié pour construire des applications de vision et d&#x27;IA sur les cartes Sipeed Maix (SG2002, K210), regroupant l&#x27;accélération matérielle, les algorithmes CV courants (détection…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=Sipeed">Sipeed</a><span class="sep">/</span><span>MaixCDK</span><span style="margin-left:auto"><a href="sipeed-maixcdk.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">45<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
+    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Framework · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>Sipeed/MaixCDK</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir un SDK unifié C/C++ pour l&#x27;inférence IA en périphérie, la vision par machine et l&#x27;IoT sur les cartes Sipeed Maix-series et Linux, en abstrayant les interfaces périphériques spécifiques au matériel (caméra, affichage, accélérateurs) et en proposant des enveloppes pré-construites pour les algorithmes courants (détection d&#x27;objets, segmentation, reconnaissance QR/AprilTag).</p>
+      <p class="lede">Fournir un SDK C/C++ unifié pour construire des applications de vision et d&#x27;IA sur les cartes Sipeed Maix (SG2002, K210), regroupant l&#x27;accélération matérielle, les algorithmes CV courants (détection QR, AprilTag, suivi de ligne) et les abstractions de périphériques (caméra, affichage, UART, I2C, SPI, GPIO, PWM, ADC).</p>
       <h2>Comment ça marche</h2>
-      <p>MaixCDK est une bibliothèque C/C++ se superposant au matériel Sipeed Maix (MaixCAM, MaixCAM-Pro) et à Linux générique, exposant des API pour l&#x27;exécution de modèles IA (inférence accélérée par matériel), des pipelines de vision basés sur OpenCV, et les périphériques UART/I2C/SPI/GPIO/PWM/ADC. Les dépendances principales incluent OpenCV ; les modèles sont exécutés via des accélérateurs spécifiques à la plateforme. Des liaisons Python parallèles (MaixPy) maintiennent la parité des API. Le système de construction est basé sur CMake avec compilation en une seule commande et support de débogage en ligne.</p>
+      <p>MaixCDK est un framework C/C++ en couches sur le matériel Sipeed Maix (MaixCAM, MaixCAM-Pro basé sur Sophgo SG2002). Les composants principaux incluent l&#x27;inférence de modèles d&#x27;IA avec accélération matérielle, l&#x27;intégration OpenCV et les pilotes pour caméra, affichage et périphériques I/O courants. Le support multiplateforme s&#x27;étend à Linux générique. Le projet maintient la synchronisation des API avec son équivalent Python, MaixPy, via la documentation partagée et les exemples.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Sipeed est un fournisseur chinois de systèmes embarqués spécialisé dans les cartes RISC-V et accélérateurs IA ; MaixCDK cible la gamme MaixCAM propriétaire de Sipeed, qui intègre le SoC Kendryte K230 (une puce RISC-V conçue par Sipeed/Canaan avec capacités de traitement neuronal) et autres matériel Sipeed. L&#x27;écosystème est étroitement couplé à la plateforme commerciale de Sipeed (IDE MaixVision, app store MaixHub).</p>
+      <p>Sipeed (矽速科技, Shenzhen) est un fabricant de cartes de développement à faible coût, y compris la ligne MaixCAM construite sur Sophgo SG2002 (un SoC RISC-V conçu par T-Head). MaixCDK cible cet écosystème de cartes et intègre l&#x27;IDE MaixVision et MaixHub (magasin d&#x27;applications et plateforme communautaire) de Sipeed.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">OpenCV (bibliothèque de vision par ordinateur), TensorFlow Lite (inférence), Pico SDK (embarqué cross-platform bare-metal C), NVIDIA Jetson Linux SDK (IA en périphérie + vision sur SoM)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">OpenMV (OpenMV), EdgeAI SDK (Intel), Android NDK (Google)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-bootloader-riscv.fr.html"><div class="t"><span class="s tnum">★ 46</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/bootloader-riscv</h4><p>Amorcer et initialiser les SoC basés sur RISC-V en fournissant un firmware de chargeur de démarrage qui gère le démarrage du CPU, l&#x27;initialisation de la mémoire et le transfert vers le système d&#x27;exploitation principal ou l&#x27;application.</p></a>
-<a class="rc" href="sipeed-maixpy.fr.html"><div class="t"><span class="s tnum">★ 47</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>Sipeed/MaixPy</h4><p>Fournir une interface de programmation basée sur Python pour la vision IA embarquée sur systèmes embarqués à ressources limitées (cartes MaixCAM avec SoCs K210/v831/plus récents), fournie avec entraînement de modèles (MaixHub) et un IDE (MaixVision) pour réduire les frictions de développement de l&#x27;entraînement au déploiement.</p></a>
-<a class="rc" href="rtthread-rtthread-manual-doc.fr.html"><div class="t"><span class="s tnum">★ 43</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>rtthread/rtthread-manual-doc</h4><p>Fournir une documentation complète et collaborative pour le noyau temps réel RT-Thread, couvrant la programmation, l&#x27;architecture et l&#x27;utilisation du système d&#x27;exploitation embarqué.</p></a></div></section>
+  <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
+    <div class="rel-grid"><a class="rc" href="sipeed-maixpy.fr.html"><div class="t"><span class="s tnum">score 47</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>Sipeed/MaixPy</h4><p>Fournir des liaisons Python et un environnement de développement intégré pour le développement rapide d&#x27;applications de vision par IA et audio sur du matériel embarqué compact (cartes MaixCAM) sans nécessiter une expertise approfondie en C/C++ ou systèmes embarqués ; inclut la formation en ligne et le pipeline de déploiement de modèles.</p></a>
+<a class="rc" href="sophgo-vllm-tpu.fr.html"><div class="t"><span class="s tnum">score 43</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/vllm-tpu</h4><p>Activer l&#x27;inférence de grands modèles de langage (LLaMa, Qwen, DeepSeek) sur l&#x27;accélérateur TPU Sophon SG2260 de Sophgo en adaptant vLLM v0.11.0 pour supporter le backend TPU propriétaire et les schémas de quantification (w4a16, FP8, BF16).</p></a>
+<a class="rc" href="alibaba-mnnkit.fr.html"><div class="t"><span class="s tnum">score 48</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>alibaba/MNNKit</h4><p>Fournir des modèles de vision par ordinateur et de reconnaissance faciale/gestuelle pré-entraînés et prêts pour la production sous forme de SDK Android/iOS, éliminant le besoin pour les développeurs d&#x27;intégrer directement des modèles d&#x27;apprentissage profond ou le moteur d&#x27;inférence MNN.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20Sipeed/MaixCDK%20%E2%80%94%20&amp;fiche=Sipeed/MaixCDK">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

@@ -1,12 +1,12 @@
 ---
 ## bouffalolab/bl_iot_sdk
-**Type :** Board Support Package
+**Type :** Framework
 **Domaine :** Embarqué
 **Score de pertinence :** 67/100
-**Problème résolu :** Fournit un SDK IoT léger optimisé pour le développement BLE et Zigbee sur les SoCs Bouffalo Lab BL702/BL706/BL702L/BL704L avec des budgets RAM limités, réduisant le besoin d'outils propriétaires de fournisseur et permettant le développement d'applications open-source sur ces MCUs spécifiques.
-**Comment ça marche :** Écrit principalement en C, le SDK inclut une pile BLE, un composant Zigbee (réstreint par NDA), un intergiciel VFS, un support de l'arborescence des appareils, des utilitaires de journalisation et des applications d'exemple pour BLE, BLE Mesh et Ethernet OTA. Il cible les MCUs de la série BL702 et fournit une abstraction au niveau BSP avec documentation de référence matérielle, configuration du cache flash et support du débogage; les dépendances principales sont les pilotes de chipset Bouffalo Lab et les périphériques MCU ARM Cortex-M.
-**Spécificité chinoise :** Maintenu par Bouffalo Lab (上海芯影科技), une entreprise de semi-conducteurs chinoise spécialisée dans les SoCs BLE/WiFi/Zigbee basse consommation; le SDK est étroitement couplé à leur famille de chipset propriétaire BL702/BL706, qui cible les marchés IoT et domotiques chinois sensibles aux coûts.
-**Équivalent occidental :** Zephyr RTOS (Linux Foundation; support MCU plus large), nRF5 SDK (Nordic; orienté BLE mais propriétaire), TI SimpleLink SDK (Texas Instruments; architecture en couches similaire)
+**Problème résolu :** Fournir un SDK léger pour le développement d'applications BLE et Zigbee sur les MCU sans fil RISC-V de Bouffalo Lab (série BL702/BL706) avec une empreinte RAM minimale pour les appareils IoT avec ressources limitées.
+**Comment ça marche :** Le SDK est construit en C pour les MCU sans fil RISC-V BL702, BL706, BL702L et BL704L de Bouffalo Lab. Il comprend une pile BLE, des composants middleware (VFS, device tree, logging), le support Ethernet et les mécanismes de mise à jour du firmware OTA. La pile Zigbee est disponible uniquement sous NDA. Le dépôt fournit une référence API, des guides de démarrage, une documentation de configuration matérielle et des exemples d'application (BLE, BLE Mesh, Ethernet).
+**Spécificité chinoise :** Bouffalo Lab (博流智能) est une fabless indépendante basée à Nankin fabricant des MCU sans fil RISC-V ; ce SDK cible sa série BL702/BL704/BL706 qui intègre BLE et Zigbee pour les applications IoT chinoises.
+**Équivalent occidental :** nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Zephyr RTOS (Linux Foundation)
 **Maturité :** Actif (★ 295, 183 forks, mis à jour 2026-12)
 **Langue :** Anglais
 **GitHub :** https://github.com/bouffalolab/bl_iot_sdk

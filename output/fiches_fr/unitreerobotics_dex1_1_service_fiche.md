@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/dex1_1_service
 **Type :** Driver
-**Domaine :** Embarqué
+**Domaine :** Robotique
 **Score de pertinence :** 57/100
-**Problème résolu :** Fournit un pont série-DDS pour la pince parallèle Unitree Dex1-1 (configuration double moteur M4010), permettant la commande ROS 2 via des sujets DDS standardisés (rt/dex1/right/cmd, rt/dex1/left/cmd) avec étalonnage du moteur et démarrage automatique du système.
-**Comment ça marche :** Écrit en C++ avec libserialport pour la communication série vers les moteurs M4010 ; expose l'état/commande de la pince via le middleware DDS ; inclut l'utilitaire d'étalonnage (dex1_1_gripper_server) pour le mappage des identifiants de moteur et la configuration du point zéro ; cible les architectures arm64 (NVIDIA Jetson Orin NX) et amd64 ; regroupe les paquets .deb hors ligne libserialport0/libserialport-dev (v0.1.1) pour Ubuntu 22.04 afin d'éviter les problèmes de résolution des dépendances.
-**Spécificité chinoise :** Développé par Unitree Robotics, un fabricant chinois de robotique quadrupède/pince ; le Dex1-1 est une gamme de pinces parallèles conçue par Unitree. Aucune intégration détectée avec les plateformes nuagiques chinoises (Baidu, Ali, Tencent) ou les normes chinoises propriétaires.
-**Équivalent occidental :** Contrôleurs de pince MoveIt 2, paquets ROS de pince Universal Robots
+**Problème résolu :** Expose la communication série avec la pince parallèle Unitree Dex1-1 (deux moteurs M4010 duaux) sur des sujets DDS pour l'intégration dans des applications robotiques. Fournit les interfaces d'étalonnage, de rétroaction d'état et de commande correspondant à l'écosystème Unitree SDK2.
+**Comment ça marche :** Un service de passerelle série-vers-DDS écrit en C++ qui communique avec deux moteurs M4010 (IDs moteur 0 et 1, commandant les doigts droit et gauche) via libserialport sur port série. Publie l'état de la pince et accepte les commandes de mouvement via les sujets CycloneDDS (rt/dex1/right/cmd, rt/dex1/left/cmd, etc.). Inclut un utilitaire d'étalonnage et une configuration de démarrage automatique systemd. Supporte à la fois arm64 (NVIDIA Jetson Orin NX) et amd64 (x86_64) avec paquets de dépendance libserialport précompilés.
+**Spécificité chinoise :** Unitree Robotics (Hangzhou) est le développeur de la pince Dex1-1 et du moteur M4010 qu'elle actionne. Ce service intègre la pince dans unitree_sdk2, qui utilise CycloneDDS pour la communication de contrôle des robots.
+**Équivalent occidental :** Pilote d'interface matérielle ROS2 (Open Robotics), Interface de pince Universal Robots (Universal Robots)
 **Maturité :** Actif (★ 25, 9 forks, mis à jour 2026-09)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/dex1_1_service

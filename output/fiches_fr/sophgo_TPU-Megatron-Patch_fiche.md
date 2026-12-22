@@ -1,12 +1,12 @@
 ---
 ## sophgo/TPU-Megatron-Patch
 **Type :** Framework
-**Domaine :** Embarqué
-**Score de pertinence :** 54/100
-**Problème résolu :** Adapter le framework d'entraînement distribué Megatron pour s'exécuter sur les accélérateurs TPU SOPHGO pour l'entraînement de modèles de langage volumineux (LLM) et de modèles de langage visuel (VLM), en remplaçant les pipelines d'entraînement centrés sur GPU par un entraînement distribué optimisé pour TPU.
-**Comment ça marche :** TPU-Megatron-Patch étend le framework Megatron-LM (conçu à l'origine pour les GPU NVIDIA) pour supporter le matériel TPU SOPHGO via la couche de liaison torch_tpu. La boîte à outils est écrite en Python et s'intègre avec PyTorch, fournissant des utilitaires d'entraînement distribué pour le parallélisme de modèle et le parallélisme de données. Le support actuellement documenté inclut le fine-tuning de Qwen2-7B ; la base de code est dérivée de Pai-Megatron-Patch d'Alibaba et ajoute des optimisations spécifiques à TPU et l'intégration du pilote de périphérique.
-**Spécificité chinoise :** Maintenu par SOPHGO, une entreprise chinoise de semi-conducteurs spécialisée dans les accélérateurs d'IA et la conception de TPU. Le projet cible directement la gamme de produits TPU de SOPHGO et s'intègre à l'écosystème d'entraînement d'IA chinois, bien qu'il ne fasse référence à aucune norme chinoise spécifique ni à des plateformes cloud.
-**Équivalent occidental :** Megatron-LM (NVIDIA), DeepSpeed (Microsoft), Hugging Face Transformers avec des backends d'entraînement distribué
+**Domaine :** Edge AI
+**Score de pertinence :** 53/100
+**Problème résolu :** Activer l'entraînement distribué efficace de grands modèles de langage (LLMs) et de modèles de langage visuel (VLMs) sur le matériel TPU Sophgo en adaptant le framework Megatron-LM, réduisant le temps d'entraînement par rapport aux frameworks d'apprentissage profond standard sur les accélérateurs TPU.
+**Comment ça marche :** TPU-Megatron-Patch est un toolkit d'entraînement qui encapsule Megatron-LM (le framework d'entraînement distribué de Meta) avec des optimisations pour les SoCs TPU/vision BM168x et SG200x de Sophgo. Écrit en Python, il dépend de torch_tpu (backend PyTorch TPU de Sophgo) et du sous-module Megatron-LM. Supporte actuellement le fine-tuning Qwen2-7B sur les TPUs Sophgo via des conteneurs Docker ; construit sur Pai-Megatron-Patch d'Alibaba comme base upstream.
+**Spécificité chinoise :** Sophgo est une fabless company basée à Shanghai qui fabrique les TPUs d'inférence BM1684/BM1684X/BM1688 et les SoCs vision CV180x/CV181x/SG200x avec des cœurs RISC-V T-Head C906 ou ARM Cortex-A. Ce toolkit cible directement le matériel TPU Sophgo pour l'accélération de l'entraînement de modèles.
+**Équivalent occidental :** Megatron-LM (Meta), DeepSpeed (Microsoft), NVidia NeMo
 **Maturité :** Expérimental (mis à jour 2024-12)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/sophgo/TPU-Megatron-Patch

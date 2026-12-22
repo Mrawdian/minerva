@@ -2,12 +2,12 @@
 ## unitreerobotics/unitree_rl_gym
 **Type :** Framework
 **Domaine :** Robotique
-**Score de pertinence :** 73/100
-**Problème résolu :** Fournit un pipeline d'entraînement par apprentissage par renforcement et un cadre de déploiement sim-to-real pour le contrôle de la locomotion des robots à pattes, comblant l'écart entre l'entraînement des politiques en simulation Isaac Gym et l'exécution sur des robots quadrupèdes et humanoïdes Unitree physiques (Go2, G1, H1).
-**Comment ça marche :** Construit sur legged_gym (ETH Zurich) pour l'environnement d'entraînement RL, rsl_rl pour l'optimisation des politiques, et MuJoCo pour la simulation physique. Les scripts d'entraînement basés sur Python génèrent des politiques de contrôle ; les modules de déploiement ciblent le transfert sim-to-sim MuJoCo et le matériel réel via unitree_sdk2_python (communication basée sur UDP). Inclut des binaires de déploiement C++ pour le robot G1 compilés avec CMake. Supporte le mode d'entraînement sans interface graphique et le chargement de modèles basé sur des points de contrôle.
-**Spécificité chinoise :** Hébergé sur Gitee/GitHub par unitreerobotics ; aucune spécificité chinoise particulière au-delà de l'auteur. Unitree Robotics est un fabricant chinois de robots à pattes, mais le cadre lui-même est construit sur des fondations open-source occidentales (legged_gym d'ETH Zurich, MuJoCo de Google DeepMind) sans intégration de plateformes cloud chinoises ou de fournisseurs de puces.
-**Équivalent occidental :** legged_gym (ETH Zurich), Isaac Gym (NVIDIA), Gazebo avec ROS (Open Robotics)
-**Maturité :** Expérimental (★ 3461, 570 forks, mis à jour 2025-07)
+**Score de pertinence :** 61/100
+**Problème résolu :** Fournit un framework d'entraînement et de déploiement d'apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree (Go2, G1, H1). Permet d'entraîner des politiques de locomotion dans un simulateur physique (environnement Gym basé sur MuJoCo) et de les déployer sur du matériel physique via un workflow sim-to-real.
+**Comment ça marche :** Construit sur legged_gym (simulation de quadrupède ETH Zurich), rsl_rl (algorithmes d'apprentissage par renforcement) et le moteur physique MuJoCo. Le pipeline d'entraînement exécute des scripts Python pour optimiser les politiques de réseau de neurones avec façonnage de récompense; les modèles entraînés sont exportés et déployés sur les robots via unitree_sdk2_python sur DDS. Le déploiement supporte à la fois l'inférence Python et les binaires C++ pour le contrôle temps réel. Aucune architecture CPU spécifique mentionnée; le déploiement cible le matériel robot propriétaire de Unitree avec communication basée sur le réseau.
+**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) est un fabricant chinois de robots quadrupèdes et humanoïdes. Le framework est adapté pour entraîner et déployer des politiques sur les robots de génération actuelle de Unitree (Go2, B2, H1, G1) via son interface unitree_sdk2_python et communique avec les robots via middleware DDS.
+**Équivalent occidental :** legged_gym (Robotique ETH Zurich / Leggedrobotics), Isaac Sim + Isaac Manipulator (NVIDIA), MoveIt (Open Robotics)
+**Maturité :** Expérimental (★ 3722, 627 forks, mis à jour 2025-07)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/unitree_rl_gym
 ---

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alibaba/MNNKit — Minerva</title>
-<meta name="description" content="Provide pre-optimized, ready-to-use AI inference SDKs to rapidly deploy computer vision models on Android/iOS without machine learning expertise.">
+<meta name="description" content="Provide pre-trained, production-ready computer vision and face/gesture models as Android/iOS SDKs, eliminating the need for developers to integrate deep learning models or the MNN inference engine di…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/alibaba-mnnkit.html"><link rel="alternate" hreflang="fr" href="/f/alibaba-mnnkit.fr.html"><link rel="alternate" hreflang="en" href="/f/alibaba-mnnkit.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="alibaba/MNNKit — Minerva">
-<meta property="og:description" content="Provide pre-optimized, ready-to-use AI inference SDKs to rapidly deploy computer vision models on Android/iOS without machine learning expertise.">
+<meta property="og:description" content="Provide pre-trained, production-ready computer vision and face/gesture models as Android/iOS SDKs, eliminating the need for developers to integrate deep learning models or the MNN inference engine di…">
 <meta property="og:url" content="/f/alibaba-mnnkit.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="alibaba/MNNKit — Minerva">
-<meta name="twitter:description" content="Provide pre-optimized, ready-to-use AI inference SDKs to rapidly deploy computer vision models on Android/iOS without machine learning expertise.">
+<meta name="twitter:description" content="Provide pre-trained, production-ready computer vision and face/gesture models as Android/iOS SDKs, eliminating the need for developers to integrate deep learning models or the MNN inference engine di…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -184,28 +184,28 @@ aside .src:hover{background:var(--signal-2)}
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=alibaba">alibaba</a><span class="sep">/</span><span>MNNKit</span><span style="margin-left:auto"><a href="alibaba-mnnkit.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">62<span class="unit">/100</span></span></div>
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">48<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Framework · Active</div>
+    <div class="rmeta">Framework · Experimental</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>alibaba/MNNKit</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Experimental</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide pre-optimized, ready-to-use AI inference SDKs to rapidly deploy computer vision models on Android/iOS without machine learning expertise.</p>
+      <p class="lede">Provide pre-trained, production-ready computer vision and face/gesture models as Android/iOS SDKs, eliminating the need for developers to integrate deep learning models or the MNN inference engine directly.</p>
       <h2>How it works</h2>
-      <p>MNNKit is organized in three layers: the MNN engine compiled into mobile-optimized binaries, a Core layer abstracting MNN&#x27;s C++ API through Java/Objective-C interfaces, and specialized business kits (facial detection, gesture recognition, portrait segmentation) encapsulating models and algorithms. Each kit is independent and downloadable via Maven Central for Android or CocoaPods for iOS, with dependencies automatically resolved to lower layers.</p>
+      <p>MNNKit wraps MNN (Alibaba&#x27;s mobile inference engine) with high-level APIs for face detection, gesture recognition, and portrait segmentation. The SDKs are distributed via Maven (Android, Gradle) and CocoaPods (iOS, minimum iOS 8.0 target). Core logic handles coordinate transformation (inAngle/outAngle parameters) to reconcile camera sensor orientation with ML model training conventions and screen rendering. Inference runs on-device; underlying runtime is MNN, which is Alibaba&#x27;s own engine.</p>
       <h2>Chinese specificity</h2>
-      <p>Direct integration with Alibaba ecosystems (hosting on Aliyun OSS, real-world validation through Taobao/Tmall mega-sales), and alignment with Chinese mobile performance standards where inference latency and energy efficiency are critical for e-commerce and mobile payment applications.</p>
+      <p>MNNKit is Alibaba&#x27;s production SDK series from its Taobao technology team, battle-tested in major internal campaigns (e.g. Singles&#x27; Day / 双十一). It targets Android and iOS mobile applications and leverages MNN, Alibaba&#x27;s own edge inference engine.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite with MediaPipe for vision tasks, or native CoreML for iOS, but without commercial integration and pre-trained models specific to Alibaba use cases</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), MediaPipe (Google), CoreML (Apple)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-slam.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_slam</h4><p>Provide a C++ interface and example code for integrating Unitree&#x27;s proprietary SLAM system with Unitree quadruped robots (H1 series) over Ethernet, enabling developers to access localization and mapping data from the robot&#x27;s onboard SLAM module.</p></a>
-<a class="rc" href="unitreerobotics-unitree-actuator-sdk.html"><div class="t"><span class="s tnum">★ 64</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_actuator_sdk</h4><p>Provide a C++/Python SDK for controlling Unitree actuators (GO-M8010-6, A1, B1 motors) over serial communication, handling motor-side vs. output-side coordinate transformations and gear ratio conversions that are non-trivial for robotics applications.</p></a>
-<a class="rc" href="espressifsystems-esp-iot-bridge.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-iot-bridge</h4><p>Enable Espressif SoCs (ESP32 and variants) to function as network bridges connecting multiple interface types (SPI, SDIO, USB, Wi-Fi, Ethernet, cellular) to provide transparent Internet access to hosts or other networked devices.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="sipeed-maixpy.html"><div class="t"><span class="s tnum">score 47</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>Sipeed/MaixPy</h4><p>Provide Python bindings and an integrated IDE for rapid development of AI vision and audio applications on compact edge hardware (MaixCAM boards) without requiring deep expertise in C/C++ or embedded systems; includes online training and model deployment pipeline.</p></a>
+<a class="rc" href="bytedance-coap.html"><div class="t"><span class="s tnum">score 51</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>ByteDance/coap</h4><p>COAP reduces memory consumption and training time during gradient-based optimization by projecting gradient updates into a low-rank subspace, while maintaining or improving convergence on vision, language, and multimodal models.</p></a>
+<a class="rc" href="sipeed-maixcdk.html"><div class="t"><span class="s tnum">score 45</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>Sipeed/MaixCDK</h4><p>Provide a unified C/C++ SDK for building vision and AI applications on Sipeed Maix boards (SG2002, K210), bundling hardware acceleration, common CV algorithms (QR detection, AprilTag, line following), and peripheral abstractions (camera, display, UART, I2C, SPI, GPIO, PWM, ADC).</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20alibaba/MNNKit%20%E2%80%94%20&amp;fiche=alibaba/MNNKit">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

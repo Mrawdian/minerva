@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/cviruntime — Minerva</title>
-<meta name="description" content="Provide a runtime library and SDK for developing applications targeting the SOPHGO TPU (specifically BM1880v2), enabling model inference without direct access to proprietary compiler toolchains. Incl…">
+<meta name="description" content="Provides a C/C++ runtime library and testing tools for deploying neural network models on Sophgo&#x27;s TPU inference SoCs (BM1684/BM1684X/BM1688 and CV180x/CV181x). Abstracts hardware complexity so devel…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-cviruntime.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-cviruntime.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-cviruntime.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/cviruntime — Minerva">
-<meta property="og:description" content="Provide a runtime library and SDK for developing applications targeting the SOPHGO TPU (specifically BM1880v2), enabling model inference without direct access to proprietary compiler toolchains. Incl…">
+<meta property="og:description" content="Provides a C/C++ runtime library and testing tools for deploying neural network models on Sophgo&#x27;s TPU inference SoCs (BM1684/BM1684X/BM1688 and CV180x/CV181x). Abstracts hardware complexity so devel…">
 <meta property="og:url" content="/f/sophgo-cviruntime.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/cviruntime — Minerva">
-<meta name="twitter:description" content="Provide a runtime library and SDK for developing applications targeting the SOPHGO TPU (specifically BM1880v2), enabling model inference without direct access to proprietary compiler toolchains. Incl…">
+<meta name="twitter:description" content="Provides a C/C++ runtime library and testing tools for deploying neural network models on Sophgo&#x27;s TPU inference SoCs (BM1684/BM1684X/BM1688 and CV180x/CV181x). Abstracts hardware complexity so devel…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,32 +183,32 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=sophgo">sophgo</a><span class="sep">/</span><span>cviruntime</span><span style="margin-left:auto"><a href="sophgo-cviruntime.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">56<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
-    <div class="rmeta">Library · Active</div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
+    <div class="rmeta">Framework · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/cviruntime</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Library</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a runtime library and SDK for developing applications targeting the SOPHGO TPU (specifically BM1880v2), enabling model inference without direct access to proprietary compiler toolchains. Includes testing, benchmarking, and profiling tools for TPU-accelerated workloads.</p>
+      <p class="lede">Provides a C/C++ runtime library and testing tools for deploying neural network models on Sophgo&#x27;s TPU inference SoCs (BM1684/BM1684X/BM1688 and CV180x/CV181x). Abstracts hardware complexity so developers can load and execute .bmodel compiled inference graphs without direct TPU programming.</p>
       <h2>How it works</h2>
-      <p>cviruntime is a C/C++ library that links against compiled BMODEL files (SOPHGO&#x27;s model format) generated upstream by cvibuilder. It supports two execution modes: direct TPU execution via bmkernel, or reference simulation via cmodel. The runtime integrates with cmake-based build systems and provides test utilities (test_cvimodel, test_bmnet_bmodel) for validating inference on BM1880v2 SoC. Dependencies include cvibuilder (header generation), bmkernel (TPU kernel calls), and optionally cmodel (CPU reference implementation).</p>
+      <p>cviruntime is a runtime SDK written in C/C++ that interfaces with Sophgo&#x27;s compiler-generated .bmodel files and TPU kernel libraries (bmkernel). It includes test utilities (test_cvimodel, test_bmnet_bmodel) for model validation and benchmarking on specific SoCs (e.g., BM1880v2). The build supports multiple execution modes: native TPU execution via bmkernel, or instruction-set simulation via cmodel. Dependencies include cvibuilder (model header generation) and either bmkernel or cmodel for execution.</p>
       <h2>Chinese specificity</h2>
-      <p>SOPHGO is a Beijing-based semiconductor vendor specializing in AI/ML accelerators and TPU design. This project is the official runtime for SOPHGO&#x27;s BM1880v2 SoC, deeply integrated into their inference deployment pipeline and representative of Chinese industrial AI edge acceleration efforts.</p>
+      <p>Sophgo (算能科技) is a Shanghai-based fabless chip company that manufactures BM1684/BM1684X/BM1688 TPU inference SoCs (ARM Cortex-A cores) and CV180x/CV181x vision SoCs (T-Head C906 RISC-V cores). This runtime is the official SDK for deploying models on Sophgo&#x27;s TPU-accelerated inference hardware.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), TVM Runtime (Apache), NVIDIA TensorRT (inference-only subset)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), Apache TVM (open-source)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>English</dd></div>
       <div class="r"><dt>Stars</dt><dd>5 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>12</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-torch-tpu.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/torch-tpu</h4><p>Enable execution of PyTorch models on Sophgo TPU devices (SG2260, TPU1686) with support for distributed training frameworks (DeepSpeed, Megatron) and large language models, bridging the gap between PyTorch&#x27;s CPU/GPU ecosystem and Sophgo&#x27;s proprietary TPU hardware.</p></a>
-<a class="rc" href="sophgo-build.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/build</h4><p>Provide build configuration and compilation infrastructure for the CV18xx series SoC (a family of vision/multimedia processors from Sophgo). Developers need a standardized build system to compile bootloader, kernel, drivers, and applications targeting this chipset.</p></a>
-<a class="rc" href="sophgo-bootloader-arm64.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/bootloader-arm64</h4><p>Provide a bootloader for Sophon AI chips (BM1684 SoC family) that initializes hardware, loads the Linux kernel, and enables the full software stack including AI inference libraries and multimedia frameworks.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Edge AI</div>
+    <div class="rel-grid"><a class="rc" href="sophgo-cvikernel.html"><div class="t"><span class="s tnum">score 57</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/cvikernel</h4><p>Generate TPU instructions for Sophgo&#x27;s BM-series inference accelerators, analogous to assembly-level code generation for a processor instruction set. Provides a C/C++ API to programmatically emit TPU microcode without manual instruction encoding.</p></a>
+<a class="rc" href="sophgo-tpu-megatron-patch.html"><div class="t"><span class="s tnum">score 53</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/TPU-Megatron-Patch</h4><p>Enable efficient distributed training of large language models (LLMs) and visual language models (VLMs) on Sophgo TPU hardware by adapting the Megatron-LM framework, reducing training time compared to standard deep-learning frameworks on TPU accelerators.</p></a>
+<a class="rc" href="alibaba-mnn.html"><div class="t"><span class="s tnum">score 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>alibaba/MNN</h4><p>Deploy deep learning models for inference on mobile devices and edge hardware with high throughput and low memory footprint. Provide a unified runtime that compiles models from multiple frameworks (ONNX, TensorFlow, PyTorch) and executes them on-device with hardware accelerators.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20sophgo/cviruntime%20%E2%80%94%20&amp;fiche=sophgo/cviruntime">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

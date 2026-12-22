@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/uni_calib — Minerva</title>
-<meta name="description" content="Streamline multi-camera calibration (intrinsic, extrinsic, hand-eye) for quadruped and humanoid robots by automating image capture, calibration computation, and result deployment through a browser-ba…">
+<meta name="description" content="Streamline camera calibration (intrinsic, extrinsic, hand-eye) for Unitree robots by automating image capture, board detection, and coefficient computation in a browser-based interface, eliminating m…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-uni-calib.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-uni-calib.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-uni-calib.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/uni_calib — Minerva">
-<meta property="og:description" content="Streamline multi-camera calibration (intrinsic, extrinsic, hand-eye) for quadruped and humanoid robots by automating image capture, calibration computation, and result deployment through a browser-ba…">
+<meta property="og:description" content="Streamline camera calibration (intrinsic, extrinsic, hand-eye) for Unitree robots by automating image capture, board detection, and coefficient computation in a browser-based interface, eliminating m…">
 <meta property="og:url" content="/f/unitreerobotics-uni-calib.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/uni_calib — Minerva">
-<meta name="twitter:description" content="Streamline multi-camera calibration (intrinsic, extrinsic, hand-eye) for quadruped and humanoid robots by automating image capture, calibration computation, and result deployment through a browser-ba…">
+<meta name="twitter:description" content="Streamline camera calibration (intrinsic, extrinsic, hand-eye) for Unitree robots by automating image capture, board detection, and coefficient computation in a browser-based interface, eliminating m…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Streamline multi-camera calibration (intrinsic, extrinsic, hand-eye) for quadruped and humanoid robots by automating image capture, calibration computation, and result deployment through a browser-based interface, eliminating manual calibration workflows and reducing setup time.</p>
+      <p class="lede">Streamline camera calibration (intrinsic, extrinsic, hand-eye) for Unitree robots by automating image capture, board detection, and coefficient computation in a browser-based interface, eliminating manual OpenCV workflows and enabling one-click deployment of calibration results to the robot.</p>
       <h2>How it works</h2>
-      <p>Browser-based workbench for Unitree robots (G1, H2, R1, etc.) supporting intrinsic calibration (OpenCV pinhole k1/k2/p1/p2/k3, Kannala-Brandt KB4 fisheye), extrinsic (stereo pairs), and hand-eye calibration (eye-in-hand and eye-to-hand modes). Accepts chessboard or ChArUco boards; performs real-time focus guidance, board parameter validation, blur/glare detection, and corner localization. Results (JSON/YAML) deployable to robot via one-click copy. Bilingual UI (Chinese/English). No explicit external library list provided in README.</p>
+      <p>UNICALIB is a browser-based workbench that guides users through camera calibration tasks (intrinsic, extrinsic, hand-eye) with live image capture from supported Unitree robot models (G1_D, G1, R1-A7-D, H2-D via their native protocol) or custom image folders. It supports pinhole and fisheye (Kannala-Brandt KB4) camera models, plain chessboard and ChArUco boards, automatic stillness/focus/blur detection during capture, and exports calibration coefficients in a format copy-able to the robot. The interface is bilingual (Mandarin Chinese / English) and runs entirely client-side in the browser.</p>
       <h2>Chinese specificity</h2>
-      <p>Hosted on Gitee/GitHub by unitreerobotics (Unitree Robotics, a Chinese quadruped/humanoid robot manufacturer); no particular Chinese specificity beyond the author beyond targeting their proprietary robot platforms.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures quadruped and humanoid robots (Go2, B2, H1, G1 series); UNICALIB is purpose-built to calibrate their on-board camera arrays via native robot communication protocols.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">OpenCV calibration tools (cv2.calibrateCamera, cv2.fisheye.calibrate), Kalibr (ETH Zurich, multi-camera extrinsic), ROS industrial hand-eye calibration packages</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">ROS camera_calibration package (Open Robotics), Kalibr (Autonomous Systems Lab ETH Zurich)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-r1-7a.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/R1-7A</h4><p>Enable teleoperation of single and dual 7-axis robot arms (R1-7A) using PICO VR controllers with synchronized multi-camera recording and trajectory replay in simulation or on real hardware.</p></a>
-<a class="rc" href="unitreerobotics-z1-ros.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/z1_ros</h4><p>Provide a ROS driver stack for the Unitree Z1 robotic arm, bridging the gap between the proprietary Z1 SDK (UDP-based communication) and MoveIt motion planning middleware through a hardware abstraction layer.</p></a>
-<a class="rc" href="unitreerobotics-d2-arm.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/D2-Arm</h4><p>Provides SDK, control software, and ROS integration for Unitree&#x27;s D2 robotic arm. Specifically addresses the lack of open delivery packages that bundle Python SDK (with UDP and USB serial support), Docker-based supervision interface (ArmEcho), and URDF models for simulation and motion planning.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-dfx-inspire-service.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Provides a middleware controller for Unitree&#x27;s RH56DFX dexterous hand (12-motor per hand) on H1 and G1 humanoid robots, translating high-level motor command messages into serial-based hardware control via the unitree_sdk2 DDS interface.</p></a>
+<a class="rc" href="unitreerobotics-r1-7a.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/R1-7A</h4><p>Enable teleoperation and imitation learning data collection for Unitree&#x27;s R1-7A robotic arm using VR hand controllers (PICO) with synchronized multi-camera recording and trajectory replay in simulation or real-time.</p></a>
+<a class="rc" href="unitreerobotics-unitree-rl-gym.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_rl_gym</h4><p>Provides a reinforcement learning training and deployment framework for Unitree legged and humanoid robots (Go2, G1, H1). Enables training locomotion policies in a physics simulator (MuJoCo-based Gym environment) and deploying them to physical hardware via a sim-to-real workflow.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/uni_calib%20%E2%80%94%20&amp;fiche=unitreerobotics/uni_calib">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

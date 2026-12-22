@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kendryte/k230_rtos_docs — Minerva (FR)</title>
-<meta name="description" content="Fournit une documentation complète pour le SDK RTOS uniquement Canaan Kendryte K230, couvrant la compilation du SDK, le flashage du firmware, le développement d&#x27;applications, les API IA/multimédia et…">
+<meta name="description" content="Fournit une documentation bilingue complète (chinois–anglais) pour le SDK RTOS uniquement K230, couvrant la compilation du firmware, le flashage, le développement d&#x27;applications et d&#x27;IA, ainsi que la…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/kendryte-k230-rtos-docs.fr.html"><link rel="alternate" hreflang="en" href="/f/kendryte-k230-rtos-docs.html"><link rel="alternate" hreflang="fr" href="/f/kendryte-k230-rtos-docs.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="kendryte/k230_rtos_docs — Minerva (FR)">
-<meta property="og:description" content="Fournit une documentation complète pour le SDK RTOS uniquement Canaan Kendryte K230, couvrant la compilation du SDK, le flashage du firmware, le développement d&#x27;applications, les API IA/multimédia et…">
+<meta property="og:description" content="Fournit une documentation bilingue complète (chinois–anglais) pour le SDK RTOS uniquement K230, couvrant la compilation du firmware, le flashage, le développement d&#x27;applications et d&#x27;IA, ainsi que la…">
 <meta property="og:url" content="/f/kendryte-k230-rtos-docs.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="kendryte/k230_rtos_docs — Minerva (FR)">
-<meta name="twitter:description" content="Fournit une documentation complète pour le SDK RTOS uniquement Canaan Kendryte K230, couvrant la compilation du SDK, le flashage du firmware, le développement d&#x27;applications, les API IA/multimédia et…">
+<meta name="twitter:description" content="Fournit une documentation bilingue complète (chinois–anglais) pour le SDK RTOS uniquement K230, couvrant la compilation du firmware, le flashage, le développement d&#x27;applications et d&#x27;IA, ainsi que la…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit une documentation complète pour le SDK RTOS uniquement Canaan Kendryte K230, couvrant la compilation du SDK, le flashage du firmware, le développement d&#x27;applications, les API IA/multimédia et la compatibilité matérielle—éliminant la fragmentation entre les sources dispersées pour les développeurs K230.</p>
+      <p class="lede">Fournit une documentation bilingue complète (chinois–anglais) pour le SDK RTOS uniquement K230, couvrant la compilation du firmware, le flashage, le développement d&#x27;applications et d&#x27;IA, ainsi que la compatibilité matérielle.</p>
       <h2>Comment ça marche</h2>
-      <p>Référentiel de documentation bilingue (chinois/anglais) utilisant Markdown et génération HTML basée sur Sphinx. Couvre les procédures de construction du SDK, les outils de flashage, les API de développement d&#x27;applications C/C++, les cadres d&#x27;inférence IA, le support multimédia et les matrices de compatibilité matérielle. Nécessite Python 3, les dépendances Sphinx et un serveur de modèles distant (WEB_DOCS_BUILDER_URL) pour le rendu HTML. Documentation organisée en guides de démarrage rapide, références d&#x27;API, rubriques de développement avancé et sections FAQ.</p>
+      <p>Référentiel de documentation couvrant le SDK RTOS Canaan K230, qui cible les SoCs K230 (cœurs RISC-V T-Head C908 duaux avec accélérateur KPU). Le contenu s&#x27;étend aux procédures de compilation du SDK, au flashage du bootloader/firmware, aux APIs de développement d&#x27;applications, à la compilation de modèles IA via nncase, au support multimédia et à la compatibilité matérielle. La documentation est rédigée en Markdown avec une structure bilingue (répertoires zh/ et en/) et peut être construite en HTML via Python et Sphinx ; le processus de compilation nécessite Python 3, les dépendances Sphinx et un serveur de modèles externe.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Maintenue par Canaan (嘉楠), fournisseur du SoC RISC-V Kendryte K230 ; il s&#x27;agit de la documentation officielle pour l&#x27;écosystème SDK RTOS K230, intégrale au positionnement de Canaan en IA embarquée et IoT sur le marché chinois.</p>
+      <p>Canaan Inc. (嘉楠科技) développe le SoC edge-AI K230 avec des cœurs RISC-V T-Head et un KPU propriétaire (Knowledge Processing Unit) pour l&#x27;accélération des réseaux de neurones ; nncase est le compilateur de Canaan pour la quantification et le mappage de modèles sur le KPU.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Documentation Zephyr RTOS (Linux Foundation), documentation ESP-IDF (Espressif), documentation Nordic nRF SDK (Nordic Semiconductor)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Documentation Pico SDK (Raspberry Pi), documentation nRF Connect SDK (Nordic Semiconductor), manuels de référence STM32 et documentation middleware (STMicroelectronics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Documentation</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="embedfire-ebf-ra-motor-download-data.fr.html"><div class="t"><span class="s tnum">★ 30</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>Embedfire/ebf_ra_motor_download_data</h4><p>à confirmer — le README est un modèle passe-partout GitLab sans description substantielle du projet. Le nom du référentiel suggère des utilitaires de téléchargement/programmation du micrologiciel de contrôle moteur pour les MCU Renesas RA, mais aucun énoncé de problème technique n&#x27;est articulé.</p></a>
-<a class="rc" href="sophgo-mcu.fr.html"><div class="t"><span class="s tnum">★ 41</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/mcu</h4><p>Ne peut pas être déterminé à partir des métadonnées disponibles. Le référentiel ne dispose pas de description accessible, README ou informations de structure de répertoire pour identifier le problème technique spécifique qu&#x27;il traite.</p></a>
-<a class="rc" href="rtthread-rtthread-manual-doc.fr.html"><div class="t"><span class="s tnum">★ 43</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>rtthread/rtthread-manual-doc</h4><p>Fournir une documentation complète et collaborative pour le noyau temps réel RT-Thread, couvrant la programmation, l&#x27;architecture et l&#x27;utilisation du système d&#x27;exploitation embarqué.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="bouffalolab-toolchain.fr.html"><div class="t"><span class="s tnum">score 31</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>bouffalolab/toolchain</h4><p>Distribuer des chaînes d&#x27;outils de compilation croisée RISC-V pré-compilées (GCC 14.3, GCC XuanTie hérité, GCC Zephyr) pour les microcontrôleurs Bouffalo Lab et les processeurs RISC-V T-Head sur plusieurs plates-formes hôtes (macOS ARM64, Linux ARM64/x86_64, Windows x86_64), éliminant le besoin pour les développeurs de compiler à partir des sources.</p></a>
+<a class="rc" href="kendryte-k230-rtos-sdk.fr.html"><div class="t"><span class="s tnum">score 50</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>kendryte/k230_rtos_sdk</h4><p>Fournir un SDK complet basé sur RTOS et un environnement de développement pour le SoC RISC-V K230, regroupant le noyau temps réel RT-Smart, la chaîne d&#x27;outils et l&#x27;infrastructure de compilation du micrologiciel pour accélérer le développement d&#x27;applications embarquées sur le processeur edge-AI de Canaan.</p></a>
+<a class="rc" href="sophgo-ramdisk.fr.html"><div class="t"><span class="s tnum">score 53</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/ramdisk</h4><p>Fournir une configuration rootfs standard et des outils de compilation pour les SoCs de vision CV18xx de Sophgo, permettant l&#x27;assemblage rapide du système de fichiers et le déploiement pour les applications de vision embarquée.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20kendryte/k230_rtos_docs%20%E2%80%94%20&amp;fiche=kendryte/k230_rtos_docs">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

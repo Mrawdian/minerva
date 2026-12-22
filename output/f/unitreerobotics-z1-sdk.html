@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/z1_sdk — Minerva</title>
-<meta name="description" content="Provide a software development kit for controlling the Unitree Z1 robot arm, enabling users to interface with the robot&#x27;s actuators, sensors, and kinematics through a standardized API rather than rev…">
+<meta name="description" content="Provide a software SDK for controlling the Z1 robotic arm from Unitree, including low-level communication protocols, kinematics, and motion control interfaces for C++ and Python applications.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-z1-sdk.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-z1-sdk.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-z1-sdk.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/z1_sdk — Minerva">
-<meta property="og:description" content="Provide a software development kit for controlling the Unitree Z1 robot arm, enabling users to interface with the robot&#x27;s actuators, sensors, and kinematics through a standardized API rather than rev…">
+<meta property="og:description" content="Provide a software SDK for controlling the Z1 robotic arm from Unitree, including low-level communication protocols, kinematics, and motion control interfaces for C++ and Python applications.">
 <meta property="og:url" content="/f/unitreerobotics-z1-sdk.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/z1_sdk — Minerva">
-<meta name="twitter:description" content="Provide a software development kit for controlling the Unitree Z1 robot arm, enabling users to interface with the robot&#x27;s actuators, sensors, and kinematics through a standardized API rather than rev…">
+<meta name="twitter:description" content="Provide a software SDK for controlling the Z1 robotic arm from Unitree, including low-level communication protocols, kinematics, and motion control interfaces for C++ and Python applications.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -184,7 +184,7 @@ aside .src:hover{background:var(--signal-2)}
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>z1_sdk</span><span style="margin-left:auto"><a href="unitreerobotics-z1-sdk.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">56<span class="unit">/100</span></span></div>
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">60<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
     <div class="rmeta">Framework · Experimental</div>
@@ -199,45 +199,42 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a software development kit for controlling the Unitree Z1 robot arm, enabling users to interface with the robot&#x27;s actuators, sensors, and kinematics through a standardized API rather than reverse-engineering proprietary communication protocols.</p>
+      <p class="lede">Provide a software SDK for controlling the Z1 robotic arm from Unitree, including low-level communication protocols, kinematics, and motion control interfaces for C++ and Python applications.</p>
       <h2>How it works</h2>
-      <p>The SDK exposes control interfaces for the Z1 robot arm (a 6-DOF manipulator) through C++ and Python bindings. It abstracts low-level motor control, joint feedback, and inverse kinematics computation. The project references official Unitree documentation (English and Chinese) but the README excerpt does not detail specific dependencies, communication protocols (CAN/Ethernet/proprietary), or whether it wraps a closed-source firmware layer.</p>
+      <p>The Z1 SDK is a framework for communicating with the Z1 arm over a network protocol (likely DDS-based, consistent with Unitree&#x27;s newer robot architecture). It exposes APIs for joint control, end-effector positioning, and sensor feedback. The SDK is written in C++ with Python bindings. Hardware target is the Z1 arm itself, which runs Unitree&#x27;s control stack on an embedded Linux-based compute module.</p>
       <h2>Chinese specificity</h2>
-      <p>Hosted on Gitee by unitreerobotics (Unitree Robotics, a Chinese robotics manufacturer based in Hangzhou). Unitree is known for quadruped and manipulator platforms in the Chinese robotics ecosystem; no explicit integration with Chinese cloud platforms or chipset vendors is documented.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures the Z1 robotic arm and other legged and humanoid robots; this SDK is Unitree&#x27;s official control interface, integrating with their proprietary actuator protocols and distributed control architecture used across their robot lineup.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">MoveIt (ROS-based manipulation planning), Universal Robots URScript (proprietary UR arm SDK), FANUC ROBOGUIDE SDK</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">ROS 2 (Open Robotics), Universal Robots+ SDK (Universal Robots), Franka Control Interface (Franka Emika)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>English</dd></div>
-      <div class="r"><dt>Stars</dt><dd>45 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>39</dd></div>
+      <div class="r"><dt>Stars</dt><dd>48 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>43</dd></div>
       <div class="r"><dt>Last push</dt><dd>2025-09</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/z1_sdk" target="_blank" rel="noopener">View on GitHub →</a>
     </aside>
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-app-templates.html"><div class="t"><span class="s tnum">★ 59</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree-app-templates</h4><p>Provide a standardized template and packaging framework for developers to build and deploy applications on Unitree quadruped robots (G1, etc.) without reimplementing deployment infrastructure. Abstracts robot control APIs and Docker-based app distribution.</p></a>
-<a class="rc" href="unitreerobotics-python-unitree-demos.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/Python_unitree_demos</h4><p>Provide Python example routines for integrating Unitree quadruped robots with SLAM (Simultaneous Localization and Mapping) systems in industrial applications, enabling developers to quickly prototype perception and navigation pipelines on Unitree hardware.</p></a>
-<a class="rc" href="unitreerobotics-uni-calib.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/uni_calib</h4><p>Streamline multi-camera calibration (intrinsic, extrinsic, hand-eye) for quadruped and humanoid robots by automating image capture, calibration computation, and result deployment through a browser-based interface, eliminating manual calibration workflows and reducing setup time.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-motor-debugging-assistant.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree-motor-debugging-assistant</h4><p>Provide a Windows desktop GUI for real-time tuning, diagnostics, and firmware management of Unitree GO-M8010-6 motor actuators over serial communication.</p></a>
+<a class="rc" href="unitreerobotics-dfx-inspire-service.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Provides a middleware controller for Unitree&#x27;s RH56DFX dexterous hand (12-motor per hand) on H1 and G1 humanoid robots, translating high-level motor command messages into serial-based hardware control via the unitree_sdk2 DDS interface.</p></a>
+<a class="rc" href="unitreerobotics-r1-7a.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/R1-7A</h4><p>Enable teleoperation and imitation learning data collection for Unitree&#x27;s R1-7A robotic arm using VR hand controllers (PICO) with synchronized multi-camera recording and trajectory replay in simulation or real-time.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/z1_sdk%20%E2%80%94%20&amp;fiche=unitreerobotics/z1_sdk">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

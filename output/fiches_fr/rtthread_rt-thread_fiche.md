@@ -1,13 +1,13 @@
 ---
-## rtthread/rt-thread [MODIFIÉ]
+## rtthread/rt-thread
 **Type :** RTOS
 **Domaine :** Embarqué
 **Score de pertinence :** 100/100
-**Problème résolu :** Fournit un système d'exploitation temps réel évolutif pour les systèmes embarqués à ressources limitées (minimum 1,2 KB RAM, 3 KB Flash) via une architecture de noyau modulaire, éliminant le besoin de licences RTOS propriétaires tout en maintenant le support sur les architectures ARM Cortex-M0 à Cortex-A et MIPS.
-**Comment ça marche :** RT-Thread se compose de trois couches : un noyau de multithreading préemptif écrit en C avec primitives (sémaphore, boîte aux lettres, file de messages, gestion de la mémoire, minuteur) ; une couche de composants fournissant des systèmes de fichiers virtuels, CLI FinSH, cadres réseau et abstraction de périphériques ; et un écosystème de paquets optionnel (450+ paquets) installable via des outils de gestion en ligne. Supporte les chaînes d'outils GCC, Keil et IAR. Les cibles démontrées incluent STM32F103 et les familles SoC ARM/MIPS plus larges.
-**Spécificité chinoise :** Hébergé sur Gitee/GitHub par rtthread ; pas de spécificité chinoise particulière au-delà de l'auteur. Le projet est communautaire et indépendant du matériel, sans liens documentés avec HiSilicon, Rockchip, Espressif ou d'autres fabricants de puces chinois, ni conformité aux normes chinoises.
-**Équivalent occidental :** FreeRTOS (Amazon), Zephyr (Linux Foundation), RIOT OS
-**Maturité :** Stable (★ 5600, 2279 forks, mis à jour 2026-12)
+**Problème résolu :** Fournir un RTOS open-source évolutif pour microcontrôleurs et appareils IoT avec des exigences minimales en ressources (1,2 KB RAM, 3 KB Flash en mode Nano), supportant une large gamme d'architectures MCU courantes, des systèmes Cortex-M0 avec ressources limitées aux processeurs Cortex-A 64 bits multi-cœurs.
+**Comment ça marche :** RT-Thread est un noyau RTOS basé sur C avec principes de conception orientée objet, comprenant une couche noyau (threading, ordonnancement, sémaphores, files de messages, gestion mémoire, minuteurs), une couche composants/services (systèmes de fichiers virtuels, CLI FinSH, frameworks réseau, frameworks de périphériques), et un écosystème de paquets logiciels (450+ paquets). Il inclut des couches libcpu et BSP pour le portage matériel vers les architectures ARM Cortex-M/R/A, RISC-V et MIPS, supporte les interfaces standards POSIX et CMSIS, et peut être compilé avec GCC, Keil et IAR.
+**Spécificité chinoise :** RT-Thread est maintenu par Real-Thread (睿赛德科技), Shanghai, en tant que projet open-source lancé en 2006. Le RTOS dispose d'un support de carte de première classe pour les fournisseurs de MCU chinois incluant GigaDevice GD32, WCH CH32, HPMicro MCU RISC-V, Allwinner, Bouffalo Lab et processeurs Loongson.
+**Équivalent occidental :** FreeRTOS (Amazon), Zephyr (Linux Foundation), RIOT OS (Freie Universität Berlin)
+**Maturité :** Stable (★ 5600 sur Gitee, 2278 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **Gitee :** https://gitee.com/rtthread/rt-thread
 ---

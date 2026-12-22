@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_actuator_sdk — Minerva (FR)</title>
-<meta name="description" content="Fournir un SDK C++/Python pour contrôler les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via communication série, en gérant les transformations de coordonnées côté moteur par rapport au côté sor…">
+<meta name="description" content="Fournit un SDK C++ et Python pour communiquer avec et piloter les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via protocole série. Abstrait les structures de commande moteur, les conversions de…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-actuator-sdk.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-actuator-sdk.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-actuator-sdk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_actuator_sdk — Minerva (FR)">
-<meta property="og:description" content="Fournir un SDK C++/Python pour contrôler les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via communication série, en gérant les transformations de coordonnées côté moteur par rapport au côté sor…">
+<meta property="og:description" content="Fournit un SDK C++ et Python pour communiquer avec et piloter les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via protocole série. Abstrait les structures de commande moteur, les conversions de…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-actuator-sdk.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_actuator_sdk — Minerva (FR)">
-<meta name="twitter:description" content="Fournir un SDK C++/Python pour contrôler les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via communication série, en gérant les transformations de coordonnées côté moteur par rapport au côté sor…">
+<meta name="twitter:description" content="Fournit un SDK C++ et Python pour communiquer avec et piloter les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via protocole série. Abstrait les structures de commande moteur, les conversions de…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,61 +183,58 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>unitree_actuator_sdk</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-actuator-sdk.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">64<span class="unit">/100</span></span></div>
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">62<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
-    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Library · Expérimental</div>
+    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
+    <div class="rmeta">Framework · Expérimental</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_actuator_sdk</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Expérimental</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Framework</span><span class="tag plain">Expérimental</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir un SDK C++/Python pour contrôler les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via communication série, en gérant les transformations de coordonnées côté moteur par rapport au côté sortie et les conversions de rapport de réduction qui ne sont pas triviales pour les applications de robotique.</p>
+      <p class="lede">Fournit un SDK C++ et Python pour communiquer avec et piloter les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via protocole série. Abstrait les structures de commande moteur, les conversions de rapport de réduction et les paramètres du mode FOC pour simplifier l&#x27;intégration dans les applications robotiques.</p>
       <h2>Comment ça marche</h2>
-      <p>Le SDK expose le contrôle moteur via des classes C++ et des liaisons Python, supportant la communication série avec les moteurs Unitree. Les composants principaux incluent les énumérations de type moteur (MotorType::A1, MotorType::B1), les modes de contrôle (FOC), et les structures de commande (cmd, data) avec des champs pour les gains proportionnel/dérivé (kp, kd), la position (q), la vitesse (dq), et le couple (tau). Le système de construction utilise CMake ; nécessite gcc ≥5.4.0 (x86) ou ≥7.5.0 (ARM). Les exemples démontrent la conversion de coordonnées rotor-vers-sortie en utilisant des formules de mise à l&#x27;échelle du rapport de réduction.</p>
+      <p>Le SDK offre une couche de communication série (sendRecv) pour l&#x27;échange bidirectionnel de commandes moteur et de télémétrie. Les types de moteurs et les modes de commande sont énumérés ; les exemples démontrent les conversions de repère rotor par rapport au repère en sortie et la mise à l&#x27;échelle des gains PD selon le rapport de réduction. Construit avec CMake ; supporte les plateformes x86 (gcc ≥5.4.0) et ARM (gcc ≥7.5.0). Inclut les liaisons C++ et Python pour les structures de commande/données.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Hébergé sur Gitee/GitHub par unitreerobotics ; aucune spécificité chinoise particulière au-delà de l&#x27;auteur. Unitree Robotics est une entreprise chinoise de robotique, mais le SDK cible leur matériel moteur propriétaire plutôt qu&#x27;un fournisseur de chipset chinois ou une norme.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go1, Go2, A1, B1, B2, H1, G1) et sa propre gamme d&#x27;actionneurs ; ce SDK pilote les moteurs de marque Unitree intégrés à ces plateformes.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Aucun équivalent direct connu — combinaison spécifique d&#x27;un SDK de contrôle moteur basé sur série avec transformation de coordonnées côté rotor/sortie pour les actionneurs de robots quadrupèdes/à pattes.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">SDK Boston Dynamics (Boston Dynamics), SDK Ghost Robotics (Ghost Robotics), ROS Open Robotics (Open Robotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>132 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>39</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>153 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>48</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2025-01</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree_actuator_sdk" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics--github.fr.html"><div class="t"><span class="s tnum">★ 65</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/.github</h4><p>Impossible à déterminer : aucun fichier README ou description accessible fourni. Le référentiel semble être un répertoire au niveau de l&#x27;organisation GitHub (.github) plutôt qu&#x27;un projet logiciel ayant une fonctionnalité définie.</p></a>
-<a class="rc" href="unitreerobotics-unitree-sdk2-python.fr.html"><div class="t"><span class="s tnum">★ 66</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_sdk2_python</h4><p>Fournit une liaison Python pour Unitree SDK2, permettant le contrôle moteur de haut et bas niveau, la télémétrie d&#x27;état et l&#x27;accès aux capteurs sur les robots quadrupèdes Unitree (p. ex., Go1, Go2) sans nécessiter de développement en C++.</p></a>
-<a class="rc" href="unitreerobotics-unitree-sdk2.fr.html"><div class="t"><span class="s tnum">★ 66</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_sdk2</h4><p>Fournit un SDK C++ pour communiquer avec les robots quadrupèdes Unitree (séries Go1, Go2, B1, H1) sur matériel hétérogène (aarch64 et x86_64), en abstrayant les interfaces de contrôle de locomotion bas niveau, de télémétrie d&#x27;état et de fusion de capteurs.</p></a></div></section>
+  <section class="related"><div class="lbl">Autres fiches en Robotique</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-d2-arm.fr.html"><div class="t"><span class="s tnum">score 62</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/D2-Arm</h4><p>Fournir une interface de contrôle unifiée et l&#x27;intégration ROS pour le bras robotique D2. Le SDK abstrait la planification de mouvement articulaire, le contrôle de la pince, les mises à jour du micrologiciel et l&#x27;identification de charge utile dans une API Python ; ArmEcho est une interface de supervision basée sur le web ; le package URDF permet la simulation et la planification dans les écosystèmes ROS.</p></a>
+<a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit un contrôleur middleware pour la main dextère RH56DFX d&#x27;Unitree (12 moteurs par main) sur les robots humanoïdes H1 et G1, traduisant les messages de commande moteur de haut niveau en contrôle matériel basé sur série via l&#x27;interface DDS du unitree_sdk2.</p></a>
+<a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/R1-7A</h4><p>Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour le bras robotique R1-7A de Unitree en utilisant des contrôleurs VR manuels (PICO) avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou en temps réel.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_actuator_sdk%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_actuator_sdk">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

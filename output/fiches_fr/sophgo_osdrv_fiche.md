@@ -3,10 +3,10 @@
 **Type :** Driver
 **Domaine :** Embarqué
 **Score de pertinence :** 66/100
-**Problème résolu :** Fournir des pilotes en espace noyau pour les SoC de la série CV18xx, permettant l'intégration du noyau Linux et l'abstraction matérielle pour le traitement multimédia et le contrôle des périphériques sur les processeurs RISC-V de Sophgo.
-**Comment ça marche :** Le projet est un module de pilote noyau Linux ciblant les SoC CV18xx (architecture RISC-V). Il implémente des interfaces en espace noyau pour les périphériques matériels et les sous-systèmes spécifiques à la famille CV18xx. Écrit en C, il s'intègre au système de compilation du noyau Linux et expose les capacités matérielles par des interfaces de pilote noyau standard (/dev, sysfs, ioctl). Aucune dépendance majeure de tiers au-delà des en-têtes du noyau Linux pour l'architecture cible.
-**Spécificité chinoise :** Hébergé sur Gitee par Sophgo, une entreprise chinoise de semi-conducteurs spécialisée dans les processeurs RISC-V et les accélérateurs IA. La série CV18xx est la ligne de SoC propriétaire de Sophgo pour l'informatique périphérique et les applications multimédia. Ce projet est le support de pilote noyau officiel pour la plateforme matérielle propre de Sophgo.
-**Équivalent occidental :** Modules de pilote noyau Linux pour SoC ARM (par ex., BSP Rockchip RK3399, pilotes noyau Qualcomm Snapdragon), pilotes noyau Allwinner A64
+**Problème résolu :** Fournit des pilotes en mode noyau pour les SoC de la série CV18xx, permettant la prise en charge du noyau Linux pour les processeurs de vision de Sophgo utilisés dans les applications embarquées et les cartes de développement.
+**Comment ça marche :** Pilotes de noyau Linux écrits en C ciblant les SoC de vision CV18xx de Sophgo (qui intègrent des cœurs RISC-V T-Head C906 et des processeurs ARM Cortex-A53). Le dépôt fournit l'abstraction matérielle au niveau du noyau pour les périphériques, la gestion de la mémoire et le contrôle des appareils sur ces plates-formes. Les dépendances probables incluent le système de compilation du noyau Linux et la chaîne d'outils de Sophgo.
+**Spécificité chinoise :** Sophgo (算能科技) est une fabless de semiconducteurs chinoise qui conçoit des SoC de vision CV18xx, qui sont intégrés dans les cartes de développement Milk-V Duo et d'autres produits de vision embarquée.
+**Équivalent occidental :** BSP Xilinx Yocto (Xilinx), fork du noyau Linux Raspberry Pi (Raspberry Pi Foundation), noyau Linux TI (Texas Instruments)
 **Maturité :** Actif (★ 11, 21 forks, mis à jour 2026-12)
 **Langue :** Anglais
 **GitHub :** https://github.com/sophgo/osdrv

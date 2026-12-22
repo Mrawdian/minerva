@@ -1,12 +1,12 @@
 ---
-## sophgo/LLM-TPU [MODIFIÉ]
-**Type :** Tool
-**Domaine :** Embarqué
+## sophgo/LLM-TPU
+**Type :** Framework
+**Domaine :** Edge AI
 **Score de pertinence :** 75/100
-**Problème résolu :** Déployer des modèles d'IA générative quantifiés (LLM, VLM, synthèse vocale, embedding) sur les accélérateurs TPU SOPHGO BM1684X/BM1688 sans chaînes d'outils propriétaires, en utilisant les poids HuggingFace en entrée.
-**Comment ça marche :** Le projet fournit llm_convert.py pour la compilation directe HuggingFace-vers-bmodel, les noyaux d'inférence optimisés ciblant les TPU BM1684X/BM1688/CV186X avec support de la quantification AWQ/GPTQ, KV-cache et parallélisme multi-puce. Les implémentations de référence en Python et C++ couvrent la génération de texte (Qwen, Llama, DeepSeek), les modèles vision-langage (InternVL, MiniCPM, Qwen-VL), les tâches audio (Qwen3-TTS) et l'embedding (Qwen3-Embedding). Les bmodels précompilés disponibles en téléchargement éliminent les dépendances de compilation.
-**Spécificité chinoise :** SOPHGO est une entreprise de semi-conducteurs basée à Pékin spécialisée dans les TPU accélérateurs IA ; BM1684X et BM1688 sont des designs TPU chinois autochtones en concurrence avec NVIDIA et d'autres accélérateurs occidentaux dans l'espace de l'IA embarquée.
-**Équivalent occidental :** NVIDIA TensorRT (CUDA propriétaire uniquement), Qualcomm AI Engine Stack (spécifique à Snapdragon), MediaTek NeuroPilot (IA embarquée basée sur ARM), Hugging Face Optimum avec backends spécifiques au matériel (agnostique fournisseur mais couverture TPU limitée)
+**Problème résolu :** Déployer des modèles d'IA générative courants (LLMs, modèles vision-langage, embeddings, TTS, reranking) sur les SoCs TPU d'inférence Sophgo BM1684X/BM1688 via une compilation de modèle automatisée à partir des poids HuggingFace vers le format bmodel, avec support de la quantification et de l'inférence multi-puce.
+**Comment ça marche :** LLM-TPU fournit un pipeline de compilation basé sur Python (`llm_convert.py`) qui convertit les poids de modèles HuggingFace directement au format bmodel Sophgo pour l'exécution TPU. Le framework supporte une large gamme de modèles génératifs (Qwen, Llama, DeepSeek, InternVL, MiniCPM, etc.) avec des implémentations de référence en Python et C++. Les modèles sont optimisés via la quantification AWQ/GPTQ, la compilation dynamique, la gestion du KV-cache et le parallélisme multi-puce. BM1684X et BM1688 sont des SoCs TPU basés sur ARM Cortex-A avec accélération tenseur dédiée pour les charges de travail d'inférence.
+**Spécificité chinoise :** Sophgo (算能科技) est une fabless AI-chip company chinoise dont les lignes de TPU BM1684X/BM1688 sont les accélérateurs d'inférence cibles ; le dépôt est officiellement maintenu par Sophgo comme framework de déploiement principal pour leurs cœurs de processeur tenseur.
+**Équivalent occidental :** TensorFlow Lite (Google), ONNX Runtime (Microsoft), runtimes MobileNet, Qualcomm SNPE
 **Maturité :** Actif (★ 325, 61 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/sophgo/LLM-TPU

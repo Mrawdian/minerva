@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_slam — Minerva (FR)</title>
-<meta name="description" content="Fournir une interface C++ et un code d&#x27;exemple pour intégrer le système SLAM propriétaire d&#x27;Unitree avec les robots quadrupèdes Unitree (série H1) via Ethernet, permettant aux développeurs d&#x27;accéder…">
+<meta name="description" content="Fournir une interface logicielle pour l&#x27;intégration SLAM (Simultaneous Localization and Mapping) sur les robots quadrupèdes et humanoïdes Unitree (H1, Go2, B2). Encapsule la communication perception-…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-slam.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-slam.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-slam.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_slam — Minerva (FR)">
-<meta property="og:description" content="Fournir une interface C++ et un code d&#x27;exemple pour intégrer le système SLAM propriétaire d&#x27;Unitree avec les robots quadrupèdes Unitree (série H1) via Ethernet, permettant aux développeurs d&#x27;accéder…">
+<meta property="og:description" content="Fournir une interface logicielle pour l&#x27;intégration SLAM (Simultaneous Localization and Mapping) sur les robots quadrupèdes et humanoïdes Unitree (H1, Go2, B2). Encapsule la communication perception-…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-slam.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_slam — Minerva (FR)">
-<meta name="twitter:description" content="Fournir une interface C++ et un code d&#x27;exemple pour intégrer le système SLAM propriétaire d&#x27;Unitree avec les robots quadrupèdes Unitree (série H1) via Ethernet, permettant aux développeurs d&#x27;accéder…">
+<meta name="twitter:description" content="Fournir une interface logicielle pour l&#x27;intégration SLAM (Simultaneous Localization and Mapping) sur les robots quadrupèdes et humanoïdes Unitree (H1, Go2, B2). Encapsule la communication perception-…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,61 +183,58 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>unitree_slam</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-slam.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">61<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">53<span class="unit">/100</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
+    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Library · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_slam</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir une interface C++ et un code d&#x27;exemple pour intégrer le système SLAM propriétaire d&#x27;Unitree avec les robots quadrupèdes Unitree (série H1) via Ethernet, permettant aux développeurs d&#x27;accéder aux données de localisation et de cartographie du module SLAM embarqué du robot.</p>
+      <p class="lede">Fournir une interface logicielle pour l&#x27;intégration SLAM (Simultaneous Localization and Mapping) sur les robots quadrupèdes et humanoïdes Unitree (H1, Go2, B2). Encapsule la communication perception-contrôle sur la couche de messagerie DDS standard du robot.</p>
       <h2>Comment ça marche</h2>
-      <p>Le projet est un wrapper C++ léger et un système de construction basé sur CMake qui se lie à la bibliothèque SLAM précompilée d&#x27;Unitree (située dans unitree_robotics/lib/). Il inclut une application de démonstration (demo_h1) qui se connecte au robot via une interface Ethernet spécifiée (par exemple, eth0 sur le sous-réseau 123.x.x.x) et expose vraisemblablement les sorties de pose/carte SLAM. La construction repose sur CMake standard et nécessite la configuration de LD_LIBRARY_PATH pour localiser le binaire SLAM Unitree propriétaire.</p>
+      <p>Bibliothèque C++ encapsulant les interfaces de nœud SLAM compatibles avec le unitree_sdk2 d&#x27;Unitree, qui utilise CycloneDDS pour la communication inter-processus. Le système de compilation est CMake ; les dépendances binaires sont pré-compilées pour x86_64 et ARM64 (détection via uname -m). La sélection de l&#x27;interface réseau (par exemple, eth0) est exposée au démarrage de la démo. Aucun GPU/NPU explicite ou codec vidéo n&#x27;est mentionné ; à confirmer si l&#x27;odomètrie visuelle ou la fermeture de boucle s&#x27;exécutent sur le robot ou hors du robot.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Hébergé sur Gitee par unitreerobotics (Unitree Robotics, un fabricant chinois de robots quadrupèdes). Le projet est étroitement couplé à la plateforme de robot humanoïde H1 propriétaire d&#x27;Unitree et à sa pile SLAM fermée ; aucune intégration avec HiSilicon, Rockchip ou d&#x27;autres fournisseurs de puces chinoises n&#x27;est évidente.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique des robots quadrupèdes (Go1, Go2, B1, B2) et humanoïdes (H1, G1). Ce dépôt intègre la perception SLAM dans leur pile SDK robotique actuelle, qui communique via les protocoles DDS et UDP spécifiques aux plates-formes Unitree.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Pile SLAM ROS 2 Nav2 (Open Robotics), Cartographer (Google), LOAM (Ji Zhang et al.) — bien que ceux-ci soient open-source et agnostiques au matériel, alors que celui-ci est une interface propriétaire au SLAM fermé d&#x27;Unitree.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">ROS 2 Navigation Stack (Open Robotics), LOAM/LIO-SAM (CMU/MIT, référence universitaire), Cartographer (Google)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>0 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>0</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>2 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>3</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-07</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree_slam" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="alibaba-mnnkit.fr.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNNKit</h4><p>Fournir des SDK d&#x27;inférence IA pré-optimisés et prêts à l&#x27;emploi pour déployer rapidement des modèles de vision par ordinateur sur Android/iOS sans expertise en apprentissage automatique.</p></a>
-<a class="rc" href="espressifsystems-esp-iot-bridge.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-iot-bridge</h4><p>Permettre aux SoCs Espressif (ESP32 et variantes) de fonctionner comme ponts réseau reliant plusieurs types d&#x27;interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) pour fournir un accès Internet transparent aux hôtes ou autres appareils en réseau.</p></a>
-<a class="rc" href="alibaba-mnn.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNN</h4><p>Déployer des modèles d&#x27;apprentissage profond (LLM, modèles de diffusion, vision transformers) avec une faible latence et une empreinte mémoire réduite sur appareils mobiles, systèmes embarqués et matériel IoT ; activer l&#x27;inférence locale sans dépendance au cloud sur des architectures hétérogènes (SoC mobiles, DSP Qualcomm Hexagon, processeurs embarqués).</p></a></div></section>
+  <section class="related"><div class="lbl">Autres fiches en Robotique</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sdk2-rs.fr.html"><div class="t"><span class="s tnum">score 51</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree_sdk2_rs</h4><p>Fournir des liaisons de langage Rust pour le SDK C++ officiel unitree_sdk2 d&#x27;Unitree, permettant aux développeurs d&#x27;écrire du code de contrôle de robots en Rust tout en maintenant la compatibilité du protocole filaire avec le système de messagerie basé sur DDS utilisé sur les robots Unitree actuels (Go2, B2, H1, G1).</p></a>
+<a class="rc" href="unitreerobotics-dex1-1-service.fr.html"><div class="t"><span class="s tnum">score 57</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/dex1_1_service</h4><p>Expose la communication série avec la pince parallèle Unitree Dex1-1 (deux moteurs M4010 duaux) sur des sujets DDS pour l&#x27;intégration dans des applications robotiques. Fournit les interfaces d&#x27;étalonnage, de rétroaction d&#x27;état et de commande correspondant à l&#x27;écosystème Unitree SDK2.</p></a>
+<a class="rc" href="unitreerobotics-z1-ros.fr.html"><div class="t"><span class="s tnum">score 57</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/z1_ros</h4><p>Fournit un pilote ROS et une couche d&#x27;abstraction matérielle pour le bras robotique Unitree Z1, permettant la commande via la planification de mouvement MoveIt et l&#x27;actionnement du préhenseur par communication UDP avec le micrologiciel du robot.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_slam%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_slam">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

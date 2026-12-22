@@ -1,13 +1,13 @@
 ---
 ## sophgo/cvikernel
 **Type:** Library
-**Domain:** Embedded
-**Relevance score:** 51/100
-**Problem solved:** Generate TPU instructions for SOPHGO's tensor processing units without writing raw assembly. Provides a C/C++ API to programmatically construct and emit TPU instruction sequences, replacing manual assembly coding.
-**How it works:** cvikernel is a C/C++ library that translates high-level instruction definitions into TPU machine code for SOPHGO chips (cv181x and bm1880v2 families). Built with CMake and Ninja, it outputs a shared library (libbmkernel.so) and static archive (libbmkernel-static.a), plus a readcmdbuf utility for command buffer inspection. The library exposes headers (bm_kernel.h, chip-specific variants) and serves as an intermediate layer between application code and TPU hardware execution.
-**Chinese specificity:** SOPHGO is a Chinese semiconductor company specializing in AI accelerators and edge computing SoCs. cvikernel directly supports SOPHGO's TPU instruction set architecture (cv181x, bm1880v2), making it integral to the SOPHGO embedded AI ecosystem.
-**Western equivalent:** NVIDIA CUDA (GPU kernel compilation), Qualcomm Hexagon SDK (DSP instruction generation), TensorFlow Lite Micro code generation — no single direct equivalent for TPU-specific instruction assembly.
-**Maturity:** Experimental (★ 2, 8 forks, updated 2024-10)
-**Language:** Bilingual CN-EN
+**Domain:** Edge AI
+**Relevance score:** 57/100
+**Problem solved:** Generate TPU instructions for Sophgo's BM-series inference accelerators, analogous to assembly-level code generation for a processor instruction set. Provides a C/C++ API to programmatically emit TPU microcode without manual instruction encoding.
+**How it works:** bmkernel is a C++ library that accepts high-level TPU operation descriptions and outputs low-level instruction binaries for execution on Sophgo BM-series TPUs (BM1880v2 is the primary supported target). It compiles via CMake and produces both shared and static libraries (libbmkernel.so, libbmkernel-static.a), with no external dependencies. The output includes a command-buffer reader utility (readcmdbuf) and header files exposing the kernel API; the README indicates support for multiple chip variants, though the build example shows BM1880v2.
+**Chinese specificity:** Sophgo (算能科技) is a Chinese fabless chip company specializing in AI-inference SoCs; this library targets Sophgo's BM1684/BM1684X/BM1688 TPU-based inference accelerators, which are deployed in Chinese AI-edge devices and data centers.
+**Western equivalent:** NVDLA compiler (NVIDIA), TVM (Apache Software Foundation) — though these target different accelerator architectures or broader ML compilation stacks rather than a single vendor's TPU instruction set.
+**Maturity:** Active (★ 2, 7 forks, updated 2026-11)
+**Language:** English
 **GitHub:** https://github.com/sophgo/cvikernel
 ---

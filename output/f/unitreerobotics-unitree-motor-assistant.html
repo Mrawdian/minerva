@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/Unitree-Motor-Assistant — Minerva</title>
-<meta name="description" content="Provides a Windows desktop debugging and configuration utility for Unitree motor models (J288/S288, IM6014), eliminating the need to interact with these actuators via raw serial or proprietary comman…">
+<meta name="description" content="Provides a Windows-based GUI assistant for debugging, configuring, and testing Unitree motor models (J288, S288, IM6014) over serial communication, eliminating the need for custom low-level protocol…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-motor-assistant.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-motor-assistant.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-motor-assistant.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/Unitree-Motor-Assistant — Minerva">
-<meta property="og:description" content="Provides a Windows desktop debugging and configuration utility for Unitree motor models (J288/S288, IM6014), eliminating the need to interact with these actuators via raw serial or proprietary comman…">
+<meta property="og:description" content="Provides a Windows-based GUI assistant for debugging, configuring, and testing Unitree motor models (J288, S288, IM6014) over serial communication, eliminating the need for custom low-level protocol…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-motor-assistant.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/Unitree-Motor-Assistant — Minerva">
-<meta name="twitter:description" content="Provides a Windows desktop debugging and configuration utility for Unitree motor models (J288/S288, IM6014), eliminating the need to interact with these actuators via raw serial or proprietary comman…">
+<meta name="twitter:description" content="Provides a Windows-based GUI assistant for debugging, configuring, and testing Unitree motor models (J288, S288, IM6014) over serial communication, eliminating the need for custom low-level protocol…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>Unitree-Motor-Assistant</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-motor-assistant.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">59<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
     <div class="rmeta">Tool · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/Unitree-Motor-Assistant</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Tool</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Tool</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a Windows desktop debugging and configuration utility for Unitree motor models (J288/S288, IM6014), eliminating the need to interact with these actuators via raw serial or proprietary command-line tools.</p>
+      <p class="lede">Provides a Windows-based GUI assistant for debugging, configuring, and testing Unitree motor models (J288, S288, IM6014) over serial communication, eliminating the need for custom low-level protocol implementations during development.</p>
       <h2>How it works</h2>
-      <p>Qt 6.6.3–based GUI application (C++) that dynamically links Qt libraries under LGPLv3; runs on Windows only; communicates with Unitree motors over serial interfaces; includes no embedded runtime or kernel components, only a host-side diagnostic and configuration frontend.</p>
+      <p>Desktop application written in C++ using Qt 6.6.3 framework, dynamically linked to Qt libraries under LGPLv3. Communicates with Unitree motors via serial port (RS-232/RS-485 or USB adapters). The tool wraps motor firmware debugging commands and parameter tuning operations into a graphical interface; exact protocol details and architecture are not disclosed in the README, with users directed to the support documentation for full details.</p>
       <h2>Chinese specificity</h2>
-      <p>Hosted on Gitee by unitreerobotics (Unitree Robotics, a Chinese quadruped robot manufacturer); motor models (J288, S288, IM6014) are Unitree proprietary hardware; no integration with broader Chinese chipset vendors or cloud platforms documented.</p>
+      <p>Unitree Robotics (Hangzhou) manufactures quadruped and humanoid robots (Go2, B2, H1, G1) and actuators (J288, S288, IM6014); this motor assistant is a first-party debugging tool for Unitree&#x27;s own proprietary actuator product line.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">ROS2 Motor Control (generic open-source motor debug utilities), or vendor-specific tools like MaxonMotor EPOS Studio (proprietary, Windows-based motor tuning suite)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Maxon EPOS Studio (Maxon Motor), ODrive GUI (ODrive Robotics), DYNAMIXEL Wizard 2.0 (Robotis) — all desktop tools for motor/actuator parameter tuning and diagnostics.</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-iot-bridge.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-iot-bridge</h4><p>Enable Espressif SoCs (ESP32 and variants) to function as network bridges connecting multiple interface types (SPI, SDIO, USB, Wi-Fi, Ethernet, cellular) to provide transparent Internet access to hosts or other networked devices.</p></a>
-<a class="rc" href="alibaba-mnn.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNN</h4><p>Deploy deep learning models (LLMs, diffusion models, vision transformers) with low latency and memory footprint on mobile devices, embedded systems, and IoT hardware; enable local inference without cloud dependency across heterogeneous chipsets (mobile SoCs, Qualcomm Hexagon DSPs, embedded CPUs).</p></a>
-<a class="rc" href="sophgo-sophon-sail.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/sophon-sail</h4><p>Streamline deployment of deep-learning inference and vision preprocessing (decode, resize, normalize) on SOPHON TPU accelerators by providing unified C++ and Python APIs that wrap low-level libsophon, bmcv, sophon-ffmpeg, and sophon-opencv libraries with hardware-accelerated paths for each stage.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Robotics</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-z1-sdk.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/z1_sdk</h4><p>Provide a software SDK for controlling the Z1 robotic arm from Unitree, including low-level communication protocols, kinematics, and motion control interfaces for C++ and Python applications.</p></a>
+<a class="rc" href="unitreerobotics-unitree-motor-debugging-assistant.html"><div class="t"><span class="s tnum">score 60</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree-motor-debugging-assistant</h4><p>Provide a Windows desktop GUI for real-time tuning, diagnostics, and firmware management of Unitree GO-M8010-6 motor actuators over serial communication.</p></a>
+<a class="rc" href="unitreerobotics-dfx-inspire-service.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Provides a middleware controller for Unitree&#x27;s RH56DFX dexterous hand (12-motor per hand) on H1 and G1 humanoid robots, translating high-level motor command messages into serial-based hardware control via the unitree_sdk2 DDS interface.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/Unitree-Motor-Assistant%20%E2%80%94%20&amp;fiche=unitreerobotics/Unitree-Motor-Assistant">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>openLuat/LuatOS — Minerva</title>
-<meta name="description" content="Enable rapid IoT device firmware development via Lua scripting on Hezhou&#x27;s cellular modules (Air8000/Air8101/Air780E series), avoiding proprietary C-based SDKs while supporting cellular, peripherals,…">
+<meta name="description" content="Enable Lua scripting for rapid prototyping and development on cellular IoT modules (Air780E, Air8000 series) and MCUs, reducing time-to-market for firmware via high-level scripting instead of C.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/openluat-luatos.html"><link rel="alternate" hreflang="fr" href="/f/openluat-luatos.fr.html"><link rel="alternate" hreflang="en" href="/f/openluat-luatos.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="openLuat/LuatOS — Minerva">
-<meta property="og:description" content="Enable rapid IoT device firmware development via Lua scripting on Hezhou&#x27;s cellular modules (Air8000/Air8101/Air780E series), avoiding proprietary C-based SDKs while supporting cellular, peripherals,…">
+<meta property="og:description" content="Enable Lua scripting for rapid prototyping and development on cellular IoT modules (Air780E, Air8000 series) and MCUs, reducing time-to-market for firmware via high-level scripting instead of C.">
 <meta property="og:url" content="/f/openluat-luatos.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="openLuat/LuatOS — Minerva">
-<meta name="twitter:description" content="Enable rapid IoT device firmware development via Lua scripting on Hezhou&#x27;s cellular modules (Air8000/Air8101/Air780E series), avoiding proprietary C-based SDKs while supporting cellular, peripherals,…">
+<meta name="twitter:description" content="Enable Lua scripting for rapid prototyping and development on cellular IoT modules (Air780E, Air8000 series) and MCUs, reducing time-to-market for firmware via high-level scripting instead of C.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=openLuat">openLuat</a><span class="sep">/</span><span>LuatOS</span><span style="margin-left:auto"><a href="openluat-luatos.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-iot);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">72<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">IoT</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>openLuat/LuatOS</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag iot"><span class="d"></span>IoT</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Enable rapid IoT device firmware development via Lua scripting on Hezhou&#x27;s cellular modules (Air8000/Air8101/Air780E series), avoiding proprietary C-based SDKs while supporting cellular, peripherals, and sensor integration through 1000+ APIs.</p>
+      <p class="lede">Enable Lua scripting for rapid prototyping and development on cellular IoT modules (Air780E, Air8000 series) and MCUs, reducing time-to-market for firmware via high-level scripting instead of C.</p>
       <h2>How it works</h2>
-      <p>LuatOS wraps Lua 5.3 VM (optimized by Hezhou) with 74 core libraries and 55 extension libraries written in C. Core framework (`luat/` folder) handles task scheduling, hardware abstraction, and module integration. Supported targets are Hezhou&#x27;s own ARM-based SoCs: Air8000/Air8101 (SoC variants) and Air780E series (cellular modules). Build system uses GitHub Actions; flashing via luatos-cli toolchain; BSP folders per chipset contain firmware, demos, and project templates.</p>
+      <p>LuatOS wraps Lua 5.3 VM with 74 core libraries and 55 extension libraries (1000+ APIs total) targeting Hezhou&#x27;s cellular modules (Air780E, Air8000, Air8101 series) and select third-party SoCs (e.g. ESP32-C3/S3). The runtime is written in C; user scripts are Lua. The repository includes components (C extensions), the Lua VM source, core framework code, module firmware images, and a PC simulator. Build system uses GitHub Actions; developers flash modules via luatos-cli and program in Lua.</p>
       <h2>Chinese specificity</h2>
-      <p>OpenLuat is Hezhou&#x27;s (合宙) official open-source initiative for their cellular module ecosystem; Hezhou manufactures the Air8000, Air8101, and Air780E series widely deployed in Chinese industrial IoT and 4G/5G IoT applications. No external standards compliance mentioned; integration is vendor-locked to Hezhou&#x27;s module firmware and toolchain.</p>
+      <p>Hezhou (合宙通信, Shanghai) manufactures the Air780E cellular module series (LTE Cat-1, 2G fallback) and Air8000/Air8101 MCU lines that form the primary targets; LuatOS is Hezhou&#x27;s official scripting runtime for these products.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">MicroPython (Damien George), Lua RTOS (Jaume Olivé), ESP-IDF with Lua bindings (Espressif)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">MicroPython (Damien George), CircuitPython (Adafruit), Mongoose OS (Cesanta)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-at.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-at</h4><p>Provides a standardized AT command interface for Espressif ESP32/ESP8266/ESP32-S2 SoCs to enable wireless connectivity (Wi-Fi, Bluetooth) integration with resource-constrained host processors without requiring full TCP/IP stack implementation on the host side.</p></a>
-<a class="rc" href="rtthread-smart-build.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>rtthread/smart-build</h4><p>Automate cross-compilation of the RT-Thread kernel, rootfs (busybox), and bootloader for ARM targets (qemuarm64, etc.) via a Bitbake/OpenEmbedded toolchain, avoiding repetitive manual configuration of toolchains and build steps.</p></a>
-<a class="rc" href="embedfire-ebf-c144-stm32f103ze.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>Embedfire/ebf_c144_stm32f103ze</h4><p>Provides a STM32F103ZET6 (Cortex-M3) development board schematic, layout, and firmware skeleton with dual USB interfaces for educational and embedded system prototyping. No specific technical problem statement is documented in the provided README excerpt.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in IoT</div>
+    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-at.html"><div class="t"><span class="s tnum">score 73</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>EspressifSystems/esp-at</h4><p>Provide a standardized AT command interface for Espressif ESP32 and ESP8266 SoCs to enable resource-constrained host platforms (microcontrollers, embedded systems) to control Wi-Fi and Bluetooth connectivity without implementing full TCP/IP stacks on the host.</p></a>
+<a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Enable Arduino UNO R4 WiFi (RA4M1 MCU paired with BL616CL wireless coprocessor) to communicate with the BL616CL over USB serial and expose a WiFiS3-compatible interface, while also supporting BLE via ArduinoBLE and CMSIS-DAP debugging on a single USB connection.</p></a>
+<a class="rc" href="espressifsystems-esp-insights.html"><div class="t"><span class="s tnum">score 78</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>EspressifSystems/esp-insights</h4><p>Enable remote diagnostics and observability for ESP devices deployed in the field by capturing and uploading error logs, warnings, metrics, coredumps, and reset reasons to a cloud dashboard, allowing developers to identify field-specific issues that cannot be reproduced in the lab.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20openLuat/LuatOS%20%E2%80%94%20&amp;fiche=openLuat/LuatOS">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/digital_servo — Minerva (FR)</title>
-<meta name="description" content="Fournir des implémentations de référence pour communiquer avec les servomoteurs articulaires sans balais Unitree J288/S288 sur un bus TTL semi-duplex (6 Mbps, 8N1). Permet à la fois les tests basés s…">
+<meta name="description" content="Fournir des implémentations de référence (firmware Python et STM32) pour contrôler les servomoteurs articulaires sans balais Unitree J288/S288 via un bus série TTL half-duplex, éliminant la nécessité…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-digital-servo.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-digital-servo.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-digital-servo.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/digital_servo — Minerva (FR)">
-<meta property="og:description" content="Fournir des implémentations de référence pour communiquer avec les servomoteurs articulaires sans balais Unitree J288/S288 sur un bus TTL semi-duplex (6 Mbps, 8N1). Permet à la fois les tests basés s…">
+<meta property="og:description" content="Fournir des implémentations de référence (firmware Python et STM32) pour contrôler les servomoteurs articulaires sans balais Unitree J288/S288 via un bus série TTL half-duplex, éliminant la nécessité…">
 <meta property="og:url" content="/f/unitreerobotics-digital-servo.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/digital_servo — Minerva (FR)">
-<meta name="twitter:description" content="Fournir des implémentations de référence pour communiquer avec les servomoteurs articulaires sans balais Unitree J288/S288 sur un bus TTL semi-duplex (6 Mbps, 8N1). Permet à la fois les tests basés s…">
+<meta name="twitter:description" content="Fournir des implémentations de référence (firmware Python et STM32) pour contrôler les servomoteurs articulaires sans balais Unitree J288/S288 via un bus série TTL half-duplex, éliminant la nécessité…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,61 +183,58 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>digital_servo</span><span style="margin-left:auto"><a href="unitreerobotics-digital-servo.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">65<span class="unit">/100</span></span></div>
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">66<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">Documentation · Actif</div>
+    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
+    <div class="rmeta">Framework · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/digital_servo</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Documentation</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir des implémentations de référence pour communiquer avec les servomoteurs articulaires sans balais Unitree J288/S288 sur un bus TTL semi-duplex (6 Mbps, 8N1). Permet à la fois les tests basés sur PC via terminal série et l&#x27;intégration embarquée sur microcontrôleurs STM32 sans dépendre de pilotes propriétaires fermés.</p>
+      <p class="lede">Fournir des implémentations de référence (firmware Python et STM32) pour contrôler les servomoteurs articulaires sans balais Unitree J288/S288 via un bus série TTL half-duplex, éliminant la nécessité de rétro-ingénierie du protocole de communication propriétaire.</p>
       <h2>Comment ça marche</h2>
-      <p>Deux implémentations indépendantes partagent une spécification de protocole commune (paquets de contrôle de 20 octets, paquets de rétroaction de 26 octets, validation CRC32, conversion en virgule fixe). L&#x27;implémentation Python fournit un terminal série interactif pour le débogage sur PC ; l&#x27;implémentation STM32 est un projet Keil MDK ciblant STM32F413RGT6 avec intégration HAL. Le protocole définit l&#x27;adressage de bus à 16 nœuds (0–15), un débit en bauds fixe de 6 Mbps et des formules de conversion de rapport de réduction 288.35:1.</p>
+      <p>Le dépôt contient deux implémentations indépendantes du même protocole de contrôle de servomoteur : un module Python avec terminal série pour les tests et le débogage basés sur PC, et un projet de firmware basé sur HAL STM32F413RGT6 (Keil MDK) pour l&#x27;intégration embarquée. Les deux partagent une spécification de protocole (8N1, 6 Mbps half-duplex TTL, paquets de contrôle de 20 octets avec CRC32) documentée dans specs/protocol.md. Le protocole définit les en-têtes de paquets, les champs de mode, l&#x27;encodage des paramètres avec conversion virgule fixe, et un rapport de réduction de 288,35:1.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Hébergé sur Gitee par unitreerobotics, la division robotique d&#x27;Unitree Robotics (fabricant chinois de robots quadrupèdes). Cible le matériel de servo numérique propriétaire d&#x27;Unitree ; aucune intégration avec les plateformes cloud chinoises ou les organismes de normalisation détectée.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique des robots quadrupèdes (Go1, Go2, B1, B2), des humanoïdes (H1, G1) et le bras Z1 avec des servomoteurs articulaires sans balais propriétaires ; ce dépôt fournit des exemples de communication officiels pour l&#x27;intégration avec leurs actionneurs numériques de servos J288/S288.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Aucun équivalent direct connu — spécifique au protocole de servo Unitree ; comparable en portée aux bibliothèques de communication fournies par le fournisseur pour les actionneurs propriétaires (par exemple, documentation du protocole Dynamixel par Robotis).</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Bibliothèque de protocole Dynamixel (ROBOTIS), exemples de pilotes de moteurs pas à pas/servomoteurs Arduino (Arduino), pile de contrôle ROS avec abstractions hardware_interface (Open Robotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Documentation</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>1 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>0</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>9 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>3</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-07</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/digital_servo" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-cvi-mpi.fr.html"><div class="t"><span class="s tnum">★ 65</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/cvi_mpi</h4><p>Fournir des bibliothèques de codage/décodage multimédia et des API de traitement médias pour la série SoC SOPHGO CV18xx, qui intègre un processeur RISC-V avec des codecs vidéo et du matériel de traitement d&#x27;image.</p></a>
-<a class="rc" href="sophgo-sophgo-riscv-utils.fr.html"><div class="t"><span class="s tnum">★ 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/sophgo-riscv-utils</h4><p>Fournir des utilitaires et des outils pour les systèmes embarqués basés sur RISC-V, en particulier ceux fabriqués par SOPHGO (un fournisseur de SoC chinois). Le projet répond au besoin de support spécifique à RISC-V pour le développement et l&#x27;exécution sur les lignes de processeurs de SOPHGO.</p></a>
-<a class="rc" href="sophgo-osdrv.fr.html"><div class="t"><span class="s tnum">★ 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/osdrv</h4><p>Fournir des pilotes en espace noyau pour les SoC de la série CV18xx, permettant l&#x27;intégration du noyau Linux et l&#x27;abstraction matérielle pour le traitement multimédia et le contrôle des périphériques sur les processeurs RISC-V de Sophgo.</p></a></div></section>
+  <section class="related"><div class="lbl">Autres fiches en Robotique</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sdk2.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree_sdk2</h4><p>Fournir un SDK C++ unifié pour les robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1, G1) pour gérer la communication basée sur DDS, les requêtes d&#x27;état, le contrôle moteur et la transmission de données de capteurs sans exposer les détails des protocoles bas niveau.</p></a>
+<a class="rc" href="unitreerobotics-unitree-sdk2-python.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree_sdk2_python</h4><p>Fournir une interface Python pour Unitree SDK2, permettant le contrôle et la surveillance de l&#x27;état des robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1, G1) sur le middleware CycloneDDS. Abstrait la communication DDS et les APIs moteur/IMU/capteur pour le contrôle de robot haut niveau et bas niveau.</p></a>
+<a class="rc" href="unitreerobotics-unilidar-sdk2.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unilidar_sdk2</h4><p>Acquérir un nuage de points et des données IMU du LiDAR Unitree L2, configurer ses paramètres et publier les flux de capteurs dans les environnements ROS/ROS2. Fournit une interface unifiée sur le code natif C++, ROS 1 et les middleware ROS 2.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/digital_servo%20%E2%80%94%20&amp;fiche=unitreerobotics/digital_servo">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

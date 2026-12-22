@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_ros2 — Minerva (FR)</title>
-<meta name="description" content="Activer la communication native ROS2 avec les robots quadrupèdes Unitree (Go2, B2, H1) en exposant leur SDK basé sur CycloneDDS en tant que types de messages ROS2 standard, éliminant le besoin d&#x27;enca…">
+<meta name="description" content="Activer la communication native ROS2 avec les robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1) en tirant parti de la compatibilité du middleware CycloneDDS, éliminant le besoin d&#x27;encapsuler les…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-ros2.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-ros2.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-ros2.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_ros2 — Minerva (FR)">
-<meta property="og:description" content="Activer la communication native ROS2 avec les robots quadrupèdes Unitree (Go2, B2, H1) en exposant leur SDK basé sur CycloneDDS en tant que types de messages ROS2 standard, éliminant le besoin d&#x27;enca…">
+<meta property="og:description" content="Activer la communication native ROS2 avec les robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1) en tirant parti de la compatibilité du middleware CycloneDDS, éliminant le besoin d&#x27;encapsuler les…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-ros2.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_ros2 — Minerva (FR)">
-<meta name="twitter:description" content="Activer la communication native ROS2 avec les robots quadrupèdes Unitree (Go2, B2, H1) en exposant leur SDK basé sur CycloneDDS en tant que types de messages ROS2 standard, éliminant le besoin d&#x27;enca…">
+<meta name="twitter:description" content="Activer la communication native ROS2 avec les robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1) en tirant parti de la compatibilité du middleware CycloneDDS, éliminant le besoin d&#x27;encapsuler les…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -184,7 +184,7 @@ aside .src:hover{background:var(--signal-2)}
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>unitree_ros2</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-ros2.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">71<span class="unit">/100</span></span></div>
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">68<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Framework · Stable</div>
@@ -199,45 +199,42 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Activer la communication native ROS2 avec les robots quadrupèdes Unitree (Go2, B2, H1) en exposant leur SDK basé sur CycloneDDS en tant que types de messages ROS2 standard, éliminant le besoin d&#x27;encapsuler les interfaces SDK propriétaires.</p>
+      <p class="lede">Activer la communication native ROS2 avec les robots quadrupèdes et humanoïdes Unitree (Go2, B2, H1) en tirant parti de la compatibilité du middleware CycloneDDS, éliminant le besoin d&#x27;encapsuler les interfaces Unitree SDK2 de bas niveau pour chaque application ROS2.</p>
       <h2>Comment ça marche</h2>
-      <p>Le projet relie Unitree SDK2 (construit sur CycloneDDS 0.10.2) avec ROS2 en fournissant des définitions de messages ROS2 et des packages d&#x27;exemple. Il nécessite Ubuntu 20.04/22.04, ROS2 foxy/humble, le middleware CycloneDDS (compilé séparément pour foxy), libyaml-cpp-dev et rmw-cyclonedds-cpp. L&#x27;espace de travail contient cyclonedds_ws avec les packages de messages unitree_go et unitree_api, plus des applications d&#x27;exemple démontrant le contrôle et la communication du robot.</p>
+      <p>Le dépôt fournit les définitions de messages ROS2 et les applications d&#x27;exemple qui communiquent directement avec les robots Unitree via CycloneDDS, le même middleware DDS utilisé par ROS2. Il comprend deux espaces de travail : cyclonedds_ws (contenant les paquets ROS2 unitree_go et unitree_api avec définitions de messages) et example (contenant des exemples de contrôle). Supporté sur Ubuntu 20.04 (ROS2 Foxy) et Ubuntu 22.04 (ROS2 Humble) ; nécessite CycloneDDS 0.10.2, rmw-cyclonedds-cpp et libyaml-cpp-dev. Les robots eux-mêmes fonctionnent sur la pile propriétaire Unitree mais exposent une interface DDS.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Hébergé sur GitHub par unitreerobotics (Unitree Robotics, un fabricant chinois de robots quadrupèdes) ; aucune norme chinoise particulière ou lien avec un fournisseur de chipset au-delà de la plateforme robotique commerciale de l&#x27;auteur.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique les robots Go2, B2 et H1, qui communiquent tous nativement via CycloneDDS et sont programmés via Unitree SDK2. Ce wrapper ROS2 cible directement la plateforme et le matériel robotique d&#x27;Unitree sans couches de traduction intermédiaires.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">MoveIt2 (planification de mouvement ROS2), packages ROS2 de Clearpath Robotics (intégration ROS2 de robots commerciaux)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Pilote Boston Dynamics Spot ROS2 (Boston Dynamics), pile Clearpath Ridgeback ROS2 (Clearpath), intégration ANYmal ROS2 (ANYbotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>779 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>229</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>915 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>268</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-07</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree_ros2" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-qmini.fr.html"><div class="t"><span class="s tnum">★ 72</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/Qmini</h4><p>Fournir une plateforme de robot bipède entièrement open-source et imprimable en 3D avec documentation matérielle (nomenclature, fichiers STEP, schémas électriques), pile logicielle (URDF, intégration ROS via RoboTamer4Qmini) et procédures d&#x27;assemblage pour réduire les barrières à l&#x27;entrée pour les amateurs de robotique, les éducateurs et les chercheurs.</p></a>
-<a class="rc" href="paddlepaddle-paddleocr.fr.html"><div class="t"><span class="s tnum">★ 72</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>paddlepaddle/PaddleOCR</h4><p>Convertir les documents PDF et les images en données structurées prêtes pour les LLM (JSON/Markdown) pour les applications RAG et agents. Fournir une reconnaissance optique de caractères multilingue (100+ langues) et une analyse de mise en page de documents avec une haute précision et une empreinte de calcul réduite pour le déploiement en périphérie.</p></a>
-<a class="rc" href="unitreerobotics-unitree-rl-gym.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_rl_gym</h4><p>Fournit un pipeline d&#x27;entraînement par apprentissage par renforcement et un cadre de déploiement sim-to-real pour le contrôle de la locomotion des robots à pattes, comblant l&#x27;écart entre l&#x27;entraînement des politiques en simulation Isaac Gym et l&#x27;exécution sur des robots quadrupèdes et humanoïdes Unitree physiques (Go2, G1, H1).</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-mujoco.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree_mujoco</h4><p>Fournit un simulateur basé sur MuJoCo qui accepte les programmes de contrôle Unitree SDK2 (messages LowCmd, LowState, SportModeState, IMUState) sans modification, permettant la validation des contrôleurs moteurs et des observateurs d&#x27;état avant le déploiement sur des robots Unitree physiques.</p></a>
+<a class="rc" href="unitreerobotics-point-lio-unilidar.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/point_lio_unilidar</h4><p>Adapter l&#x27;algorithme d&#x27;odomètrie lidar-inertielle Point-LIO pour fonctionner avec les capteurs LiDAR L1 et L2 d&#x27;Unitree pour les robots mobiles à basse vitesse. Fournit l&#x27;intégration ROS et des exemples de lancement pour SLAM/cartographie avec le matériel Unitree.</p></a>
+<a class="rc" href="unitreerobotics-unitree-ros.fr.html"><div class="t"><span class="s tnum">score 70</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree_ros</h4><p>Fournit les interfaces de simulation ROS et de contrôle pour robots quadrupèdes, humanoïdes et manipulateurs Unitree dans Gazebo, permettant le contrôle articulaire bas niveau (couple, position, vitesse) sur un portefeuille diversifié de morphologies de robot sans nécessiter l&#x27;accès à du matériel réel.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_ros2%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_ros2">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

@@ -1,13 +1,13 @@
 ---
-## alibaba/MNN [MODIFIÉ]
+## alibaba/MNN
 **Type:** Framework
 **Domain:** Edge AI
 **Relevance score:** 60/100
-**Problem solved:** Deploy deep learning models (LLMs, diffusion models, vision transformers) with low latency and memory footprint on mobile devices, embedded systems, and IoT hardware; enable local inference without cloud dependency across heterogeneous chipsets (mobile SoCs, Qualcomm Hexagon DSPs, embedded CPUs).
-**How it works:** MNN is a C++/Python inference engine with modular backend architecture supporting multiple hardware accelerators: Qualcomm Hexagon DSP (via dedicated backend), mobile GPU/NPU integration, and fallback CPU execution. Core components include model quantization (INT4 W4A16 QAT), transformer runtime (MNN-LLM for Qwen/Baichuan/LLAMA), diffusion inference (MNN-Diffusion for Stable Diffusion), and vision model support. Build outputs are compact (173 MB for 300M-parameter models with INT4 quantization) with measured throughput targets (350 tokens/sec on iPhone). Reference implementation: MNN-Pocket-0.3B (Chinese/English instruction-following LLM).
-**Chinese specificity:** Alibaba-developed and battle-tested across 30+ internal apps (Taobao, Tmall, Youku, DingTalk). Integrated with Alibaba's model ecosystem (Qwen LLM series, Qwen-VL multimodal models). No explicit chipset vendor tie; targets commodity mobile SoCs and Qualcomm Hexagon DSPs available globally.
-**Western equivalent:** TensorFlow Lite (Google), MediaPipe (Google), CoreML (Apple), ONNX Runtime (Microsoft/open consortium)
-**Maturity:** Active (★ 11, 9 forks, updated 2026-12)
+**Problem solved:** Deploy deep learning models for inference on mobile devices and edge hardware with high throughput and low memory footprint. Provide a unified runtime that compiles models from multiple frameworks (ONNX, TensorFlow, PyTorch) and executes them on-device with hardware accelerators.
+**How it works:** MNN is a C++-based inference engine that accepts model definitions in ONNX, TensorFlow, and PyTorch formats, compiles them to an optimized intermediate representation, and executes inference via pluggable backends. Backends include CPU (ARM NEON, x86 SSE, Xtensa, RISC-V), GPU (Metal, OpenGL, OpenCL, Vulkan), NPU/DSP accelerators (Qualcomm Hexagon, Apple Neural Engine), and quantization support (INT8, INT4 QAT). The framework includes MNN-LLM for large language model inference on mobile and MNN-Diffusion for stable diffusion deployment. Build system is CMake; bindings provided for Android/iOS/Python.
+**Chinese specificity:** Developed by Alibaba's Taobao technology team and deployed in over 30 Alibaba mobile applications (Taobao, Tmall, Youku, DingTalk). MNN-Pocket-0.3B is a co-designed 300M-parameter LLM for Chinese/English instruction following, optimized for smartphone inference with 173 MB INT4 footprint.
+**Western equivalent:** TensorFlow Lite (Google), ONNX Runtime (Microsoft), CoreML (Apple), MediaPipe (Google)
+**Maturity:** Active (★ 11 on Gitee, 9 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/alibaba/MNN
 ---

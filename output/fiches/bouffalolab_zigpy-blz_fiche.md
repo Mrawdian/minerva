@@ -3,10 +3,10 @@
 **Type:** Library
 **Domain:** IoT
 **Relevance score:** 51/100
-**Problem solved:** Enable Bouffalo Lab Zigbee (BLZ) radio modules to integrate with zigpy, the open-source Python Zigbee stack, allowing Home Assistant ZHA and other zigpy-compatible platforms to control Zigbee devices via BLZ hardware.
-**How it works:** zigpy-blz is a Python library that acts as a radio driver adapter, translating between zigpy's generic Zigbee interface and Bouffalo Lab's proprietary Bouffalo Zigbee Serial Protocol (BZSP). It depends on the core zigpy library, communicates with BLZ radios over UART/serial, and can be installed via PyPI or directly from source. The library integrates with Home Assistant through ZHA (Zigbee Home Automation) or via the BLZ Custom ZHA Component, which bundles zigpy-blz automatically.
-**Chinese specificity:** Bouffalo Lab is a Chinese semiconductor vendor specializing in wireless IoT SoCs (BL602, BL808 series). zigpy-blz is their official integration driver for the BLZ Zigbee radio line, linking Home Assistant to Bouffalo's proprietary BZSP protocol stack.
-**Western equivalent:** zigpy-xbee (Digi XBee adapters), zigpy-deconz (Dresden Elektronik ConBee II), zigpy-znp (Texas Instruments Z-Stack)
+**Problem solved:** Integrate Bouffalo Lab's Zigbee (BLZ) radios with zigpy, enabling these radios to work with Home Assistant's ZHA (Zigbee Home Automation) integration and other zigpy-compatible platforms.
+**How it works:** zigpy-blz is a Python library that acts as a device driver for the zigpy Zigbee stack, implementing support for Bouffalo Lab Zigbee radios via the Bouffalo Zigbee Serial Protocol (BZSP). The library interfaces between zigpy (the core open-source Python Zigbee stack) and BLZ hardware, allowing Home Assistant ZHA and other zigpy consumers to communicate with Zigbee devices. Installation is via pip or PyPI; the library integrates with Home Assistant either directly or through the BLZ Custom ZHA Component.
+**Chinese specificity:** Bouffalo Lab (博流智能), a Nanjing-based independent fabless company, manufactures RISC-V wireless MCUs including the BL702/BL704/BL706 (BLE + Zigbee) and BL616/BL618 (Wi-Fi 6 + BLE + Zigbee) families that this library targets.
+**Western equivalent:** zigpy (Zigpy organization), ConBee II/RaspBee II driver (Phoscon), Dresden Elektronik ZigBee driver (open-source community)
 **Maturity:** Active (★ 8, 5 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/bouffalolab/zigpy-blz

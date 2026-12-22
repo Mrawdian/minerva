@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/unitree_rl_lab
 **Type:** Framework
-**Domain:** Edge AI
+**Domain:** Robotics
 **Relevance score:** 76/100
-**Problem solved:** Provides reinforcement learning training environments and sim-to-real deployment pipelines for Unitree quadruped and humanoid robots (Go2, H1, G1-29dof), bridging IsaacLab simulation with real hardware control via UDP-based network communication.
-**How it works:** Built on IsaacLab (NVIDIA's simulation framework) for training RL policies in simulation; includes C++ robot controllers in `deploy/robots/` that compile against unitree_sdk2 and can execute policies over Ethernet; supports MuJoCo as an alternative physics backend for sim-to-sim validation; policies are trained in Python using IsaacLab's gym-like interface, then exported and executed on-robot via compiled binaries that communicate via network sockets.
-**Chinese specificity:** Hosted on Gitee/GitHub by unitreerobotics; no particular Chinese specificity beyond the author.
-**Western equivalent:** OpenAI Gym + Ray RLlib (open-source RL baselines), NVIDIA Isaac Sim with built-in humanoid tasks, Boston Dynamics' Spot SDK (proprietary sim-to-real for quadrupeds)
+**Problem solved:** Provides reinforcement learning training environments and sim-to-real deployment tools for Unitree humanoid and quadruped robots (Go2, H1, G1). Bridges IsaacLab simulation with real robot control via unitree_sdk2 DDS communication.
+**How it works:** Built on IsaacLab (NVIDIA's physics simulation and RL framework) for training policies in simulation. Includes Python environments for Go2, H1, and G1-29dof robots. Sim2Sim uses MuJoCo physics engine via unitree_mujoco. Sim2Real deploys trained policies through C++ robot controllers compiled against unitree_sdk2, communicating with on-board robot firmware over DDS and Ethernet. Requires conda environment with Isaac Lab and Python installed.
+**Chinese specificity:** Unitree Robotics (Hangzhou) manufactures Go2, H1, and G1 humanoid robots that use their proprietary DDS-based unitree_sdk2 for firmware communication, distinguishing this from Western robot SDKs that typically rely on ROS or proprietary middlewares.
+**Western equivalent:** Boston Dynamics SDK (Boston Dynamics), Learning from Demonstrations (LfD) in Gazebo (Open Robotics), Isaac Sim RL examples (NVIDIA)
 **Maturity:** Stable (★ 1508, 361 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/unitree_rl_lab

@@ -1,13 +1,13 @@
 ---
 ## ByteDance/coap
-**Type :** Framework
+**Type :** Library
 **Domaine :** Edge AI
-**Score de pertinence :** 54/100
-**Problème résolu :** Réduire la consommation mémoire lors de l'entraînement de grands modèles de deep learning sans dégrader les performances finales.
-**Comment ça marche :** COAP utilise une projection de gradient basée sur la corrélation pour identifier et éliminer les gradients redondants lors de la rétropropagation. La méthode projette les gradients dans un sous-espace de faible rang en tenant compte des corrélations entre les paramètres, réduisant ainsi l'overhead computationnel. L'approche est validée sur des tâches de vision par ordinateur, traitement du langage naturel et modèles multimodaux, démontrant une accélération de l'entraînement avec convergence améliorée.
-**Spécificité chinoise :** Développé par ByteDance, leader chinois des applications mobiles et de l'IA, en collaboration avec Rutgers University. Représente l'effort de ByteDance pour optimiser l'entraînement de modèles à grande échelle dans un contexte de contraintes computationnelles.
-**Équivalent occidental :** LoRA (Low-Rank Adaptation), QLoRA, et autres méthodes de fine-tuning efficace en mémoire (Hugging Face, Meta)
+**Score de pertinence :** 51/100
+**Problème résolu :** COAP réduit la consommation mémoire et le temps d'entraînement lors de l'optimisation basée sur les gradients en projetant les mises à jour de gradient dans un sous-espace de faible rang, tout en maintenant ou en améliorant la convergence sur les modèles de vision, de langage et multimodaux.
+**Comment ça marche :** COAP est une bibliothèque d'optimisation d'entraînement basée sur PyTorch fournissant des remplaçants directs pour AdamW et Adafactor. La méthode utilise une projection de gradient consciente de la corrélation avec des rapports de rang configurables pour les couches matricielles et CNN, un paramètre d'intervalle de mise à jour et un facteur de reprojection. Elle est implémentée en Python et s'intègre aux boucles d'entraînement PyTorch standard ; des exemples sont fournis pour l'entraînement des modèles DDPM, ControlNet-SDXL et LLAMA.
+**Spécificité chinoise :** ByteDance (Beijing) est une grande entreprise internet chinoise. Le dépôt ne cible aucun matériel ou chipset chinois spécifique ; il s'agit d'une méthode générale d'optimisation d'entraînement pour les modèles de langage et de vision entraînables en PyTorch.
+**Équivalent occidental :** Techniques de compression de gradient PyTorch (Facebook/Meta), optimisation mémoire FSDP (Meta), DeepSpeed (Microsoft)
 **Maturité :** Expérimental (mis à jour 2025-03)
-**Langue :** EN
+**Langue :** Anglais
 **Gitee :** https://gitee.com/ByteDance/coap
 ---

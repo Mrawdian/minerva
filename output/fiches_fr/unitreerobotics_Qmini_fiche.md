@@ -2,12 +2,12 @@
 ## unitreerobotics/Qmini
 **Type :** Application
 **Domaine :** Robotique
-**Score de pertinence :** 72/100
-**Problème résolu :** Fournir une plateforme de robot bipède entièrement open-source et imprimable en 3D avec documentation matérielle (nomenclature, fichiers STEP, schémas électriques), pile logicielle (URDF, intégration ROS via RoboTamer4Qmini) et procédures d'assemblage pour réduire les barrières à l'entrée pour les amateurs de robotique, les éducateurs et les chercheurs.
-**Comment ça marche :** Qmini est un robot bipède construit autour de 11 servomoteurs Unitree 8010 (10 pour la locomotion, 1 pour l'expansion), contrôlés via Raspberry Pi 4 Model B comme plateforme de calcul de référence. La pile logicielle comprend un modèle URDF pour la simulation ROS/Gazebo et le framework RoboTamer4Qmini (hébergé séparément sur GitHub) pour le contrôle des mouvements et les algorithmes de marche. Tous les composants mécaniques sont imprimables en 3D ; l'assemblage nécessite des outils standard et prend 3 à 5 heures. Le projet fournit des fichiers STEP, une nomenclature, des schémas de blocs électriques et des instructions DIY au format PDF.
-**Spécificité chinoise :** Hébergé sur Gitee/GitHub par unitreerobotics ; aucune spécificité chinoise particulière au-delà de l'auteur. Unitree Robotics est une entreprise chinoise connue pour ses plateformes quadrupèdes commerciales, mais Qmini utilise des composants standard disponibles dans le commerce (Raspberry Pi, matériaux d'impression 3D génériques) et ne dépend pas de fournisseurs de puces chinoises ou d'écosystèmes propriétaires.
-**Équivalent occidental :** Boston Dynamics Spot (propriétaire), MIT Cheetah (académique, CAO ouverte), Ghost Robotics Minitaur (commercial), Unitree A1/Go2 (variantes commerciales fermées du même fournisseur)
-**Maturité :** Stable (★ 726, 97 forks, mis à jour 2025-09)
+**Score de pertinence :** 73/100
+**Problème résolu :** Fournir une plateforme de robot bipède complètement open-source, peu coûteuse et imprimable en 3D, qui peut être assemblée par des amateurs et des chercheurs sans fabrication personnalisée, réduisant ainsi les barrières à l'entrée du développement et de l'expérimentation en robotique.
+**Comment ça marche :** Qmini est une conception mécanique et électrique de robot bipède avec des modèles URDF pour la simulation en ROS. La pile logicielle de base est un projet distinct (RoboTamer4Qmini) qui gère le contrôle du robot. La plateforme de référence utilise un Raspberry Pi 4 Model B comme carte de calcul ; il intègre 11 moteurs sans balais Unitree 8010 (10 pour la locomotion, 1 pour les extensions). Les composants mécaniques sont imprimables en 3D ; l'assemblage nécessite des fixations standard et les moteurs. Le projet fournit une nomenclature, des fichiers STEP, des procédures d'assemblage et des schémas électriques.
+**Spécificité chinoise :** Unitree Robotics (宇树科技) est une entreprise de robotique basée à Hangzhou, connue pour ses robots quadrupèdes et humanoïdes (Go2, B2, H1, G1) et ses actionneurs propriétaires. Qmini utilise les moteurs 8010 d'Unitree, qui sont les mêmes actionneurs déployés dans les plateformes commerciales d'Unitree.
+**Équivalent occidental :** Boston Dynamics Spot SDK (Boston Dynamics), documentation MIT Cheetah/Mini Cheetah (MIT), plateforme Ghost Robotics (Ghost Robotics)
+**Maturité :** Expérimental (★ 950, 133 forks, mis à jour 2025-09)
 **Langue :** Anglais
 **GitHub :** https://github.com/unitreerobotics/Qmini
 ---

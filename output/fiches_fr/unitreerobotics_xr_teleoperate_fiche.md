@@ -3,10 +3,10 @@
 **Type :** Application
 **Domaine :** Robotique
 **Score de pertinence :** 78/100
-**Problème résolu :** Activer la téléopération à distance des robots humanoïdes Unitree (H1, H1.2, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en traduisant l'entrée spatiale des contrôleurs de réalité étendue en commandes articulaires de robot via un relais PC Linux.
-**Comment ça marche :** Architecture basée sur Python avec trois composants principaux : (1) televuer—serveur WebRTC/HTTPS pour la connexion sécurisée des appareils XR ; (2) teleimager—module de diffusion vidéo utilisant PyTurboJPEG et ZMQ pour un flux caméra à très faible latence ; (3) unitree_sdk2_python—SDK Robot pour communiquer avec les robots Unitree sur le réseau. Le déploiement nécessite Ubuntu 20.04+, un environnement conda, Pinocchio 3.1.0 pour la cinématique, et une intégration optionnelle de simulation Isaac Lab. L'entrée du contrôleur de main BrainCo est prise en charge à partir de la v1.6.
-**Spécificité chinoise :** Hébergé sur GitHub par unitreerobotics (Unitree Robotics est une entreprise chinoise de robotique basée à Hangzhou) ; aucun lien technique particulier avec les fournisseurs de puces ou normes chinoises au-delà de l'origine géographique de l'éditeur.
-**Équivalent occidental :** OpenTeleVision (implémentation de référence pour la téléopération), ROS 2 + MoveIt (pile alternative de planification des mouvements), pipeline de simulation Gazebo
+**Problème résolu :** Activer la téléopération à distance de robots humanoïdes Unitree (H1, G1, H2, R1) à partir de dispositifs XR (Apple Vision Pro, Meta Quest 3, PICO 4 Ultra Enterprise) sur réseau, traduisant la pose de la tête et l'entrée du contrôleur manuel en commandes articulaires du robot.
+**Comment ça marche :** Application Python construite sur unitree_sdk2_python (qui utilise DDS/CycloneDDS pour la communication avec le robot), pinocchio pour la cinématique inverse, et deux sous-modules personnalisés : teleimager (diffusion vidéo sur ZMQ utilisant PyTurboJPEG) et televuer (frontal WebRTC/HTTPS pour dispositifs XR). S'exécute sur PC Ubuntu 20.04/22.04 ; testé avec environnement conda épinglant pinocchio 3.1.0 et numpy 1.26.4. Intègre l'entrée du contrôleur manuel BrainCo aux côtés du suivi de dispositif XR standard.
+**Spécificité chinoise :** Unitree Robotics (Hangzhou) fabrique les robots humanoïdes H1, G1, H2 et R1 que ce dépôt téléopère ; le projet étend le unitree_sdk2_python propriétaire d'Unitree aux flux d'entrée XR.
+**Équivalent occidental :** Boston Dynamics Spot SDK (Boston Dynamics), Open Teleoperations Project (OpenTeleVision), Shadow Robot Teleoperation Suite (Shadow Robot Company)
 **Maturité :** Stable (★ 1763, 372 forks, mis à jour 2026-11)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/xr_teleoperate

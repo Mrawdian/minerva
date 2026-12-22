@@ -1,12 +1,12 @@
 ---
 ## kendryte/k230_rtos_sdk
-**Type :** Board Support Package
+**Type :** Framework
 **Domaine :** Embarqué
 **Score de pertinence :** 50/100
-**Problème résolu :** Fournir un SDK complet pour le SoC Kendryte K230 basé sur RT-Smart RTOS, permettant aux développeurs de construire des applications embarquées avec support MicroPython intégré pour le prototypage rapide sans dépendances envers des chaînes d'outils propriétaires.
-**Comment ça marche :** Le SDK regroupe RT-Smart (un OS temps réel), les pilotes du SoC K230, l'infrastructure de compilation (basée sur Docker ou Ubuntu 20.04/22.04 natif), et MicroPython via l'application de référence CanMV_K230. La sortie de compilation est une image disque compressée en gzip (RtSmart_*.img.gz) pour flashage via dd (Linux) ou outils Windows propriétaires. La boîte à outils inclut la chaîne d'outils compilateur, les composants BSP et la documentation pour la compilation de firmware personnalisé.
-**Spécificité chinoise :** Développé par Kendryte (嘉楠), un fabricant chinois de puces IA ayant son siège à Pékin. K230 est le SoC propriétaire de Kendryte ; le projet couple étroitement le portage RTOS et le SDK spécifiquement à cette architecture, avec le support technique canalisé via la communauté de développeurs de Kendryte (kendryte.com).
-**Équivalent occidental :** Zephyr SDK (Linux Foundation), ESP-IDF (Espressif), NuttX avec BSP fournisseur
+**Problème résolu :** Fournir un SDK complet basé sur RTOS et un environnement de développement pour le SoC RISC-V K230, regroupant le noyau temps réel RT-Smart, la chaîne d'outils et l'infrastructure de compilation du micrologiciel pour accélérer le développement d'applications embarquées sur le processeur edge-AI de Canaan.
+**Comment ça marche :** Le SDK K230 RTOS intègre le K230 de Canaan (cœurs T-Head C908, accélérateur KPU) avec RT-Smart, un RTOS chinois de RT-Thread. Il fournit un système de compilation basé sur Docker (ou compilation native Ubuntu 20.04/22.04), la génération d'images du micrologiciel et les liaisons CanMV_K230 MicroPython pour le prototypage. Le SDK inclut la chaîne d'outils, la configuration du noyau et les pilotes de périphériques ; les versions quotidiennes et stables sont hébergées sur le serveur de Canaan.
+**Spécificité chinoise :** Canaan Inc. (嘉楠科技, Beijing) conçoit la puce K230, un SoC RISC-V edge-AI avec accélérateur KPU intégré ; ce SDK est le cadre de développement officiel pour les clients K230 dans l'écosystème de Canaan.
+**Équivalent occidental :** nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics)
 **Maturité :** Actif (★ 20, 20 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/kendryte/k230_rtos_sdk

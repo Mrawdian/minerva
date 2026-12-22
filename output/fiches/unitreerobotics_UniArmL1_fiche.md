@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/UniArmL1
 **Type:** Framework
-**Domain:** Edge AI
+**Domain:** Robotics
 **Relevance score:** 74/100
-**Problem solved:** Provides a lightweight teleoperation framework for a 6-DOF robotic arm with standardized data collection (joint angles + camera frames at fixed frequency) that integrates directly with imitation learning training pipelines, addressing the gap between hardware teleoperation and downstream ML workflow.
-**How it works:** Python-based framework supporting three input modes (VR controller via XRoboToolkit, keyboard, leader-follower) controlling a 6-DOF arm over serial ports (default /dev/ttyACM1, /dev/ttyACM2). Data recording captures joint states and multi-camera streams at configurable Hz (default 50 Hz), outputting datasets compatible with unitree_lerobot (Hugging Face LeRobot fork). Uses URDF models for kinematics and Meshcat for visualization; depends on standard robotics libraries (scipy, numpy) and XRoboToolkit-PC-Service for VR input.
-**Chinese specificity:** Hosted on GitHub by unitreerobotics (Unitree Robotics, Chinese robotics company); no particular Chinese chipset vendor or standard tie—purely a software teleoperation/data-collection framework independent of silicon implementation.
-**Western equivalent:** LeRobot (Hugging Face), Mobile ALOHA (Stanford — Python teleoperation + data collection for imitation learning), PyBullet + custom teleoperation scripts
+**Problem solved:** Provides a lightweight teleoperation framework for a 6-DOF robotic arm with three control modes (VR controller, keyboard, leader-follower) and standardized data collection pipeline that integrates directly with imitation learning training via unitree_lerobot.
+**How it works:** Python-based teleoperation system supporting VR input (via XRoboToolkit on Pico VR headsets), keyboard input, and physical leader-arm mirroring. Data collection records joint angles and camera images at configurable frequency (default 50 Hz) to disk. Uses URDF models for arm kinematics and Meshcat for optional 3D visualization. Serial communication (RS-232/USB-to-serial) connects to UniArmL1 arm hardware; collected datasets are formatted for direct consumption by unitree_lerobot (HuggingFace LeRobot framework).
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) is a Chinese quadruped and humanoid robot manufacturer. The UniArmL1 is Unitree's own open-source 6-DOF arm with 3D-printable components and integration into the Unitree ecosystem; datasets collected feed into unitree_lerobot, Unitree's imitation learning pipeline.
+**Western equivalent:** PyBullet with teleoperation extensions (CMU), Pybind11 robotics bindings (open-source), Mobile ALOHA teleoperation codebase (Stanford)
 **Maturity:** Active (★ 39, 8 forks, updated 2026-08)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/UniArmL1

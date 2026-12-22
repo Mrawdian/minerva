@@ -1,13 +1,13 @@
 ---
 ## sophgo/vllm-tpu
 **Type:** Framework
-**Domain:** Embedded
-**Relevance score:** 57/100
-**Problem solved:** Enable inference of large language models (LLaMa, Qwen, DeepSeek) on Sophon TPU SG2260 accelerators by porting vLLM v0.11.0 to support TPU-specific execution paths, quantization formats (w4a16, FP8, BF16), and multi-chip topologies.
-**How it works:** Fork of vLLM v0.11.0 with TPU backend integration for Sophon SG2260 hardware. Supports model inference in both Cmodel (CPU-emulated) and Device (native TPU) modes via Docker containers. Includes Torch-TPU wheel package for tensor operations, tpuv7 runtime/driver stack (v1.1.3), and weight reordering cache for quantized models. Tested on Llama2/3.1, Qwen2/2.5, QwQ, LLaVa, and DeepSeek model families with FP16, BF16, FP8, and w4a16 quantization.
-**Chinese specificity:** Sophgo is a Chinese semiconductor company specializing in AI accelerators; the SG2260 is their TPU product line. Project integrates with Sophgo's proprietary tpuv7 runtime and driver ecosystem. Model weights sourced from Chinese platforms (ModelScope, Gitee AI) alongside HuggingFace.
-**Western equivalent:** vLLM (Meta/LLM community), TensorRT-LLM (NVIDIA), Ollama (local inference), MLX (Apple Silicon)
-**Maturity:** Experimental (★ 6, 1 forks, updated 2025-12)
+**Domain:** Edge AI
+**Relevance score:** 43/100
+**Problem solved:** Enable inference of large language models (LLaMa, Qwen, DeepSeek) on Sophgo's Sophon TPU SG2260 accelerator by adapting vLLM v0.11.0 to support the proprietary TPU backend and quantization schemes (w4a16, FP8, BF16).
+**How it works:** Fork of vLLM that integrates Sophgo's TPU runtime library (tpuv7-driver, tpuv7-runtime) for model inference on the SG2260 chip. Supports both Cmodel (CPU-based simulation via oneDNN) and Device (direct TPU hardware) execution modes. Provides Docker images with pre-built environments, model weight reordering cache, and multi-chip topology mapping (c2c). Written in Python (vLLM base) with C++ bindings to the TPU SDK. Tested LLM architectures include Llama, Qwen, DeepSeek, and multimodal variants (LLaVa, Qwen-VL).
+**Chinese specificity:** Sophgo (算能科技), a Chinese fabless company, designs the Sophon BM1684/BM1684X/BM1688 TPU inference SoCs and the SG2260 accelerator targeted by this project. The repository bundles models from Chinese communities (ModelScope, Gitee AI) and includes optimizations for quantization formats commonly deployed in Alibaba's Qwen and Baidu ecosystem.
+**Western equivalent:** vLLM (Meta), TensorRT-LLM (NVIDIA), Ollama (open-source)
+**Maturity:** Experimental (★ 10, 1 forks, updated 2025-12)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/sophgo/vllm-tpu
 ---

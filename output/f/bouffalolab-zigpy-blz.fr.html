@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/zigpy-blz — Minerva (FR)</title>
-<meta name="description" content="Permettre aux modules radio Zigbee Bouffalo Lab (BLZ) de s&#x27;intégrer à zigpy, la pile Zigbee Python open-source, permettant à Home Assistant ZHA et aux autres plateformes compatibles zigpy de contrôle…">
+<meta name="description" content="Intégrer les radios Zigbee de Bouffalo Lab (BLZ) avec zigpy, permettant à ces radios de fonctionner avec l&#x27;intégration ZHA (Zigbee Home Automation) de Home Assistant et d&#x27;autres plates-formes compati…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/bouffalolab-zigpy-blz.fr.html"><link rel="alternate" hreflang="en" href="/f/bouffalolab-zigpy-blz.html"><link rel="alternate" hreflang="fr" href="/f/bouffalolab-zigpy-blz.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/zigpy-blz — Minerva (FR)">
-<meta property="og:description" content="Permettre aux modules radio Zigbee Bouffalo Lab (BLZ) de s&#x27;intégrer à zigpy, la pile Zigbee Python open-source, permettant à Home Assistant ZHA et aux autres plateformes compatibles zigpy de contrôle…">
+<meta property="og:description" content="Intégrer les radios Zigbee de Bouffalo Lab (BLZ) avec zigpy, permettant à ces radios de fonctionner avec l&#x27;intégration ZHA (Zigbee Home Automation) de Home Assistant et d&#x27;autres plates-formes compati…">
 <meta property="og:url" content="/f/bouffalolab-zigpy-blz.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/zigpy-blz — Minerva (FR)">
-<meta name="twitter:description" content="Permettre aux modules radio Zigbee Bouffalo Lab (BLZ) de s&#x27;intégrer à zigpy, la pile Zigbee Python open-source, permettant à Home Assistant ZHA et aux autres plateformes compatibles zigpy de contrôle…">
+<meta name="twitter:description" content="Intégrer les radios Zigbee de Bouffalo Lab (BLZ) avec zigpy, permettant à ces radios de fonctionner avec l&#x27;intégration ZHA (Zigbee Home Automation) de Home Assistant et d&#x27;autres plates-formes compati…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Permettre aux modules radio Zigbee Bouffalo Lab (BLZ) de s&#x27;intégrer à zigpy, la pile Zigbee Python open-source, permettant à Home Assistant ZHA et aux autres plateformes compatibles zigpy de contrôler les appareils Zigbee via le matériel BLZ.</p>
+      <p class="lede">Intégrer les radios Zigbee de Bouffalo Lab (BLZ) avec zigpy, permettant à ces radios de fonctionner avec l&#x27;intégration ZHA (Zigbee Home Automation) de Home Assistant et d&#x27;autres plates-formes compatibles avec zigpy.</p>
       <h2>Comment ça marche</h2>
-      <p>zigpy-blz est une bibliothèque Python qui agit comme adaptateur de pilote radio, traduisant entre l&#x27;interface Zigbee générique de zigpy et le protocole série Zigbee Bouffalo propriétaire de Bouffalo Lab (BZSP). Elle dépend de la bibliothèque zigpy centrale, communique avec les radios BLZ via UART/série, et peut être installée via PyPI ou directement à partir de la source. La bibliothèque s&#x27;intègre à Home Assistant via ZHA (Zigbee Home Automation) ou via le composant ZHA personnalisé BLZ, qui regroupe automatiquement zigpy-blz.</p>
+      <p>zigpy-blz est une bibliothèque Python qui agit comme un pilote de périphérique pour la pile Zigbee zigpy, mettant en œuvre le support des radios Zigbee de Bouffalo Lab via le protocole série Zigbee de Bouffalo (BZSP). La bibliothèque établit une interface entre zigpy (la pile Zigbee Python open-source principale) et le matériel BLZ, permettant à Home Assistant ZHA et aux autres consommateurs zigpy de communiquer avec les périphériques Zigbee. L&#x27;installation se fait via pip ou PyPI; la bibliothèque s&#x27;intègre avec Home Assistant directement ou via le composant ZHA personnalisé BLZ.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Bouffalo Lab est un fournisseur de semi-conducteurs chinois spécialisé dans les SoC IoT sans fil (série BL602, BL808). zigpy-blz est leur pilote d&#x27;intégration officiel pour la ligne de radios Zigbee BLZ, reliant Home Assistant à la pile de protocoles BZSP propriétaire de Bouffalo.</p>
+      <p>Bouffalo Lab (博流智能), une entreprise fabless indépendante basée à Nankin, fabrique des MCU sans fil RISC-V, notamment les familles BL702/BL704/BL706 (BLE + Zigbee) et BL616/BL618 (Wi-Fi 6 + BLE + Zigbee) que cette bibliothèque cible.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">zigpy-xbee (adaptateurs Digi XBee), zigpy-deconz (Dresden Elektronik ConBee II), zigpy-znp (Texas Instruments Z-Stack)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">zigpy (organisation Zigpy), pilote ConBee II/RaspBee II (Phoscon), pilote ZigBee de Dresden Elektronik (communauté open-source)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
@@ -218,24 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en IoT</div>
-    <div class="rel-grid"><a class="rc" href="bouffalolab-bouffalolab-skills.fr.html"><div class="t"><span class="s tnum">★ 67</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/bouffalolab-skills</h4><p>Automatiser les entretiens de triage structurés pour le débogage de consommation d&#x27;énergie WiFi des puces Bouffalo en guidant les clients à travers un questionnaire hiérarchisé par priorité (niveaux de gravité P0/P1/P2, 11 modules diagnostiques) en plusieurs langues, générant des rapports markdown multilingues avec validation de complétude.</p></a>
-<a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html"><div class="t"><span class="s tnum">★ 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Fournit un pont microcode qui expose une API compatible WiFiS3 sur les connexions USB et série existantes de l&#x27;Arduino UNO R4 WiFi, en découplant la logique applicative sur le MCU RA4M1 de la gestion de la pile sans fil sur un coprocesseur BL616CL, tout en maintenant la compatibilité avec ArduinoBLE et les outils Arduino standard.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-rainmaker.fr.html"><div class="t"><span class="s tnum">score 55</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>EspressifSystems/esp-rainmaker</h4><p>Fournit un SDK firmware et un système d&#x27;approvisionnement connecté au cloud pour les appareils ESP32 permettant le contrôle et la surveillance à distance sans configuration cloud manuelle. Abstrait la définition des appareils et la gestion des paramètres de sorte que les applications téléphoniques puissent générer dynamiquement l&#x27;interface utilisateur en fonction des capacités déclarées par le firmware.</p></a>
+<a class="rc" href="espressifsystems-esp-iot-bridge.fr.html"><div class="t"><span class="s tnum">score 60</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>EspressifSystems/esp-iot-bridge</h4><p>Fournit un framework pour que les SoCs ESP32 et de la série ESP32-C/H/P fonctionnent comme des ponts réseau, en traduisant entre plusieurs interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet) et en permettant aux appareils sans connectivité réseau native d&#x27;accéder à Internet via la connexion du pont.</p></a>
+<a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Permettre à Arduino UNO R4 WiFi (MCU RA4M1 associé à un coprocesseur sans fil BL616CL) de communiquer avec le BL616CL via série USB et d&#x27;exposer une interface compatible WiFiS3, tout en prenant en charge BLE via ArduinoBLE et le débogage CMSIS-DAP sur une seule connexion USB.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20bouffalolab/zigpy-blz%20%E2%80%94%20&amp;fiche=bouffalolab/zigpy-blz">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

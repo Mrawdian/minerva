@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kendryte/k230_rtos_docs — Minerva</title>
-<meta name="description" content="Provides comprehensive documentation for the Canaan Kendryte K230 RTOS-only SDK, covering SDK compilation, firmware flashing, application development, AI/multimedia APIs, and hardware compatibility—e…">
+<meta name="description" content="Provides comprehensive bilingual (Chinese–English) documentation for the K230 RTOS-only SDK, covering firmware compilation, flashing, application and AI development, and hardware compatibility.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/kendryte-k230-rtos-docs.html"><link rel="alternate" hreflang="fr" href="/f/kendryte-k230-rtos-docs.fr.html"><link rel="alternate" hreflang="en" href="/f/kendryte-k230-rtos-docs.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="kendryte/k230_rtos_docs — Minerva">
-<meta property="og:description" content="Provides comprehensive documentation for the Canaan Kendryte K230 RTOS-only SDK, covering SDK compilation, firmware flashing, application development, AI/multimedia APIs, and hardware compatibility—e…">
+<meta property="og:description" content="Provides comprehensive bilingual (Chinese–English) documentation for the K230 RTOS-only SDK, covering firmware compilation, flashing, application and AI development, and hardware compatibility.">
 <meta property="og:url" content="/f/kendryte-k230-rtos-docs.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="kendryte/k230_rtos_docs — Minerva">
-<meta name="twitter:description" content="Provides comprehensive documentation for the Canaan Kendryte K230 RTOS-only SDK, covering SDK compilation, firmware flashing, application development, AI/multimedia APIs, and hardware compatibility—e…">
+<meta name="twitter:description" content="Provides comprehensive bilingual (Chinese–English) documentation for the K230 RTOS-only SDK, covering firmware compilation, flashing, application and AI development, and hardware compatibility.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides comprehensive documentation for the Canaan Kendryte K230 RTOS-only SDK, covering SDK compilation, firmware flashing, application development, AI/multimedia APIs, and hardware compatibility—eliminating fragmentation across scattered sources for K230 developers.</p>
+      <p class="lede">Provides comprehensive bilingual (Chinese–English) documentation for the K230 RTOS-only SDK, covering firmware compilation, flashing, application and AI development, and hardware compatibility.</p>
       <h2>How it works</h2>
-      <p>Bilingual (Chinese/English) documentation repository using Markdown and Sphinx-based HTML generation. Covers SDK build procedures, flashing tools, C/C++ application development APIs, AI inference frameworks, multimedia support, and hardware compatibility matrices. Requires Python 3, Sphinx dependencies, and a remote template server (WEB_DOCS_BUILDER_URL) for HTML rendering. Documentation organized into quick-start guides, API references, advanced development topics, and FAQ sections.</p>
+      <p>Documentation repository covering the Canaan K230 RTOS SDK, which targets K230 SoCs (dual T-Head C908 RISC-V cores with KPU accelerator). Content spans SDK build procedures, bootloader/firmware flashing, application development APIs, AI model compilation via nncase, multimedia support, and hardware compatibility. Documentation is authored in Markdown with bilingual structure (zh/ and en/ directories) and can be built into HTML via Python and Sphinx; build process requires Python 3, Sphinx dependencies, and an external template server.</p>
       <h2>Chinese specificity</h2>
-      <p>Maintained by Canaan (嘉楠), vendor of the Kendryte K230 RISC-V SoC; this is the official documentation for the K230 RTOS SDK ecosystem, integral to Canaan&#x27;s embedded AI and IoT positioning in the Chinese market.</p>
+      <p>Canaan Inc. (嘉楠科技) develops the K230 edge-AI SoC with T-Head RISC-V cores and proprietary KPU (Knowledge Processing Unit) for neural-network acceleration; nncase is Canaan&#x27;s compiler for quantizing and mapping models to the KPU.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Zephyr RTOS documentation (Linux Foundation), ESP-IDF documentation (Espressif), Nordic nRF SDK documentation (Nordic Semiconductor)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Pico SDK documentation (Raspberry Pi), nRF Connect SDK documentation (Nordic Semiconductor), STM32 reference manuals and middleware documentation (STMicroelectronics)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Documentation</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="embedfire-ebf-ra-motor-download-data.html"><div class="t"><span class="s tnum">★ 30</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>Embedfire/ebf_ra_motor_download_data</h4><p>to be confirmed — the README is a boilerplate GitLab template with no substantive project description. The repository name suggests motor control firmware download/flashing utilities for Renesas RA MCUs, but no technical problem statement is articulated.</p></a>
-<a class="rc" href="sophgo-mcu.html"><div class="t"><span class="s tnum">★ 41</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/mcu</h4><p>Cannot be determined from available metadata. The repository has no accessible description, README, or directory structure information to identify the specific technical problem it addresses.</p></a>
-<a class="rc" href="rtthread-rtthread-manual-doc.html"><div class="t"><span class="s tnum">★ 43</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>rtthread/rtthread-manual-doc</h4><p>Provide comprehensive and collaborative documentation for the RT-Thread real-time kernel, covering programming, architecture, and embedded operating system usage.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="bouffalolab-toolchain.html"><div class="t"><span class="s tnum">score 31</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>bouffalolab/toolchain</h4><p>Distribute pre-built RISC-V cross-compiler toolchains (GCC 14.3, legacy XuanTie GCC, Zephyr GCC) for Bouffalo Lab MCUs and T-Head RISC-V processors across multiple host platforms (macOS ARM64, Linux ARM64/x86_64, Windows x86_64), eliminating the need for developers to build from source.</p></a>
+<a class="rc" href="kendryte-k230-rtos-sdk.html"><div class="t"><span class="s tnum">score 50</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>kendryte/k230_rtos_sdk</h4><p>Provide a complete RTOS-based SDK and development environment for the K230 RISC-V SoC, bundling the RT-Smart real-time kernel, toolchain, and firmware build infrastructure to accelerate embedded application development on Canaan&#x27;s edge-AI processor.</p></a>
+<a class="rc" href="sophgo-ramdisk.html"><div class="t"><span class="s tnum">score 53</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/ramdisk</h4><p>Provide a standard rootfs configuration and build tooling for Sophgo&#x27;s CV18xx vision SoCs, enabling rapid filesystem assembly and deployment for embedded vision applications.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20kendryte/k230_rtos_docs%20%E2%80%94%20&amp;fiche=kendryte/k230_rtos_docs">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

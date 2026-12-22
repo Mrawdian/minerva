@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/unitree_sdk2
-**Type:** Library
-**Domain:** Edge AI
+**Type:** Framework
+**Domain:** Robotics
 **Relevance score:** 66/100
-**Problem solved:** Provides a C++ SDK for communicating with Unitree quadruped robots (Go1, Go2, B1, H1 series) across heterogeneous hardware (aarch64 and x86_64), abstracting low-level locomotion control, state telemetry, and sensor fusion interfaces.
-**How it works:** Written in C++ with CMake-based build system targeting Ubuntu 20.04 LTS (GCC 9.4.0). Core dependencies include Eigen3 (linear algebra), libyaml-cpp (configuration), Boost (utilities), and libfmt (string formatting). Provides header-only and compiled library interfaces for robot motion commands, IMU/joint state feedback, and wireless communication protocols. Examples demonstrate integration via CMake find_package() pattern.
-**Chinese specificity:** Developed by Unitree Robotics, a Chinese quadruped robotics company. SDK targets proprietary Unitree robots (Go1, Go2, B1, H1) which use custom motion controllers; no direct chipset vendor (HiSilicon, Rockchip, Espressif) dependency documented. No WeChat/Alipay/Baidu Cloud integration noted.
-**Western equivalent:** Boston Dynamics Spot SDK, ANYmal API (ANYbotics), Clearpath Robotics middleware stack — domain-specific robot motion libraries rather than general-purpose equivalents.
+**Problem solved:** Provide a unified C++ SDK for Unitree quadruped and humanoid robots (Go2, B2, H1, G1) to handle DDS-based communication, state queries, motion control, and sensor data streaming without exposing low-level protocol details.
+**How it works:** The SDK is a C++ library built on CMake (3.10+) with dependencies on libyaml-cpp, Eigen3, Boost, and libfmt. It supports aarch64 and x86_64 Linux (Ubuntu 20.04 LTS). Communication uses CycloneDDS for real-time messaging between the host controller and robot. Applications link against the SDK via CMake's find_package() and invoke control/sensor APIs; examples demonstrate motion commands and state monitoring.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures the quadruped robots Go2, B2 and humanoids H1, G1 that this SDK controls. The library abstracts Unitree's DDS-based proprietary robot communication layer.
+**Western equivalent:** ROS 2 (Open Robotics), Spot SDK (Boston Dynamics), Clearpath Robotics motion control libraries (Clearpath Robotics)
 **Maturity:** Stable (★ 1501, 409 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/unitree_sdk2

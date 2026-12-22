@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-at — Minerva</title>
-<meta name="description" content="Provides a standardized AT command interface for Espressif ESP32/ESP8266/ESP32-S2 SoCs to enable wireless connectivity (Wi-Fi, Bluetooth) integration with resource-constrained host processors without…">
+<meta name="description" content="Provide a standardized AT command interface for Espressif ESP32 and ESP8266 SoCs to enable resource-constrained host platforms (microcontrollers, embedded systems) to control Wi-Fi and Bluetooth conn…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/espressifsystems-esp-at.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-at.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-at.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-at — Minerva">
-<meta property="og:description" content="Provides a standardized AT command interface for Espressif ESP32/ESP8266/ESP32-S2 SoCs to enable wireless connectivity (Wi-Fi, Bluetooth) integration with resource-constrained host processors without…">
+<meta property="og:description" content="Provide a standardized AT command interface for Espressif ESP32 and ESP8266 SoCs to enable resource-constrained host platforms (microcontrollers, embedded systems) to control Wi-Fi and Bluetooth conn…">
 <meta property="og:url" content="/f/espressifsystems-esp-at.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-at — Minerva">
-<meta name="twitter:description" content="Provides a standardized AT command interface for Espressif ESP32/ESP8266/ESP32-S2 SoCs to enable wireless connectivity (Wi-Fi, Bluetooth) integration with resource-constrained host processors without…">
+<meta name="twitter:description" content="Provide a standardized AT command interface for Espressif ESP32 and ESP8266 SoCs to enable resource-constrained host platforms (microcontrollers, embedded systems) to control Wi-Fi and Bluetooth conn…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=EspressifSystems">EspressifSystems</a><span class="sep">/</span><span>esp-at</span><span style="margin-left:auto"><a href="espressifsystems-esp-at.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-iot);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">73<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">IoT</span></div>
     <div class="rmeta">Framework · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>EspressifSystems/esp-at</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag iot"><span class="d"></span>IoT</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a standardized AT command interface for Espressif ESP32/ESP8266/ESP32-S2 SoCs to enable wireless connectivity (Wi-Fi, Bluetooth) integration with resource-constrained host processors without requiring full TCP/IP stack implementation on the host side.</p>
+      <p class="lede">Provide a standardized AT command interface for Espressif ESP32 and ESP8266 SoCs to enable resource-constrained host platforms (microcontrollers, embedded systems) to control Wi-Fi and Bluetooth connectivity without implementing full TCP/IP stacks on the host.</p>
       <h2>How it works</h2>
-      <p>AT command firmware framework built on top of ESP-IDF and ESP8266-RTOS-SDK, running on the target Espressif SoC (ESP32, ESP32-C2, ESP32-C3, ESP32-C5, ESP32-C6, ESP32-C61, ESP32-S2). Implements a command-response protocol layer with built-in Wi-Fi, Bluetooth LE, and MQTT command sets. Host communicates via UART or SPI serial interface. Supports custom AT command definition. Available in pre-compiled binary releases for multiple chip variants.</p>
+      <p>ESP-AT is an AT command firmware framework built on ESP-IDF and ESP8266-RTOS-SDK, running on-chip on ESP32-C2, ESP32-C3, ESP32-C5, ESP32-C6, ESP32-C61, ESP32, and ESP32-S2 SoCs (Xtensa and RISC-V cores). The framework exposes a large command set over UART/SPI and handles Wi-Fi, Bluetooth, TCP/IP, DNS, TLS, and custom user-defined commands; a host MCU sends ASCII AT commands and parses text responses. Written in C, it depends on the vendor&#x27;s ESP-IDF or ESP8266-RTOS-SDK, and supports Windows, Linux, and macOS build hosts.</p>
       <h2>Chinese specificity</h2>
-      <p>Official Espressif Systems (Shanghai-based WiFi/Bluetooth SoC vendor) firmware framework; mirrored on Gitee CN. No integration with Alipay/WeChat/Baidu Cloud or adherence to Chinese standards beyond serving as Espressif&#x27;s primary AT solution for the Chinese market.</p>
+      <p>Espressif Systems (Shanghai) is the fabless designer of the ESP32 and ESP8266 SoC families. This project targets Espressif&#x27;s Wi-Fi and Bluetooth SoCs exclusively, which are widely deployed in Chinese IoT and smart-device markets.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Nordic Semiconductor nRF5 SDK AT mode, Texas Instruments SimpleLink SDK AT command sets, Qualcomm/Snapdragon Modem AT interfaces — but ESP-AT is Espressif&#x27;s proprietary offering for its own SoC lineup.</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Arduino AT Command Interpreter (Arduino), Mbed OS AT-command modem driver support (Arm Mbed), u-blox AT Command Set for cellular modules (u-blox)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-adf.html"><div class="t"><span class="s tnum">★ 74</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-adf</h4><p>Provides a product-oriented application framework for ESP32/ESP32-S2 audio and video development, abstracting ESP-IDF low-level components (OS, drivers, network stack) into reusable services (audio playback, video playback, battery monitoring, OTA) callable via Model Context Protocol.</p></a>
-<a class="rc" href="rtthread-rsoc-rtt.html"><div class="t"><span class="s tnum">★ 74</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>rtthread/rsoc-rtt</h4><p>This repository does not solve a technical problem; it is a collection of student notes and assignments from the RT-Thread summer internship program, documenting kernel, driver, and system-level learning materials.</p></a>
-<a class="rc" href="openluat-luatos.html"><div class="t"><span class="s tnum">★ 72</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>openLuat/LuatOS</h4><p>Enable rapid IoT device firmware development via Lua scripting on Hezhou&#x27;s cellular modules (Air8000/Air8101/Air780E series), avoiding proprietary C-based SDKs while supporting cellular, peripherals, and sensor integration through 1000+ APIs.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in IoT</div>
+    <div class="rel-grid"><a class="rc" href="openluat-luatos.html"><div class="t"><span class="s tnum">score 72</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>openLuat/LuatOS</h4><p>Enable Lua scripting for rapid prototyping and development on cellular IoT modules (Air780E, Air8000 series) and MCUs, reducing time-to-market for firmware via high-level scripting instead of C.</p></a>
+<a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Enable Arduino UNO R4 WiFi (RA4M1 MCU paired with BL616CL wireless coprocessor) to communicate with the BL616CL over USB serial and expose a WiFiS3-compatible interface, while also supporting BLE via ArduinoBLE and CMSIS-DAP debugging on a single USB connection.</p></a>
+<a class="rc" href="espressifsystems-esp-insights.html"><div class="t"><span class="s tnum">score 78</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>EspressifSystems/esp-insights</h4><p>Enable remote diagnostics and observability for ESP devices deployed in the field by capturing and uploading error logs, warnings, metrics, coredumps, and reset reasons to a cloud dashboard, allowing developers to identify field-specific issues that cannot be reproduced in the lab.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20EspressifSystems/esp-at%20%E2%80%94%20&amp;fiche=EspressifSystems/esp-at">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

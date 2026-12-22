@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/bouffalo_sdk — Minerva</title>
-<meta name="description" content="Unify firmware builds for heterogeneous Bouffalo Lab MCU families (BL602, BL702, BL616, BL618) under a single SDK, eliminating fragmentation between separate bl_mcu_sdk and bl_iot_sdk codebases and p…">
+<meta name="description" content="Unify firmware development across multiple RISC-V wireless MCU families (BL602, BL702, BL616, BL618) under a single SDK, codebase, and peripheral abstraction layer (LHAL), eliminating the need to mai…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/bouffalolab-bouffalo-sdk.html"><link rel="alternate" hreflang="fr" href="/f/bouffalolab-bouffalo-sdk.fr.html"><link rel="alternate" hreflang="en" href="/f/bouffalolab-bouffalo-sdk.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/bouffalo_sdk — Minerva">
-<meta property="og:description" content="Unify firmware builds for heterogeneous Bouffalo Lab MCU families (BL602, BL702, BL616, BL618) under a single SDK, eliminating fragmentation between separate bl_mcu_sdk and bl_iot_sdk codebases and p…">
+<meta property="og:description" content="Unify firmware development across multiple RISC-V wireless MCU families (BL602, BL702, BL616, BL618) under a single SDK, codebase, and peripheral abstraction layer (LHAL), eliminating the need to mai…">
 <meta property="og:url" content="/f/bouffalolab-bouffalo-sdk.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/bouffalo_sdk — Minerva">
-<meta name="twitter:description" content="Unify firmware builds for heterogeneous Bouffalo Lab MCU families (BL602, BL702, BL616, BL618) under a single SDK, eliminating fragmentation between separate bl_mcu_sdk and bl_iot_sdk codebases and p…">
+<meta name="twitter:description" content="Unify firmware development across multiple RISC-V wireless MCU families (BL602, BL702, BL616, BL618) under a single SDK, codebase, and peripheral abstraction layer (LHAL), eliminating the need to mai…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -187,28 +187,28 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">66<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
-    <div class="rmeta">Board Support Package · Active</div>
+    <div class="rmeta">Framework · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>bouffalolab/bouffalo_sdk</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Board Support Package</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Unify firmware builds for heterogeneous Bouffalo Lab MCU families (BL602, BL702, BL616, BL618) under a single SDK, eliminating fragmentation between separate bl_mcu_sdk and bl_iot_sdk codebases and providing a consistent peripheral abstraction layer (LHAL) across chips with different core architectures and wireless capabilities.</p>
+      <p class="lede">Unify firmware development across multiple RISC-V wireless MCU families (BL602, BL702, BL616, BL618) under a single SDK, codebase, and peripheral abstraction layer (LHAL), eliminating the need to maintain separate bl_mcu_sdk and bl_iot_sdk repositories.</p>
       <h2>How it works</h2>
-      <p>The SDK consolidates CMake-based build infrastructure, GCC 14.3 toolchain, and the LHAL peripheral abstraction layer to expose GPIO, UART, SPI, I2C, DMA, ADC, USB, AES, SHA, PKA, and other hardware interfaces with uniform APIs. It bundles FreeRTOS, lwIP, mbedTLS, LVGL 8/9, CherryUSB, FatFS, LittleFS, OpenAMP, and WAMR as integrated middleware. Wireless stacks (Wi-Fi 4, Wi-Fi 6, BLE, Bluetooth, Zigbee, Thread, Matter) are conditionally built per chip target using Kconfig menuconfig. Flashing via Flash Cube CLI/GUI and debugging via CKLink are included.</p>
+      <p>Bouffalo SDK provides a unified CMake-based build system with Kconfig menuconfig, GCC 14.3 toolchain, and a hardware abstraction layer (LHAL) that exposes GPIO, UART, SPI, I2C, DMA, ADC, USB, AES/SHA/PKA crypto, and other peripherals with consistent APIs across all supported chips. It bundles FreeRTOS, lwIP, mbedTLS, LVGL 8/9, CherryUSB, FatFS, LittleFS, OpenAMP, and WAMR; wireless stacks (Wi-Fi 4/6, Bluetooth/BLE, Zigbee, Thread, Matter) are integrated per-chip. All targets are RISC-V MCUs (Bouffalo Lab&#x27;s BL602, BL702, BL616, BL618 families). Flashing uses Flash Cube (GUI and CLI) and CKLink debugger support.</p>
       <h2>Chinese specificity</h2>
-      <p>Bouffalo Lab is a Chinese semiconductor vendor designing IoT and MCU chips (BL602, BL702, BL616, BL618 families); this is their official unified SDK covering their product lineup. No specific compliance with Chinese standards or integration with Chinese cloud platforms is documented.</p>
+      <p>Bouffalo Lab (博流智能, Nanjing) is an independent Chinese fabless company designing RISC-V wireless MCUs; this SDK targets its complete product line (BL602/BL704/BL616/BL618 families) which offer Wi-Fi 4/6, BLE, Zigbee, and Thread for IoT applications in mainland China and globally.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Zephyr (Linux Foundation), FreeRTOS ecosystem with vendor-specific HAL layers (NXP MCUXpresso, STM32CubeMX), Espressif ESP-IDF</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Zephyr (Linux Foundation)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
       <div class="r"><dt>Stars</dt><dd>148 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>72</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-sophgo-riscv-utils.html"><div class="t"><span class="s tnum">★ 66</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/sophgo-riscv-utils</h4><p>Provide utilities and tooling for RISC-V based embedded systems, particularly those manufactured by SOPHGO (a Chinese SoC vendor). The project addresses the need for RISC-V-specific development and runtime support on SOPHGO&#x27;s processor lines.</p></a>
-<a class="rc" href="sophgo-osdrv.html"><div class="t"><span class="s tnum">★ 66</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/osdrv</h4><p>Provide kernel-space drivers for the CV18xx series SoC, enabling Linux kernel integration and hardware abstraction for media processing and peripheral control on Sophgo&#x27;s RISC-V based processors.</p></a>
-<a class="rc" href="embedfire-linux-firmware.html"><div class="t"><span class="s tnum">★ 67</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>Embedfire/linux-firmware</h4><p>Provide firmware blobs and device tree binaries required by the Linux kernel to initialize and operate hardware peripherals (WiFi, Bluetooth, GPU, modem, etc.) on various SoCs and embedded boards.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="sophgo-osdrv.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/osdrv</h4><p>Provides kernel-space drivers for the CV18xx series SoCs, enabling Linux kernel support for Sophgo&#x27;s vision processors used in embedded applications and development boards.</p></a>
+<a class="rc" href="bouffalolab-bl-iot-sdk.html"><div class="t"><span class="s tnum">score 67</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>bouffalolab/bl_iot_sdk</h4><p>Provide a lightweight SDK for BLE and Zigbee application development on Bouffalo Lab&#x27;s RISC-V wireless MCUs (BL702/BL706 series) with minimal RAM footprint for resource-constrained IoT devices.</p></a>
+<a class="rc" href="espressifsystems-esp-dev-kits.html"><div class="t"><span class="s tnum">score 68</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>EspressifSystems/esp-dev-kits</h4><p>Provides unified documentation, hardware resources, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2/S3, ESP32-C3/C5, ESP32-P4, ESP32-S31), enabling rapid prototyping and board bring-up without fragmented per-board resources.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20bouffalolab/bouffalo_sdk%20%E2%80%94%20&amp;fiche=bouffalolab/bouffalo_sdk">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

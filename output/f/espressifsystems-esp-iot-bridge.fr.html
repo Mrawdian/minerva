@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-iot-bridge — Minerva (FR)</title>
-<meta name="description" content="Permettre aux SoCs Espressif (ESP32 et variantes) de fonctionner comme ponts réseau reliant plusieurs types d&#x27;interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) pour fournir un accès Internet t…">
+<meta name="description" content="Fournit un framework pour que les SoCs ESP32 et de la série ESP32-C/H/P fonctionnent comme des ponts réseau, en traduisant entre plusieurs interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet) et en permettan…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/espressifsystems-esp-iot-bridge.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-iot-bridge.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-iot-bridge.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-iot-bridge — Minerva (FR)">
-<meta property="og:description" content="Permettre aux SoCs Espressif (ESP32 et variantes) de fonctionner comme ponts réseau reliant plusieurs types d&#x27;interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) pour fournir un accès Internet t…">
+<meta property="og:description" content="Fournit un framework pour que les SoCs ESP32 et de la série ESP32-C/H/P fonctionnent comme des ponts réseau, en traduisant entre plusieurs interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet) et en permettan…">
 <meta property="og:url" content="/f/espressifsystems-esp-iot-bridge.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-iot-bridge — Minerva (FR)">
-<meta name="twitter:description" content="Permettre aux SoCs Espressif (ESP32 et variantes) de fonctionner comme ponts réseau reliant plusieurs types d&#x27;interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) pour fournir un accès Internet t…">
+<meta name="twitter:description" content="Fournit un framework pour que les SoCs ESP32 et de la série ESP32-C/H/P fonctionnent comme des ponts réseau, en traduisant entre plusieurs interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet) et en permettan…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=EspressifSystems">EspressifSystems</a><span class="sep">/</span><span>esp-iot-bridge</span><span style="margin-left:auto"><a href="espressifsystems-esp-iot-bridge.html" style="color:var(--signal);font-weight:600">EN →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-iot);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">60<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
+    <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">IoT</span></div>
     <div class="rmeta">Framework · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>EspressifSystems/esp-iot-bridge</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag iot"><span class="d"></span>IoT</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Permettre aux SoCs Espressif (ESP32 et variantes) de fonctionner comme ponts réseau reliant plusieurs types d&#x27;interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) pour fournir un accès Internet transparent aux hôtes ou autres appareils en réseau.</p>
+      <p class="lede">Fournit un framework pour que les SoCs ESP32 et de la série ESP32-C/H/P fonctionnent comme des ponts réseau, en traduisant entre plusieurs interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet) et en permettant aux appareils sans connectivité réseau native d&#x27;accéder à Internet via la connexion du pont.</p>
       <h2>Comment ça marche</h2>
-      <p>La solution implémente un cadre de pont écrit en C pour ESP-IDF (Espressif IoT Development Framework), avec des composants modulaires traitant la conversion de protocoles entre différentes interfaces physiques (modes hôte SPI/SDIO/USB, Wi-Fi SoftAP/station, MAC Ethernet, intégration du modem cellulaire). Les exemples de référence couvrent l&#x27;émulation de routeur, l&#x27;exposition de NIC sans fil (USB/SPI/SDIO), la passerelle câblée, le point d&#x27;accès 4G et les scénarios hôte-MCU. Les valeurs par défaut sdkconfig par cible prennent en charge les variantes ESP32, C2, C3, C5, C6, C61, S2, S3, S31 et P4.</p>
+      <p>La solution comprend des composants IoT-Bridge réutilisables (disponibles dans le répertoire components/) et des exemples d&#x27;applications démontrant des scénarios courants : routeur Wi-Fi, émulation NIC sans fil/filaire sur USB/SPI/SDIO, point d&#x27;accès 4G et configurations d&#x27;hôte MCU. Écrite en C, elle exploite le SDK ESP-IDF et supporte plusieurs variantes ESP32 (ESP32, C2, C3, C5, C6, C61, S2, S3, S31, P4) avec les valeurs par défaut de sdkconfig par cible. Le mode hôte-MCU permet à un ESP32 d&#x27;agir comme maître SPI/SDIO interfaçant avec un autre ESP32 (ou esclave similaire) fournissant la connectivité WAN.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (乐鑫, fournisseur de SoCs basé à Shanghai) maintient ceci comme l&#x27;implémentation de référence officielle pour son écosystème ESP32 sur le miroir Gitee synchronisé ; directement lié aux partenariats de modems cellulaires d&#x27;Espressif et au positionnement de l&#x27;IoT industriel en Chine.</p>
+      <p>Espressif Systems (Shanghai) est le concepteur fabless de la famille ESP32 (cœurs Xtensa et RISC-V) ; ce dépôt fournit des implémentations de référence pour les SoCs ESP32 et de la série ESP32-C/H/P servant de ponts réseau dans les déploiements IoT.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">OpenWrt (routeur/pont Wi-Fi générique sur SoCs standards), Android Tethering Stack (pont cellulaire), mais aucun projet occidental unique ciblant la même abstraction de pont multi-interface centrée sur les MCU sur SPI/SDIO/USB/cellulaire dans un seul micrologiciel.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Projets Raspberry Pi Pico W avec fonctionnalité de pont réseau (Raspberry Pi), exemples de connectivité IoT Arduino MKR (Arduino), démos de pont réseau nRF5340 DK (Nordic Semiconductor)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="alibaba-mnn.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNN</h4><p>Déployer des modèles d&#x27;apprentissage profond (LLM, modèles de diffusion, vision transformers) avec une faible latence et une empreinte mémoire réduite sur appareils mobiles, systèmes embarqués et matériel IoT ; activer l&#x27;inférence locale sans dépendance au cloud sur des architectures hétérogènes (SoC mobiles, DSP Qualcomm Hexagon, processeurs embarqués).</p></a>
-<a class="rc" href="sophgo-sophon-sail.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/sophon-sail</h4><p>Simplifier le déploiement de l&#x27;inférence deep-learning et du prétraitement de vision (décodage, redimensionnement, normalisation) sur les accélérateurs TPU SOPHON en fournissant des APIs C++ et Python unifiées qui encapsulent les bibliothèques bas niveau libsophon, bmcv, sophon-ffmpeg et sophon-opencv avec des chemins accélérés par le matériel pour chaque étape.</p></a>
-<a class="rc" href="unitreerobotics-unitree-slam.fr.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_slam</h4><p>Fournir une interface C++ et un code d&#x27;exemple pour intégrer le système SLAM propriétaire d&#x27;Unitree avec les robots quadrupèdes Unitree (série H1) via Ethernet, permettant aux développeurs d&#x27;accéder aux données de localisation et de cartographie du module SLAM embarqué du robot.</p></a></div></section>
+  <section class="related"><div class="lbl">Autres fiches en IoT</div>
+    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-rainmaker.fr.html"><div class="t"><span class="s tnum">score 55</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>EspressifSystems/esp-rainmaker</h4><p>Fournit un SDK firmware et un système d&#x27;approvisionnement connecté au cloud pour les appareils ESP32 permettant le contrôle et la surveillance à distance sans configuration cloud manuelle. Abstrait la définition des appareils et la gestion des paramètres de sorte que les applications téléphoniques puissent générer dynamiquement l&#x27;interface utilisateur en fonction des capacités déclarées par le firmware.</p></a>
+<a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Permettre à Arduino UNO R4 WiFi (MCU RA4M1 associé à un coprocesseur sans fil BL616CL) de communiquer avec le BL616CL via série USB et d&#x27;exposer une interface compatible WiFiS3, tout en prenant en charge BLE via ArduinoBLE et le débogage CMSIS-DAP sur une seule connexion USB.</p></a>
+<a class="rc" href="bouffalolab-zigpy-blz.fr.html"><div class="t"><span class="s tnum">score 51</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>bouffalolab/zigpy-blz</h4><p>Intégrer les radios Zigbee de Bouffalo Lab (BLZ) avec zigpy, permettant à ces radios de fonctionner avec l&#x27;intégration ZHA (Zigbee Home Automation) de Home Assistant et d&#x27;autres plates-formes compatibles avec zigpy.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20EspressifSystems/esp-iot-bridge%20%E2%80%94%20&amp;fiche=EspressifSystems/esp-iot-bridge">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

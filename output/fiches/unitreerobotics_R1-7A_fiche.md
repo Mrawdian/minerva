@@ -1,12 +1,12 @@
 ---
 ## unitreerobotics/R1-7A
-**Type:** Application
+**Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 61/100
-**Problem solved:** Enable teleoperation of single and dual 7-axis robot arms (R1-7A) using PICO VR controllers with synchronized multi-camera recording and trajectory replay in simulation or on real hardware.
-**How it works:** Python-based teleoperation framework using PICO XR controllers for arm pose tracking via XRoboToolkit; records joint states and multi-camera feeds to MCAP format; supports MuJoCo simulation and real-time hardware replay at 90 Hz control loop and 30 Hz camera observation. Dependencies include Unitree SDK, MuJoCo, ROS2 (conda environment), and 4-channel USB-to-485 serial modules for hardware communication.
-**Chinese specificity:** Developed by Unitree Robotics, a Chinese manufacturer of quadruped and humanoid robotic systems; targets proprietary Unitree R1-7A arms and Dex1 grippers. No compliance with mainland standards cited; primary integration is with Unitree's own motor SDK and hardware ecosystems.
-**Western equivalent:** No known direct equivalent — specific to Unitree hardware; loosely comparable to Teleoperation frameworks for UR / ABB arms via ROS, but Unitree's integration with PICO XR and MCAP-based data capture is distinct.
+**Problem solved:** Enable teleoperation and imitation learning data collection for Unitree's R1-7A robotic arm using VR hand controllers (PICO) with synchronized multi-camera recording and trajectory replay in simulation or real-time.
+**How it works:** Python-based teleoperation framework that interfaces PICO XR hand controllers to single or dual R1-7A 7-DOF arms and Dex1 grippers over serial (USB-485 adapters). Records joint targets, motor states, and multi-view camera streams into MCAP format at 90 Hz control rate and 30 Hz observation rate. Supports MuJoCo simulation for trajectory visualization and real-hardware playback without VR hardware. Main entry point is `scripts/teleop.py` with mode flags (--right, --left, --dual, --sim) and optional recording (--record).
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) is the maker of R1-7A and Dex1 hardware. The framework integrates Unitree's motor control SDK and gripper interface over proprietary serial protocols.
+**Western equivalent:** ROS2 MoveIt Commander with Gazebo (Open Robotics), NVIDIA Isaac Sim with Isaac SDK (NVIDIA), Universal Robots URScript with URSim (Universal Robots)
 **Maturity:** Active (★ 13, updated 2026-11)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/R1-7A

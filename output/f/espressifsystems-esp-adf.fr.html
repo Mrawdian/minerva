@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-adf — Minerva (FR)</title>
-<meta name="description" content="Fournit un framework d&#x27;application orienté produit pour le développement audio et vidéo ESP32/ESP32-S2, encapsulant les composants bas niveau ESP-IDF (OS, pilotes, pile réseau) en services réutilisab…">
+<meta name="description" content="Fournir un framework d&#x27;application haut niveau pour le développement de produits audio, vidéo et IoT sur ESP32 et ESP32-S2, en abstraisant la complexité des pilotes ESP-IDF bas niveau. ADF v3.0 redéf…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/espressifsystems-esp-adf.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-adf.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-adf.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-adf — Minerva (FR)">
-<meta property="og:description" content="Fournit un framework d&#x27;application orienté produit pour le développement audio et vidéo ESP32/ESP32-S2, encapsulant les composants bas niveau ESP-IDF (OS, pilotes, pile réseau) en services réutilisab…">
+<meta property="og:description" content="Fournir un framework d&#x27;application haut niveau pour le développement de produits audio, vidéo et IoT sur ESP32 et ESP32-S2, en abstraisant la complexité des pilotes ESP-IDF bas niveau. ADF v3.0 redéf…">
 <meta property="og:url" content="/f/espressifsystems-esp-adf.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-adf — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un framework d&#x27;application orienté produit pour le développement audio et vidéo ESP32/ESP32-S2, encapsulant les composants bas niveau ESP-IDF (OS, pilotes, pile réseau) en services réutilisab…">
+<meta name="twitter:description" content="Fournir un framework d&#x27;application haut niveau pour le développement de produits audio, vidéo et IoT sur ESP32 et ESP32-S2, en abstraisant la complexité des pilotes ESP-IDF bas niveau. ADF v3.0 redéf…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un framework d&#x27;application orienté produit pour le développement audio et vidéo ESP32/ESP32-S2, encapsulant les composants bas niveau ESP-IDF (OS, pilotes, pile réseau) en services réutilisables (lecture audio, lecture vidéo, surveillance batterie, OTA) appelables via le Model Context Protocol.</p>
+      <p class="lede">Fournir un framework d&#x27;application haut niveau pour le développement de produits audio, vidéo et IoT sur ESP32 et ESP32-S2, en abstraisant la complexité des pilotes ESP-IDF bas niveau. ADF v3.0 redéfinit l&#x27;architecture autour de services modulaires et d&#x27;un pipeline multimédia (ESP-GMF) pour réduire la consommation de ressources et améliorer la réutilisation du code.</p>
       <h2>Comment ça marche</h2>
-      <p>ADF v3.0 repose sur ESP-IDF v5.5.2+, restructurant le pipeline médias autour d&#x27;ESP-GMF (General Multimedia Framework) et proposant des modules fonctionnels autonomes (playlist, gestionnaire de carte). Les services sont exposés via MCP et appelables depuis C/C++, MicroPython et Arduino. L&#x27;architecture se divise en services produits modulaires (Wi-Fi, codecs audio/vidéo, gestion batterie) plutôt que des composants monolithiques.</p>
+      <p>ESP-ADF est un framework en couches construit au-dessus d&#x27;ESP-IDF (v5.5.2+). ADF v3.0 intègre ESP-GMF (General Multimedia Framework) en tant que pipeline multimédia central, décomposant la lecture audio/vidéo, la surveillance de batterie et OTA en modules de service autonomes appelables par MCP. Le framework supporte le développement en C/C++, MicroPython et Arduino. Les cibles matérielles sont les SoCs ESP32 et ESP32-S2 (noyaux Xtensa) ; la base de code est principalement en C avec des liaisons Python optionnelles.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (Shanghai) est le fabricant de la famille de SoC ESP8266/ESP32 ; ce framework est la couche application haut niveau officielle du silicium propre à Espressif, ce dépôt Gitee servant de miroir pour la Chine continentale synchronisé à partir de GitHub.</p>
+      <p>Espressif Systems (Shanghai) a conçu les SoCs ESP32 et ESP32-S2 ; ADF est le framework propriétaire d&#x27;Espressif pour ces puces. Le framework cible la connectivité Wi-Fi 4 et Bluetooth 5 sur ESP32 et ESP32-S2.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Zephyr RTOS avec sous-systèmes audio, pile FreeRTOS + TinyALSA, intégration STMicroelectronics STM32 AudioWeaver</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Azure RTOS (Microsoft)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="rtthread-rsoc-rtt.fr.html"><div class="t"><span class="s tnum">★ 74</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>rtthread/rsoc-rtt</h4><p>Ce référentiel ne résout pas un problème technique ; il s&#x27;agit d&#x27;une collection de notes d&#x27;étudiants et d&#x27;affectations du programme de stage d&#x27;été RT-Thread, documentant les matériaux d&#x27;apprentissage au niveau du noyau, des pilotes et du système.</p></a>
-<a class="rc" href="sophgo-llm-tpu.fr.html"><div class="t"><span class="s tnum">★ 75</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative quantifiés (LLM, VLM, synthèse vocale, embedding) sur les accélérateurs TPU SOPHGO BM1684X/BM1688 sans chaînes d&#x27;outils propriétaires, en utilisant les poids HuggingFace en entrée.</p></a>
-<a class="rc" href="espressifsystems-esp-at.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-at</h4><p>Fournit une interface de commande AT standardisée pour les SoCs Espressif ESP32/ESP8266/ESP32-S2 afin de permettre l&#x27;intégration de la connectivité sans fil (Wi-Fi, Bluetooth) avec des processeurs hôtes aux ressources limitées sans nécessiter une implémentation complète de la pile TCP/IP côté hôte.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-iot-solution.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>EspressifSystems/esp-iot-solution</h4><p>Fournit des pilotes de périphériques réutilisables et des composants middleware (capteurs, affichages, audio, gestion de l&#x27;alimentation, sécurité) qui étendent les capacités d&#x27;ESP-IDF et réduisent le code passe-partout pour les applications IoT de la série ESP32.</p></a>
+<a class="rc" href="sophgo-libsophon.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/libsophon</h4><p>Fournit les pilotes Linux et les bibliothèques d&#x27;exécution pour les SoC d&#x27;inférence IA Sophgo (BM1684/BM1684X/BM1688 TPU, processeurs vision CV180x/CV181x), permettant aux applications tierces de décharger le calcul sur le TPU et d&#x27;accéder aux accélérateurs de traitement vidéo/image.</p></a>
+<a class="rc" href="sophgo-sophpi.fr.html"><div class="t"><span class="s tnum">score 78</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/sophpi</h4><p>Fournir un BSP et un SDK unifiés pour la famille de SoC vision Sophgo CV18xx/SG200x, regroupant le noyau Linux, le chargeur d&#x27;amorçage U-Boot, les portages RT-Thread RTOS, les pilotes de capteurs/panneaux et les bibliothèques d&#x27;inférence IA (tdl_sdk) pour accélérer le développement d&#x27;applications de vision embarquée.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Cette fiche vous a été utile ?</h3>
-    <p>Recevez chaque semaine les fiches nouvelles et mises à jour. Gratuit, désinscription en un clic.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">S&#x27;abonner</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Une erreur dans cette fiche ?</h3>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20EspressifSystems/esp-adf%20%E2%80%94%20&amp;fiche=EspressifSystems/esp-adf">La signaler (issue GitHub)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

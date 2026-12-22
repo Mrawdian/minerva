@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-iot-solution — Minerva</title>
-<meta name="description" content="Provides a collection of tested device drivers and low-level frameworks for ESP32-series SoCs to accelerate IoT development without reimplementing common peripherals (sensors, displays, audio, actuat…">
+<meta name="description" content="Provides reusable device drivers and middleware components (sensors, displays, audio, power management, security) that extend ESP-IDF capabilities and reduce boilerplate code for ESP32-series IoT app…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/espressifsystems-esp-iot-solution.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-iot-solution.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-iot-solution.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-iot-solution — Minerva">
-<meta property="og:description" content="Provides a collection of tested device drivers and low-level frameworks for ESP32-series SoCs to accelerate IoT development without reimplementing common peripherals (sensors, displays, audio, actuat…">
+<meta property="og:description" content="Provides reusable device drivers and middleware components (sensors, displays, audio, power management, security) that extend ESP-IDF capabilities and reduce boilerplate code for ESP32-series IoT app…">
 <meta property="og:url" content="/f/espressifsystems-esp-iot-solution.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-iot-solution — Minerva">
-<meta name="twitter:description" content="Provides a collection of tested device drivers and low-level frameworks for ESP32-series SoCs to accelerate IoT development without reimplementing common peripherals (sensors, displays, audio, actuat…">
+<meta name="twitter:description" content="Provides reusable device drivers and middleware components (sensors, displays, audio, power management, security) that extend ESP-IDF capabilities and reduce boilerplate code for ESP32-series IoT app…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -187,28 +187,28 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">71<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
-    <div class="rmeta">Library · Active</div>
+    <div class="rmeta">Framework · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>EspressifSystems/esp-iot-solution</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Library</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a collection of tested device drivers and low-level frameworks for ESP32-series SoCs to accelerate IoT development without reimplementing common peripherals (sensors, displays, audio, actuators) and system concerns (low-power modes, security, storage) from scratch.</p>
+      <p class="lede">Provides reusable device drivers and middleware components (sensors, displays, audio, power management, security) that extend ESP-IDF capabilities and reduce boilerplate code for ESP32-series IoT applications.</p>
       <h2>How it works</h2>
-      <p>Built as a component layer atop ESP-IDF (Espressif&#x27;s official framework for ESP32), written in C with modular device drivers organized by category (sensors, display, audio, input, actuators). Dependencies include ESP-IDF versions 4.4 through 5.3+ depending on the release branch; targets ESP32 and related SoC variants via the official development board ecosystem. Components are managed via ESP-IDF&#x27;s component manager in v2.0+.</p>
+      <p>Component-based library built on top of ESP-IDF (prerequisite dependency), written in C. Organized into device drivers (sensors, actuators, displays, audio codecs), framework modules (low-power modes, storage, security, provisioning), and board support packages for reference development boards. Targets ESP32, ESP32-S3, ESP32-C3, and other Espressif SoCs with Xtensa or RISC-V cores. Documentation and examples provided in both Chinese and English.</p>
       <h2>Chinese specificity</h2>
-      <p>Maintained by Espressif Systems (乐鑫), Shanghai-based fabless designer of the ESP8266 and ESP32 SoC families widely used in Chinese IoT manufacturing; this library is the official driver and framework collection bundled with their platform. No formal tie to Chinese standards or cloud services beyond Espressif&#x27;s own ecosystem.</p>
+      <p>Espressif Systems (乐鑫科技, Shanghai) is a fabless SoC designer specializing in Wi-Fi 4 and Bluetooth 5 SoCs (ESP32-S3) and RISC-V variants (ESP32-C/H/P series). This library is the official component library for Espressif&#x27;s ESP-IDF ecosystem.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Arduino core libraries, Zephyr RTOS driver ecosystem (Linux Foundation), Mbed OS (Arm), Espressif&#x27;s own ESP-IDF (which this extends rather than replaces).</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32CubeMX/STM32Cube ecosystem (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
       <div class="r"><dt>Stars</dt><dd>43 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>5</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="rtthread-smart-build.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>rtthread/smart-build</h4><p>Automate cross-compilation of the RT-Thread kernel, rootfs (busybox), and bootloader for ARM targets (qemuarm64, etc.) via a Bitbake/OpenEmbedded toolchain, avoiding repetitive manual configuration of toolchains and build steps.</p></a>
-<a class="rc" href="embedfire-ebf-c144-stm32f103ze.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>Embedfire/ebf_c144_stm32f103ze</h4><p>Provides a STM32F103ZET6 (Cortex-M3) development board schematic, layout, and firmware skeleton with dual USB interfaces for educational and embedded system prototyping. No specific technical problem statement is documented in the provided README excerpt.</p></a>
-<a class="rc" href="sophgo-sensorsupportlist.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/SensorSupportList</h4><p>Provide sensor drivers for the CV18xx SoC family, enabling integration of image sensors and other peripherals with this Sophgo processor line used in edge AI and embedded vision applications.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="sophgo-libsophon.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/libsophon</h4><p>Provides Linux drivers and runtime libraries for Sophgo AI inference SoCs (BM1684/BM1684X/BM1688 TPU, CV180x/CV181x vision processors), enabling third-party applications to offload compute to the TPU and access video/image processing accelerators.</p></a>
+<a class="rc" href="espressifsystems-esp-adf.html"><div class="t"><span class="s tnum">score 74</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>EspressifSystems/esp-adf</h4><p>Provide a high-level application framework for audio, video, and IoT product development on ESP32 and ESP32-S2, abstracting away low-level ESP-IDF driver complexity. ADF v3.0 redesigns the architecture around modular services and a multimedia pipeline (ESP-GMF) to reduce resource consumption and improve code reuse.</p></a>
+<a class="rc" href="espressifsystems-esp-dev-kits.html"><div class="t"><span class="s tnum">score 68</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>EspressifSystems/esp-dev-kits</h4><p>Provides unified documentation, hardware resources, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2/S3, ESP32-C3/C5, ESP32-P4, ESP32-S31), enabling rapid prototyping and board bring-up without fragmented per-board resources.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20EspressifSystems/esp-iot-solution%20%E2%80%94%20&amp;fiche=EspressifSystems/esp-iot-solution">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

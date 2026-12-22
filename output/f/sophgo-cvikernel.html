@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/cvikernel — Minerva</title>
-<meta name="description" content="Generate TPU instructions for SOPHGO&#x27;s tensor processing units without writing raw assembly. Provides a C/C++ API to programmatically construct and emit TPU instruction sequences, replacing manual as…">
+<meta name="description" content="Generate TPU instructions for Sophgo&#x27;s BM-series inference accelerators, analogous to assembly-level code generation for a processor instruction set. Provides a C/C++ API to programmatically emit TPU…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-cvikernel.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-cvikernel.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-cvikernel.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/cvikernel — Minerva">
-<meta property="og:description" content="Generate TPU instructions for SOPHGO&#x27;s tensor processing units without writing raw assembly. Provides a C/C++ API to programmatically construct and emit TPU instruction sequences, replacing manual as…">
+<meta property="og:description" content="Generate TPU instructions for Sophgo&#x27;s BM-series inference accelerators, analogous to assembly-level code generation for a processor instruction set. Provides a C/C++ API to programmatically emit TPU…">
 <meta property="og:url" content="/f/sophgo-cvikernel.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/cvikernel — Minerva">
-<meta name="twitter:description" content="Generate TPU instructions for SOPHGO&#x27;s tensor processing units without writing raw assembly. Provides a C/C++ API to programmatically construct and emit TPU instruction sequences, replacing manual as…">
+<meta name="twitter:description" content="Generate TPU instructions for Sophgo&#x27;s BM-series inference accelerators, analogous to assembly-level code generation for a processor instruction set. Provides a C/C++ API to programmatically emit TPU…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,61 +183,58 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=sophgo">sophgo</a><span class="sep">/</span><span>cvikernel</span><span style="margin-left:auto"><a href="sophgo-cvikernel.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
-    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">51<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
-    <div class="rmeta">Library · Experimental</div>
+  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
+    <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">57<span class="unit">/100</span></span></div>
+    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
+    <div class="rmeta">Library · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/cvikernel</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Library</span><span class="tag plain">Experimental</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Generate TPU instructions for SOPHGO&#x27;s tensor processing units without writing raw assembly. Provides a C/C++ API to programmatically construct and emit TPU instruction sequences, replacing manual assembly coding.</p>
+      <p class="lede">Generate TPU instructions for Sophgo&#x27;s BM-series inference accelerators, analogous to assembly-level code generation for a processor instruction set. Provides a C/C++ API to programmatically emit TPU microcode without manual instruction encoding.</p>
       <h2>How it works</h2>
-      <p>cvikernel is a C/C++ library that translates high-level instruction definitions into TPU machine code for SOPHGO chips (cv181x and bm1880v2 families). Built with CMake and Ninja, it outputs a shared library (libbmkernel.so) and static archive (libbmkernel-static.a), plus a readcmdbuf utility for command buffer inspection. The library exposes headers (bm_kernel.h, chip-specific variants) and serves as an intermediate layer between application code and TPU hardware execution.</p>
+      <p>bmkernel is a C++ library that accepts high-level TPU operation descriptions and outputs low-level instruction binaries for execution on Sophgo BM-series TPUs (BM1880v2 is the primary supported target). It compiles via CMake and produces both shared and static libraries (libbmkernel.so, libbmkernel-static.a), with no external dependencies. The output includes a command-buffer reader utility (readcmdbuf) and header files exposing the kernel API; the README indicates support for multiple chip variants, though the build example shows BM1880v2.</p>
       <h2>Chinese specificity</h2>
-      <p>SOPHGO is a Chinese semiconductor company specializing in AI accelerators and edge computing SoCs. cvikernel directly supports SOPHGO&#x27;s TPU instruction set architecture (cv181x, bm1880v2), making it integral to the SOPHGO embedded AI ecosystem.</p>
+      <p>Sophgo (算能科技) is a Chinese fabless chip company specializing in AI-inference SoCs; this library targets Sophgo&#x27;s BM1684/BM1684X/BM1688 TPU-based inference accelerators, which are deployed in Chinese AI-edge devices and data centers.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">NVIDIA CUDA (GPU kernel compilation), Qualcomm Hexagon SDK (DSP instruction generation), TensorFlow Lite Micro code generation — no single direct equivalent for TPU-specific instruction assembly.</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">NVDLA compiler (NVIDIA), TVM (Apache Software Foundation) — though these target different accelerator architectures or broader ML compilation stacks rather than a single vendor&#x27;s TPU instruction set.</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
-      <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
+      <div class="r"><dt>Language</dt><dd>English</dd></div>
       <div class="r"><dt>Stars</dt><dd>2 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>8</dd></div>
-      <div class="r"><dt>Last push</dt><dd>2024-10</dd></div>
+      <div class="r"><dt>Forks</dt><dd>7</dd></div>
+      <div class="r"><dt>Last push</dt><dd>2026-11</dd></div>
       <a class="src" href="https://github.com/sophgo/cvikernel" target="_blank" rel="noopener">View on GitHub →</a>
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sdk2-rs.html"><div class="t"><span class="s tnum">★ 51</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>unitreerobotics/unitree_sdk2_rs</h4><p>Provide Rust bindings to the Unitree SDK2 C++ library, enabling Rust-native code on Unitree quadruped robots to publish/subscribe to DDS topics and invoke RPC procedures using the same message types and wire format as the official C++ SDK.</p></a>
-<a class="rc" href="kendryte-k230-rtos-sdk.html"><div class="t"><span class="s tnum">★ 50</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>kendryte/k230_rtos_sdk</h4><p>Provide a complete SDK for the Kendryte K230 SoC based on RT-Smart RTOS, enabling developers to build embedded applications with integrated MicroPython support for rapid prototyping without proprietary toolchain dependencies.</p></a>
-<a class="rc" href="sophgo-ramdisk.html"><div class="t"><span class="s tnum">★ 53</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/ramdisk</h4><p>Generate root filesystems for SOPHGO CV18xx series SoCs by merging platform-independent and platform-specific configuration files, reducing manual effort in cross-compilation and embedded Linux image creation for this chipset family.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Edge AI</div>
+    <div class="rel-grid"><a class="rc" href="sophgo-cviruntime.html"><div class="t"><span class="s tnum">score 56</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/cviruntime</h4><p>Provides a C/C++ runtime library and testing tools for deploying neural network models on Sophgo&#x27;s TPU inference SoCs (BM1684/BM1684X/BM1688 and CV180x/CV181x). Abstracts hardware complexity so developers can load and execute .bmodel compiled inference graphs without direct TPU programming.</p></a>
+<a class="rc" href="alibaba-mnn.html"><div class="t"><span class="s tnum">score 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>alibaba/MNN</h4><p>Deploy deep learning models for inference on mobile devices and edge hardware with high throughput and low memory footprint. Provide a unified runtime that compiles models from multiple frameworks (ONNX, TensorFlow, PyTorch) and executes them on-device with hardware accelerators.</p></a>
+<a class="rc" href="sophgo-sophon-sail.html"><div class="t"><span class="s tnum">score 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/sophon-sail</h4><p>Provides a unified C++ and Python API layer for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20sophgo/cvikernel%20%E2%80%94%20&amp;fiche=sophgo/cvikernel">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

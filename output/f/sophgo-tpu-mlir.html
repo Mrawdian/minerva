@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/tpu-mlir — Minerva</title>
-<meta name="description" content="Convert pre-trained neural networks from PyTorch, ONNX, TFLite, and Caffe into optimized bmodel binaries for Sophgo TPUs, with integrated quantization (INT8/F16/BF16), calibration, and LLM-specific c…">
+<meta name="description" content="Convert pre-trained neural networks from PyTorch, ONNX, TFLite, and Caffe into optimized bmodel binaries for execution on Sophgo TPU inference SoCs (BM1684/BM1684X/BM1688), with integrated quantizati…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-tpu-mlir.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-tpu-mlir.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-tpu-mlir.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/tpu-mlir — Minerva">
-<meta property="og:description" content="Convert pre-trained neural networks from PyTorch, ONNX, TFLite, and Caffe into optimized bmodel binaries for Sophgo TPUs, with integrated quantization (INT8/F16/BF16), calibration, and LLM-specific c…">
+<meta property="og:description" content="Convert pre-trained neural networks from PyTorch, ONNX, TFLite, and Caffe into optimized bmodel binaries for execution on Sophgo TPU inference SoCs (BM1684/BM1684X/BM1688), with integrated quantizati…">
 <meta property="og:url" content="/f/sophgo-tpu-mlir.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/tpu-mlir — Minerva">
-<meta name="twitter:description" content="Convert pre-trained neural networks from PyTorch, ONNX, TFLite, and Caffe into optimized bmodel binaries for Sophgo TPUs, with integrated quantization (INT8/F16/BF16), calibration, and LLM-specific c…">
+<meta name="twitter:description" content="Convert pre-trained neural networks from PyTorch, ONNX, TFLite, and Caffe into optimized bmodel binaries for execution on Sophgo TPU inference SoCs (BM1684/BM1684X/BM1688), with integrated quantizati…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=sophgo">sophgo</a><span class="sep">/</span><span>tpu-mlir</span><span style="margin-left:auto"><a href="sophgo-tpu-mlir.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">70<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Tool · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/tpu-mlir</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Tool</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Tool</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Convert pre-trained neural networks from PyTorch, ONNX, TFLite, and Caffe into optimized bmodel binaries for Sophgo TPUs, with integrated quantization (INT8/F16/BF16), calibration, and LLM-specific compilation pipelines (prefill/decode separation with optional history KV caching).</p>
+      <p class="lede">Convert pre-trained neural networks from PyTorch, ONNX, TFLite, and Caffe into optimized bmodel binaries for execution on Sophgo TPU inference SoCs (BM1684/BM1684X/BM1688), with integrated quantization (INT8, BF16, F16), calibration, and LLM-specific compilation pipelines.</p>
       <h2>How it works</h2>
-      <p>MLIR-based compiler frontend that accepts models from mainstream frameworks, lowers them through custom dialects (Top, Tpu), applies pattern rewrites and layer-group memory planning, then generates TPU instruction streams. Implemented in C++ and Python; relies on LLVM/MLIR infrastructure. Provides llm_convert.py for HuggingFace LLM conversion, model_transform.py for vision models, model_runner for inference validation, and a simulator/visualizer toolkit. Targets Sophgo TPU architectures (bm1684x cited in examples).</p>
+      <p>TPU-MLIR is a compiler framework built on top of LLVM/MLIR that lowers neural networks through two custom dialects (Top and Tpu) and applies pattern-based optimizations, layer-group memory planning, and quantization passes. Front-ends parse PyTorch, ONNX, TFLite, and Caffe models; the IR pipeline includes support for quantization schemes (symmetric/asymmetric INT8, AWQ, GPTQ, AutoRound), and outputs bmodel files. It includes auxiliary tools (model_runner, model_tool, simulator, visualizer) and ships as both a Docker image and Python wheel. Primary language: C++ (compiler internals) with Python (user-facing conversion scripts and tools).</p>
       <h2>Chinese specificity</h2>
-      <p>Developed by Sophgo, a Chinese semiconductor vendor focused on AI accelerators and TPU design. No compliance with Chinese technical standards mentioned; ties are organizational rather than ecosystem-specific.</p>
+      <p>Sophgo (算能科技) is a Shanghai-based fabless semiconductor company that designs the BM1684/BM1684X/BM1688 TPU inference SoCs (ARM Cortex-A cores) for which TPU-MLIR generates optimized binaries. The toolkit includes one-shot conversion for HuggingFace LLMs (Qwen, MiniCPM-V) targeting these Sophgo accelerators.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">TVM (Apache), LLVM/MLIR compiler infrastructure (LLVM Foundation), TensorFlow Lite toolchain (Google)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite Converter (Google), ONNX Runtime (Microsoft), Apache TVM (open source), TensorRT (NVIDIA)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="rtthread-smart-build.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>rtthread/smart-build</h4><p>Automate cross-compilation of the RT-Thread kernel, rootfs (busybox), and bootloader for ARM targets (qemuarm64, etc.) via a Bitbake/OpenEmbedded toolchain, avoiding repetitive manual configuration of toolchains and build steps.</p></a>
-<a class="rc" href="embedfire-ebf-c144-stm32f103ze.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>Embedfire/ebf_c144_stm32f103ze</h4><p>Provides a STM32F103ZET6 (Cortex-M3) development board schematic, layout, and firmware skeleton with dual USB interfaces for educational and embedded system prototyping. No specific technical problem statement is documented in the provided README excerpt.</p></a>
-<a class="rc" href="sophgo-sensorsupportlist.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/SensorSupportList</h4><p>Provide sensor drivers for the CV18xx SoC family, enabling integration of image sensors and other peripherals with this Sophgo processor line used in edge AI and embedded vision applications.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Edge AI</div>
+    <div class="rel-grid"><a class="rc" href="paddlepaddle-paddleocr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>paddlepaddle/PaddleOCR</h4><p>Extract text and structured data from PDFs and images with multilingual OCR and document layout parsing, converting visual documents into LLM-ready JSON/Markdown output at inference time on edge/cloud hardware.</p></a>
+<a class="rc" href="espressifsystems-esp-box.html"><div class="t"><span class="s tnum">score 68</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>EspressifSystems/esp-box</h4><p>Provide a unified firmware and application development platform for Espressif&#x27;s ESP32-S3 boards to accelerate prototyping of AIoT applications, including offline voice assistants, online AI chatbots, Matter devices, and HMI systems.</p></a>
+<a class="rc" href="sophgo-llm-tpu.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/LLM-TPU</h4><p>Deploy mainstream generative AI models (LLMs, vision-language models, embeddings, TTS, reranking) on Sophgo BM1684X/BM1688 TPU inference SoCs via automated model compilation from HuggingFace weights to bmodel format, with support for quantization and multi-chip inference.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20sophgo/tpu-mlir%20%E2%80%94%20&amp;fiche=sophgo/tpu-mlir">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

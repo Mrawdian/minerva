@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-dev-kits — Minerva</title>
-<meta name="description" content="Provides unified hardware documentation, firmware images, and example code for Espressif&#x27;s ESP32 family development boards (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), elimin…">
+<meta name="description" content="Provides unified documentation, hardware resources, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2/S3, ESP32-C3/C5, ESP32-P4, ESP32-S31), enabl…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/espressifsystems-esp-dev-kits.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-dev-kits.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-dev-kits.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-dev-kits — Minerva">
-<meta property="og:description" content="Provides unified hardware documentation, firmware images, and example code for Espressif&#x27;s ESP32 family development boards (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), elimin…">
+<meta property="og:description" content="Provides unified documentation, hardware resources, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2/S3, ESP32-C3/C5, ESP32-P4, ESP32-S31), enabl…">
 <meta property="og:url" content="/f/espressifsystems-esp-dev-kits.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-dev-kits — Minerva">
-<meta name="twitter:description" content="Provides unified hardware documentation, firmware images, and example code for Espressif&#x27;s ESP32 family development boards (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), elimin…">
+<meta name="twitter:description" content="Provides unified documentation, hardware resources, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2/S3, ESP32-C3/C5, ESP32-P4, ESP32-S31), enabl…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides unified hardware documentation, firmware images, and example code for Espressif&#x27;s ESP32 family development boards (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), eliminating the need to search across scattered datasheets and reference implementations for each board variant.</p>
+      <p class="lede">Provides unified documentation, hardware resources, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2/S3, ESP32-C3/C5, ESP32-P4, ESP32-S31), enabling rapid prototyping and board bring-up without fragmented per-board resources.</p>
       <h2>How it works</h2>
-      <p>Repository bundles per-board user guides, pinout diagrams, hardware schematics, pre-built firmware binaries, and ESP-IDF-based demo applications (C language) targeting specific development boards. Each board entry links to detailed documentation hosted on docs.espressif.com and provides board-specific GPIO routing, peripheral configurations, and AI/multimedia capabilities (e.g., dual-microphone arrays, QSPI displays, Ethernet). Depends on ESP-IDF framework and toolchain for compilation and flashing.</p>
+      <p>esp-dev-kits is a documentation and firmware repository organized by development board, containing user guides, hardware schematics, pinouts, demo applications, and board-specific sample code. It depends on ESP-IDF as the underlying framework and targets Espressif SoCs: ESP32 (dual-core Xtensa), ESP32-S2/S3 (single-core Xtensa, Wi-Fi 4 + BLE on S3), ESP32-C3/C5 (RISC-V), ESP32-P4 (RISC-V), and ESP32-S31 (supports Wi-Fi 6, 802.15.4, BLE 5.4, Gigabit Ethernet). Content is bilingual (Mandarin Chinese and English).</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif Systems (乐鑫, Shanghai) is the design and marketing organization behind ESP8266/ESP32 SoCs; this repository is their official development kit documentation and reference firmware distribution. No specific Chinese standard compliance or WeChat/Alipay integration detected.</p>
+      <p>Espressif Systems (乐鑫科技, Shanghai) is a fabless SoC designer specializing in Wi-Fi and Bluetooth connectivity for IoT; the repository documents Espressif&#x27;s own development boards and targets its ESP32 and RISC-V core SoC families widely deployed in Chinese IoT and smart audio products.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Arduino boards documentation + examples, STMicroelectronics STM32 Nucleo/Discovery kit guides, Nordic Semiconductor nRF52 DK reference code</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -218,26 +218,23 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="embedfire-ebf-hpm6750-hardware.html"><div class="t"><span class="s tnum">★ 69</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>Embedfire/ebf_hpm6750_hardware</h4><p>No accessible information. The repository appears to be a hardware file repository (schematics, PCB layouts) for the HPM6750 board, but without a README or detailed documentation, the specific objective remains to be confirmed.</p></a>
-<a class="rc" href="embedfire-linux-firmware.html"><div class="t"><span class="s tnum">★ 67</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>Embedfire/linux-firmware</h4><p>Provide firmware blobs and device tree binaries required by the Linux kernel to initialize and operate hardware peripherals (WiFi, Bluetooth, GPU, modem, etc.) on various SoCs and embedded boards.</p></a>
-<a class="rc" href="bouffalolab-bl-iot-sdk.html"><div class="t"><span class="s tnum">★ 67</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>bouffalolab/bl_iot_sdk</h4><p>Provides a lightweight IoT SDK optimized for BLE and Zigbee development on Bouffalo Lab BL702/BL706/BL702L/BL704L SoCs with constrained RAM budgets, reducing the need for proprietary vendor tools and enabling open-source application development on these specific MCUs.</p></a></div></section>
+    <div class="rel-grid"><a class="rc" href="bouffalolab-bl-iot-sdk.html"><div class="t"><span class="s tnum">score 67</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>bouffalolab/bl_iot_sdk</h4><p>Provide a lightweight SDK for BLE and Zigbee application development on Bouffalo Lab&#x27;s RISC-V wireless MCUs (BL702/BL706 series) with minimal RAM footprint for resource-constrained IoT devices.</p></a>
+<a class="rc" href="bouffalolab-bouffalo-sdk.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>bouffalolab/bouffalo_sdk</h4><p>Unify firmware development across multiple RISC-V wireless MCU families (BL602, BL702, BL616, BL618) under a single SDK, codebase, and peripheral abstraction layer (LHAL), eliminating the need to maintain separate bl_mcu_sdk and bl_iot_sdk repositories.</p></a>
+<a class="rc" href="sophgo-osdrv.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/osdrv</h4><p>Provides kernel-space drivers for the CV18xx series SoCs, enabling Linux kernel support for Sophgo&#x27;s vision processors used in embedded applications and development boards.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20EspressifSystems/esp-dev-kits%20%E2%80%94%20&amp;fiche=EspressifSystems/esp-dev-kits">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>

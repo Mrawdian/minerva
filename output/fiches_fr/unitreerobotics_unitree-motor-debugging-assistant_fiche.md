@@ -1,13 +1,13 @@
 ---
 ## unitreerobotics/unitree-motor-debugging-assistant
 **Type :** Tool
-**Domaine :** Embarqué
-**Score de pertinence :** 63/100
-**Problème résolu :** Fournir une interface graphique Windows pour le débogage en temps réel, l'ajustement des paramètres et la gestion du micrologiciel des moteurs sans balais Unitree GO-M8010-6 via communication série, éliminant le besoin d'outils en ligne de commande ou d'utilitaires propriétaires fermés.
-**Comment ça marche :** Un frontal basé sur Electron (HTML/CSS/JavaScript) communique via HTTP et WebSocket avec un serveur backend local Node.js/C++ (server.exe) s'exécutant sur localhost:26565. Le backend gère l'énumération des ports série, l'analyse du protocole moteur (ID moteur, mode, couple, vitesse, position, température, drapeaux d'erreur), la distribution des commandes et le téléchargement du binaire du micrologiciel. Les opérations de configuration incluent la requête/modification d'ID, la récupération de mode, le contrôle d'auto-calibrage, l'effacement d'erreurs et le flashage du micrologiciel .bin. Les journaux sont écrits dans %APPDATA%\unitree-motor-debugging-assistant\logs\.
-**Spécificité chinoise :** Unitree Robotics (宇树科技, HangZhou YuShu TECHNOLOGY CO.,LTD.) est un fabricant chinois de robots quadrupèdes et humanoïdes ; cet outil est leur utilitaire officiel de débogage moteur pour leur gamme d'actionneurs GO-M8010-6. Aucune intégration avec les plateformes cloud chinoises ou les fournisseurs de puces n'est documentée.
-**Équivalent occidental :** Aucun équivalent direct connu — spécifique au protocole moteur propriétaire et à l'écosystème matériel d'Unitree ; comparable aux interfaces graphiques d'ajustement moteur fournies par les fabricants (par exemple, Maxon EPOS Studio, Elmo Studio) mais fermées et spécifiques au moteur.
-**Maturité :** Actif (mis à jour 2026-07)
+**Domaine :** Robotique
+**Score de pertinence :** 60/100
+**Problème résolu :** Fournir une interface graphique Windows pour l'accordage en temps réel, les diagnostics et la gestion du micrologiciel des actionneurs moteurs Unitree GO-M8010-6 via communication série.
+**Comment ça marche :** Application de bureau basée sur Electron (interface multilingue CN/EN) associée à un service backend local (server.exe) fonctionnant sous Windows. Le frontend communique avec le backend via HTTP et WebSocket sur localhost:26565. Prend en charge l'affichage de la télémétrie en temps réel (ID moteur, mode, couple, vitesse, position, température, état d'erreur), l'entrée de paramètres (couple/vitesse/position cible, gains de contrôle kp/kd, fréquence de communication) et les outils de configuration (requête/modification d'ID, mise à jour du micrologiciel à partir de fichiers .bin, contrôle de l'étalonnage automatique, effacement d'erreurs, journalisation). Journaux écrits dans %APPDATA%\unitree-motor-debugging-assistant\logs\.
+**Spécificité chinoise :** Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1) et leurs propres actionneurs ; cet outil est un assistant de débogage propriétaire pour le moteur GO-M8010-6 intégré dans la plateforme robotique Unitree.
+**Équivalent occidental :** Interfaces graphiques de contrôle moteur ROS (par exemple, greffons rqt d'Open Robotics), outils d'accordage moteur du fabricant (par exemple, MAXON EPOS Studio, logiciel de mise en service Maxon motor)
+**Maturité :** Actif (★ 5, 1 forks, mis à jour 2026-07)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/unitree-motor-debugging-assistant
 ---

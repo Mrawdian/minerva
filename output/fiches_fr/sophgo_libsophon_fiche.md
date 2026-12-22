@@ -1,12 +1,12 @@
 ---
 ## sophgo/libsophon
-**Type :** Driver
+**Type :** Framework
 **Domaine :** Embarqué
 **Score de pertinence :** 71/100
-**Problème résolu :** Fournit les pilotes du noyau Linux et les bibliothèques d'exécution pour les puces accélératrices IA Sophgo (modules TPU, VPU, JPU, VPP), permettant l'intégration des processeurs Sophgo dans les systèmes IA embarqués et périphériques sans dépendances binaires propriétaires.
-**Comment ça marche :** libsophon comprend les pilotes du noyau Linux (module sg_x86_pcie_device), la bibliothèque d'exécution bmlib, le runtime TPU, bmcv (bibliothèque de vision par ordinateur), et les outils système (bm-smi). Écrit en C/C++, il utilise le système de construction CMake/Ninja et supporte la compilation croisée pour les architectures x86_64, ARM64 (aarch64) et loongarch64 via des fichiers de chaîne d'outils. Chargement du microprogramme via le mécanisme /lib/firmware ; inclut bmrt_test pour la validation de l'inférence sur modèles quantifiés statiquement.
-**Spécificité chinoise :** Sophgo est un fournisseur chinois de puces IA ; libsophon est la pile officielle de pilotes et d'exécution pour ses processeurs BM1684x et connexes. Aucune intégration avec les services WeChat/Alipay/Baidu ; purement une couche d'activation matérielle spécifique aux blocs IP TPU/VPU/JPU/VPP de Sophgo.
-**Équivalent occidental :** Pile de pilotes NVIDIA CUDA avec libnvjitlink (accélération GPU), Xilinx Runtime (XRT) pour calcul hétérogène FPGA, runtime Intel OpenVINO pour accélérateurs d'inférence x86
+**Problème résolu :** Fournit les pilotes Linux et les bibliothèques d'exécution pour les SoC d'inférence IA Sophgo (BM1684/BM1684X/BM1688 TPU, processeurs vision CV180x/CV181x), permettant aux applications tierces de décharger le calcul sur le TPU et d'accéder aux accélérateurs de traitement vidéo/image.
+**Comment ça marche :** libsophon comprend les pilotes du noyau Linux (modules TPU, VPU, JPU, VPP), les bibliothèques d'exécution (bmlib pour la gestion des ressources, runtime TPU pour l'exécution des modèles, bmcv pour la vision par ordinateur), et les en-têtes de développement. Le système de compilation utilise CMake avec Ninja ou Make ; prend en charge la compilation croisée vers les cibles ARM64, LoongArch64, et x86_64 PCIe. Les images de firmware (a53lite_pkg.bin) doivent être installées dans /lib/firmware. Les binaires de test incluent bm-smi (gestion des appareils) et bmrt_test (validation de l'inférence).
+**Spécificité chinoise :** Sophgo (算能科技) est une fabless chipmaker chinoise qui développe les SoC d'inférence TPU BM168x et les processeurs vision CV18x/SG200x. libsophon est la pile de pilotes et de runtime propriétaire pour ces puces Sophgo utilisées dans les applications d'IA en bordure et de vision embarquée.
+**Équivalent occidental :** NVIDIA CUDA (NVIDIA), Intel OpenVINO (Intel), Qualcomm Hexagon SDK (Qualcomm)
 **Maturité :** Actif (★ 28, 17 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/sophgo/libsophon

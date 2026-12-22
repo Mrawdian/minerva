@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_mujoco — Minerva</title>
-<meta name="description" content="Enable seamless transfer of control algorithms from simulation to physical Unitree quadruped robots (Go2, B2, H1, G1, AS2) by providing a MuJoCo-based simulator that natively speaks Unitree&#x27;s low-lev…">
+<meta name="description" content="Provides a MuJoCo-based simulator that accepts Unitree SDK2 control programs (LowCmd, LowState, SportModeState, IMUState messages) without modification, enabling validation of motor controllers and s…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-mujoco.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-mujoco.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-mujoco.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_mujoco — Minerva">
-<meta property="og:description" content="Enable seamless transfer of control algorithms from simulation to physical Unitree quadruped robots (Go2, B2, H1, G1, AS2) by providing a MuJoCo-based simulator that natively speaks Unitree&#x27;s low-lev…">
+<meta property="og:description" content="Provides a MuJoCo-based simulator that accepts Unitree SDK2 control programs (LowCmd, LowState, SportModeState, IMUState messages) without modification, enabling validation of motor controllers and s…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-mujoco.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_mujoco — Minerva">
-<meta name="twitter:description" content="Enable seamless transfer of control algorithms from simulation to physical Unitree quadruped robots (Go2, B2, H1, G1, AS2) by providing a MuJoCo-based simulator that natively speaks Unitree&#x27;s low-lev…">
+<meta name="twitter:description" content="Provides a MuJoCo-based simulator that accepts Unitree SDK2 control programs (LowCmd, LowState, SportModeState, IMUState messages) without modification, enabling validation of motor controllers and s…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -169,13 +169,13 @@ aside .src:hover{background:var(--signal-2)}
   <a class="brand" href="../index.html"><span class="mark"></span><b>MINERVA</b></a>
   <span class="links">
     <a href="../dashboard.html" class="active">Dashboard</a>
-    <a href="../index.html#newsletter">Newsletter</a>
-    <a href="../pro.html" class="pro">Pro</a>
+    <a href="https://github.com/Mrawdian/minerva/discussions">Feedback</a>
+    <a href="https://github.com/Mrawdian/minerva" class="pro">GitHub</a>
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
   <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">100 fiches</span>
+  <span class="seg">76 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,32 +183,32 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=unitreerobotics">unitreerobotics</a><span class="sep">/</span><span>unitree_mujoco</span><span style="margin-left:auto"><a href="unitreerobotics-unitree-mujoco.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">68<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Tool · Stable</div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
+    <div class="rmeta">Framework · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_mujoco</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Tool</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotics</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Enable seamless transfer of control algorithms from simulation to physical Unitree quadruped robots (Go2, B2, H1, G1, AS2) by providing a MuJoCo-based simulator that natively speaks Unitree&#x27;s low-level SDK2 message protocol (LowCmd, LowState, SportModeState, IMUState), eliminating manual controller porting.</p>
+      <p class="lede">Provides a MuJoCo-based simulator that accepts Unitree SDK2 control programs (LowCmd, LowState, SportModeState, IMUState messages) without modification, enabling validation of motor controllers and state observers before deployment to physical Unitree robots.</p>
       <h2>How it works</h2>
-      <p>The simulator bridges Unitree SDK2 (C++), unitree_sdk2_python, and unitree_ros2 with MuJoCo physics engine via MJCF robot descriptions and DDS-based message exchange. Two implementations provided: C++ (compiled against unitree_sdk2 and MuJoCo 3.3.6+ linked in ~/.mujoco) and Python (wrapping unitree_sdk2_python). Supports motor-level commands (LowCmd), state feedback (LowState), pose/velocity data (SportModeState), and IMU telemetry. Includes terrain generation utilities and example programs for validation.</p>
+      <p>The simulator bridges Unitree SDK2 (a DDS-based control framework for Unitree robots) with MuJoCo physics engine. It includes C++ and Python implementations; the C++ version (recommended) uses unitree_sdk2 and mujoco (linked from ~/.mujoco), while the Python version uses unitree_sdk2_python. Robots (Go2, B2, H1, G1, AS2) are described in MJCF format; motor commands are sent via LowCmd messages and state is returned as LowState/SportModeState/IMUState. Currently supports low-level motor control only, with two message IDL schemes: unitree_go (Go2, B2, H1, B2w, Go2w) and unitree_hg (G1, H1-2, AS2).</p>
       <h2>Chinese specificity</h2>
-      <p>Hosted on GitHub by unitreerobotics (Unitree Robotics, a leading Chinese quadruped robot manufacturer); no particular tie to open-source Chinese standards, chipset vendors, or ecosystems — the project is a simulation bridge for Unitree&#x27;s proprietary SDK.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures quadruped robots (Go2, B2) and humanoids (H1, G1) that communicate via its own DDS-based unitree_sdk2 framework; this simulator is the official tool for validating controllers against Unitree robot models before physical testing.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Boston Dynamics&#x27; Spot simulator (proprietary), Ghost Robotics&#x27; simulators (closed-source), Clearpath Robotics&#x27; Gazebo integrations for quadrupeds — no direct open-source equivalent combining MuJoCo with low-level motor protocol fidelity to a commercial platform.</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Gazebo (Open Robotics), CoppeliaSim (Coppelia Robotics), webots (Cyberbotics)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Tool</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>English</dd></div>
       <div class="r"><dt>Stars</dt><dd>1 352 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>450</dd></div>
@@ -217,27 +217,24 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-ros.html"><div class="t"><span class="s tnum">★ 70</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_ros</h4><p>Provides URDF robot descriptions and Gazebo simulation packages for Unitree quadruped, humanoid, and manipulator platforms (A1, Go1, Go2, B1, B2, G1, H1, H2, R1, Z1, etc.), enabling low-level joint control (torque, position, angular velocity) in simulation alongside a bridge to real-robot control via the unitree_ros_to_real package.</p></a>
-<a class="rc" href="unitreerobotics-unitree-sdk2-python.html"><div class="t"><span class="s tnum">★ 66</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_sdk2_python</h4><p>Provides a Python binding for Unitree SDK2, enabling high-level and low-level motor control, state telemetry, and sensor access on Unitree quadruped robots (e.g., Go1, Go2) without requiring C++ development.</p></a>
-<a class="rc" href="unitreerobotics-unitree-sdk2.html"><div class="t"><span class="s tnum">★ 66</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_sdk2</h4><p>Provides a C++ SDK for communicating with Unitree quadruped robots (Go1, Go2, B1, H1 series) across heterogeneous hardware (aarch64 and x86_64), abstracting low-level locomotion control, state telemetry, and sensor fusion interfaces.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Robotics</div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-ros2.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_ros2</h4><p>Enable ROS2-native communication with Unitree quadruped and humanoid robots (Go2, B2, H1) by leveraging CycloneDDS middleware compatibility, eliminating the need to wrap the lower-level Unitree SDK2 interfaces for each ROS2 application.</p></a>
+<a class="rc" href="unitreerobotics-point-lio-unilidar.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/point_lio_unilidar</h4><p>Adapt the Point-LIO lidar-inertial odometry algorithm to work with Unitree&#x27;s L1 and L2 LiDAR sensors for low-speed mobile robots. Provides ROS integration and example launches for SLAM/mapping with Unitree hardware.</p></a>
+<a class="rc" href="unitreerobotics-unitree-ros.html"><div class="t"><span class="s tnum">score 70</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_ros</h4><p>Provides ROS simulation and control interfaces for Unitree quadruped, humanoid, and manipulator robots in Gazebo, enabling low-level joint control (torque, position, velocity) across a diverse portfolio of robot morphologies without requiring access to real hardware.</p></a></div></section>
 
   <div class="nlbox">
-    <h3>Enjoyed this fiche?</h3>
-    <p>Get the flagship new &amp; updated fiches every week. Free, unsubscribe in one click.</p>
-    <form class="form" onsubmit="return false">
-  <input type="email" placeholder="you@email.com" disabled>
-  <button class="btn btn-primary" type="button" disabled style="opacity:.55;cursor:not-allowed">Subscribe</button>
-</form><p class="fine">Email sign-up opens at launch.</p>
+    <h3>Something wrong in this fiche?</h3>
+    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_mujoco%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_mujoco">Report it (GitHub issue)</a></p>
   </div>
 </div>
 
 <footer><div class="wrap frow">
-  <span>▮ MINERVA · Apache 2.0 · open source</span>
-  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="../pro.html">Pro</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
+  <span>▮ MINERVA · Apache 2.0 · open source · fiches are LLM-generated and may be wrong</span>
+  <span><a href="../index.html">Home</a> · <a href="../dashboard.html">Dashboard</a> · <a href="https://github.com/Mrawdian/minerva">GitHub</a> · <a href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml">Report a wrong fiche</a> · <a href="../legal.html">Legal &amp; privacy</a></span>
 </div></footer>
 </body>
 </html>
