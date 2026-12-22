@@ -808,6 +808,17 @@ def run_pipeline(token: str | None = None, dry_run: bool = False) -> dict:
         _fetch_github_seeds(sources.get("seeds_github", []), repos)
         failed_owners |= github_failed
 
+    # Curated exclusions (config/sources.json → exclude_repos): repos the
+    # watched orgs publish that are outside the embedded/IoT/robotics/edge-AI
+    # scope and that the scoring keeps letting in.
+    excluded = {x.lower() for x in sources.get("exclude_repos", [])}
+    if excluded:
+        dropped = [fn for fn in repos if fn.lower() in excluded]
+        for fn in dropped:
+            del repos[fn]
+        if dropped:
+            log.info(f"Exclusions curées : {len(dropped)} repos écartés ({', '.join(sorted(dropped))})")
+
     log.info(f"Total repos uniques : {len(repos)}")
     if failed_owners:
         log.warning(

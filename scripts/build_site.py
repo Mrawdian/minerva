@@ -61,7 +61,11 @@ def watched_org_count() -> int:
     except Exception:
         return 0
 
-SITE_URL = os.environ.get("MINERVA_SITE_URL", "https://minerva.example").rstrip("/")
+# `or`, not a .get() default: the workflow passes an EMPTY string when the repo
+# variable is unset, which used to yield root-absolute canonical/og/hreflang
+# links ("/f/…") that 404 under the /minerva/ project path.
+SITE_URL = (os.environ.get("MINERVA_SITE_URL", "").strip()
+            or "https://mrawdian.github.io/minerva").rstrip("/")
 # Newsletter handle (buttondown.email/<handle>). No default: an unset handle is a
 # PLACEHOLDER state and the email form degrades to a disabled, honest stub — a
 # live-looking form posting to an account we don't own would silently ship

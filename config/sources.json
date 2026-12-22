@@ -61,5 +61,13 @@
     "JD-opensource",
     "paddlepaddle"
   ],
-  "min_score": 15
+  "min_score": 15,
+  "exclude_repos": [
+    "ByteDance/coap",
+    "ByteDance/tangollvm",
+    "sophgo/TPU-Megatron-Patch",
+    "kendryte/k230_rtos_docs",
+    "Embedfire/linux-firmware",
+    "rtthread/rsoc-rtt"
+  ]
 }

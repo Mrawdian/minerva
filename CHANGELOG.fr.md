@@ -4,6 +4,37 @@
 Toutes les évolutions notables du projet Minerva sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.26.0] — 2026-12-22
+
+### Modifié — Passe qualité du contenu après deux audits indépendants à froid
+
+Un audit à froid du corpus fraîchement régénéré a conclu « non montrable » :
+fiches vitrines fausses, fabricants chinois cités comme « équivalents
+occidentaux », identités d'entreprises inventées, une vingtaine de fiches vides,
+une page de prix avec des formulaires inactifs.
+
+- **Des faits vérifiés à la place des suppositions** : `ORG_FACTS` (un paragraphe
+  contrôlé par organisation, avec la table des puces Espressif) et un glossaire
+  sont la seule source autorisée d'identité d'entreprise ; une ville absente des
+  faits et du README déclenche un nouvel essai, puis est retirée.
+- **L'« équivalent occidental » est contrôlé** : un fabricant chinois ou
+  taïwanais déclenche un nouvel essai, puis un « None » assumé ; les propriétaires
+  des projets connus sont corrigés de façon déterministe ; doublons, produits
+  retirés et projet amont sont supprimés.
+- **Purge** : le modèle signale les dépôts sans substance ; les dépôts sans README
+  ni description sont écartés avant le LLM ; `exclude_repos` dans
+  `config/sources.json`. Le corpus passe de 100 à environ 70 fiches.
+- **Domaine choisi par le modèle** ; étoiles Gitee marquées « sur Gitee » ;
+  badge `[UPDATED]` côté anglais.
+- **Pas de couche commerciale tant qu'aucun formulaire n'existe** : page Pro,
+  prix, liste d'attente et appels newsletter ne sont plus construits ; à la place,
+  des liens de retour, et un lien « signaler cette fiche » pré-rempli par page.
+- **URL du site** : liens canonical / og / hreflang corrigés.
+- **README** : présenté comme une expérimentation au contenu LLM non relu, limites
+  listées, chiffres périmés et discours commercial retirés.
+- `MINERVA_FORCE_REGEN` (entrée `force_regen` du workflow) régénère toutes les
+  fiches une fois après un changement de prompt.
+
 ## [0.25.3] — 2026-12-22
 
 ### Corrigé — Panne LLM silencieuse : 67 fiches sur 100 avaient perdu leur enrichissement

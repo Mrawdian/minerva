@@ -22,7 +22,7 @@ The core discovery + curation + translation loop, already functional and tested:
 - ✅ **Present**: interactive dashboard (search/filter/listing), HTML + text
   newsletter, static site with per-fiche pages.
 - ✅ **Incremental**: `state.json` diff (NEW/MODIFIED/DELETED); LLM only for changes.
-- ✅ **Quality**: 96 tests + CI; offline `$0` rescoring.
+- ✅ **Quality**: pytest suite + CI; offline `$0` rescoring.
 
 ## V1 — publishable public release 🔜
 
