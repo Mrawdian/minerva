@@ -5,7 +5,6 @@
 [![CI](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml)
 [![Run hebdo](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml)
 [![Site en ligne](https://img.shields.io/badge/en%20ligne-mrawdian.github.io%2Fminerva-2f5d5a)](https://mrawdian.github.io/minerva/)
-![tests](https://img.shields.io/badge/tests-134%20passing-brightgreen)
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![output](https://img.shields.io/badge/sortie-EN%20%2B%20FR-6b46c1)
@@ -34,6 +33,14 @@ rafraîchi chaque lundi par un [run hébergé](https://github.com/Mrawdian/miner
 
 ![Pipeline Minerva](docs/assets/pipeline.svg)
 
+> **Statut — expérimentation, pas un produit fini.** Le pipeline, le tableau de
+> bord et le run hebdomadaire fonctionnent. Les fiches sont **générées par un
+> LLM** (Claude Haiku) à partir de la description et du README de chaque dépôt,
+> avec un petit jeu de faits vérifiés par fabricant, et publiées **sans relecture
+> humaine** : certaines sont fausses. Le corpus est déséquilibré (Unitree, Sophgo
+> et Espressif en forment l'essentiel) et les étoiles marquées « sur Gitee » sont
+> celles du miroir, pas l'adoption réelle. Détails dans le [README anglais](README.md#️-known-limitations).
+
 > 📚 Docs produit (en anglais) : [Positioning](docs/POSITIONING.md) · [Business](docs/BUSINESS.md) · [Sources & conformité](docs/SOURCES.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
 
 ## 🎯 Problème résolu
@@ -60,12 +67,12 @@ Diff incrémental : `state.json` mémorise `pushed_at` par repo. À chaque run, 
 
 ## 📊 Chiffres clés
 
-- **100 fiches techniques actives** au 21/12/2026 (bilingues EN/FR ; le [tableau de bord](https://mrawdian.github.io/minerva/dashboard.html) donne le chiffre courant) sur Gitee et GitHub — corpus délibérément *qualité-avant-quantité* : l'admission v2 a ramené le bruit big-tech de **77 % à 12 %** du corpus, plaçant les vendors hardware et la robotique au centre (Unitree 34, Sophgo 22, Espressif 13, Bouffalo 10, RT-Thread, Embedfire, Kendryte, Sipeed…)
+- Le [tableau de bord](https://mrawdian.github.io/minerva/dashboard.html) donne les chiffres courants (taille du corpus, fabricants, domaines) ; ils changent chaque semaine.
 - **22 organisations Gitee** + **5 organisations GitHub** surveillées, 15 représentées · **4 domaines** — Embarqué 55, Edge AI 45, Robotique 9, IoT 2. *Note : 2 313/3 660 repos Gitee sont stales > 2 ans (OpenHarmony a migré) — le prochain levier de couverture est un connecteur AtomGit/GitCode (roadmap).*
 - **4 domaines** couverts (Embarqué, IoT, Robotique, Edge AI) avec scoring sémantique
 - **Coût LLM** : ~$0.01 par repo (paire EN+FR, Haiku 4.5), bootstrap complet ~$2-4
 - **Rescoring sans LLM** possible via `scripts/rescore.py` ($0)
-- **Tests automatisés** : 134 tests pytest, CI GitHub Actions
+- **Tests automatisés** : suite pytest, CI GitHub Actions
 
 ## 🚀 Démo en 30 secondes
 
@@ -178,7 +185,7 @@ Le corpus bouge chaque semaine ; le [tableau de bord](https://mrawdian.github.io
 
 - **Connecteur GitHub** pour les organisations chinoises absentes de Gitee (Bouffalo, Sophgo, Unitree, Kendryte, Allwinner) — `src/github_fetcher.py`, branché dans le pipeline, testé.
 - **Sortie bilingue native** — chaque run de `python src/pipeline.py` génère et maintient les deux jeux de fiches : anglais (par défaut) dans `output/fiches/`, français dans `output/fiches_fr/` — une seule génération de faits + traduction fidèle, zéro drift. README et CHANGELOG bilingues.
-- **Tests unitaires + CI GitHub Actions** — 134 tests pytest (`analyzer`, `translator`, `fetcher`, `github_fetcher`, `fiche_schema`).
+- **Tests unitaires + CI GitHub Actions** — suite pytest (`analyzer`, `translator`, `fetcher`, `github_fetcher`, `fiche_schema`).
 - Filtrage des repos archivés / abandonnés (`translator.is_archived` : flag `archived`, statut `关闭`, staleness > 2 ans).
 
 ### Court terme

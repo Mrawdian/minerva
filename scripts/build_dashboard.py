@@ -846,7 +846,7 @@ footer a { color: var(--ink-2); } footer a:hover { color: var(--signal); }
 
     <div class="tech-stack">
       <div class="item"><strong>Corpus</strong> __N__ fiches × EN + FR</div>
-      <div class="item"><strong>Tests</strong> 110 pytest, GitHub Actions CI</div>
+      <div class="item"><strong>Tests</strong> pytest suite, GitHub Actions CI</div>
       <div class="item"><strong>Bootstrap cost</strong> ~$1 (__N__ bilingual pairs × Haiku 4.5)</div>
       <div class="item"><strong>Incremental run cost</strong> ~$0.10-$0.50</div>
     </div>

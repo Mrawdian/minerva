@@ -72,7 +72,7 @@ tool — the pipeline itself now maintains both language sets natively).
 
 ## Reliability & testing
 
-- **134 unit tests** (`pytest`) across fetcher, github_fetcher, analyzer, pipeline,
+- **Unit tests** (`pytest`) across fetcher, github_fetcher, analyzer, pipeline,
   translator and fiche_schema, plus a bilingual generate/parse round-trip.
 - **CI** on GitHub Actions: config check, `compileall`, full test run.
 - **Robustness by construction:** any per-repo error is logged and never breaks a

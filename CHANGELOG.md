@@ -4,6 +4,38 @@
 All notable changes to the Minerva project are recorded here.
 Format inspired by [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.26.0] — 2026-12-22
+
+### Changed — Content-quality pass after two independent cold audits
+
+A cold audit of the freshly regenerated corpus said "not showable": wrong
+showcase fiches, Chinese vendors listed as "Western equivalents", invented
+company identities, ~20 fiches about nothing, a pricing page with dead forms.
+
+- **Curated facts instead of guesses**: `ORG_FACTS` (one checked paragraph per
+  watched org, with a chip table for Espressif) and a reference glossary are the
+  only allowed source of company identity; a location found in neither the facts
+  nor the README triggers a corrective retry, then is removed.
+- **"Western equivalent" is checked**: naming a Chinese/Taiwanese vendor triggers
+  one retry, then an honest "None"; owners of well-known projects are corrected
+  deterministically; duplicates, retired products and the project's own upstream
+  are dropped.
+- **Junk out**: the model flags repos with no substance (empty READMEs, org
+  profiles, notes, plain mirrors); repos with neither README nor description are
+  skipped before the LLM; `exclude_repos` in `config/sources.json` for curated
+  exclusions. The corpus went from 100 to about 70 fiches.
+- **Domain chosen by the model** (the embedding argmax labelled ESP-IDF "Edge
+  AI"); star counts from Gitee are marked "on Gitee"; EN titles say `[UPDATED]`.
+- **No commercial layer until a sign-up form exists**: the Pro page, pricing,
+  waitlist and newsletter calls-to-action are not built; every such slot is a
+  feedback link, and each fiche page has a pre-filled "report this fiche" issue.
+- **Site URL**: canonical / og / hreflang links were root-absolute when the repo
+  variable was unset; they now default to the real Pages URL.
+- **README**: stated as an experiment with unreviewed LLM output, limitations
+  listed, stale figures and audience/pricing material removed.
+- `MINERVA_FORCE_REGEN` (workflow_dispatch input `force_regen`) regenerates every
+  fiche once after a prompt change.
+
 ## [0.25.3] — 2026-12-22
 
 ### Fixed — Silent LLM outage: 67 of 100 fiches had lost their enrichment

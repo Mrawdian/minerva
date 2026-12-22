@@ -117,20 +117,20 @@ def _translate_domain(domaine: str, lang: str) -> str:
 # SUPPLIED, and the prompt forbids stating any that is not supplied or in the
 # README. Keep this list short, checked, and boring.
 ORG_FACTS: dict[str, str] = {
-    "espressifsystems": "Espressif Systems (乐鑫科技, Shanghai) — fabless designer of the ESP8266 and ESP32 Wi-Fi/Bluetooth SoC families (Xtensa cores, and RISC-V cores on the ESP32-C/H/P series). Development happens on GitHub (github.com/espressif); this Gitee org is the official mirror.",
-    "espressif": "Espressif Systems (乐鑫科技, Shanghai) — fabless designer of the ESP8266 and ESP32 Wi-Fi/Bluetooth SoC families (Xtensa cores, and RISC-V cores on the ESP32-C/H/P series).",
+    "espressifsystems": "Espressif Systems (乐鑫科技, Shanghai) — fabless: it DESIGNS chips and does not manufacture them. Chip table (use it, never contradict it): ESP8266 = single-core Xtensa L106, Wi-Fi 4, no Bluetooth; ESP32 = dual-core Xtensa LX6, Wi-Fi 4, Bluetooth 4.2 (Classic + BLE); ESP32-S2 = single-core Xtensa LX7, Wi-Fi 4, no Bluetooth; ESP32-S3 = dual-core Xtensa LX7, Wi-Fi 4, Bluetooth 5 LE; ESP32-C3 = single-core RISC-V, Wi-Fi 4, Bluetooth 5 LE; ESP32-C6 = RISC-V, Wi-Fi 6, Bluetooth 5 LE, 802.15.4; ESP32-H2 = RISC-V, Bluetooth 5 LE + 802.15.4, no Wi-Fi; ESP32-P4 = dual-core RISC-V, no radio. ESP-IDF is the SDK for the ESP32 families only; the ESP8266 has its own, legacy ESP8266_RTOS_SDK. All these SDKs are open source (Apache-2.0). Development happens on GitHub (github.com/espressif); this Gitee org is the official mirror.",
+    "espressif": "Espressif Systems (乐鑫科技, Shanghai) — fabless: it DESIGNS chips and does not manufacture them. Chip table (use it, never contradict it): ESP8266 = single-core Xtensa L106, Wi-Fi 4, no Bluetooth; ESP32 = dual-core Xtensa LX6, Wi-Fi 4, Bluetooth 4.2 (Classic + BLE); ESP32-S2 = single-core Xtensa LX7, Wi-Fi 4, no Bluetooth; ESP32-S3 = dual-core Xtensa LX7, Wi-Fi 4, Bluetooth 5 LE; ESP32-C3 = single-core RISC-V, Wi-Fi 4, Bluetooth 5 LE; ESP32-C6 = RISC-V, Wi-Fi 6, Bluetooth 5 LE, 802.15.4; ESP32-H2 = RISC-V, Bluetooth 5 LE + 802.15.4, no Wi-Fi; ESP32-P4 = dual-core RISC-V, no radio. ESP-IDF is the SDK for the ESP32 families only; the ESP8266 has its own, legacy ESP8266_RTOS_SDK. All these SDKs are open source (Apache-2.0).",
     "rtthread": "RT-Thread (睿赛德科技, Shanghai Real-Thread) — the reference open-source RTOS of Chinese origin (started 2006, Apache-2.0), with BSPs for most Chinese MCU vendors (GigaDevice GD32, WCH CH32, HPMicro, Allwinner, Bouffalo Lab, Loongson) as well as STM32/NXP; runs on ARM Cortex-M/R/A, RISC-V and MIPS. Development happens on GitHub (RT-Thread/rt-thread); the Gitee org is a mirror.",
     "rt-thread": "RT-Thread (睿赛德科技, Shanghai Real-Thread) — the reference open-source RTOS of Chinese origin (started 2006, Apache-2.0), with BSPs for most Chinese MCU vendors; runs on ARM Cortex-M/R/A, RISC-V and MIPS.",
-    "unitreerobotics": "Unitree Robotics (宇树科技, Hangzhou) — maker of quadruped robots (Go1, Go2, A1, B1, B2), humanoids (H1, G1), the Z1 arm and its own actuators and LiDARs. Current robots (Go2, B2, H1, G1) are programmed through unitree_sdk2, which communicates over DDS (CycloneDDS); older ones (Go1, A1, B1) use unitree_legged_sdk over UDP.",
-    "sophgo": "Sophgo (算能科技) — Chinese fabless chip company that grew out of Bitmain's AI-chip business. Lines: BM1684 / BM1684X / BM1688 TPU inference SoCs (ARM Cortex-A cores); CV180x / CV181x / SG200x vision SoCs built on T-Head C906 RISC-V cores (SG2000/SG2002 also carry an ARM Cortex-A53), used in Milk-V Duo boards; SG2042 / SG2044 RISC-V server CPUs.",
+    "unitreerobotics": "Unitree Robotics (宇树科技, Hangzhou) — maker of quadruped robots (Go1, Go2, A1, B1, B2), humanoids (H1, G1), the Z1 arm and its own actuators and LiDARs. Current robots (Go2, B2, H1, G1) are programmed through unitree_sdk2, which communicates over DDS (CycloneDDS); older ones (Go1, A1, B1) use unitree_legged_sdk over UDP; the Z1 arm SDK also uses UDP. Go2/B2/A1/Go1/B1 are quadrupeds; H1 and G1 are humanoids; Dex1 and Dex3 are Unitree hands (end-effectors, not robots); the RH56 dexterous hands are made by Inspire Robots, a separate company. unitree_rl_gym trains in NVIDIA Isaac Gym (it derives from ETH Zurich's legged_gym) and uses MuJoCo only for sim-to-sim checks. Unitree's SDK repositories are open source: never call them proprietary.",
+    "sophgo": "Sophgo (算能科技) — Chinese fabless chip company that grew out of Bitmain's AI-chip business headquartered in Beijing. Mention ONLY the chip families that this repository's README names. Lines: BM1684 / BM1684X / BM1688 TPU inference SoCs (ARM Cortex-A cores); CV180x / CV181x / SG200x vision SoCs built on T-Head C906 RISC-V cores (SG2000/SG2002 also carry an ARM Cortex-A53), used in Milk-V Duo boards; SG2042 / SG2044 RISC-V server CPUs.",
     "bouffalolab": "Bouffalo Lab (博流智能, Nanjing) — independent Chinese fabless company (not a subsidiary of Alibaba or T-Head) making RISC-V wireless MCUs: BL602/BL604 (Wi-Fi + BLE), BL702/BL704/BL706 (BLE + Zigbee), BL616/BL618 (Wi-Fi 6 + BLE + Zigbee), BL808 (multi-core, uses T-Head cores).",
-    "kendryte": "Kendryte is the chip brand of Canaan Inc. (嘉楠科技) — RISC-V edge-AI SoCs: K210 (dual-core RV64 with the KPU accelerator), K510, and K230 (T-Head C908 cores with KPU). nncase is Canaan's model compiler for the KPU.",
+    "kendryte": "Kendryte is the chip brand of Canaan Inc. (嘉楠科技; headquarters city not on file: do not state one) — RISC-V edge-AI SoCs: K210 (dual-core RV64 with the KPU accelerator), K510, and K230 (T-Head C908 cores with KPU). nncase is Canaan's model compiler for the KPU.",
     "sipeed": "Sipeed (矽速科技, Shenzhen) — maker of low-cost dev boards: Maix series (Kendryte K210), MaixCAM (Sophgo SG2002), Lichee series (Allwinner D1, T-Head TH1520), Tang FPGA boards (Gowin), Longan (GD32V).",
     "embedfire": "Embedfire (野火电子, Dongguan) — Chinese maker of educational development boards and tutorials (STM32, NXP i.MX, HPMicro and others), widely used in Chinese engineering courses.",
     "openluat": "Hezhou / openLuat (合宙通信, Shanghai) — Chinese maker of cellular and Wi-Fi modules (Air724, Air780 series, Air101/Air103 MCUs). LuatOS is its Lua-scripting runtime; it also runs on non-Hezhou parts such as ESP32-C3/S3.",
     "paddlepaddle": "PaddlePaddle (飞桨) — Baidu's open-source deep-learning framework and model suites. Development happens on GitHub; the Gitee org is a mirror.",
     "baidu": "Baidu (百度, Beijing) — Chinese internet and AI company; maintainer of PaddlePaddle.",
-    "tencent": "Tencent (腾讯, Shenzhen). ncnn is maintained by Tencent Youtu Lab (优图实验室). Development happens on GitHub; the Gitee org is a mirror.",
+    "tencent": "Tencent (腾讯) is headquartered in Shenzhen. ncnn is maintained by Tencent Youtu Lab (优图实验室; the lab's own location is not on file: do not state one). Development happens on GitHub; the Gitee org is a mirror.",
     "tencentos": "TencentOS-tiny — Tencent's open-source IoT RTOS for MCUs.",
     "alibaba": "Alibaba (阿里巴巴, Hangzhou). MNN is Alibaba's mobile/edge inference engine, developed by its Taobao technology team. Development happens on GitHub; the Gitee org is a mirror.",
     "alios-things": "AliOS Things — Alibaba's open-source IoT operating system for MCUs.",
@@ -159,8 +159,67 @@ VENDOR_GLOSSARY = (
     "GigaDevice = GD32 MCUs. WCH = CH32 MCUs. Himax, Etron and MediaTek are Taiwanese. "
     "ncnn = Tencent Youtu Lab. MNN = Alibaba. Paddle Lite / PaddleOCR = Baidu. "
     "ONNX Runtime = Microsoft. TensorFlow Lite (LiteRT) = Google. ExecuTorch = Meta. "
-    "MobileNet is a model architecture, not a runtime."
+    "MobileNet is a model architecture, not a runtime. "
+    "Sophgo is headquartered in Beijing; SG2000/SG2002 are designed by Sophgo around T-Head cores. "
+    "Megatron-LM = NVIDIA. vLLM = started at UC Berkeley. legged_gym = ETH Zurich (RSL). "
+    "Isaac Gym / Isaac Lab = NVIDIA. LeRobot = Hugging Face. Diffusion Policy = Columbia University. "
+    "ALOHA / Mobile ALOHA = Stanford. Surya OCR = Datalab. MuJoCo = Google DeepMind. "
+    "Google Cloud IoT Core was retired in 2023: never cite it. "
+    "A fabless company designs chips; write 'designs', not 'manufactures'."
 )
+
+# Owners the model keeps getting wrong in "Western equivalent" — corrected
+# deterministically after generation (see normalize_equivalents).
+KNOWN_OWNERS = {
+    "megatron-lm": "NVIDIA", "vllm": "UC Berkeley", "onnx runtime": "Microsoft",
+    "tensorflow lite": "Google", "litert": "Google", "executorch": "Meta",
+    "pytorch mobile": "Meta", "tensorrt": "NVIDIA", "openvino": "Intel",
+    "core ml": "Apple", "apache tvm": "Apache Software Foundation", "tvm": "Apache Software Foundation",
+    "zephyr": "Linux Foundation", "freertos": "Amazon", "mbed os": "Arm",
+    "spot sdk": "Boston Dynamics", "isaac lab": "NVIDIA", "isaac gym": "NVIDIA",
+    "isaac sim": "NVIDIA", "legged_gym": "ETH Zurich", "lerobot": "Hugging Face",
+    "surya": "Datalab", "mujoco": "Google DeepMind", "ros 2": "Open Robotics",
+    "moveit": "PickNik Robotics", "nrf connect sdk": "Nordic Semiconductor",
+    "stm32cube": "STMicroelectronics", "pico sdk": "Raspberry Pi",
+    "diffusion policy": "Columbia University", "u-boot": "DENX / community",
+    "opensbi": "RISC-V International", "tesseract": "open source", "nodemcu": "open source",
+    "micropython": "open source", "memfault": "Memfault",
+}
+# Never acceptable as an equivalent (retired, not a product, or an algorithm).
+BANNED_EQUIVALENTS = ("google cloud iot core", "mobilenet", "dreamer", "stackdriver",
+                      "stm32cubemx", "deepspeech", "mycroft")
+
+
+def normalize_equivalents(equivalent: str, upstream_hints: str = "") -> str:
+    """Deterministic clean-up of a 'Western equivalent' value: fix known owners,
+    drop banned or duplicate items, drop an item that is the project's own
+    upstream (named in `upstream_hints`, e.g. the repo name / description)."""
+    eq = (equivalent or "").strip()
+    if not eq or eq.lower().startswith("none") or eq == "Not identified":
+        return eq
+    hints = (upstream_hints or "").lower()
+    out, seen = [], set()
+    for raw in re.split(r",\s*(?![^()]*\))", eq):
+        item = raw.strip().rstrip(".")
+        if not item:
+            continue
+        m = re.match(r"^(.*?)\s*\(([^()]*)\)\s*$", item)
+        name = (m.group(1) if m else item).strip()
+        key = re.sub(r"[^a-z0-9 _+-]", "", name.lower()).strip()
+        if any(b in key for b in BANNED_EQUIVALENTS):
+            continue
+        base = re.sub(r"\s+(sdk|spl|converter|toolchain|framework)$", "", key)
+        base = {"boston dynamics": "spot"}.get(base, base)
+        if base in seen or key in seen:
+            continue
+        # the project's own upstream is not its equivalent (vllm-tpu → vLLM)
+        if len(base) >= 4 and re.search(r"(?<![a-z0-9])" + re.escape(base) + r"(?![a-z0-9])", hints):
+            continue
+        seen.update({base, key})
+        owner = next((o for k, o in KNOWN_OWNERS.items() if key == k or key.startswith(k + " ")), None)
+        out.append(f"{name} ({owner})" if owner else item)
+    return ", ".join(out) if out else "None — no comparable non-Chinese project identified"
+
 
 # Names that must never appear as a "Western equivalent".
 CHINESE_VENDOR_TERMS = (
@@ -182,6 +241,18 @@ def get_org_facts(full_name: str) -> str | None:
     if not full_name or "/" not in full_name:
         return None
     return ORG_FACTS.get(full_name.split("/", 1)[0].lower())
+
+
+_CITIES = ("Shanghai", "Beijing", "Shenzhen", "Hangzhou", "Nanjing", "Dongguan",
+           "Fuzhou", "Zhuhai", "Guangzhou", "Chengdu", "Wuhan", "Suzhou", "Xiamen",
+           "Hefei", "Tianjin", "Chongqing", "Hong Kong", "Taipei", "Hsinchu")
+
+
+def unsupported_cities(text: str, *context: str) -> list[str]:
+    """Cities stated in `text` that appear in none of the `context` strings
+    (curated org facts, README, description) — i.e. guessed headquarters."""
+    ctx = " ".join(c or "" for c in context)
+    return [c for c in _CITIES if c in (text or "") and c not in ctx]
 
 
 def chinese_vendor_hits(equivalent: str) -> list[str]:
@@ -789,7 +860,7 @@ Generate a JSON object with EXACTLY these 7 keys (no others):
 
   "type": "Choose EXACTLY one value among: RTOS, Framework, Library, Driver, Board Support Package, Documentation, Tool, Application. Definitions: RTOS=real-time kernel; Framework=SDK or reusable infrastructure (vendor SDKs go here); Library=API to call; Driver=low-level hardware interface; Board Support Package=port of an OS/SDK to one specific board or SoC; Documentation=docs/book/tutorials without own code; Tool=CLI/desktop utility, compiler, toolchain; Application=final app or demo.",
 
-  "equivalent_occidental": "The closest NON-CHINESE counterparts an engineer in Europe or the US would already know: 1 to 3 real projects or products of the SAME KIND (a runtime for a runtime, an SDK for an SDK, a robot SDK for a robot SDK), comma-separated, each with its owner in parentheses, e.g. 'Zephyr (Linux Foundation), FreeRTOS (Amazon)'. STRICT: never name a Chinese or Taiwanese company or product here (no Espressif/ESP-IDF, Rockchip, Allwinner, Unitree, MediaTek, etc.), never name the project's own vendor, never name the upstream technology the project is built on, never invent a product name. For a vendor SDK tied to one chip family, name the equivalent SDK of a Western chip vendor (e.g. 'nRF Connect SDK (Nordic Semiconductor)', 'STM32Cube (STMicroelectronics)', 'Pico SDK (Raspberry Pi)'). If nothing comparable exists, write exactly: 'None — ' followed by the reason in a few words."
+  "equivalent_occidental": "The closest NON-CHINESE counterparts an engineer in Europe or the US would already know: 1 to 3 real projects or products of the SAME KIND (a runtime for a runtime, an SDK for an SDK, a robot SDK for a robot SDK), comma-separated, each with its owner in parentheses, e.g. 'Zephyr (Linux Foundation), FreeRTOS (Amazon)'. STRICT: never name a Chinese or Taiwanese company or product here (no Espressif/ESP-IDF, Rockchip, Allwinner, Unitree, MediaTek, etc.), never name the project's own vendor, never name the upstream project this repository forks, ports or builds on, never repeat the same product twice, never invent a product, paper or author name. Prefer 'None — …' to a weak analogy: a quadruped SDK is not the equivalent of a motor driver, a 3D-printed biped or a robot arm. For a vendor SDK tied to one chip family, name the equivalent SDK of a Western chip vendor (e.g. 'nRF Connect SDK (Nordic Semiconductor)', 'STM32Cube (STMicroelectronics)', 'Pico SDK (Raspberry Pi)'). If nothing comparable exists, write exactly: 'None — ' followed by the reason in a few words."
 }}
 
 Reply ONLY with the JSON. No markdown code block, no surrounding text."""
@@ -1039,22 +1110,48 @@ def generate_fiche_pair(repo: dict, readme: str | None,
 
     # "Western equivalent" must not name a Chinese vendor (14 fiches did before
     # this check). One corrective retry, then an honest "None".
+    # Same for a headquarters city that is in neither the curated facts nor the
+    # README (the model placed Sophgo in Shanghai and Canaan in Beijing).
+    def _prose(d: dict) -> str:
+        return " ".join(str(d.get(k, "")) for k in
+                        ("probleme_resolu", "comment_ca_marche", "specificite_chinoise"))
+
+    facts = get_org_facts(full_name) or ""
     hits = chinese_vendor_hits(llm_en.get("equivalent_occidental", ""))
-    if hits and llm_en.get("equivalent_occidental") != "Not identified":
-        log.info(f"Équivalent occidental rejeté pour {full_name} (cite {', '.join(hits)}) — nouvel essai")
+    cities = unsupported_cities(_prose(llm_en), facts, VENDOR_GLOSSARY, readme or "", description)
+    if (hits or cities) and llm_en.get("equivalent_occidental") != "Not identified":
+        notes = []
+        if hits:
+            notes.append(
+                f"your previous answer put \"{llm_en['equivalent_occidental']}\" in equivalent_occidental. "
+                f"That names Chinese/Taiwanese vendors or products ({', '.join(hits)}), which is forbidden. "
+                "Give non-Chinese counterparts of the same kind, or 'None — <reason>'.")
+        if cities:
+            notes.append(
+                f"your previous answer stated a location ({', '.join(cities)}) that is neither in ORG FACTS "
+                "nor in the README. Remove every location you cannot find there.")
+        log.info(f"Fiche à corriger pour {full_name} (équivalent: {', '.join(hits) or '-'} ; "
+                 f"villes: {', '.join(cities) or '-'}) — nouvel essai")
         retry = _call_claude_for_fiche(
             **call_kwargs,
-            retry_note=(
-                "\nCORRECTION REQUIRED: your previous answer put "
-                f"\"{llm_en['equivalent_occidental']}\" in equivalent_occidental. "
-                f"That names Chinese/Taiwanese vendors or products ({', '.join(hits)}), which is forbidden. "
-                "Give non-Chinese counterparts of the same kind, or 'None — <reason>'.\n"
-            ),
+            retry_note="\nCORRECTION REQUIRED: " + " ALSO: ".join(notes) + "\n",
         )
         if retry.get("equivalent_occidental") != "Not identified":
             llm_en = retry
         if chinese_vendor_hits(llm_en.get("equivalent_occidental", "")):
             llm_en["equivalent_occidental"] = "None — no non-Chinese counterpart identified"
+        for city in unsupported_cities(_prose(llm_en), facts, VENDOR_GLOSSARY, readme or "", description):
+            for key in ("probleme_resolu", "comment_ca_marche", "specificite_chinoise"):
+                val = str(llm_en.get(key, ""))
+                val = re.sub(rf",?\s*(?:an?\s+)?{city}-based", "", val)
+                val = re.sub(rf"\s*\(([^()]*?),\s*{city}\)", r" (\1)", val)
+                val = re.sub(rf",\s*{city}(?=[,.;)])", "", val)
+                llm_en[key] = val
+
+    llm_en["equivalent_occidental"] = normalize_equivalents(
+        llm_en.get("equivalent_occidental", ""),
+        upstream_hints=f"{full_name.split('/', 1)[-1]} {description}",
+    )
 
     if llm_en.get("substance") == "insufficient":
         log.info(f"Fiche écartée (substance insuffisante selon le LLM) : {full_name}")

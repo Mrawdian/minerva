@@ -600,3 +600,32 @@ def test_org_facts_cover_every_org_seen_in_the_corpus():
         assert translator.get_org_facts(f"{owner}/x"), owner
     assert "Nanjing" in translator.get_org_facts("bouffalolab/x")
     assert "Hangzhou" in translator.get_org_facts("unitreerobotics/x")
+
+
+def test_unsupported_city_is_retried_then_scrubbed(monkeypatch):
+    monkeypatch.setattr(translator, "_call_claude_for_fiche",
+                        lambda **k: dict(_LLM_OK, specificite_chinoise="Acme (艾克, Chengdu) is a Chengdu-based fabless vendor."))
+    monkeypatch.setattr(translator, "translate_fiche_prose", lambda prose, target_lang="fr": {})
+    fiche_en, _ = translator.generate_fiche_pair(_PAIR_REPO, "readme", _PAIR_SCORE)
+    assert "Chengdu" not in fiche_en and "Acme (艾克)" in fiche_en
+
+
+def test_city_present_in_readme_is_kept(monkeypatch):
+    calls = []
+    monkeypatch.setattr(translator, "_call_claude_for_fiche",
+                        lambda **k: calls.append(1) or dict(_LLM_OK, specificite_chinoise="Acme is based in Chengdu."))
+    monkeypatch.setattr(translator, "translate_fiche_prose", lambda prose, target_lang="fr": {})
+    fiche_en, _ = translator.generate_fiche_pair(_PAIR_REPO, "Acme, Chengdu, China", _PAIR_SCORE)
+    assert "Chengdu" in fiche_en and len(calls) == 1
+
+
+def test_normalize_equivalents():
+    n = translator.normalize_equivalents
+    assert n("TensorFlow Lite (Meta), MobileNet runtimes, ONNX Runtime (Linux Foundation/Meta)") == \
+        "TensorFlow Lite (Google), ONNX Runtime (Microsoft)"
+    # the project's own upstream is not its equivalent
+    assert n("vLLM (Meta), TGI (Hugging Face)", "vllm-tpu") == "TGI (Hugging Face)"
+    # duplicates collapse
+    assert n("Boston Dynamics SDK, Spot SDK (Boston Dynamics)") == "Boston Dynamics SDK"
+    assert n("None — vendor-specific boot chain") == "None — vendor-specific boot chain"
+    assert n("Google Cloud IoT Core (Google)").startswith("None — ")
