@@ -1,34 +1,12 @@
 ---
-## sophgo/libsophon [MODIFIÉ]
-**Type:** Library
+## sophgo/libsophon
+**Type:** Driver
 **Domain:** Embedded
 **Relevance score:** 71/100
-**Problem solved:** Sophgo AI chips driver and runtime library.
-**How it works:** libsophon概述
--------------
-
-libsophon目前包含如下组件：
-
-1. TPU、VPU、JPU、VPP这几个模块的Linux驱动
-2. 运行时库
-    1. bmlib
-    2. tpu runtime
-    3. bmcv
-3. 运行时库的开发环境（头文件等）
-4. 辅助工具
-
-**如何从源码编译PCIe版本：**
-
-**安装依赖包：**
-
-::
-
-    sudo -E apt update
-    sudo -E apt-get install -y \
-            build-essential \
-            cmake \
-**Chinese specificity:** Chinese open-source project
-**Western equivalent:** Not identified
+**Problem solved:** Provides Linux kernel drivers and runtime libraries for Sophgo AI accelerator chips (TPU, VPU, JPU, VPP modules), enabling integration of Sophgo processors into embedded and edge AI systems without proprietary binary dependencies.
+**How it works:** libsophon comprises Linux kernel drivers (sg_x86_pcie_device module), bmlib runtime library, TPU runtime, bmcv (computer vision library), and system tools (bm-smi). Written in C/C++, it uses CMake/Ninja build system and supports cross-compilation for x86_64, ARM64 (aarch64), and loongarch64 architectures via toolchain files. Firmware loading via /lib/firmware mechanism; includes bmrt_test for inference validation on static quantized models.
+**Chinese specificity:** Sophgo is a Chinese AI chip vendor; libsophon is the official driver and runtime stack for its BM1684x and related processors. No integration with WeChat/Alipay/Baidu services; purely a hardware enablement layer specific to Sophgo's TPU/VPU/JPU/VPP IP blocks.
+**Western equivalent:** NVIDIA CUDA driver stack with libnvjitlink (GPU acceleration), Xilinx Runtime (XRT) for FPGA heterogeneous compute, Intel OpenVINO runtime for x86 inference accelerators
 **Maturity:** Active (★ 28, 17 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/sophgo/libsophon

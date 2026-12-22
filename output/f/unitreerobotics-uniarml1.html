@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/UniArmL1 — Minerva</title>
-<meta name="description" content="UniArmL1 是一个轻量化的机械臂遥操作框架，支持三种控制模式与标准化数据采集，采集数据可无缝对接 unitree_lerobot 进行模仿学习训练与部署">
+<meta name="description" content="Provides a lightweight teleoperation framework for a 6-DOF robotic arm with standardized data collection (joint angles + camera frames at fixed frequency) that integrates directly with imitation lear…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-uniarml1.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-uniarml1.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-uniarml1.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/UniArmL1 — Minerva">
-<meta property="og:description" content="UniArmL1 是一个轻量化的机械臂遥操作框架，支持三种控制模式与标准化数据采集，采集数据可无缝对接 unitree_lerobot 进行模仿学习训练与部署">
+<meta property="og:description" content="Provides a lightweight teleoperation framework for a 6-DOF robotic arm with standardized data collection (joint angles + camera frames at fixed frequency) that integrates directly with imitation lear…">
 <meta property="og:url" content="/f/unitreerobotics-uniarml1.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/UniArmL1 — Minerva">
-<meta name="twitter:description" content="UniArmL1 是一个轻量化的机械臂遥操作框架，支持三种控制模式与标准化数据采集，采集数据可无缝对接 unitree_lerobot 进行模仿学习训练与部署">
+<meta name="twitter:description" content="Provides a lightweight teleoperation framework for a 6-DOF robotic arm with standardized data collection (joint angles + camera frames at fixed frequency) that integrates directly with imitation lear…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,7 +185,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">74<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Framework · Active</div>
   </div>
@@ -199,19 +199,19 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">UniArmL1 是一个轻量化的机械臂遥操作框架，支持三种控制模式与标准化数据采集，采集数据可无缝对接 unitree_lerobot 进行模仿学习训练与部署</p>
+      <p class="lede">Provides a lightweight teleoperation framework for a 6-DOF robotic arm with standardized data collection (joint angles + camera frames at fixed frequency) that integrates directly with imitation learning training pipelines, addressing the gap between hardware teleoperation and downstream ML workflow.</p>
       <h2>How it works</h2>
-      <p>&lt;div align=&quot;center&quot;&gt;</p>
+      <p>Python-based framework supporting three input modes (VR controller via XRoboToolkit, keyboard, leader-follower) controlling a 6-DOF arm over serial ports (default /dev/ttyACM1, /dev/ttyACM2). Data recording captures joint states and multi-camera streams at configurable Hz (default 50 Hz), outputting datasets compatible with unitree_lerobot (Hugging Face LeRobot fork). Uses URDF models for kinematics and Meshcat for visualization; depends on standard robotics libraries (scipy, numpy) and XRoboToolkit-PC-Service for VR input.</p>
       <h2>Chinese specificity</h2>
-      <p>Chinese open-source project</p>
+      <p>Hosted on GitHub by unitreerobotics (Unitree Robotics, Chinese robotics company); no particular Chinese chipset vendor or standard tie—purely a software teleoperation/data-collection framework independent of silicon implementation.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">LeRobot (Hugging Face), Mobile ALOHA (Stanford — Python teleoperation + data collection for imitation learning), PyBullet + custom teleoperation scripts</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
-      <div class="r"><dt>Stars</dt><dd>19 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>6</dd></div>
+      <div class="r"><dt>Stars</dt><dd>39 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>8</dd></div>
       <div class="r"><dt>Last push</dt><dd>2026-08</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/UniArmL1" target="_blank" rel="noopener">View on GitHub →</a>
     </aside>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-skainet.html"><div class="t"><span class="s tnum">★ 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-skainet</h4><p>ESP-Skainet 是乐鑫推出的智能语音助手，目前支持唤醒词识别和命令词识别。</p></a>
+  <h4>EspressifSystems/esp-skainet</h4><p>Enable wake word detection and speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud connectivity. Provides offline inference for detecting custom wake words (e.g. &#x27;Alexa&#x27;, &#x27;Hi ESP&#x27;) and 200+ speech commands in Chinese/English with integrated audio preprocessing (AEC, VAD, noise suppression).</p></a>
 <a class="rc" href="unitreerobotics-unitree-rl-lab.html"><div class="t"><span class="s tnum">★ 76</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_rl_lab</h4><p>This is a repository for reinforcement learning implementation for Unitree robots, based on IsaacLab.</p></a>
-<a class="rc" href="unitreerobotics-unitree-rl-mjlab.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>This is a repository for reinforcement learning implementation for Unitree robots, based on Mujoco.</p></a></div></section>
+  <h4>unitreerobotics/unitree_rl_lab</h4><p>Provides reinforcement learning training environments and sim-to-real deployment pipelines for Unitree quadruped and humanoid robots (Go2, H1, G1-29dof), bridging IsaacLab simulation with real hardware control via UDP-based network communication.</p></a>
+<a class="rc" href="unitreerobotics-unitree-lerobot.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>unitreerobotics/unitree_lerobot</h4><p>Enable training and deployment of imitation learning policies on Unitree G1 dual-arm robots using the LeRobot framework, with data conversion utilities for proprietary Unitree hand formats (Dex1, Dex3, BrainCo, Inspire1) into LeRobot-compatible datasets.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Enjoyed this fiche?</h3>

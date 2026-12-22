@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/SensorSupportList — Minerva (FR)</title>
-<meta name="description" content="sensor drivers for cv18xx series soc.">
+<meta name="description" content="Fournir des pilotes capteurs pour la famille de SoC CV18xx, permettant l&#x27;intégration de capteurs d&#x27;image et d&#x27;autres périphériques avec cette gamme de processeurs Sophgo utilisée dans les application…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-sensorsupportlist.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-sensorsupportlist.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-sensorsupportlist.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/SensorSupportList — Minerva (FR)">
-<meta property="og:description" content="sensor drivers for cv18xx series soc.">
+<meta property="og:description" content="Fournir des pilotes capteurs pour la famille de SoC CV18xx, permettant l&#x27;intégration de capteurs d&#x27;image et d&#x27;autres périphériques avec cette gamme de processeurs Sophgo utilisée dans les application…">
 <meta property="og:url" content="/f/sophgo-sensorsupportlist.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/SensorSupportList — Minerva (FR)">
-<meta name="twitter:description" content="sensor drivers for cv18xx series soc.">
+<meta name="twitter:description" content="Fournir des pilotes capteurs pour la famille de SoC CV18xx, permettant l&#x27;intégration de capteurs d&#x27;image et d&#x27;autres périphériques avec cette gamme de processeurs Sophgo utilisée dans les application…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,32 +185,32 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">71<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Driver · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/SensorSupportList</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Driver</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">sensor drivers for cv18xx series soc.</p>
+      <p class="lede">Fournir des pilotes capteurs pour la famille de SoC CV18xx, permettant l&#x27;intégration de capteurs d&#x27;image et d&#x27;autres périphériques avec cette gamme de processeurs Sophgo utilisée dans les applications d&#x27;IA en périphérie et de vision embarquée.</p>
       <h2>Comment ça marche</h2>
-      <p>See the project README</p>
+      <p>Un dépôt de pilotes capteurs ciblant les SoC de la série CV18xx (incluant probablement CV1800, CV1812, etc.). Le projet semble être organisé comme une collection de pilotes sans fichier README détaillé, suggérant un support capteur modulaire (interfaces caméra, capteurs possiblement basés sur I2C/SPI). La langue principale est l&#x27;anglais ; aucune documentation détaillée sur les dépendances ou l&#x27;architecture n&#x27;est accessible à partir du contexte fourni.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Maintenu par Sophgo, une société chinoise de semi-conducteurs spécialisée dans les processeurs d&#x27;IA en périphérie (familles CV18xx, SG200x). La série CV18xx est une gamme de SoC propriétaire Sophgo utilisée dans les produits chinois de surveillance, robotique et vision embarquée.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Pilotes capteurs du noyau Linux (sous-systèmes v4l2, iio), Android Camera HAL, paquets de support capteur Nvidia Jetson</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Driver</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>8 ★</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>9 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>10</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-12</dd></div>
       <a class="src" href="https://github.com/sophgo/SensorSupportList" target="_blank" rel="noopener">Voir sur GitHub →</a>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="embedfire-ebf-c144-stm32f103ze.fr.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>Embedfire/ebf_c144_stm32f103ze</h4><p>野火STM32F103ZET6核心板双USB款</p></a>
-<a class="rc" href="rtthread-smart-build.fr.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+    <div class="rel-grid"><a class="rc" href="rtthread-smart-build.fr.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
   <h4>rtthread/smart-build</h4><p>Automatiser la compilation croisée du noyau RT-Thread, du rootfs (busybox) et du bootloader pour cibles ARM (qemuarm64, etc.) via une chaîne Bitbake/OpenEmbedded, en évitant la configuration manuelle répétitive des toolchains et des étapes de build.</p></a>
-<a class="rc" href="sophgo-libsophon.fr.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/libsophon</h4><p>Sophgo AI chips driver and runtime library.</p></a></div></section>
+<a class="rc" href="embedfire-ebf-c144-stm32f103ze.fr.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>Embedfire/ebf_c144_stm32f103ze</h4><p>Fournit un schéma, un routage et un squelette de micrologiciel pour la carte de développement STM32F103ZET6 (Cortex-M3) avec interfaces USB doubles pour le prototypage pédagogique et embarqué. Aucun énoncé de problème technique spécifique n&#x27;est documenté dans l&#x27;extrait README fourni.</p></a>
+<a class="rc" href="espressifsystems-esp-iot-solution.fr.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>EspressifSystems/esp-iot-solution</h4><p>Fournit une collection de pilotes de périphériques testés et de frameworks bas niveau pour les SoC de la série ESP32 afin d&#x27;accélérer le développement IoT sans réimplémenter les périphériques courants (capteurs, affichages, audio, actionneurs) et les aspects système (modes basse consommation, sécurité, stockage) à partir de zéro.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

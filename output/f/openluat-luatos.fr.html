@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>openLuat/LuatOS — Minerva (FR)</title>
-<meta name="description" content="Powerful embedded Lua Engine for loT devices, withmany components">
+<meta name="description" content="Activer le développement rapide de firmware pour appareils IoT via scripts Lua sur les modules cellulaires de Hezhou (séries Air8000/Air8101/Air780E), en évitant les SDK propriétaires basés sur C tou…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/openluat-luatos.fr.html"><link rel="alternate" hreflang="en" href="/f/openluat-luatos.html"><link rel="alternate" hreflang="fr" href="/f/openluat-luatos.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="openLuat/LuatOS — Minerva (FR)">
-<meta property="og:description" content="Powerful embedded Lua Engine for loT devices, withmany components">
+<meta property="og:description" content="Activer le développement rapide de firmware pour appareils IoT via scripts Lua sur les modules cellulaires de Hezhou (séries Air8000/Air8101/Air780E), en évitant les SDK propriétaires basés sur C tou…">
 <meta property="og:url" content="/f/openluat-luatos.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="openLuat/LuatOS — Minerva (FR)">
-<meta name="twitter:description" content="Powerful embedded Lua Engine for loT devices, withmany components">
+<meta name="twitter:description" content="Activer le développement rapide de firmware pour appareils IoT via scripts Lua sur les modules cellulaires de Hezhou (séries Air8000/Air8101/Air780E), en évitant les SDK propriétaires basés sur C tou…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">72<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">Library · Stable</div>
+    <div class="rmeta">Framework · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>openLuat/LuatOS</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Library</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Powerful embedded Lua Engine for loT devices, withmany components</p>
+      <p class="lede">Activer le développement rapide de firmware pour appareils IoT via scripts Lua sur les modules cellulaires de Hezhou (séries Air8000/Air8101/Air780E), en évitant les SDK propriétaires basés sur C tout en supportant l&#x27;intégration cellulaire, des périphériques et des capteurs par le biais de plus de 1000 API.</p>
       <h2>Comment ça marche</h2>
-      <p></p>
+      <p>LuatOS encapsule la VM Lua 5.3 (optimisée par Hezhou) avec 74 bibliothèques principales et 55 bibliothèques d&#x27;extension écrites en C. Le framework principal (dossier `luat/`) gère la planification des tâches, l&#x27;abstraction matérielle et l&#x27;intégration des modules. Les cibles supportées sont les SoC ARM propriétaires de Hezhou : Air8000/Air8101 (variantes SoC) et la série Air780E (modules cellulaires). Le système de construction utilise GitHub Actions ; le flashage via la chaîne d&#x27;outils luatos-cli ; les dossiers BSP par chipset contiennent le firmware, les démos et les modèles de projets.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Hezhou (合宙) — fabricant chinois de modules cellulaires (gammes Air8000/Air8101/Air780E), très présent dans l&#x27;IoT industriel chinois.</p>
+      <p>OpenLuat est l&#x27;initiative open-source officielle de Hezhou (合宙) pour son écosystème de modules cellulaires ; Hezhou fabrique les séries Air8000, Air8101 et Air780E largement déployées dans les applications IoT industrielles chinoises et les applications IoT 4G/5G. Aucune conformité à des normes externes mentionnée ; l&#x27;intégration est verrouillée au fournisseur sur le firmware des modules de Hezhou et la chaîne d&#x27;outils.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">MicroPython (Damien George), Lua RTOS (Jaume Olivé), ESP-IDF avec liaisons Lua (Espressif)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>1 916 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>540</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-at.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-at</h4><p>ESP-AT 是乐鑫官方基于 ESP-IDF 和 ESP8266-RTOS-SDK 推出的 AT 应用框架，可支持 ESP8266、ESP32、ESP32-S2。ESP-AT 国内镜像仓库。</p></a>
+  <h4>EspressifSystems/esp-at</h4><p>Fournit une interface de commande AT standardisée pour les SoCs Espressif ESP32/ESP8266/ESP32-S2 afin de permettre l&#x27;intégration de la connectivité sans fil (Wi-Fi, Bluetooth) avec des processeurs hôtes aux ressources limitées sans nécessiter une implémentation complète de la pile TCP/IP côté hôte.</p></a>
+<a class="rc" href="rtthread-smart-build.fr.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>rtthread/smart-build</h4><p>Automatiser la compilation croisée du noyau RT-Thread, du rootfs (busybox) et du bootloader pour cibles ARM (qemuarm64, etc.) via une chaîne Bitbake/OpenEmbedded, en évitant la configuration manuelle répétitive des toolchains et des étapes de build.</p></a>
 <a class="rc" href="embedfire-ebf-c144-stm32f103ze.fr.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>Embedfire/ebf_c144_stm32f103ze</h4><p>野火STM32F103ZET6核心板双USB款</p></a>
-<a class="rc" href="sophgo-sensorsupportlist.fr.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/SensorSupportList</h4><p>sensor drivers for cv18xx series soc.</p></a></div></section>
+  <h4>Embedfire/ebf_c144_stm32f103ze</h4><p>Fournit un schéma, un routage et un squelette de micrologiciel pour la carte de développement STM32F103ZET6 (Cortex-M3) avec interfaces USB doubles pour le prototypage pédagogique et embarqué. Aucun énoncé de problème technique spécifique n&#x27;est documenté dans l&#x27;extrait README fourni.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

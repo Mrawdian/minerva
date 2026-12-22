@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alibaba/MNN — Minerva (FR)</title>
-<meta name="description" content="MNN is a blazing fast, lightweight deep learning framework, battle-tested by business-critical use cases in Alibaba">
+<meta name="description" content="Déployer des modèles d&#x27;apprentissage profond (LLM, modèles de diffusion, vision transformers) avec une faible latence et une empreinte mémoire réduite sur appareils mobiles, systèmes embarqués et mat…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/alibaba-mnn.fr.html"><link rel="alternate" hreflang="en" href="/f/alibaba-mnn.html"><link rel="alternate" hreflang="fr" href="/f/alibaba-mnn.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="alibaba/MNN — Minerva (FR)">
-<meta property="og:description" content="MNN is a blazing fast, lightweight deep learning framework, battle-tested by business-critical use cases in Alibaba">
+<meta property="og:description" content="Déployer des modèles d&#x27;apprentissage profond (LLM, modèles de diffusion, vision transformers) avec une faible latence et une empreinte mémoire réduite sur appareils mobiles, systèmes embarqués et mat…">
 <meta property="og:url" content="/f/alibaba-mnn.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="alibaba/MNN — Minerva (FR)">
-<meta name="twitter:description" content="MNN is a blazing fast, lightweight deep learning framework, battle-tested by business-critical use cases in Alibaba">
+<meta name="twitter:description" content="Déployer des modèles d&#x27;apprentissage profond (LLM, modèles de diffusion, vision transformers) avec une faible latence et une empreinte mémoire réduite sur appareils mobiles, systèmes embarqués et mat…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,7 +185,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">60<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Framework · Actif</div>
   </div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">MNN is a blazing fast, lightweight deep learning framework, battle-tested by business-critical use cases in Alibaba</p>
+      <p class="lede">Déployer des modèles d&#x27;apprentissage profond (LLM, modèles de diffusion, vision transformers) avec une faible latence et une empreinte mémoire réduite sur appareils mobiles, systèmes embarqués et matériel IoT ; activer l&#x27;inférence locale sans dépendance au cloud sur des architectures hétérogènes (SoC mobiles, DSP Qualcomm Hexagon, processeurs embarqués).</p>
       <h2>Comment ça marche</h2>
-      <p>![MNN](doc/banner.png)</p>
+      <p>MNN est un moteur d&#x27;inférence C++/Python avec architecture modulaire de backend supportant plusieurs accélérateurs matériels : DSP Qualcomm Hexagon (via backend dédié), intégration GPU/NPU mobile et exécution CPU de secours. Les composants principaux incluent la quantification de modèles (INT4 W4A16 QAT), le runtime transformer (MNN-LLM pour Qwen/Baichuan/LLAMA), l&#x27;inférence de diffusion (MNN-Diffusion pour Stable Diffusion) et le support des modèles de vision. Les sorties de compilation sont compactes (173 Mo pour des modèles de 300M paramètres avec quantification INT4) avec des objectifs de débit mesurés (350 tokens/sec sur iPhone). Implémentation de référence : MNN-Pocket-0.3B (LLM de suivi d&#x27;instructions chinois/anglais).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Développé par Alibaba et éprouvé dans 30+ applications internes (Taobao, Tmall, Youku, DingTalk). Intégré à l&#x27;écosystème de modèles d&#x27;Alibaba (série LLM Qwen, modèles multimodaux Qwen-VL). Pas de liaison explicite avec un fournisseur de chipset ; cible les SoC mobiles usuels et les DSP Qualcomm Hexagon disponibles mondialement.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), MediaPipe (Google), CoreML (Apple), ONNX Runtime (Microsoft/consortium ouvert)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,9 +219,9 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-iot-bridge.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-iot-bridge</h4><p>ESP-IoT-Bridge is a smart IoT bridge solution offered by Espressif.</p></a>
+  <h4>EspressifSystems/esp-iot-bridge</h4><p>Permettre aux SoCs Espressif (ESP32 et variantes) de fonctionner comme ponts réseau reliant plusieurs types d&#x27;interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) pour fournir un accès Internet transparent aux hôtes ou autres appareils en réseau.</p></a>
 <a class="rc" href="sophgo-sophon-sail.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/sophon-sail</h4><p>Guide to deploying deep-learning inference networks and deep vision primitives on SOPHON TPU.</p></a>
+  <h4>sophgo/sophon-sail</h4><p>Simplifier le déploiement de l&#x27;inférence deep-learning et du prétraitement de vision (décodage, redimensionnement, normalisation) sur les accélérateurs TPU SOPHON en fournissant des APIs C++ et Python unifiées qui encapsulent les bibliothèques bas niveau libsophon, bmcv, sophon-ffmpeg et sophon-opencv avec des chemins accélérés par le matériel pour chaque étape.</p></a>
 <a class="rc" href="unitreerobotics-unitree-slam.fr.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
   <h4>unitreerobotics/unitree_slam</h4><p>Fournir une interface C++ et un code d&#x27;exemple pour intégrer le système SLAM propriétaire d&#x27;Unitree avec les robots quadrupèdes Unitree (série H1) via Ethernet, permettant aux développeurs d&#x27;accéder aux données de localisation et de cartographie du module SLAM embarqué du robot.</p></a></div></section>
 

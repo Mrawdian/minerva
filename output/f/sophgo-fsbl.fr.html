@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/fsbl — Minerva (FR)</title>
-<meta name="description" content="fsbl project for cv18xx  series soc.">
+<meta name="description" content="Fournir une implémentation de First Stage Boot Loader (FSBL) pour les SoCs de la série CV18xx agissant comme ATF BL2, permettant le démarrage de Linux et d&#x27;autres systèmes d&#x27;exploitation sur ces proc…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-fsbl.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-fsbl.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-fsbl.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/fsbl — Minerva (FR)">
-<meta property="og:description" content="fsbl project for cv18xx  series soc.">
+<meta property="og:description" content="Fournir une implémentation de First Stage Boot Loader (FSBL) pour les SoCs de la série CV18xx agissant comme ATF BL2, permettant le démarrage de Linux et d&#x27;autres systèmes d&#x27;exploitation sur ces proc…">
 <meta property="og:url" content="/f/sophgo-fsbl.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/fsbl — Minerva (FR)">
-<meta name="twitter:description" content="fsbl project for cv18xx  series soc.">
+<meta name="twitter:description" content="Fournir une implémentation de First Stage Boot Loader (FSBL) pour les SoCs de la série CV18xx agissant comme ATF BL2, permettant le démarrage de Linux et d&#x27;autres systèmes d&#x27;exploitation sur ces proc…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">61<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Board Support Package · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/fsbl</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Board Support Package</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">fsbl project for cv18xx  series soc.</p>
+      <p class="lede">Fournir une implémentation de First Stage Boot Loader (FSBL) pour les SoCs de la série CV18xx agissant comme ATF BL2, permettant le démarrage de Linux et d&#x27;autres systèmes d&#x27;exploitation sur ces processeurs Sophgo sans dépendre de binaires de bootloader propriétaires.</p>
       <h2>Comment ça marche</h2>
-      <p>FSBL</p>
+      <p>FSBL est un bootloader bare-metal écrit en C et en assembleur qui initialise le CPU, la mémoire et les horloges, puis charge et transfère le contrôle à l&#x27;étape ATF (Arm Trusted Firmware) BL2. Il s&#x27;exécute sur les SoCs CV18xx (processeurs RISC-V ou Arm de Sophgo) et crée un pont entre la réinitialisation matérielle et l&#x27;exécution du micrologiciel sécurisé. Aucune dépendance d&#x27;OS externe; compilé avec des chaînes d&#x27;outils standard (GCC pour RISC-V ou Arm).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Hébergé sur Gitee par Sophgo, une entreprise chinoise de semi-conducteurs spécialisée dans les accélérateurs d&#x27;IA et les SoCs. La série CV18xx est la ligne de processeurs propriétaires de Sophgo destinée aux applications d&#x27;IA en bordure de réseau et multimédia; ce FSBL est le bootloader de référence pour l&#x27;écosystème de Sophgo.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">U-Boot (Denx), Das U-Boot, implémentations de référence Arm Trusted Firmware BL2 pour d&#x27;autres SoCs ARM</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>12 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>25</dd></div>
@@ -221,7 +221,7 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unilidar-sdk2.fr.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
   <h4>unitreerobotics/unilidar_sdk2</h4><p>Fournir un SDK C++ unifié et une couche d&#x27;intégration ROS/ROS2 pour le LiDAR Unitree L2 afin d&#x27;acquérir les données de nuage de points et d&#x27;IMU, configurer les paramètres du capteur et publier les données vers le middleware de robotique sans pilotes propriétaires fermés.</p></a>
 <a class="rc" href="bytedance-tangollvm.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>ByteDance/tangollvm</h4><p>Bring LLVM optimizations (LTO, PGO) to Go — the LLVM side of ByteDance&#x27;s Tango toolchain.</p></a>
+  <h4>ByteDance/tangollvm</h4><p>Activer les optimisations du compilateur LLVM (LTO, PGO) et la génération de code avancée pour les binaires Go sans introduire de dépendances runtime LLVM. Fournit l&#x27;abaissement IR LLVM conscient de Go, la gestion ABI et le support GC via une branche LLVM corrigée intégrée à la distribution Tango Go de ByteDance.</p></a>
 <a class="rc" href="unitreerobotics-unitree-motor-debugging-assistant.fr.html"><div class="t"><span class="s tnum">★ 63</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
   <h4>unitreerobotics/unitree-motor-debugging-assistant</h4><p>Fournir une interface graphique Windows pour le débogage en temps réel, l&#x27;ajustement des paramètres et la gestion du micrologiciel des moteurs sans balais Unitree GO-M8010-6 via communication série, éliminant le besoin d&#x27;outils en ligne de commande ou d&#x27;utilitaires propriétaires fermés.</p></a></div></section>
 

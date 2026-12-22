@@ -1,21 +1,13 @@
 ---
-## unitreerobotics/uni_calib [MODIFIÉ]
-**Type:** Library
+## unitreerobotics/uni_calib
+**Type:** Tool
 **Domain:** Robotics
 **Relevance score:** 61/100
-**Problem solved:** A tool for robot camera calibration.
-**How it works:** <div align="center">
-  <h1 align="center"> UNICALIB </h1>
-  <h3 align="center"> Unitree Robotics </h3>
-  <p align="center">
-    <a> English </a> | <a href="README_zh-CN.md">中文</a>
-  </p>
-  <p align="center">
-    <img src="https://img.shields.io/badge/version-0.2.1-blue?style=flat" alt="version">
-   
-**Chinese specificity:** Chinese open-source project
-**Western equivalent:** Not identified
-**Maturity:** Active (★ 5, updated 2026-11)
+**Problem solved:** Streamline multi-camera calibration (intrinsic, extrinsic, hand-eye) for quadruped and humanoid robots by automating image capture, calibration computation, and result deployment through a browser-based interface, eliminating manual calibration workflows and reducing setup time.
+**How it works:** Browser-based workbench for Unitree robots (G1, H2, R1, etc.) supporting intrinsic calibration (OpenCV pinhole k1/k2/p1/p2/k3, Kannala-Brandt KB4 fisheye), extrinsic (stereo pairs), and hand-eye calibration (eye-in-hand and eye-to-hand modes). Accepts chessboard or ChArUco boards; performs real-time focus guidance, board parameter validation, blur/glare detection, and corner localization. Results (JSON/YAML) deployable to robot via one-click copy. Bilingual UI (Chinese/English). No explicit external library list provided in README.
+**Chinese specificity:** Hosted on Gitee/GitHub by unitreerobotics (Unitree Robotics, a Chinese quadruped/humanoid robot manufacturer); no particular Chinese specificity beyond the author beyond targeting their proprietary robot platforms.
+**Western equivalent:** OpenCV calibration tools (cv2.calibrateCamera, cv2.fisheye.calibrate), Kalibr (ETH Zurich, multi-camera extrinsic), ROS industrial hand-eye calibration packages
+**Maturity:** Active (★ 7, updated 2026-11)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/uni_calib
 ---

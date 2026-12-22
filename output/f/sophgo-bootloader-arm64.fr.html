@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/bootloader-arm64 — Minerva (FR)</title>
-<meta name="description" content="bootloader for Sophon AI chips">
+<meta name="description" content="Fournir un bootloader pour les puces IA Sophon (famille de SoC BM1684) qui initialise le matériel, charge le noyau Linux et active la pile logicielle complète, incluant les bibliothèques d&#x27;inférence…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-bootloader-arm64.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-bootloader-arm64.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-bootloader-arm64.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/bootloader-arm64 — Minerva (FR)">
-<meta property="og:description" content="bootloader for Sophon AI chips">
+<meta property="og:description" content="Fournir un bootloader pour les puces IA Sophon (famille de SoC BM1684) qui initialise le matériel, charge le noyau Linux et active la pile logicielle complète, incluant les bibliothèques d&#x27;inférence…">
 <meta property="og:url" content="/f/sophgo-bootloader-arm64.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/bootloader-arm64 — Minerva (FR)">
-<meta name="twitter:description" content="bootloader for Sophon AI chips">
+<meta name="twitter:description" content="Fournir un bootloader pour les puces IA Sophon (famille de SoC BM1684) qui initialise le matériel, charge le noyau Linux et active la pile logicielle complète, incluant les bibliothèques d&#x27;inférence…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">56<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Board Support Package · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/bootloader-arm64</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Board Support Package</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">bootloader for Sophon AI chips</p>
+      <p class="lede">Fournir un bootloader pour les puces IA Sophon (famille de SoC BM1684) qui initialise le matériel, charge le noyau Linux et active la pile logicielle complète, incluant les bibliothèques d&#x27;inférence IA et les frameworks multimédias.</p>
       <h2>Comment ça marche</h2>
-      <p>Build</p>
+      <p>Écrit en C et assembleur (aarch64), compilé avec la chaîne croisée gcc-linaro 6.3.1 ciblant l&#x27;architecture ARM64. Intègre la compilation du device-tree, les outils U-Boot et le chargement de l&#x27;image du noyau. Le processus de compilation dépend de libsophon (bibliothèque de runtime IA), sophon-ffmpeg, sophon-opencv et d&#x27;un rootfs basé sur Debian focal. Produit des images amorçables et des paquets .deb pour le SoC BM1684.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Développé par Sophgo, un fournisseur chinois de puces IA spécialisé dans les processeurs d&#x27;inférence embarqués. BM1684 est leur accélérateur IA primaire pour les datacenters et les environnements embarqués. Le bootloader est essentiel pour démarrer l&#x27;écosystème propriétaire SoC de Sophgo dans les déploiements de production.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">U-Boot (bootloader ARM/RISC-V), Barebox (framework de bootloader embarqué), Tianocore EDK2 (firmware UEFI)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>13 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>26</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-cviruntime.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/cviruntime</h4><p>cviruntime is a lib released as SDK for use to develop TPU application. As well as a few tools for testing/benchmarking/profiling, etc.</p></a>
-<a class="rc" href="sophgo-torch-tpu.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+    <div class="rel-grid"><a class="rc" href="sophgo-torch-tpu.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
   <h4>sophgo/torch-tpu</h4><p>Activer l&#x27;exécution de modèles PyTorch sur les dispositifs TPU Sophgo (SG2260, TPU1686) avec support des frameworks d&#x27;entraînement distribué (DeepSpeed, Megatron) et des grands modèles de langage, comblant le fossé entre l&#x27;écosystème CPU/GPU de PyTorch et le matériel TPU propriétaire de Sophgo.</p></a>
 <a class="rc" href="sophgo-build.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/build</h4><p>build config for cv18xx series soc.</p></a></div></section>
+  <h4>sophgo/build</h4><p>Fournir la configuration de compilation et l&#x27;infrastructure de compilation pour le SoC série CV18xx (une famille de processeurs vision/multimédia de Sophgo). Les développeurs ont besoin d&#x27;un système de compilation standardisé pour compiler le bootloader, le noyau, les pilotes et les applications ciblant cette puce.</p></a>
+<a class="rc" href="sophgo-cviruntime.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/cviruntime</h4><p>Fournir une bibliothèque d&#x27;exécution et un SDK pour développer des applications ciblant le TPU SOPHGO (spécifiquement BM1880v2), permettant l&#x27;inférence de modèles sans accès direct aux chaînes d&#x27;outils de compilation propriétaires. Inclut des outils de test, d&#x27;évaluation comparative et de profilage pour les charges de travail accélérées par TPU.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

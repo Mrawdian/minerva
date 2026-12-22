@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-insights — Minerva (FR)</title>
-<meta name="description" content="ESP Insights: A remote diagnostics/observability framework for connected devices">
+<meta name="description" content="Collecter et transmettre les diagnostiques d&#x27;exécution (journaux d&#x27;erreurs/avertissements, traces de pile, métriques, vidages mémoire) depuis des dispositifs ESP32/ESP8266 déployés sur le terrain ver…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/espressifsystems-esp-insights.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-insights.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-insights.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-insights — Minerva (FR)">
-<meta property="og:description" content="ESP Insights: A remote diagnostics/observability framework for connected devices">
+<meta property="og:description" content="Collecter et transmettre les diagnostiques d&#x27;exécution (journaux d&#x27;erreurs/avertissements, traces de pile, métriques, vidages mémoire) depuis des dispositifs ESP32/ESP8266 déployés sur le terrain ver…">
 <meta property="og:url" content="/f/espressifsystems-esp-insights.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-insights — Minerva (FR)">
-<meta name="twitter:description" content="ESP Insights: A remote diagnostics/observability framework for connected devices">
+<meta name="twitter:description" content="Collecter et transmettre les diagnostiques d&#x27;exécution (journaux d&#x27;erreurs/avertissements, traces de pile, métriques, vidages mémoire) depuis des dispositifs ESP32/ESP8266 déployés sur le terrain ver…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">78<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Framework · Actif</div>
+    <div class="rmeta">Library · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>EspressifSystems/esp-insights</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">ESP Insights: A remote diagnostics/observability framework for connected devices</p>
+      <p class="lede">Collecter et transmettre les diagnostiques d&#x27;exécution (journaux d&#x27;erreurs/avertissements, traces de pile, métriques, vidages mémoire) depuis des dispositifs ESP32/ESP8266 déployés sur le terrain vers un tableau de bord cloud, permettant le débogage post-déploiement des défaillances spécifiques à l&#x27;environnement (interruptions Wi-Fi, plantages selon les modèles d&#x27;utilisation particuliers) sans accès physique.</p>
       <h2>Comment ça marche</h2>
-      <p># ESP Insights</p>
+      <p>Un composant micrologiciel agent (C, intégré à ESP-IDF v5.1+) capture les journaux console ESP_LOGE/ESP_LOGW, les résumés de vidage mémoire, les raisons de réinitialisation et les événements personnalisés via l&#x27;API ESP_DIAG_EVENT; transmet via HTTPS (par défaut) ou un transport configurable vers Insights Espressif ou le cloud RainMaker. Le tableau de bord web visualise les journaux d&#x27;erreurs, les métriques (heap, force du signal), les variables et l&#x27;analytique de groupe de dispositifs. Nécessite l&#x27;activation de menuconfig et une clé d&#x27;authentification.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (乐鑫, Shanghai) — fabricant des SoCs ESP8266/ESP32 ; miroir Gitee officiel synchronisé depuis GitHub.</p>
+      <p>Maintenu par Espressif Systems (乐鑫, Shanghai), le fournisseur principal de SoC ESP32/ESP8266; le miroir Gitee est synchronisé avec le dépôt GitHub en amont. Cible nativement les puces Espressif; aucune intégration cloud spécifique à la Chine au-delà du support facultatif du cloud RainMaker.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">AWS IoT Device Defender (AWS), Azure IoT Device Telemetry (Microsoft), diagnostiques Google Cloud IoT Core Stackdriver. Aucun équivalent entièrement open-source offrant un vidage mémoire intégré + télémétrie multi-canal pour microcontrôleurs.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
+      <div class="r"><dt>Type</dt><dd>Library</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>2 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>0</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-rl-mjlab.fr.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>This is a repository for reinforcement learning implementation for Unitree robots, based on Mujoco.</p></a>
-<a class="rc" href="unitreerobotics-unitree-lerobot.fr.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-lerobot.fr.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
   <h4>unitreerobotics/unitree_lerobot</h4><p>Activer l&#x27;entraînement et le déploiement de politiques d&#x27;apprentissage par imitation sur les robots bi-bras Unitree G1 en utilisant le framework LeRobot, avec des utilitaires de conversion de données pour les formats propriétaires de mains Unitree (Dex1, Dex3, BrainCo, Inspire1) en datasets compatibles LeRobot.</p></a>
 <a class="rc" href="unitreerobotics-unitree-robotskills.fr.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_robotskills</h4><p>Unitree RobotSkills is an out-of-the-box robot skill framework that lets Unitree robots (G1-D, R1-D, R1-7a) autonomously complete tasks in open, complex physical environments, powered by frontier AI m</p></a></div></section>
+  <h4>unitreerobotics/unitree_robotskills</h4><p>Permettre aux robots humanoïdes et quadrupèdes Unitree (R1-D, R1-7a, G1-D) d&#x27;exécuter des tâches complexes de manipulation et de navigation en chaînant la perception basée sur la vision avec des appels de modèles LLM/raisonnement, sans nécessiter de données d&#x27;entraînement spécifiques aux tâches ni d&#x27;ajustement fin de modèle.</p></a>
+<a class="rc" href="unitreerobotics-unitree-rl-mjlab.fr.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Fournit un framework d&#x27;apprentissage par renforcement léger et modulaire pour l&#x27;entraînement de politiques de locomotion et de contrôle moteur sur les robots humanoïdes et quadrupèdes Unitree en utilisant la simulation physique MuJoCo, avec un pipeline de transfert direct sim-vers-réel évitant la dépendance à l&#x27;infrastructure Isaac Sim propriétaire.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

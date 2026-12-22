@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/sophon-sail — Minerva</title>
-<meta name="description" content="Guide to deploying deep-learning inference networks and deep vision primitives on SOPHON TPU.">
+<meta name="description" content="Streamline deployment of deep-learning inference and vision preprocessing (decode, resize, normalize) on SOPHON TPU accelerators by providing unified C++ and Python APIs that wrap low-level libsophon…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-sophon-sail.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-sophon-sail.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-sophon-sail.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/sophon-sail — Minerva">
-<meta property="og:description" content="Guide to deploying deep-learning inference networks and deep vision primitives on SOPHON TPU.">
+<meta property="og:description" content="Streamline deployment of deep-learning inference and vision preprocessing (decode, resize, normalize) on SOPHON TPU accelerators by providing unified C++ and Python APIs that wrap low-level libsophon…">
 <meta property="og:url" content="/f/sophgo-sophon-sail.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/sophon-sail — Minerva">
-<meta name="twitter:description" content="Guide to deploying deep-learning inference networks and deep vision primitives on SOPHON TPU.">
+<meta name="twitter:description" content="Streamline deployment of deep-learning inference and vision preprocessing (decode, resize, normalize) on SOPHON TPU accelerators by providing unified C++ and Python APIs that wrap low-level libsophon…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,7 +185,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">60<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Library · Active</div>
   </div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Guide to deploying deep-learning inference networks and deep vision primitives on SOPHON TPU.</p>
+      <p class="lede">Streamline deployment of deep-learning inference and vision preprocessing (decode, resize, normalize) on SOPHON TPU accelerators by providing unified C++ and Python APIs that wrap low-level libsophon, bmcv, sophon-ffmpeg, and sophon-opencv libraries with hardware-accelerated paths for each stage.</p>
       <h2>How it works</h2>
-      <p>&lt;pre&gt;</p>
+      <p>SAIL (SOPHON Artificial Intelligent Library) wraps four core SOPHON libraries (libsophon runtime, bmcv image processing, sophon-ffmpeg video decode, sophon-opencv image I/O) into C++ and Python interfaces; supports three deployment modes—PCIe (host x86), SOC (cross-compiled ARM SoC), and ARM_PCIe (cross-compiled ARM with BM168x card)—using CMake build system with configurable PYTHON_EXECUTABLE, LIBSOPHON_BASIC_PATH, FFMPEG_BASIC_PATH, and OPENCV_BASIC_PATH; provides Tensor memory management and optional runtime-only build (ONLY_RUNTIME=ON) that excludes multimedia modules.</p>
       <h2>Chinese specificity</h2>
-      <p>Chinese open-source project</p>
+      <p>SOPHON is SOPHGO&#x27;s proprietary in-house TPU accelerator line; SOPHGO is a Beijing-based AI chip design company. The library targets SOPHGO&#x27;s BM168x and BM1688 TPU products, which are part of China&#x27;s accelerator ecosystem competing with NVIDIA inference cards.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">TensorRT (NVIDIA), OpenVINO (Intel), TVM (Apache)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
@@ -219,9 +219,9 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-iot-bridge.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-iot-bridge</h4><p>ESP-IoT-Bridge is a smart IoT bridge solution offered by Espressif.</p></a>
+  <h4>EspressifSystems/esp-iot-bridge</h4><p>Enable Espressif SoCs (ESP32 and variants) to function as network bridges connecting multiple interface types (SPI, SDIO, USB, Wi-Fi, Ethernet, cellular) to provide transparent Internet access to hosts or other networked devices.</p></a>
 <a class="rc" href="alibaba-mnn.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNN</h4><p>MNN is a blazing fast, lightweight deep learning framework, battle-tested by business-critical use cases in Alibaba</p></a>
+  <h4>alibaba/MNN</h4><p>Deploy deep learning models (LLMs, diffusion models, vision transformers) with low latency and memory footprint on mobile devices, embedded systems, and IoT hardware; enable local inference without cloud dependency across heterogeneous chipsets (mobile SoCs, Qualcomm Hexagon DSPs, embedded CPUs).</p></a>
 <a class="rc" href="unitreerobotics-unitree-slam.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
   <h4>unitreerobotics/unitree_slam</h4><p>Provide a C++ interface and example code for integrating Unitree&#x27;s proprietary SLAM system with Unitree quadruped robots (H1 series) over Ethernet, enabling developers to access localization and mapping data from the robot&#x27;s onboard SLAM module.</p></a></div></section>
 

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>openLuat/LuatOS — Minerva</title>
-<meta name="description" content="Powerful embedded Lua Engine for loT devices, withmany components">
+<meta name="description" content="Enable rapid IoT device firmware development via Lua scripting on Hezhou&#x27;s cellular modules (Air8000/Air8101/Air780E series), avoiding proprietary C-based SDKs while supporting cellular, peripherals,…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/openluat-luatos.html"><link rel="alternate" hreflang="fr" href="/f/openluat-luatos.fr.html"><link rel="alternate" hreflang="en" href="/f/openluat-luatos.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="openLuat/LuatOS — Minerva">
-<meta property="og:description" content="Powerful embedded Lua Engine for loT devices, withmany components">
+<meta property="og:description" content="Enable rapid IoT device firmware development via Lua scripting on Hezhou&#x27;s cellular modules (Air8000/Air8101/Air780E series), avoiding proprietary C-based SDKs while supporting cellular, peripherals,…">
 <meta property="og:url" content="/f/openluat-luatos.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="openLuat/LuatOS — Minerva">
-<meta name="twitter:description" content="Powerful embedded Lua Engine for loT devices, withmany components">
+<meta name="twitter:description" content="Enable rapid IoT device firmware development via Lua scripting on Hezhou&#x27;s cellular modules (Air8000/Air8101/Air780E series), avoiding proprietary C-based SDKs while supporting cellular, peripherals,…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">72<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
-    <div class="rmeta">Library · Stable</div>
+    <div class="rmeta">Framework · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>openLuat/LuatOS</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Library</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Powerful embedded Lua Engine for loT devices, withmany components</p>
+      <p class="lede">Enable rapid IoT device firmware development via Lua scripting on Hezhou&#x27;s cellular modules (Air8000/Air8101/Air780E series), avoiding proprietary C-based SDKs while supporting cellular, peripherals, and sensor integration through 1000+ APIs.</p>
       <h2>How it works</h2>
-      <p></p>
+      <p>LuatOS wraps Lua 5.3 VM (optimized by Hezhou) with 74 core libraries and 55 extension libraries written in C. Core framework (`luat/` folder) handles task scheduling, hardware abstraction, and module integration. Supported targets are Hezhou&#x27;s own ARM-based SoCs: Air8000/Air8101 (SoC variants) and Air780E series (cellular modules). Build system uses GitHub Actions; flashing via luatos-cli toolchain; BSP folders per chipset contain firmware, demos, and project templates.</p>
       <h2>Chinese specificity</h2>
-      <p>Hezhou (合宙) — fabricant chinois de modules cellulaires (gammes Air8000/Air8101/Air780E), très présent dans l&#x27;IoT industriel chinois.</p>
+      <p>OpenLuat is Hezhou&#x27;s (合宙) official open-source initiative for their cellular module ecosystem; Hezhou manufactures the Air8000, Air8101, and Air780E series widely deployed in Chinese industrial IoT and 4G/5G IoT applications. No external standards compliance mentioned; integration is vendor-locked to Hezhou&#x27;s module firmware and toolchain.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">MicroPython (Damien George), Lua RTOS (Jaume Olivé), ESP-IDF with Lua bindings (Espressif)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
       <div class="r"><dt>Stars</dt><dd>1 916 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>540</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-at.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-at</h4><p>ESP-AT 是乐鑫官方基于 ESP-IDF 和 ESP8266-RTOS-SDK 推出的 AT 应用框架，可支持 ESP8266、ESP32、ESP32-S2。ESP-AT 国内镜像仓库。</p></a>
+  <h4>EspressifSystems/esp-at</h4><p>Provides a standardized AT command interface for Espressif ESP32/ESP8266/ESP32-S2 SoCs to enable wireless connectivity (Wi-Fi, Bluetooth) integration with resource-constrained host processors without requiring full TCP/IP stack implementation on the host side.</p></a>
+<a class="rc" href="rtthread-smart-build.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>rtthread/smart-build</h4><p>Automate cross-compilation of the RT-Thread kernel, rootfs (busybox), and bootloader for ARM targets (qemuarm64, etc.) via a Bitbake/OpenEmbedded toolchain, avoiding repetitive manual configuration of toolchains and build steps.</p></a>
 <a class="rc" href="embedfire-ebf-c144-stm32f103ze.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>Embedfire/ebf_c144_stm32f103ze</h4><p>野火STM32F103ZET6核心板双USB款</p></a>
-<a class="rc" href="sophgo-sensorsupportlist.html"><div class="t"><span class="s tnum">★ 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/SensorSupportList</h4><p>sensor drivers for cv18xx series soc.</p></a></div></section>
+  <h4>Embedfire/ebf_c144_stm32f103ze</h4><p>Provides a STM32F103ZET6 (Cortex-M3) development board schematic, layout, and firmware skeleton with dual USB interfaces for educational and embedded system prototyping. No specific technical problem statement is documented in the provided README excerpt.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Enjoyed this fiche?</h3>

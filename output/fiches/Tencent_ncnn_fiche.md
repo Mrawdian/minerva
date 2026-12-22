@@ -1,17 +1,12 @@
 ---
 ## Tencent/ncnn [MODIFIÉ]
-**Type:** Framework
+**Type:** Library
 **Domain:** Edge AI
 **Relevance score:** 82/100
-**Problem solved:** ncnn ncnn 是腾讯优图实验室首个开源项目，是一个为手机端极致优化的高性能神经网络前向计算框架
-**How it works:** ![ncnn](https://raw.githubusercontent.com/Tencent/ncnn/master/images/256-ncnn.png)
-
-# ncnn
-
-[![License](https://img.shields.io/badge/license-BSD_3_Clause-blue.svg?style=for-the-badge)](LICENSE.txt)
-[![Download Total Count](https://img.shields.io/github/downloads/Tencent/ncnn/total.svg?style=for-the-
-**Chinese specificity:** Chinese open-source project
-**Western equivalent:** Not identified
+**Problem solved:** Deploy deep learning models (PyTorch, ONNX, Caffe) to mobile, embedded, and edge devices with minimal footprint and no external runtime dependencies. Provides efficient CPU inference on ARM processors and GPU acceleration via Vulkan.
+**How it works:** Pure C++ inference engine with C API and Python bindings. Includes pnnx converter for PyTorch/ONNX model import and ncnnoptimize for quantization (int8, fp16) and graph optimization. CPU backend with ARM NEON optimizations and multi-core scheduling; optional Vulkan GPU backend. Supports direct memory mapping of .param and .bin model files. Targets Linux, Windows, macOS, Android, iOS, WebAssembly, HarmonyOS, Raspberry Pi, Jetson, and other embedded platforms.
+**Chinese specificity:** Developed by Tencent's TuGraph Lab; deployed in production Tencent applications (WeChat, QQ, QZone, Pitu). No dependency on specific Chinese chipset vendors; targets standard ARM and Vulkan-capable hardware.
+**Western equivalent:** TensorFlow Lite (Google), ONNX Runtime (Microsoft/Facebook), MobileNet/PyTorch Mobile (Facebook)
 **Maturity:** Active (★ 308, 3 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/Tencent/ncnn

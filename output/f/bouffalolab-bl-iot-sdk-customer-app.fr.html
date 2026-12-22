@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/bl_iot_sdk-customer_app — Minerva (FR)</title>
-<meta name="description" content="sub module for repository bl_iot_sdk_tiny">
+<meta name="description" content="Fournit un module d&#x27;application client en tant que sous-composant du BL IoT SDK Tiny, ciblant les chipsets Bouffalo Lab pour le développement de firmware IoT avec mise en réseau intégrée et fonctionn…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/bouffalolab-bl-iot-sdk-customer-app.fr.html"><link rel="alternate" hreflang="en" href="/f/bouffalolab-bl-iot-sdk-customer-app.html"><link rel="alternate" hreflang="fr" href="/f/bouffalolab-bl-iot-sdk-customer-app.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/bl_iot_sdk-customer_app — Minerva (FR)">
-<meta property="og:description" content="sub module for repository bl_iot_sdk_tiny">
+<meta property="og:description" content="Fournit un module d&#x27;application client en tant que sous-composant du BL IoT SDK Tiny, ciblant les chipsets Bouffalo Lab pour le développement de firmware IoT avec mise en réseau intégrée et fonctionn…">
 <meta property="og:url" content="/f/bouffalolab-bl-iot-sdk-customer-app.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/bl_iot_sdk-customer_app — Minerva (FR)">
-<meta name="twitter:description" content="sub module for repository bl_iot_sdk_tiny">
+<meta name="twitter:description" content="Fournit un module d&#x27;application client en tant que sous-composant du BL IoT SDK Tiny, ciblant les chipsets Bouffalo Lab pour le développement de firmware IoT avec mise en réseau intégrée et fonctionn…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">55<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">Framework · Actif</div>
+    <div class="rmeta">Library · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>bouffalolab/bl_iot_sdk-customer_app</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">sub module for repository bl_iot_sdk_tiny</p>
+      <p class="lede">Fournit un module d&#x27;application client en tant que sous-composant du BL IoT SDK Tiny, ciblant les chipsets Bouffalo Lab pour le développement de firmware IoT avec mise en réseau intégrée et fonctionnement basse consommation.</p>
       <h2>Comment ça marche</h2>
-      <p>See the project README</p>
+      <p>Agit comme une couche application modulaire au sein de l&#x27;écosystème bl_iot_sdk_tiny. Écrit en C/C++, il s&#x27;intègre aux composants SDK propriétaires de Bouffalo Lab (pile sans fil, RTOS, périphériques). Aucune documentation architecturale détaillée n&#x27;est accessible publiquement; le projet est principalement distribué comme module de référence ou modèle pour les applications IoT en aval sur les variantes BL SoC.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Bouffalo Lab (博流智能) est un fabricant de puces chinois spécialisé dans les SoCs IoT sans fil (BL602, BL616, BL808) et les systèmes embarqués. Ce module fait partie de leur écosystème SDK officiel ciblant leur propre silicium, liant directement le développement de firmware au matériel Bouffalo Lab.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Composants d&#x27;application ESP-IDF (Espressif), nRF IoT SDK (Nordic), exemples d&#x27;application Zephyr</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
+      <div class="r"><dt>Type</dt><dd>Library</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>1 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>1</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-rainmaker.fr.html"><div class="t"><span class="s tnum">★ 55</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-rainmaker</h4><p>ESP RainMaker Agent for firmware development</p></a>
-<a class="rc" href="sophgo-bootloader-arm64.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/bootloader-arm64</h4><p>bootloader for Sophon AI chips</p></a>
-<a class="rc" href="sophgo-cviruntime.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/cviruntime</h4><p>cviruntime is a lib released as SDK for use to develop TPU application. As well as a few tools for testing/benchmarking/profiling, etc.</p></a></div></section>
+  <h4>EspressifSystems/esp-rainmaker</h4><p>Fournit un agent firmware et une infrastructure de connectivité cloud pour permettre le contrôle à distance et la surveillance des appareils IoT basés sur ESP32 sans configuration cloud manuelle. Abstrait la définition d&#x27;appareil (appareils personnalisés/paramètres) et gère l&#x27;enregistrement, l&#x27;authentification et la communication bidirectionnelle avec le backend RainMaker Cloud d&#x27;Espressif.</p></a>
+<a class="rc" href="sophgo-torch-tpu.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/torch-tpu</h4><p>Activer l&#x27;exécution de modèles PyTorch sur les dispositifs TPU Sophgo (SG2260, TPU1686) avec support des frameworks d&#x27;entraînement distribué (DeepSpeed, Megatron) et des grands modèles de langage, comblant le fossé entre l&#x27;écosystème CPU/GPU de PyTorch et le matériel TPU propriétaire de Sophgo.</p></a>
+<a class="rc" href="sophgo-build.fr.html"><div class="t"><span class="s tnum">★ 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/build</h4><p>Fournir la configuration de compilation et l&#x27;infrastructure de compilation pour le SoC série CV18xx (une famille de processeurs vision/multimédia de Sophgo). Les développeurs ont besoin d&#x27;un système de compilation standardisé pour compiler le bootloader, le noyau, les pilotes et les applications ciblant cette puce.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

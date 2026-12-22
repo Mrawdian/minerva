@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sipeed/MaixCDK — Minerva (FR)</title>
-<meta name="description" content="https://github.com/Sipeed/MaixCDK 同步镜像">
+<meta name="description" content="Fournir un SDK unifié C/C++ pour l&#x27;inférence IA en périphérie, la vision par machine et l&#x27;IoT sur les cartes Sipeed Maix-series et Linux, en abstrayant les interfaces périphériques spécifiques au mat…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sipeed-maixcdk.fr.html"><link rel="alternate" hreflang="en" href="/f/sipeed-maixcdk.html"><link rel="alternate" hreflang="fr" href="/f/sipeed-maixcdk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Sipeed/MaixCDK — Minerva (FR)">
-<meta property="og:description" content="https://github.com/Sipeed/MaixCDK 同步镜像">
+<meta property="og:description" content="Fournir un SDK unifié C/C++ pour l&#x27;inférence IA en périphérie, la vision par machine et l&#x27;IoT sur les cartes Sipeed Maix-series et Linux, en abstrayant les interfaces périphériques spécifiques au mat…">
 <meta property="og:url" content="/f/sipeed-maixcdk.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sipeed/MaixCDK — Minerva (FR)">
-<meta name="twitter:description" content="https://github.com/Sipeed/MaixCDK 同步镜像">
+<meta name="twitter:description" content="Fournir un SDK unifié C/C++ pour l&#x27;inférence IA en périphérie, la vision par machine et l&#x27;IoT sur les cartes Sipeed Maix-series et Linux, en abstrayant les interfaces périphériques spécifiques au mat…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">45<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Framework · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>Sipeed/MaixCDK</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">https://github.com/Sipeed/MaixCDK 同步镜像</p>
+      <p class="lede">Fournir un SDK unifié C/C++ pour l&#x27;inférence IA en périphérie, la vision par machine et l&#x27;IoT sur les cartes Sipeed Maix-series et Linux, en abstrayant les interfaces périphériques spécifiques au matériel (caméra, affichage, accélérateurs) et en proposant des enveloppes pré-construites pour les algorithmes courants (détection d&#x27;objets, segmentation, reconnaissance QR/AprilTag).</p>
       <h2>Comment ça marche</h2>
-      <p>MaixCDK</p>
+      <p>MaixCDK est une bibliothèque C/C++ se superposant au matériel Sipeed Maix (MaixCAM, MaixCAM-Pro) et à Linux générique, exposant des API pour l&#x27;exécution de modèles IA (inférence accélérée par matériel), des pipelines de vision basés sur OpenCV, et les périphériques UART/I2C/SPI/GPIO/PWM/ADC. Les dépendances principales incluent OpenCV ; les modèles sont exécutés via des accélérateurs spécifiques à la plateforme. Des liaisons Python parallèles (MaixPy) maintiennent la parité des API. Le système de construction est basé sur CMake avec compilation en une seule commande et support de débogage en ligne.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Sipeed est un fournisseur chinois de systèmes embarqués spécialisé dans les cartes RISC-V et accélérateurs IA ; MaixCDK cible la gamme MaixCAM propriétaire de Sipeed, qui intègre le SoC Kendryte K230 (une puce RISC-V conçue par Sipeed/Canaan avec capacités de traitement neuronal) et autres matériel Sipeed. L&#x27;écosystème est étroitement couplé à la plateforme commerciale de Sipeed (IDE MaixVision, app store MaixHub).</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">OpenCV (bibliothèque de vision par ordinateur), TensorFlow Lite (inférence), Pico SDK (embarqué cross-platform bare-metal C), NVIDIA Jetson Linux SDK (IA en périphérie + vision sur SoM)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>1 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>0</dd></div>
@@ -219,9 +219,9 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="sophgo-bootloader-riscv.fr.html"><div class="t"><span class="s tnum">★ 46</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/bootloader-riscv</h4><p>Information not available</p></a>
+  <h4>sophgo/bootloader-riscv</h4><p>Amorcer et initialiser les SoC basés sur RISC-V en fournissant un firmware de chargeur de démarrage qui gère le démarrage du CPU, l&#x27;initialisation de la mémoire et le transfert vers le système d&#x27;exploitation principal ou l&#x27;application.</p></a>
 <a class="rc" href="sipeed-maixpy.fr.html"><div class="t"><span class="s tnum">★ 47</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>Sipeed/MaixPy</h4><p>Sipeed/MaixPy 镜像仓库，star、 提问、贡献代码请到 https://github.com/sipeed/maixpy</p></a>
+  <h4>Sipeed/MaixPy</h4><p>Fournir une interface de programmation basée sur Python pour la vision IA embarquée sur systèmes embarqués à ressources limitées (cartes MaixCAM avec SoCs K210/v831/plus récents), fournie avec entraînement de modèles (MaixHub) et un IDE (MaixVision) pour réduire les frictions de développement de l&#x27;entraînement au déploiement.</p></a>
 <a class="rc" href="rtthread-rtthread-manual-doc.fr.html"><div class="t"><span class="s tnum">★ 43</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
   <h4>rtthread/rtthread-manual-doc</h4><p>Fournir une documentation complète et collaborative pour le noyau temps réel RT-Thread, couvrant la programmation, l&#x27;architecture et l&#x27;utilisation du système d&#x27;exploitation embarqué.</p></a></div></section>
 

@@ -12,7 +12,7 @@
     "stars": 0
   },
   "ByteDance/tangollvm": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-11-30",
     "last_changed": "2026-11-30",
@@ -24,7 +24,7 @@
     "stars": 0
   },
   "Embedfire/ebf_c144_stm32f103ze": {
-    "confidence": "Low",
+    "confidence": "Medium",
     "domaine": "Embedded",
     "first_seen": "2026-09-07",
     "last_changed": "2026-09-07",
@@ -96,7 +96,7 @@
     "stars": 101
   },
   "EspressifSystems/esp-adf": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -105,10 +105,10 @@
     "removed": null,
     "score": 74,
     "source": "gitee",
-    "stars": 74
+    "stars": 75
   },
   "EspressifSystems/esp-at": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -132,11 +132,11 @@
     "stars": 62
   },
   "EspressifSystems/esp-dev-kits": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
-    "last_changed": "2026-12-21",
-    "pushed_at": "2026-12-17T06:08:58+08:00",
+    "last_changed": "2026-12-22",
+    "pushed_at": "2026-12-22T06:08:44+08:00",
     "pushed_at_month": "2026-12",
     "removed": null,
     "score": 68,
@@ -144,7 +144,7 @@
     "stars": 14
   },
   "EspressifSystems/esp-drone": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Robotics",
     "first_seen": "2026-07-31",
     "last_changed": "2026-11-02",
@@ -168,7 +168,7 @@
     "stars": 124
   },
   "EspressifSystems/esp-idf": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -180,7 +180,7 @@
     "stars": 900
   },
   "EspressifSystems/esp-insights": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -192,7 +192,7 @@
     "stars": 2
   },
   "EspressifSystems/esp-iot-bridge": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-15",
@@ -204,7 +204,7 @@
     "stars": 10
   },
   "EspressifSystems/esp-iot-solution": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -216,11 +216,11 @@
     "stars": 43
   },
   "EspressifSystems/esp-rainmaker": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
-    "last_changed": "2026-12-21",
-    "pushed_at": "2026-12-17T06:09:25+08:00",
+    "last_changed": "2026-12-22",
+    "pushed_at": "2026-12-22T06:09:08+08:00",
     "pushed_at_month": "2026-12",
     "removed": null,
     "score": 55,
@@ -228,7 +228,7 @@
     "stars": 11
   },
   "EspressifSystems/esp-skainet": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-11-02",
@@ -240,7 +240,7 @@
     "stars": 25
   },
   "Sipeed/MaixCDK": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-07",
@@ -252,7 +252,7 @@
     "stars": 1
   },
   "Sipeed/MaixPy": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -264,11 +264,11 @@
     "stars": 2
   },
   "Tencent/ncnn": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
-    "last_changed": "2026-12-21",
-    "pushed_at": "2026-12-19T00:20:50+08:00",
+    "last_changed": "2026-12-22",
+    "pushed_at": "2026-12-22T00:21:00+08:00",
     "pushed_at_month": "2026-12",
     "removed": null,
     "score": 82,
@@ -300,11 +300,11 @@
     "stars": 0
   },
   "alibaba/MNN": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
-    "last_changed": "2026-12-21",
-    "pushed_at": "2026-12-19T00:11:47+08:00",
+    "last_changed": "2026-12-22",
+    "pushed_at": "2026-12-22T00:11:36+08:00",
     "pushed_at_month": "2026-12",
     "removed": null,
     "score": 60,
@@ -396,7 +396,7 @@
     "stars": 0
   },
   "bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "IoT",
     "first_seen": "2026-11-02",
     "last_changed": "2026-11-16",
@@ -408,7 +408,7 @@
     "stars": 0
   },
   "bouffalolab/bl_iot_sdk": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -420,7 +420,7 @@
     "stars": 295
   },
   "bouffalolab/bl_iot_sdk-components": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-09-28",
@@ -432,7 +432,7 @@
     "stars": 3
   },
   "bouffalolab/bl_iot_sdk-customer_app": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-09-21",
@@ -444,7 +444,7 @@
     "stars": 1
   },
   "bouffalolab/bl_iot_sdk_tiny": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-09-28",
@@ -480,23 +480,23 @@
     "stars": 4
   },
   "bouffalolab/bouffalo_sdk": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
-    "last_changed": "2026-12-21",
-    "pushed_at": "2026-12-16T06:17:24Z",
+    "last_changed": "2026-12-22",
+    "pushed_at": "2026-12-22T14:56:27+08:00",
     "pushed_at_month": "2026-12",
     "removed": null,
     "score": 66,
-    "source": "github",
-    "stars": 519
+    "source": "gitee",
+    "stars": 148
   },
   "bouffalolab/bouffalo_sdk-drivers": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-09-14",
-    "last_changed": "2026-12-21",
-    "pushed_at": "2026-12-16T06:17:36Z",
+    "last_changed": "2026-12-22",
+    "pushed_at": "2026-12-22T01:51:10Z",
     "pushed_at_month": "2026-12",
     "removed": null,
     "score": 64,
@@ -504,7 +504,7 @@
     "stars": 6
   },
   "bouffalolab/bouffalolab-skills": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "IoT",
     "first_seen": "2026-08-31",
     "last_changed": "2026-09-07",
@@ -516,7 +516,7 @@
     "stars": 0
   },
   "bouffalolab/toolchain": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-10-19",
     "last_changed": "2026-12-21",
@@ -576,7 +576,7 @@
     "stars": 0
   },
   "bouffalolab/zigpy-blz": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "IoT",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -588,7 +588,7 @@
     "stars": 8
   },
   "kendryte/k230_rtos_docs": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -600,7 +600,7 @@
     "stars": 3
   },
   "kendryte/k230_rtos_sdk": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -624,11 +624,11 @@
     "stars": 906
   },
   "openLuat/LuatOS": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
-    "last_changed": "2026-12-21",
-    "pushed_at": "2026-12-21T15:21:45+08:00",
+    "last_changed": "2026-12-22",
+    "pushed_at": "2026-12-22T21:22:30+08:00",
     "pushed_at_month": "2026-12",
     "removed": null,
     "score": 72,
@@ -648,7 +648,7 @@
     "stars": 38
   },
   "paddlepaddle/PaddleOCR": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Robotics",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-07",
@@ -657,10 +657,10 @@
     "removed": null,
     "score": 72,
     "source": "gitee",
-    "stars": 4366
+    "stars": 4374
   },
   "paddlepaddle/paddle-lite": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-10-19",
     "last_changed": "2026-10-19",
@@ -672,7 +672,7 @@
     "stars": 171
   },
   "rtthread/rsoc-rtt": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-09-07",
@@ -684,11 +684,11 @@
     "stars": 5
   },
   "rtthread/rt-thread": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
-    "last_changed": "2026-12-21",
-    "pushed_at": "2026-12-19T02:38:35+08:00",
+    "last_changed": "2026-12-22",
+    "pushed_at": "2026-12-22T02:38:01+08:00",
     "pushed_at_month": "2026-12",
     "removed": null,
     "score": 100,
@@ -720,11 +720,11 @@
     "stars": 0
   },
   "sophgo/LLM-TPU": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
-    "last_changed": "2026-12-21",
-    "pushed_at": "2026-12-18T11:17:30Z",
+    "last_changed": "2026-12-22",
+    "pushed_at": "2026-12-22T02:42:26Z",
     "pushed_at_month": "2026-12",
     "removed": null,
     "score": 75,
@@ -732,7 +732,7 @@
     "stars": 325
   },
   "sophgo/SensorSupportList": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-07",
@@ -741,7 +741,7 @@
     "removed": null,
     "score": 71,
     "source": "github",
-    "stars": 8
+    "stars": 9
   },
   "sophgo/TPU-Megatron-Patch": {
     "confidence": "Medium",
@@ -756,7 +756,7 @@
     "stars": 0
   },
   "sophgo/bootloader-arm64": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-15",
@@ -768,7 +768,7 @@
     "stars": 13
   },
   "sophgo/bootloader-riscv": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-11-16",
@@ -780,7 +780,7 @@
     "stars": 26
   },
   "sophgo/build": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -792,7 +792,7 @@
     "stars": 4
   },
   "sophgo/cvi_mpi": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-07",
@@ -828,7 +828,7 @@
     "stars": 2
   },
   "sophgo/cviruntime": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-11-16",
@@ -840,7 +840,7 @@
     "stars": 5
   },
   "sophgo/fsbl": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-07",
@@ -852,7 +852,7 @@
     "stars": 12
   },
   "sophgo/isp_tuning": {
-    "confidence": "Low",
+    "confidence": "Medium",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-07",
@@ -864,7 +864,7 @@
     "stars": 0
   },
   "sophgo/libsophon": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -876,7 +876,7 @@
     "stars": 28
   },
   "sophgo/mcu": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-15",
@@ -888,7 +888,7 @@
     "stars": 8
   },
   "sophgo/middleware": {
-    "confidence": "Low",
+    "confidence": "Medium",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-11-16",
@@ -900,7 +900,7 @@
     "stars": 6
   },
   "sophgo/osdrv": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-15",
@@ -912,7 +912,7 @@
     "stars": 11
   },
   "sophgo/ramdisk": {
-    "confidence": "Low",
+    "confidence": "Medium",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-07",
@@ -936,7 +936,7 @@
     "stars": 0
   },
   "sophgo/sophon-sail": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-10-19",
@@ -948,7 +948,7 @@
     "stars": 20
   },
   "sophgo/sophpi": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-07",
@@ -972,7 +972,7 @@
     "stars": 12
   },
   "sophgo/tpu-mlir": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-11-30",
@@ -981,7 +981,7 @@
     "removed": null,
     "score": 70,
     "source": "github",
-    "stars": 1030
+    "stars": 1037
   },
   "sophgo/vllm-tpu": {
     "confidence": "High",
@@ -1008,7 +1008,7 @@
     "stars": 33
   },
   "unitreerobotics/.github": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -1020,7 +1020,7 @@
     "stars": 4
   },
   "unitreerobotics/D2-Arm": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Robotics",
     "first_seen": "2026-11-02",
     "last_changed": "2026-11-09",
@@ -1029,7 +1029,7 @@
     "removed": null,
     "score": 62,
     "source": "github",
-    "stars": 0
+    "stars": 1
   },
   "unitreerobotics/Python_unitree_demos": {
     "confidence": "High",
@@ -1056,7 +1056,7 @@
     "stars": 726
   },
   "unitreerobotics/R1-7A": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Robotics",
     "first_seen": "2026-11-09",
     "last_changed": "2026-11-09",
@@ -1065,10 +1065,10 @@
     "removed": null,
     "score": 61,
     "source": "github",
-    "stars": 4
+    "stars": 13
   },
   "unitreerobotics/UniArmL1": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-08-31",
@@ -1077,10 +1077,10 @@
     "removed": null,
     "score": 74,
     "source": "github",
-    "stars": 19
+    "stars": 39
   },
   "unitreerobotics/Unitree-Motor-Assistant": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-07",
@@ -1092,7 +1092,7 @@
     "stars": 2
   },
   "unitreerobotics/dex1_1_service": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-07-31",
     "last_changed": "2026-09-21",
@@ -1101,7 +1101,7 @@
     "removed": null,
     "score": 57,
     "source": "github",
-    "stars": 21
+    "stars": 25
   },
   "unitreerobotics/dfx_inspire_service": {
     "confidence": "High",
@@ -1164,7 +1164,7 @@
     "stars": 46
   },
   "unitreerobotics/uni_calib": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Robotics",
     "first_seen": "2026-11-23",
     "last_changed": "2026-11-30",
@@ -1173,7 +1173,7 @@
     "removed": null,
     "score": 61,
     "source": "github",
-    "stars": 5
+    "stars": 7
   },
   "unitreerobotics/unilidar_sdk2": {
     "confidence": "Medium",
@@ -1260,7 +1260,7 @@
     "stars": 148
   },
   "unitreerobotics/unitree_mujoco": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-09-14",
@@ -1269,7 +1269,7 @@
     "removed": null,
     "score": 68,
     "source": "github",
-    "stars": 1185
+    "stars": 1352
   },
   "unitreerobotics/unitree_rl_gym": {
     "confidence": "High",
@@ -1284,7 +1284,7 @@
     "stars": 3461
   },
   "unitreerobotics/unitree_rl_lab": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-07",
@@ -1293,10 +1293,10 @@
     "removed": null,
     "score": 76,
     "source": "github",
-    "stars": 1484
+    "stars": 1508
   },
   "unitreerobotics/unitree_rl_mjlab": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-15",
@@ -1305,22 +1305,22 @@
     "removed": null,
     "score": 77,
     "source": "github",
-    "stars": 763
+    "stars": 770
   },
   "unitreerobotics/unitree_robotskills": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-11-02",
-    "last_changed": "2026-12-21",
-    "pushed_at": "2026-12-15T07:11:42Z",
+    "last_changed": "2026-12-22",
+    "pushed_at": "2026-12-22T14:03:30Z",
     "pushed_at_month": "2026-12",
     "removed": null,
     "score": 77,
     "source": "github",
-    "stars": 364
+    "stars": 369
   },
   "unitreerobotics/unitree_ros": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -1329,7 +1329,7 @@
     "removed": null,
     "score": 70,
     "source": "github",
-    "stars": 1677
+    "stars": 1678
   },
   "unitreerobotics/unitree_ros2": {
     "confidence": "High",
@@ -1344,7 +1344,7 @@
     "stars": 779
   },
   "unitreerobotics/unitree_sdk2": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-21",
@@ -1353,10 +1353,10 @@
     "removed": null,
     "score": 66,
     "source": "github",
-    "stars": 1496
+    "stars": 1501
   },
   "unitreerobotics/unitree_sdk2_python": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-09-21",
@@ -1365,10 +1365,10 @@
     "removed": null,
     "score": 66,
     "source": "github",
-    "stars": 809
+    "stars": 869
   },
   "unitreerobotics/unitree_sdk2_rs": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Embedded",
     "first_seen": "2026-08-31",
     "last_changed": "2026-09-07",
@@ -1377,10 +1377,10 @@
     "removed": null,
     "score": 51,
     "source": "github",
-    "stars": 0
+    "stars": 6
   },
   "unitreerobotics/unitree_sim_isaaclab": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Edge AI",
     "first_seen": "2026-07-31",
     "last_changed": "2026-12-15",
@@ -1389,7 +1389,7 @@
     "removed": null,
     "score": 71,
     "source": "github",
-    "stars": 584
+    "stars": 586
   },
   "unitreerobotics/unitree_slam": {
     "confidence": "High",
@@ -1404,7 +1404,7 @@
     "stars": 0
   },
   "unitreerobotics/xr_teleoperate": {
-    "confidence": "Low",
+    "confidence": "High",
     "domaine": "Robotics",
     "first_seen": "2026-07-31",
     "last_changed": "2026-11-23",
@@ -1413,7 +1413,7 @@
     "removed": null,
     "score": 78,
     "source": "github",
-    "stars": 1738
+    "stars": 1763
   },
   "unitreerobotics/z1_ros": {
     "confidence": "Medium",

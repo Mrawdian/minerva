@@ -1,19 +1,13 @@
 ---
-## unitreerobotics/dex1_1_service [MODIFIÉ]
-**Type :** Library
+## unitreerobotics/dex1_1_service
+**Type :** Driver
 **Domaine :** Embarqué
 **Score de pertinence :** 57/100
-**Problème résolu :** Serial2dds service for Unitree Dex1-1 Hand
-**Comment ça marche :** <div align="center">
-  <h1 align="center">
-    <a href="https://www.unitree.com/Dex1-1" target="_blank">Dex1_1 Service</a>
-  </h1>
-  <a href="https://www.unitree.com/" target="_blank">
-    <img src="https://www.unitree.com/images/0079f8938336436e955ea3a98c4e1e59.svg" alt="Unitree LOGO" width="15%">
-
-**Spécificité chinoise :** Chinese open-source project
-**Équivalent occidental :** Not identified
-**Maturité :** Actif (★ 21, 7 forks, mis à jour 2026-09)
+**Problème résolu :** Fournit un pont série-DDS pour la pince parallèle Unitree Dex1-1 (configuration double moteur M4010), permettant la commande ROS 2 via des sujets DDS standardisés (rt/dex1/right/cmd, rt/dex1/left/cmd) avec étalonnage du moteur et démarrage automatique du système.
+**Comment ça marche :** Écrit en C++ avec libserialport pour la communication série vers les moteurs M4010 ; expose l'état/commande de la pince via le middleware DDS ; inclut l'utilitaire d'étalonnage (dex1_1_gripper_server) pour le mappage des identifiants de moteur et la configuration du point zéro ; cible les architectures arm64 (NVIDIA Jetson Orin NX) et amd64 ; regroupe les paquets .deb hors ligne libserialport0/libserialport-dev (v0.1.1) pour Ubuntu 22.04 afin d'éviter les problèmes de résolution des dépendances.
+**Spécificité chinoise :** Développé par Unitree Robotics, un fabricant chinois de robotique quadrupède/pince ; le Dex1-1 est une gamme de pinces parallèles conçue par Unitree. Aucune intégration détectée avec les plateformes nuagiques chinoises (Baidu, Ali, Tencent) ou les normes chinoises propriétaires.
+**Équivalent occidental :** Contrôleurs de pince MoveIt 2, paquets ROS de pince Universal Robots
+**Maturité :** Actif (★ 25, 9 forks, mis à jour 2026-09)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/dex1_1_service
 ---

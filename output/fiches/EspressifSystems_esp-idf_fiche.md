@@ -1,23 +1,12 @@
 ---
-## EspressifSystems/esp-idf [MODIFIÉ]
+## EspressifSystems/esp-idf
 **Type:** Framework
 **Domain:** Edge AI
 **Relevance score:** 89/100
-**Problem solved:** ESP-IDF 是由乐鑫官方推出的针对 ESP32 和 ESP32-S2 系列芯片的开发框架。ESP-IDF 国内镜像仓库，Issues 和 PRs 请仍旧提交到 github。
-重要：Gitee 中 ESP-IDF 仓库的使用，请先参看 https://gitee.com/EspressifSystems/esp-gitee-tools 中的说明文档。ESP-IDF 及其子模块，每日会自动同步
-**How it works:** # Espressif IoT Development Framework
-
-* [中文版](./README_CN.md)
-
-ESP-IDF is the development framework for Espressif SoCs supported on Windows, Linux and macOS.
-
-# ESP-IDF Release Support Schedule
-
-![Support Schedule](https://dl.espressif.com/dl/esp-idf/support-periods.svg?v=1)
-
-- Please read [the sup
-**Chinese specificity:** Espressif Systems (乐鑫, Shanghai) — fabricant des SoCs ESP8266/ESP32 ; miroir Gitee officiel synchronisé depuis GitHub.
-**Western equivalent:** Not identified
+**Problem solved:** Provides a development framework and build system for programming Espressif ESP32 and ESP32-S2 SoCs, including bootloader, partition table generation, and flashing utilities. Abstracts hardware-specific register access and peripheral drivers behind a unified C API.
+**How it works:** ESP-IDF is a CMake-based framework written in C with Python build scripts (idf.py). Core components include FreeRTOS kernel, lwIP TCP/IP stack, mbedTLS for cryptography, and peripheral drivers (SPI, UART, GPIO, ADC, BLE/WiFi MAC). Supports cross-compilation for Windows, Linux, and macOS hosts. Modular architecture with git submodules (esp-idf-cxx for C++ bindings, esp-bluedroid for Bluetooth, esp-wifi for IEEE 802.11 MAC). Project templates and examples demonstrate typical IoT patterns.
+**Chinese specificity:** Espressif Systems (Shanghai) is the fabless SoC vendor designing ESP32/ESP32-S2 chips; this is the official framework. The Gitee mirror is synchronized daily from GitHub and serves the Chinese developer community as a convenience, but upstream development remains on GitHub.
+**Western equivalent:** Zephyr (Linux Foundation), Arduino IDE with platform packages, STM32CubeMX (STMicroelectronics)
 **Maturity:** Stable (★ 900, 397 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/EspressifSystems/esp-idf

@@ -3,17 +3,11 @@
 **Type:** RTOS
 **Domain:** Embedded
 **Relevance score:** 100/100
-**Problem solved:** RT-Thread是一个来自中国的开源物联网操作系统，它提供了非常强的可伸缩能力：从一个可以运行在ARM Cortex-M0芯片上的极小内核，到中等的ARM Cortex-M3/4/7系统，甚至是多核，64位的ARM Cortex-A，MIPS32/64处理器的功能丰富系统
-**How it works:** <p align="center">
-<img src="documentation/figures/logo.png" width="60%" >
-</p>
-
-**English** | [中文](README_zh.md) | [Español](README_es.md) | [Deutsch](README_de.md)
-
-[![GitHubStars](https://img.shields.io/github/stars/RT-Thread/rt-thread?style=flat-square&logo=GitHub)](https://github.com/RT-Thread/
-**Chinese specificity:** Chinese open-source project
-**Western equivalent:** Not identified
-**Maturity:** Stable (★ 5600, 2278 forks, updated 2026-12)
+**Problem solved:** Provides a scalable real-time operating system for resource-constrained embedded systems (minimum 1.2 KB RAM, 3 KB Flash) through a modular kernel architecture, eliminating the need for proprietary RTOS licensing while maintaining support across ARM Cortex-M0 to Cortex-A and MIPS architectures.
+**How it works:** RT-Thread consists of three layers: a preemptive multithreading kernel written in C with primitives (semaphore, mailbox, message queue, memory management, timer); a component layer providing virtual file systems, FinSH CLI, network frameworks, and device abstraction; and an optional package ecosystem (450+ packages) installable via online management tools. Supports GCC, Keil, and IAR toolchains. Demonstrated targets include STM32F103 and broader ARM/MIPS SoC families.
+**Chinese specificity:** Hosted on Gitee/GitHub by rtthread; no particular Chinese specificity beyond the author. The project is community-based and hardware-agnostic, with no documented ties to HiSilicon, Rockchip, Espressif, or other Chinese chipset vendors, nor compliance with Chinese standards.
+**Western equivalent:** FreeRTOS (Amazon), Zephyr (Linux Foundation), RIOT OS
+**Maturity:** Stable (★ 5600, 2279 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/rtthread/rt-thread
 ---

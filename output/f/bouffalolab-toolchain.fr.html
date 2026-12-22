@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/toolchain — Minerva (FR)</title>
-<meta name="description" content="Toolchains for bouffalo">
+<meta name="description" content="Fournit des chaînes d&#x27;outils de compilation croisée GCC précompilées pour cibles RISC-V, supportant spécifiquement les MCU Bouffalo Lab, les processeurs RISC-V XuanTie (T-Head), et le développement R…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/bouffalolab-toolchain.fr.html"><link rel="alternate" hreflang="en" href="/f/bouffalolab-toolchain.html"><link rel="alternate" hreflang="fr" href="/f/bouffalolab-toolchain.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/toolchain — Minerva (FR)">
-<meta property="og:description" content="Toolchains for bouffalo">
+<meta property="og:description" content="Fournit des chaînes d&#x27;outils de compilation croisée GCC précompilées pour cibles RISC-V, supportant spécifiquement les MCU Bouffalo Lab, les processeurs RISC-V XuanTie (T-Head), et le développement R…">
 <meta property="og:url" content="/f/bouffalolab-toolchain.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/toolchain — Minerva (FR)">
-<meta name="twitter:description" content="Toolchains for bouffalo">
+<meta name="twitter:description" content="Fournit des chaînes d&#x27;outils de compilation croisée GCC précompilées pour cibles RISC-V, supportant spécifiquement les MCU Bouffalo Lab, les processeurs RISC-V XuanTie (T-Head), et le développement R…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">31<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Tool · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>bouffalolab/toolchain</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Tool</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Toolchains for bouffalo</p>
+      <p class="lede">Fournit des chaînes d&#x27;outils de compilation croisée GCC précompilées pour cibles RISC-V, supportant spécifiquement les MCU Bouffalo Lab, les processeurs RISC-V XuanTie (T-Head), et le développement RTOS Zephyr sur plusieurs plateformes hôtes (macOS ARM64, Linux ARM64/x86_64, Windows x86_64).</p>
       <h2>Comment ça marche</h2>
-      <p># Bouffalo Lab Toolchain</p>
+      <p>Le référentiel distribue les compilations binaires de la chaîne d&#x27;outils RISC-V GCC 14.3.0 via GitHub Releases, ciblant la compilation ISA RISC-V. Rend obsolètes les variantes antérieures de XuanTie GCC (v2.10.2, v2.6.1) et Zephyr GCC, consolidant sur GCC 14.3 en amont. Supporte les plateformes hôtes : macOS ARM64, Linux ARM64, Linux x86_64, Windows x86_64. Vérification documentée sur Ubuntu 18.04+, Debian 10+, RHEL 8+, Windows 10/11.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Bouffalo Lab est une filiale de T-Head (平头哥), la division de conception de puces RISC-V d&#x27;Alibaba. Le projet a historiquement supporté la famille de processeurs RISC-V XuanTie et l&#x27;écosystème MCU Bouffalo Lab ; la migration vers GCC 14.3 reflète la consolidation de l&#x27;industrie loin des variantes de chaînes d&#x27;outils propriétaires.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">GCC (GNU Compiler Collection) en amont, backend RISC-V LLVM/Clang, SiFive GNU Toolchain</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Tool</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>1 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>0</dd></div>
@@ -223,7 +223,7 @@ aside .src:hover{background:var(--signal-2)}
 <a class="rc" href="bytedance-coap.fr.html"><div class="t"><span class="s tnum">★ 54</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
   <h4>ByteDance/coap</h4><p>Réduire la consommation mémoire lors de l&#x27;entraînement de grands modèles de deep learning sans dégrader les performances finales.</p></a>
 <a class="rc" href="bouffalolab-bl-iot-sdk-tiny.fr.html"><div class="t"><span class="s tnum">★ 55</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>bouffalolab/bl_iot_sdk_tiny</h4><p>IoT SDK only for Matter (no toolchain, Matter-specific, non-universal SDK)</p></a></div></section>
+  <h4>bouffalolab/bl_iot_sdk_tiny</h4><p>Fournir un SDK IoT léger spécifiquement adapté à l&#x27;implémentation du protocole Matter, éliminant le besoin d&#x27;une chaîne d&#x27;outils embarquée complète tout en se concentrant sur les fonctionnalités spécifiques à Matter pour les appareils contraints.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

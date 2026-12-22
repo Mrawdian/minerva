@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>paddlepaddle/PaddleOCR — Minerva (FR)</title>
-<meta name="description" content="基于飞桨的OCR和文档解析工具库，包含文字识别PP-OCR系列模型、文档解析PaddleOCR-VL、PP-Structure系列方案和关键信息抽取PP-ChatOCR系列方案">
+<meta name="description" content="Convertir les documents PDF et les images en données structurées prêtes pour les LLM (JSON/Markdown) pour les applications RAG et agents. Fournir une reconnaissance optique de caractères multilingue…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/paddlepaddle-paddleocr.fr.html"><link rel="alternate" hreflang="en" href="/f/paddlepaddle-paddleocr.html"><link rel="alternate" hreflang="fr" href="/f/paddlepaddle-paddleocr.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="paddlepaddle/PaddleOCR — Minerva (FR)">
-<meta property="og:description" content="基于飞桨的OCR和文档解析工具库，包含文字识别PP-OCR系列模型、文档解析PaddleOCR-VL、PP-Structure系列方案和关键信息抽取PP-ChatOCR系列方案">
+<meta property="og:description" content="Convertir les documents PDF et les images en données structurées prêtes pour les LLM (JSON/Markdown) pour les applications RAG et agents. Fournir une reconnaissance optique de caractères multilingue…">
 <meta property="og:url" content="/f/paddlepaddle-paddleocr.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="paddlepaddle/PaddleOCR — Minerva (FR)">
-<meta name="twitter:description" content="基于飞桨的OCR和文档解析工具库，包含文字识别PP-OCR系列模型、文档解析PaddleOCR-VL、PP-Structure系列方案和关键信息抽取PP-ChatOCR系列方案">
+<meta name="twitter:description" content="Convertir les documents PDF et les images en données structurées prêtes pour les LLM (JSON/Markdown) pour les applications RAG et agents. Fournir une reconnaissance optique de caractères multilingue…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,7 +185,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">72<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Library · Stable</div>
   </div>
@@ -199,19 +199,19 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">基于飞桨的OCR和文档解析工具库，包含文字识别PP-OCR系列模型、文档解析PaddleOCR-VL、PP-Structure系列方案和关键信息抽取PP-ChatOCR系列方案</p>
+      <p class="lede">Convertir les documents PDF et les images en données structurées prêtes pour les LLM (JSON/Markdown) pour les applications RAG et agents. Fournir une reconnaissance optique de caractères multilingue (100+ langues) et une analyse de mise en page de documents avec une haute précision et une empreinte de calcul réduite pour le déploiement en périphérie.</p>
       <h2>Comment ça marche</h2>
-      <p></p>
+      <p>PaddleOCR comprend PP-OCRv6 (détection et reconnaissance de texte dans 50 langues dans un seul modèle), PaddleOCR-VL-1.8 (VLM de documents 0.9B combinant l&#x27;analyse de mise en page PP-DocLayoutV4 avec la reconnaissance au niveau des régions et le post-traitement multipages), et PP-StructureV3 (extraction de coordonnées à grain fin incluant les cellules de tableau). Construit sur PaddlePaddle (un framework d&#x27;apprentissage profond de Baidu similaire à PyTorch), il prend en charge l&#x27;inférence sur GPU NVIDIA, CPU Intel, XPU Kunlunxin et autres accélérateurs IA ; génère Markdown ou JSON. Les dépendances principales sont les modèles de réseau de neurones et les analyseurs de structure de document.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Développé par Baidu dans le cadre de son écosystème PaddlePaddle ; le support natif de huit scripts de minorités ethniques (tibétain, ouïghour, kazakh, mongol, zhuang, bai, yi, coréen) reflète la priorité accordée à la diversité linguistique chinoise. Les intégrations avec Dify (plateforme d&#x27;application LLM open-source chinoise) et RAGFlow (affiliée à Baidu) indiquent l&#x27;intégration dans l&#x27;écosystème des agents IA chinois.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Tesseract OCR (reconnaissance de texte open-source), LayoutLM/DocLayNet (compréhension de la structure de document), EasyOCR (moteur de reconnaissance multilingue)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>4 366 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>1 118</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>4 374 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>1 120</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-12</dd></div>
       <a class="src" href="https://gitee.com/paddlepaddle/PaddleOCR" target="_blank" rel="noopener">Voir sur Gitee →</a>
     </aside>
@@ -220,10 +220,10 @@ aside .src:hover{background:var(--signal-2)}
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-qmini.fr.html"><div class="t"><span class="s tnum">★ 72</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
   <h4>unitreerobotics/Qmini</h4><p>Fournir une plateforme de robot bipède entièrement open-source et imprimable en 3D avec documentation matérielle (nomenclature, fichiers STEP, schémas électriques), pile logicielle (URDF, intégration ROS via RoboTamer4Qmini) et procédures d&#x27;assemblage pour réduire les barrières à l&#x27;entrée pour les amateurs de robotique, les éducateurs et les chercheurs.</p></a>
-<a class="rc" href="espressifsystems-esp-drone.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>EspressifSystems/esp-drone</h4><p>基于乐鑫 ESP32-S2/ESP32 开发的小型无人机解决方案。</p></a>
 <a class="rc" href="unitreerobotics-unitree-rl-gym.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_rl_gym</h4><p>Fournit un pipeline d&#x27;entraînement par apprentissage par renforcement et un cadre de déploiement sim-to-real pour le contrôle de la locomotion des robots à pattes, comblant l&#x27;écart entre l&#x27;entraînement des politiques en simulation Isaac Gym et l&#x27;exécution sur des robots quadrupèdes et humanoïdes Unitree physiques (Go2, G1, H1).</p></a></div></section>
+  <h4>unitreerobotics/unitree_rl_gym</h4><p>Fournit un pipeline d&#x27;entraînement par apprentissage par renforcement et un cadre de déploiement sim-to-real pour le contrôle de la locomotion des robots à pattes, comblant l&#x27;écart entre l&#x27;entraînement des politiques en simulation Isaac Gym et l&#x27;exécution sur des robots quadrupèdes et humanoïdes Unitree physiques (Go2, G1, H1).</p></a>
+<a class="rc" href="espressifsystems-esp-drone.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>EspressifSystems/esp-drone</h4><p>Fournit une pile de contrôle de vol légère et open-source pour microcontrôleurs ESP32/ESP32-S2 permettant de construire de petits drones autonomes avec télécommande Wi-Fi, répondant au besoin de plates-formes de drones abordables pour l&#x27;éducation STEAM sans dépendances de firmware propriétaire.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

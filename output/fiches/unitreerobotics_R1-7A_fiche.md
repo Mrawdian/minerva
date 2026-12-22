@@ -1,29 +1,13 @@
 ---
 ## unitreerobotics/R1-7A
-**Type:** Library
+**Type:** Application
 **Domain:** Robotics
 **Relevance score:** 61/100
-**Problem solved:** R1-7A single-arm and dual-arm teleoperation, multi-camera recording and replay.
-**How it works:** <div align="center">
-
-**简体中文** | [English](README_en.md)
-
-# R1-7A
-
-**基于 PICO / XRoboToolkit 的七轴机械臂遥操作框架**
-
-单臂 / 双臂遥操 · 多相机采集 · MCAP 录制与回放
-
-[快速安装](#-配置环境) · [遥操作](#-遥操作) · [数据采集](#-数据采集) · [详细说明](detail.md)
-
-</div>
-
-| 单臂遥操作演示 · 01 | 双臂遥操作演示 · 02 |
-|:---:|:---:|
-| ![单臂遥操作演示一](mp4/single_arm_teleop.gif
-**Chinese specificity:** Chinese open-source project
-**Western equivalent:** Not identified
-**Maturity:** Active (★ 4, updated 2026-11)
+**Problem solved:** Enable teleoperation of single and dual 7-axis robot arms (R1-7A) using PICO VR controllers with synchronized multi-camera recording and trajectory replay in simulation or on real hardware.
+**How it works:** Python-based teleoperation framework using PICO XR controllers for arm pose tracking via XRoboToolkit; records joint states and multi-camera feeds to MCAP format; supports MuJoCo simulation and real-time hardware replay at 90 Hz control loop and 30 Hz camera observation. Dependencies include Unitree SDK, MuJoCo, ROS2 (conda environment), and 4-channel USB-to-485 serial modules for hardware communication.
+**Chinese specificity:** Developed by Unitree Robotics, a Chinese manufacturer of quadruped and humanoid robotic systems; targets proprietary Unitree R1-7A arms and Dex1 grippers. No compliance with mainland standards cited; primary integration is with Unitree's own motor SDK and hardware ecosystems.
+**Western equivalent:** No known direct equivalent — specific to Unitree hardware; loosely comparable to Teleoperation frameworks for UR / ABB arms via ROS, but Unitree's integration with PICO XR and MCAP-based data capture is distinct.
+**Maturity:** Active (★ 13, updated 2026-11)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/R1-7A
 ---

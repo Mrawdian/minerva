@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/bouffalolab-skills — Minerva (FR)</title>
-<meta name="description" content="Structured customer information collection skill for Bouffalo chip WiFi low-power issues">
+<meta name="description" content="Automatiser les entretiens de triage structurés pour le débogage de consommation d&#x27;énergie WiFi des puces Bouffalo en guidant les clients à travers un questionnaire hiérarchisé par priorité (niveaux…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/bouffalolab-bouffalolab-skills.fr.html"><link rel="alternate" hreflang="en" href="/f/bouffalolab-bouffalolab-skills.html"><link rel="alternate" hreflang="fr" href="/f/bouffalolab-bouffalolab-skills.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/bouffalolab-skills — Minerva (FR)">
-<meta property="og:description" content="Structured customer information collection skill for Bouffalo chip WiFi low-power issues">
+<meta property="og:description" content="Automatiser les entretiens de triage structurés pour le débogage de consommation d&#x27;énergie WiFi des puces Bouffalo en guidant les clients à travers un questionnaire hiérarchisé par priorité (niveaux…">
 <meta property="og:url" content="/f/bouffalolab-bouffalolab-skills.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/bouffalolab-skills — Minerva (FR)">
-<meta name="twitter:description" content="Structured customer information collection skill for Bouffalo chip WiFi low-power issues">
+<meta name="twitter:description" content="Automatiser les entretiens de triage structurés pour le débogage de consommation d&#x27;énergie WiFi des puces Bouffalo en guidant les clients à travers un questionnaire hiérarchisé par priorité (niveaux…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-iot);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">67<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">IoT</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Tool · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>bouffalolab/bouffalolab-skills</h1>
-    <div class="tags"><span class="tag iot"><span class="d"></span>IoT</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag iot"><span class="d"></span>IoT</span><span class="tag plain">Tool</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Structured customer information collection skill for Bouffalo chip WiFi low-power issues</p>
+      <p class="lede">Automatiser les entretiens de triage structurés pour le débogage de consommation d&#x27;énergie WiFi des puces Bouffalo en guidant les clients à travers un questionnaire hiérarchisé par priorité (niveaux de gravité P0/P1/P2, 11 modules diagnostiques) en plusieurs langues, générant des rapports markdown multilingues avec validation de complétude.</p>
       <h2>Comment ça marche</h2>
-      <p># bouffalolab-skills</p>
+      <p>Un paquet de compétences (format SKILL.md) conçu pour Claude Code, Codex et d&#x27;autres frameworks d&#x27;agents supportant la spécification SKILL.md. Chaque répertoire de compétences contient un descripteur SKILL.md avec frontmatter, modèles de rapports markdown, références de terminologie d&#x27;enquête et exemples de résultats. L&#x27;installation se fait soit via les marchés de plugins ChatGPT/Claude (enregistrés dans .claude-plugin/marketplace.json et .codex-plugin/) ou copie manuelle dans les répertoires de compétences d&#x27;agents (~/.claude/skills/ ou ~/.agents/skills/). La compétence se déclenche automatiquement sur la description de tâche ou l&#x27;invocation explicite, lançant un flux d&#x27;entretien multilingue (chinois, anglais, japonais, coréen) qui collecte l&#x27;état du système client, reproduit les problèmes et génère des rapports diagnostiques.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Publié par BouffaloLab, une filiale de Bouffalo Semiconductor spécialisée dans les solutions WiFi et MCU pour le marché IoT chinois. La compétence cible directement les flux de débogage WiFi faible consommation des puces Bouffalo, traitant le triage des tickets de support pour les clients déployant des SoC Bouffalo.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Aucun équivalent direct connu — combinaison spécialisée du framework de compétences d&#x27;agent (format SKILL.md) pour le dépannage matériel avec entretien structuré multilingue et génération de rapports.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Tool</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>0 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>0</dd></div>
@@ -219,9 +219,9 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en IoT</div>
     <div class="rel-grid"><a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html"><div class="t"><span class="s tnum">★ 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>BL616CL USB, Wi-Fi and BLE coprocessor bridge for UNO R4 WiFi</p></a>
+  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Fournit un pont microcode qui expose une API compatible WiFiS3 sur les connexions USB et série existantes de l&#x27;Arduino UNO R4 WiFi, en découplant la logique applicative sur le MCU RA4M1 de la gestion de la pile sans fil sur un coprocesseur BL616CL, tout en maintenant la compatibilité avec ArduinoBLE et les outils Arduino standard.</p></a>
 <a class="rc" href="bouffalolab-zigpy-blz.fr.html"><div class="t"><span class="s tnum">★ 51</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/zigpy-blz</h4><p>A Python library for integrating Bouffalo Lab Zigbee (BLZ) radios with zigpy</p></a></div></section>
+  <h4>bouffalolab/zigpy-blz</h4><p>Permettre aux modules radio Zigbee Bouffalo Lab (BLZ) de s&#x27;intégrer à zigpy, la pile Zigbee Python open-source, permettant à Home Assistant ZHA et aux autres plateformes compatibles zigpy de contrôler les appareils Zigbee via le matériel BLZ.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

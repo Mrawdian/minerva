@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kendryte/k230_rtos_sdk — Minerva (FR)</title>
-<meta name="description" content="Information not available">
+<meta name="description" content="Fournir un SDK complet pour le SoC Kendryte K230 basé sur RT-Smart RTOS, permettant aux développeurs de construire des applications embarquées avec support MicroPython intégré pour le prototypage rap…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/kendryte-k230-rtos-sdk.fr.html"><link rel="alternate" hreflang="en" href="/f/kendryte-k230-rtos-sdk.html"><link rel="alternate" hreflang="fr" href="/f/kendryte-k230-rtos-sdk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="kendryte/k230_rtos_sdk — Minerva (FR)">
-<meta property="og:description" content="Information not available">
+<meta property="og:description" content="Fournir un SDK complet pour le SoC Kendryte K230 basé sur RT-Smart RTOS, permettant aux développeurs de construire des applications embarquées avec support MicroPython intégré pour le prototypage rap…">
 <meta property="og:url" content="/f/kendryte-k230-rtos-sdk.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="kendryte/k230_rtos_sdk — Minerva (FR)">
-<meta name="twitter:description" content="Information not available">
+<meta name="twitter:description" content="Fournir un SDK complet pour le SoC Kendryte K230 basé sur RT-Smart RTOS, permettant aux développeurs de construire des applications embarquées avec support MicroPython intégré pour le prototypage rap…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">50<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">RTOS · Actif</div>
+    <div class="rmeta">Board Support Package · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>kendryte/k230_rtos_sdk</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">RTOS</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Board Support Package</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Information not available</p>
+      <p class="lede">Fournir un SDK complet pour le SoC Kendryte K230 basé sur RT-Smart RTOS, permettant aux développeurs de construire des applications embarquées avec support MicroPython intégré pour le prototypage rapide sans dépendances envers des chaînes d&#x27;outils propriétaires.</p>
       <h2>Comment ça marche</h2>
-      <p># K230 RTOS Only SDK 开发指南</p>
+      <p>Le SDK regroupe RT-Smart (un OS temps réel), les pilotes du SoC K230, l&#x27;infrastructure de compilation (basée sur Docker ou Ubuntu 20.04/22.04 natif), et MicroPython via l&#x27;application de référence CanMV_K230. La sortie de compilation est une image disque compressée en gzip (RtSmart_*.img.gz) pour flashage via dd (Linux) ou outils Windows propriétaires. La boîte à outils inclut la chaîne d&#x27;outils compilateur, les composants BSP et la documentation pour la compilation de firmware personnalisé.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Développé par Kendryte (嘉楠), un fabricant chinois de puces IA ayant son siège à Pékin. K230 est le SoC propriétaire de Kendryte ; le projet couple étroitement le portage RTOS et le SDK spécifiquement à cette architecture, avec le support technique canalisé via la communauté de développeurs de Kendryte (kendryte.com).</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Zephyr SDK (Linux Foundation), ESP-IDF (Espressif), NuttX avec BSP fournisseur</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>RTOS</dd></div>
+      <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>20 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>20</dd></div>
@@ -221,9 +221,9 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rel-grid"><a class="rc" href="sophgo-cvikernel.fr.html"><div class="t"><span class="s tnum">★ 51</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
   <h4>sophgo/cvikernel</h4><p>Générer des instructions TPU pour les unités de traitement tensoriel de SOPHGO sans écrire d&#x27;assembleur brut. Fournit une API C/C++ pour construire et émettre programmatiquement des séquences d&#x27;instructions TPU, remplaçant le codage assembleur manuel.</p></a>
 <a class="rc" href="unitreerobotics-unitree-sdk2-rs.fr.html"><div class="t"><span class="s tnum">★ 51</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>unitreerobotics/unitree_sdk2_rs</h4><p>Information not available</p></a>
+  <h4>unitreerobotics/unitree_sdk2_rs</h4><p>Fournir des liaisons Rust à la bibliothèque C++ du SDK Unitree2, permettant au code natif Rust sur les robots quadrupèdes Unitree de publier/s&#x27;abonner à des sujets DDS et d&#x27;invoquer des procédures RPC en utilisant les mêmes types de messages et format de transfert que le SDK C++ officiel.</p></a>
 <a class="rc" href="sophgo-ramdisk.fr.html"><div class="t"><span class="s tnum">★ 53</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/ramdisk</h4><p>rootfs config for cv18xx series soc.</p></a></div></section>
+  <h4>sophgo/ramdisk</h4><p>Générer des systèmes de fichiers racine pour les SoC SOPHGO de la série CV18xx en fusionnant des fichiers de configuration indépendants de la plateforme et spécifiques à la plateforme, réduisant les efforts manuels dans la compilation croisée et la création d&#x27;images Linux embarqué pour cette famille de puces.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/Unitree-Motor-Assistant — Minerva (FR)</title>
-<meta name="description" content="Information not available">
+<meta name="description" content="Fournit un utilitaire de débogage et de configuration pour poste de travail Windows destiné aux modèles de moteurs Unitree (J288/S288, IM6014), éliminant le besoin d&#x27;interagir avec ces actionneurs vi…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-motor-assistant.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-motor-assistant.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-motor-assistant.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/Unitree-Motor-Assistant — Minerva (FR)">
-<meta property="og:description" content="Information not available">
+<meta property="og:description" content="Fournit un utilitaire de débogage et de configuration pour poste de travail Windows destiné aux modèles de moteurs Unitree (J288/S288, IM6014), éliminant le besoin d&#x27;interagir avec ces actionneurs vi…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-motor-assistant.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/Unitree-Motor-Assistant — Minerva (FR)">
-<meta name="twitter:description" content="Information not available">
+<meta name="twitter:description" content="Fournit un utilitaire de débogage et de configuration pour poste de travail Windows destiné aux modèles de moteurs Unitree (J288/S288, IM6014), éliminant le besoin d&#x27;interagir avec ces actionneurs vi…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">59<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Tool · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/Unitree-Motor-Assistant</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Tool</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Information not available</p>
+      <p class="lede">Fournit un utilitaire de débogage et de configuration pour poste de travail Windows destiné aux modèles de moteurs Unitree (J288/S288, IM6014), éliminant le besoin d&#x27;interagir avec ces actionneurs via des commandes série brutes ou des outils en ligne de commande propriétaires.</p>
       <h2>Comment ça marche</h2>
-      <p># Unitree Motor Assistant</p>
+      <p>Application GUI basée sur Qt 6.6.3 (C++) qui lie dynamiquement les bibliothèques Qt sous LGPLv3 ; s&#x27;exécute uniquement sur Windows ; communique avec les moteurs Unitree via des interfaces série ; n&#x27;inclut aucun composant d&#x27;exécution embarqué ou de noyau, uniquement une interface de diagnostic et de configuration côté hôte.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Hébergé sur Gitee par unitreerobotics (Unitree Robotics, un fabricant chinois de robots quadrupèdes) ; les modèles de moteurs (J288, S288, IM6014) sont des matériels propriétaires Unitree ; aucune intégration documentée avec les fournisseurs de jeux de puces chinois plus larges ou les plateformes cloud.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">ROS2 Motor Control (utilitaires de débogage de moteur open-source génériques), ou des outils spécifiques aux fournisseurs tels que MaxonMotor EPOS Studio (suite propriétaire de réglage de moteur basée sur Windows)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Tool</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>2 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>3</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-iot-bridge.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-iot-bridge</h4><p>ESP-IoT-Bridge is a smart IoT bridge solution offered by Espressif.</p></a>
-<a class="rc" href="sophgo-sophon-sail.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/sophon-sail</h4><p>Guide to deploying deep-learning inference networks and deep vision primitives on SOPHON TPU.</p></a>
+  <h4>EspressifSystems/esp-iot-bridge</h4><p>Permettre aux SoCs Espressif (ESP32 et variantes) de fonctionner comme ponts réseau reliant plusieurs types d&#x27;interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) pour fournir un accès Internet transparent aux hôtes ou autres appareils en réseau.</p></a>
 <a class="rc" href="alibaba-mnn.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNN</h4><p>MNN is a blazing fast, lightweight deep learning framework, battle-tested by business-critical use cases in Alibaba</p></a></div></section>
+  <h4>alibaba/MNN</h4><p>Déployer des modèles d&#x27;apprentissage profond (LLM, modèles de diffusion, vision transformers) avec une faible latence et une empreinte mémoire réduite sur appareils mobiles, systèmes embarqués et matériel IoT ; activer l&#x27;inférence locale sans dépendance au cloud sur des architectures hétérogènes (SoC mobiles, DSP Qualcomm Hexagon, processeurs embarqués).</p></a>
+<a class="rc" href="sophgo-sophon-sail.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/sophon-sail</h4><p>Simplifier le déploiement de l&#x27;inférence deep-learning et du prétraitement de vision (décodage, redimensionnement, normalisation) sur les accélérateurs TPU SOPHON en fournissant des APIs C++ et Python unifiées qui encapsulent les bibliothèques bas niveau libsophon, bmcv, sophon-ffmpeg et sophon-opencv avec des chemins accélérés par le matériel pour chaque étape.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

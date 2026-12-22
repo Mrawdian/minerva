@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-skainet — Minerva (FR)</title>
-<meta name="description" content="ESP-Skainet 是乐鑫推出的智能语音助手，目前支持唤醒词识别和命令词识别。">
+<meta name="description" content="Activer la détection de mot-clé et la reconnaissance de commandes vocales sur des microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit l&#x27;inférence hors ligne pour dé…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/espressifsystems-esp-skainet.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-skainet.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-skainet.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-skainet — Minerva (FR)">
-<meta property="og:description" content="ESP-Skainet 是乐鑫推出的智能语音助手，目前支持唤醒词识别和命令词识别。">
+<meta property="og:description" content="Activer la détection de mot-clé et la reconnaissance de commandes vocales sur des microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit l&#x27;inférence hors ligne pour dé…">
 <meta property="og:url" content="/f/espressifsystems-esp-skainet.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-skainet — Minerva (FR)">
-<meta name="twitter:description" content="ESP-Skainet 是乐鑫推出的智能语音助手，目前支持唤醒词识别和命令词识别。">
+<meta name="twitter:description" content="Activer la détection de mot-clé et la reconnaissance de commandes vocales sur des microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit l&#x27;inférence hors ligne pour dé…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">75<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Framework · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>EspressifSystems/esp-skainet</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">ESP-Skainet 是乐鑫推出的智能语音助手，目前支持唤醒词识别和命令词识别。</p>
+      <p class="lede">Activer la détection de mot-clé et la reconnaissance de commandes vocales sur des microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans connectivité cloud. Fournit l&#x27;inférence hors ligne pour détecter les mots-clés personnalisés (par exemple « Alexa », « Hi ESP ») et plus de 200 commandes vocales en chinois/anglais avec prétraitement audio intégré (AEC, VAD, suppression du bruit).</p>
       <h2>Comment ça marche</h2>
-      <p># ESP-Skainet [[中文]](./README_cn.md)</p>
+      <p>ESP-Skainet est un framework C/C++ construit sur l&#x27;RTOS ESP-IDF pour la série ESP32. Les composants principaux incluent WakeNet (moteur de détection de mot-clé), MultiNet (modèle de reconnaissance de commande) et le module Audio Front-End (AFE) implémentant AEC, VAD, BSS et NS via DSP en virgule fixe. Les modèles sont déployés en tant que poids TensorFlow Lite quantifiés ou binaires propriétaires. L&#x27;entrée audio provient de microphones PDM/I2S intégrés ou du stockage de fichiers (flash/carte SD) ; la sortie via liaison série/UART ou rappels locaux. Nécessite la chaîne d&#x27;outils ESP-IDF et optionnellement la documentation ESP-SR pour la personnalisation des modèles.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (乐鑫, Shanghai) — fabricant des SoCs ESP8266/ESP32 ; miroir Gitee officiel synchronisé depuis GitHub.</p>
+      <p>Espressif Systems (Shanghai) est le fournisseur de SoC fabless derrière ESP32/ESP32-S3 ; ce framework fait partie de la pile de reconnaissance vocale officielle d&#x27;Espressif. Le projet cible les assistants vocaux chinois (« 天猫精灵 », « Xiaomi ») et les vocabulaires de commandes chinoises comme cas d&#x27;usage principaux. AFE qualifié pour la certification Amazon Alexa Built-in, indiquant la conformité aux normes internationales de front-end audio plutôt qu&#x27;aux normes spécifiques au chinois.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Amazon Alexa Voice Service (AVS) Device SDK (C++, cloud-first), Edge Impulse ML (quantification et déploiement embarqué), Mozilla DeepSpeech (désormais abandonné), Mycroft OpenVoiceOS (assistant vocal open-source, cloud optionnel)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>25 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>11</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-rl-lab.fr.html"><div class="t"><span class="s tnum">★ 76</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_rl_lab</h4><p>This is a repository for reinforcement learning implementation for Unitree robots, based on IsaacLab.</p></a>
+  <h4>unitreerobotics/unitree_rl_lab</h4><p>Fournit des environnements d&#x27;entraînement par apprentissage par renforcement et des pipelines de déploiement sim-vers-réel pour les robots quadrupèdes et humanoïdes Unitree (Go2, H1, G1-29dof), reliant la simulation IsaacLab au contrôle du matériel réel via communication réseau basée sur UDP.</p></a>
 <a class="rc" href="unitreerobotics-uniarml1.fr.html"><div class="t"><span class="s tnum">★ 74</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/UniArmL1</h4><p>UniArmL1 是一个轻量化的机械臂遥操作框架，支持三种控制模式与标准化数据采集，采集数据可无缝对接 unitree_lerobot 进行模仿学习训练与部署</p></a>
-<a class="rc" href="unitreerobotics-unitree-rl-mjlab.fr.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>This is a repository for reinforcement learning implementation for Unitree robots, based on Mujoco.</p></a></div></section>
+  <h4>unitreerobotics/UniArmL1</h4><p>Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec collecte de données standardisée (angles articulaires + images caméra à fréquence fixe) qui s&#x27;intègre directement avec les pipelines d&#x27;entraînement par apprentissage par imitation, comblant l&#x27;écart entre la téléopération matérielle et le flux de travail ML en aval.</p></a>
+<a class="rc" href="unitreerobotics-unitree-lerobot.fr.html"><div class="t"><span class="s tnum">★ 77</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>unitreerobotics/unitree_lerobot</h4><p>Activer l&#x27;entraînement et le déploiement de politiques d&#x27;apprentissage par imitation sur les robots bi-bras Unitree G1 en utilisant le framework LeRobot, avec des utilitaires de conversion de données pour les formats propriétaires de mains Unitree (Dex1, Dex3, BrainCo, Inspire1) en datasets compatibles LeRobot.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

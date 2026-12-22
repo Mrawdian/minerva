@@ -1,23 +1,13 @@
 ---
-## unitreerobotics/UniArmL1 [MODIFIÉ]
+## unitreerobotics/UniArmL1
 **Type :** Framework
 **Domaine :** Edge AI
 **Score de pertinence :** 74/100
-**Problème résolu :** UniArmL1 是一个轻量化的机械臂遥操作框架，支持三种控制模式与标准化数据采集，采集数据可无缝对接 unitree_lerobot 进行模仿学习训练与部署
-**Comment ça marche :** <div align="center">
-
-# UniArmL1
-
-  <a href="https://www.unitree.com/" target="_blank">
-    <img src="https://www.unitree.com/images/0079f8938336436e955ea3a98c4e1e59.svg" alt="Unitree LOGO" width="25%">
-  </a>
-
-**UniArmL1** 开源 6-DOF 机械臂及遥操作框架
-
-<!-- [![English](https://img.shields.io/badge/English-RE
-**Spécificité chinoise :** Chinese open-source project
-**Équivalent occidental :** Not identified
-**Maturité :** Actif (★ 19, 6 forks, mis à jour 2026-08)
+**Problème résolu :** Fournit un framework de téléopération léger pour un bras robotique 6-DDL avec collecte de données standardisée (angles articulaires + images caméra à fréquence fixe) qui s'intègre directement avec les pipelines d'entraînement par apprentissage par imitation, comblant l'écart entre la téléopération matérielle et le flux de travail ML en aval.
+**Comment ça marche :** Framework basé sur Python supportant trois modes d'entrée (contrôleur VR via XRoboToolkit, clavier, leader-follower) commandant un bras 6-DDL sur ports série (par défaut /dev/ttyACM1, /dev/ttyACM2). L'enregistrement des données capture les états articulaires et les flux multi-caméra à Hz configurable (par défaut 50 Hz), générant des ensembles de données compatibles avec unitree_lerobot (fork Hugging Face LeRobot). Utilise des modèles URDF pour la cinématique et Meshcat pour la visualisation ; dépend des bibliothèques de robotique standard (scipy, numpy) et XRoboToolkit-PC-Service pour l'entrée VR.
+**Spécificité chinoise :** Hébergé sur GitHub par unitreerobotics (Unitree Robotics, entreprise chinoise de robotique) ; aucune affiliation particulière avec un fournisseur de chipset chinois ou une norme — purement un framework logiciel de téléopération/collecte de données indépendant de l'implémentation silicium.
+**Équivalent occidental :** LeRobot (Hugging Face), Mobile ALOHA (Stanford — téléopération Python + collecte de données pour apprentissage par imitation), PyBullet + scripts de téléopération personnalisés
+**Maturité :** Actif (★ 39, 8 forks, mis à jour 2026-08)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/UniArmL1
 ---

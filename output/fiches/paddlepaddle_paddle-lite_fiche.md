@@ -1,17 +1,13 @@
 ---
 ## paddlepaddle/paddle-lite
-**Type:** Library
+**Type:** Framework
 **Domain:** Edge AI
 **Relevance score:** 88/100
-**Problem solved:** Paddle Lite为Paddle-Mobile的升级版，定位支持包括手机移动端在内更多场景的轻量化高效预测，支持更广泛的硬件和平台，是一个高性能、轻量级的深度学习预测引擎
-**How it works:** #  Paddle Lite
-
-[English](README_en.md) | 简体中文
-
-  [![Documentation Status](https://img.shields.io/badge/中文文档-最新-brightgreen.svg)](https://www.paddlepaddle.org.cn/lite)  [![Release](https://img.shields.io/github/release/PaddlePaddle/Paddle-Lite.svg)](https://github.com/PaddlePaddle/Paddle-Lite/releas
-**Chinese specificity:** Chinese open-source project
-**Western equivalent:** Not identified
-**Maturity:** Active (★ 171, 53 forks, updated 2026-10)
+**Problem solved:** Deploy deep learning models trained in PaddlePaddle to mobile, embedded, and edge devices with optimized inference performance. Provides model format conversion from frameworks like Caffe, TensorFlow, PyTorch via X2Paddle, and applies quantization, kernel fusion, and operator optimization to reduce model size and latency.
+**How it works:** Paddle Lite is an inference engine written in C++ with a modular architecture supporting multiple backends: ARM CPU, x86, OpenCL, Metal, and NPU backends (Huawei Kirin/Ascend, Qualcomm QNN, Kunlun XPU, Cambricon). The opt tool performs model optimization and operator coverage analysis. It exposes C++, Java, and Python APIs. Models are prepared via PaddlePaddle's save_inference_model API, converted using X2Paddle if needed, then optimized through opt before runtime deployment via precompiled libraries or Docker-based source compilation.
+**Chinese specificity:** Developed by Baidu as the successor to Paddle-Mobile within the PaddlePaddle ecosystem. Integration with Huawei Kirin/Ascend NPUs and Kunlun XPU (Chinese chipset accelerators) reflects focus on Chinese hardware platforms; widely deployed in Baidu's internal services and by Chinese enterprises.
+**Western equivalent:** TensorFlow Lite (Google), ONNX Runtime (Linux Foundation/Meta), MediaPipe (Google), CoreML (Apple)
+**Maturity:** Active (★ 171, 54 forks, updated 2026-10)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/paddlepaddle/paddle-lite
 ---

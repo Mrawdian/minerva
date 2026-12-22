@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_sdk2_python — Minerva (FR)</title>
-<meta name="description" content="Python interface for unitree sdk2">
+<meta name="description" content="Fournit une liaison Python pour Unitree SDK2, permettant le contrôle moteur de haut et bas niveau, la télémétrie d&#x27;état et l&#x27;accès aux capteurs sur les robots quadrupèdes Unitree (p. ex., Go1, Go2) s…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-unitree-sdk2-python.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-unitree-sdk2-python.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-unitree-sdk2-python.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_sdk2_python — Minerva (FR)">
-<meta property="og:description" content="Python interface for unitree sdk2">
+<meta property="og:description" content="Fournit une liaison Python pour Unitree SDK2, permettant le contrôle moteur de haut et bas niveau, la télémétrie d&#x27;état et l&#x27;accès aux capteurs sur les robots quadrupèdes Unitree (p. ex., Go1, Go2) s…">
 <meta property="og:url" content="/f/unitreerobotics-unitree-sdk2-python.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_sdk2_python — Minerva (FR)">
-<meta name="twitter:description" content="Python interface for unitree sdk2">
+<meta name="twitter:description" content="Fournit une liaison Python pour Unitree SDK2, permettant le contrôle moteur de haut et bas niveau, la télémétrie d&#x27;état et l&#x27;accès aux capteurs sur les robots quadrupèdes Unitree (p. ex., Go1, Go2) s…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,33 +185,33 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">66<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Framework · Stable</div>
+    <div class="rmeta">Library · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_sdk2_python</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Python interface for unitree sdk2</p>
+      <p class="lede">Fournit une liaison Python pour Unitree SDK2, permettant le contrôle moteur de haut et bas niveau, la télémétrie d&#x27;état et l&#x27;accès aux capteurs sur les robots quadrupèdes Unitree (p. ex., Go1, Go2) sans nécessiter de développement en C++.</p>
       <h2>Comment ça marche</h2>
-      <p># unitree_sdk2_python</p>
+      <p>Wrapper Python 3.8+ autour d&#x27;Unitree SDK2 utilisant Eclipse CycloneDDS (0.10.2) comme intergiciel pour la communication inter-processus basée sur DDS. Expose des API de haut niveau (stand, walk, contrôle d&#x27;attitude, suivi de trajectoire) et des commandes moteur de bas niveau (contrôle PD des articulations avec gains kp/kd configurables). Les dépendances incluent numpy et opencv-python. La communication réseau s&#x27;effectue via Ethernet vers le robot via le nom d&#x27;interface spécifié (p. ex., enp2s0).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Hébergé sur GitHub par unitreerobotics (Unitree Robotics, un fournisseur chinois de robotique quadrupède). Aucune puce informatique particulière, norme ou écosystème chinois au-delà de l&#x27;origine géographique de l&#x27;auteur.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Bibliothèques client ROS2 Python, Boston Dynamics Spot SDK (Python), Ghost Robotics SDK</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
+      <div class="r"><dt>Type</dt><dd>Library</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>809 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>336</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>869 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>357</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-09</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree_sdk2_python" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sdk2.fr.html"><div class="t"><span class="s tnum">★ 66</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_sdk2</h4><p>Unitree robot sdk version 2. https://support.unitree.com/home/zh/developer</p></a>
+  <h4>unitreerobotics/unitree_sdk2</h4><p>Fournit un SDK C++ pour communiquer avec les robots quadrupèdes Unitree (séries Go1, Go2, B1, H1) sur matériel hétérogène (aarch64 et x86_64), en abstrayant les interfaces de contrôle de locomotion bas niveau, de télémétrie d&#x27;état et de fusion de capteurs.</p></a>
 <a class="rc" href="unitreerobotics--github.fr.html"><div class="t"><span class="s tnum">★ 65</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/.github</h4><p>Information not available</p></a>
+  <h4>unitreerobotics/.github</h4><p>Impossible à déterminer : aucun fichier README ou description accessible fourni. Le référentiel semble être un répertoire au niveau de l&#x27;organisation GitHub (.github) plutôt qu&#x27;un projet logiciel ayant une fonctionnalité définie.</p></a>
 <a class="rc" href="unitreerobotics-unitree-mujoco.fr.html"><div class="t"><span class="s tnum">★ 68</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>unitreerobotics/unitree_mujoco</h4><p>Information not available</p></a></div></section>
+  <h4>unitreerobotics/unitree_mujoco</h4><p>Permettre le transfert transparent des algorithmes de contrôle de la simulation vers les robots quadrupèdes Unitree physiques (Go2, B2, H1, G1, AS2) en fournissant un simulateur basé sur MuJoCo qui parle nativement le protocole de message de bas niveau du SDK2 d&#x27;Unitree (LowCmd, LowState, SportModeState, IMUState), éliminant le portage manuel des contrôleurs.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

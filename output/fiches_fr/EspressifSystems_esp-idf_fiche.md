@@ -1,23 +1,12 @@
 ---
-## EspressifSystems/esp-idf [MODIFIÉ]
+## EspressifSystems/esp-idf
 **Type :** Framework
 **Domaine :** Edge AI
 **Score de pertinence :** 89/100
-**Problème résolu :** ESP-IDF 是由乐鑫官方推出的针对 ESP32 和 ESP32-S2 系列芯片的开发框架。ESP-IDF 国内镜像仓库，Issues 和 PRs 请仍旧提交到 github。
-重要：Gitee 中 ESP-IDF 仓库的使用，请先参看 https://gitee.com/EspressifSystems/esp-gitee-tools 中的说明文档。ESP-IDF 及其子模块，每日会自动同步
-**Comment ça marche :** # Espressif IoT Development Framework
-
-* [中文版](./README_CN.md)
-
-ESP-IDF is the development framework for Espressif SoCs supported on Windows, Linux and macOS.
-
-# ESP-IDF Release Support Schedule
-
-![Support Schedule](https://dl.espressif.com/dl/esp-idf/support-periods.svg?v=1)
-
-- Please read [the sup
-**Spécificité chinoise :** Espressif Systems (乐鑫, Shanghai) — fabricant des SoCs ESP8266/ESP32 ; miroir Gitee officiel synchronisé depuis GitHub.
-**Équivalent occidental :** Not identified
+**Problème résolu :** Fournit un framework de développement et un système de compilation pour la programmation des SoCs Espressif ESP32 et ESP32-S2, incluant le bootloader, la génération de table de partition et les utilitaires de programmation. Abstrait l'accès aux registres spécifiques au matériel et les pilotes de périphériques derrière une API C unifiée.
+**Comment ça marche :** ESP-IDF est un framework basé sur CMake écrit en C avec des scripts de compilation Python (idf.py). Les composants principaux incluent le noyau FreeRTOS, la pile TCP/IP lwIP, mbedTLS pour la cryptographie, et les pilotes de périphériques (SPI, UART, GPIO, ADC, BLE/WiFi MAC). Supporte la compilation croisée pour les hôtes Windows, Linux et macOS. Architecture modulaire avec sous-modules git (esp-idf-cxx pour les liaisons C++, esp-bluedroid pour Bluetooth, esp-wifi pour la MAC IEEE 802.11). Les modèles de projet et les exemples illustrent les motifs IoT typiques.
+**Spécificité chinoise :** Espressif Systems (Shanghai) est le fournisseur de SoCs sans fonderie concevant les puces ESP32/ESP32-S2 ; il s'agit du framework officiel. Le miroir Gitee est synchronisé quotidiennement depuis GitHub et dessert la communauté des développeurs chinois par commodité, mais le développement en amont reste sur GitHub.
+**Équivalent occidental :** Zephyr (Linux Foundation), Arduino IDE avec paquets de plateforme, STM32CubeMX (STMicroelectronics)
 **Maturité :** Stable (★ 900, 397 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **Gitee :** https://gitee.com/EspressifSystems/esp-idf

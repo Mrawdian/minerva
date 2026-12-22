@@ -1,24 +1,12 @@
 ---
 ## Embedfire/ebf_c144_stm32f103ze
-**Type:** Library
+**Type:** Board Support Package
 **Domain:** Embedded
 **Relevance score:** 71/100
-**Problem solved:** 野火STM32F103ZET6核心板双USB款
-**How it works:** # ebf_c144_stm32f103ze
-
-
-
-## Getting started
-
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
-
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
-
-## Add your files
-
-
-**Chinese specificity:** EmbedFire (野火, Shenzhen) — marque pédagogique chinoise de référence, kits et manuels diffusés massivement dans les universités techniques.
-**Western equivalent:** Not identified
+**Problem solved:** Provides a STM32F103ZET6 (Cortex-M3) development board schematic, layout, and firmware skeleton with dual USB interfaces for educational and embedded system prototyping. No specific technical problem statement is documented in the provided README excerpt.
+**How it works:** Project appears to be a hardware design repository for the EmbedFire STM32F103ZET6 core board variant with dual USB connectors. The README provided contains only GitLab template boilerplate with no technical documentation of firmware, drivers, or BSP implementation details. Primary content (schematics, PCB layouts, driver code) is not visible in the excerpt provided; to be confirmed from the actual repository structure.
+**Chinese specificity:** EmbedFire (野火) is a Shenzhen-based educational brand that distributes embedded systems kits and manuals widely through Chinese universities and technical colleges. STM32F103ZET6 is an STM32 MCU from STMicroelectronics (not a Chinese chipset vendor). The project is rooted in EmbedFire's ecosystem of educational reference designs.
+**Western equivalent:** ST Microelectronics STM32CubeF1 (official STM32F1 BSP), Zephyr RTOS with STM32 support, mbed OS STM32F103 targets
 **Maturity:** Active (updated 2026-09)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/Embedfire/ebf_c144_stm32f103ze

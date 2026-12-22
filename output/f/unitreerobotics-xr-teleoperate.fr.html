@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/xr_teleoperate — Minerva (FR)</title>
-<meta name="description" content="This repository implements teleoperation of the Unitree humanoid robot using XR Devices.">
+<meta name="description" content="Activer la téléopération à distance des robots humanoïdes Unitree (H1, H1.2, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en traduisant l&#x27;entrée spatiale des contrôleurs de réa…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-xr-teleoperate.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-xr-teleoperate.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-xr-teleoperate.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/xr_teleoperate — Minerva (FR)">
-<meta property="og:description" content="This repository implements teleoperation of the Unitree humanoid robot using XR Devices.">
+<meta property="og:description" content="Activer la téléopération à distance des robots humanoïdes Unitree (H1, H1.2, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en traduisant l&#x27;entrée spatiale des contrôleurs de réa…">
 <meta property="og:url" content="/f/unitreerobotics-xr-teleoperate.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/xr_teleoperate — Minerva (FR)">
-<meta name="twitter:description" content="This repository implements teleoperation of the Unitree humanoid robot using XR Devices.">
+<meta name="twitter:description" content="Activer la téléopération à distance des robots humanoïdes Unitree (H1, H1.2, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en traduisant l&#x27;entrée spatiale des contrôleurs de réa…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,43 +185,43 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">78<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
-    <div class="rmeta">Library · Stable</div>
+    <div class="rmeta">Application · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/xr_teleoperate</h1>
-    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Library</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Application</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">This repository implements teleoperation of the Unitree humanoid robot using XR Devices.</p>
+      <p class="lede">Activer la téléopération à distance des robots humanoïdes Unitree (H1, H1.2, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en traduisant l&#x27;entrée spatiale des contrôleurs de réalité étendue en commandes articulaires de robot via un relais PC Linux.</p>
       <h2>Comment ça marche</h2>
-      <p>&lt;div align=&quot;center&quot;&gt;</p>
+      <p>Architecture basée sur Python avec trois composants principaux : (1) televuer—serveur WebRTC/HTTPS pour la connexion sécurisée des appareils XR ; (2) teleimager—module de diffusion vidéo utilisant PyTurboJPEG et ZMQ pour un flux caméra à très faible latence ; (3) unitree_sdk2_python—SDK Robot pour communiquer avec les robots Unitree sur le réseau. Le déploiement nécessite Ubuntu 20.04+, un environnement conda, Pinocchio 3.1.0 pour la cinématique, et une intégration optionnelle de simulation Isaac Lab. L&#x27;entrée du contrôleur de main BrainCo est prise en charge à partir de la v1.6.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Hébergé sur GitHub par unitreerobotics (Unitree Robotics est une entreprise chinoise de robotique basée à Hangzhou) ; aucun lien technique particulier avec les fournisseurs de puces ou normes chinoises au-delà de l&#x27;origine géographique de l&#x27;éditeur.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">OpenTeleVision (implémentation de référence pour la téléopération), ROS 2 + MoveIt (pile alternative de planification des mouvements), pipeline de simulation Gazebo</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Application</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>1 738 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>361</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>1 763 ★</dd></div>
+      <div class="r"><dt>Forks</dt><dd>372</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-11</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/xr_teleoperate" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
-    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-drone.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>EspressifSystems/esp-drone</h4><p>基于乐鑫 ESP32-S2/ESP32 开发的小型无人机解决方案。</p></a>
-<a class="rc" href="unitreerobotics-unitree-rl-gym.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-rl-gym.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
   <h4>unitreerobotics/unitree_rl_gym</h4><p>Fournit un pipeline d&#x27;entraînement par apprentissage par renforcement et un cadre de déploiement sim-to-real pour le contrôle de la locomotion des robots à pattes, comblant l&#x27;écart entre l&#x27;entraînement des politiques en simulation Isaac Gym et l&#x27;exécution sur des robots quadrupèdes et humanoïdes Unitree physiques (Go2, G1, H1).</p></a>
+<a class="rc" href="espressifsystems-esp-drone.fr.html"><div class="t"><span class="s tnum">★ 73</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>EspressifSystems/esp-drone</h4><p>Fournit une pile de contrôle de vol légère et open-source pour microcontrôleurs ESP32/ESP32-S2 permettant de construire de petits drones autonomes avec télécommande Wi-Fi, répondant au besoin de plates-formes de drones abordables pour l&#x27;éducation STEAM sans dépendances de firmware propriétaire.</p></a>
 <a class="rc" href="unitreerobotics-qmini.fr.html"><div class="t"><span class="s tnum">★ 72</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
   <h4>unitreerobotics/Qmini</h4><p>Fournir une plateforme de robot bipède entièrement open-source et imprimable en 3D avec documentation matérielle (nomenclature, fichiers STEP, schémas électriques), pile logicielle (URDF, intégration ROS via RoboTamer4Qmini) et procédures d&#x27;assemblage pour réduire les barrières à l&#x27;entrée pour les amateurs de robotique, les éducateurs et les chercheurs.</p></a></div></section>
 

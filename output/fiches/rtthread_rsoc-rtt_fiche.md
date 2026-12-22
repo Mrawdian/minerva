@@ -1,35 +1,12 @@
 ---
-## rtthread/rsoc-rtt [MODIFIÉ]
-**Type:** RTOS
+## rtthread/rsoc-rtt
+**Type:** Documentation
 **Domain:** Embedded
 **Relevance score:** 74/100
-**Problem solved:** RT-Thread 暑期夏令营仓库
-**How it works:** # RSOC-RTT
-
-RT-Thread夏令营学员笔记
-
-## 学员笔记模板
-
-学生姓名命名文件夹 + 每日笔记 + 每日作业
-
-```c
-└─202x
-    ├─第1组
-    │  └─张三
-    │	  └─笔记
-	│	  	└─内核笔记.md
-    │	  	└─驱动笔记.md
-    │	  	└─xxx.md
-    │	  	└─...
-    │	  └─作业
-	│	  	└─第1天作业.md
-    │	  	└─第2天作业.md
-    │	  	└─第3天作业.md
-    │	  	└─第4天作业.md
-    │	  	└─第5天作业.md
-    ├─第2组
-**Chinese specificity:** Chinese open-source project
-**Western equivalent:** Not identified
+**Problem solved:** This repository does not solve a technical problem; it is a collection of student notes and assignments from the RT-Thread summer internship program, documenting kernel, driver, and system-level learning materials.
+**How it works:** RSOC-RTT is an educational repository structured as a filing system for internship participants. It contains bilingual (Chinese-English) notes organized by cohort and student name, covering RT-Thread kernel internals, driver development, and daily assignments. The repository itself does not include executable code, libraries, or hardware drivers—only markdown documentation and study materials related to the RT-Thread RTOS.
+**Chinese specificity:** Directly affiliated with RT-Thread, a Chinese open-source RTOS project widely used in domestic IoT and embedded systems. The repository reflects RT-Thread's educational outreach during China's summer internship season (similar to Google Summer of Code). No chipset vendor or compliance standard is documented.
+**Western equivalent:** Google Summer of Code archive repositories, Linux Foundation mentorship program documentation — educational collections rather than technical equivalents.
 **Maturity:** Active (★ 5, 111 forks, updated 2026-09)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/rtthread/rsoc-rtt

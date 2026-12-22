@@ -1,15 +1,12 @@
 ---
-## EspressifSystems/esp-iot-solution [MODIFIÉ]
+## EspressifSystems/esp-iot-solution
 **Type:** Library
 **Domain:** Embedded
 **Relevance score:** 71/100
-**Problem solved:** Espressif IoT Library. IoT Device Drivers, Documentations And Solutions. 
-**How it works:** [![Documentation Status](https://dl.espressif.com/AE/docs/docs_latest.svg)](https://docs.espressif.com/projects/esp-iot-solution/en)
-
-<a href="https://espressif.github.io/esp-launchpad/?flashConfigURL=https://dl.espressif.com/AE/esp-iot-solution/config.toml">
-    <img alt="Try it with ESP Launchpad"
-**Chinese specificity:** Espressif Systems (乐鑫, Shanghai) — fabricant des SoCs ESP8266/ESP32 ; miroir Gitee officiel synchronisé depuis GitHub.
-**Western equivalent:** Not identified
+**Problem solved:** Provides a collection of tested device drivers and low-level frameworks for ESP32-series SoCs to accelerate IoT development without reimplementing common peripherals (sensors, displays, audio, actuators) and system concerns (low-power modes, security, storage) from scratch.
+**How it works:** Built as a component layer atop ESP-IDF (Espressif's official framework for ESP32), written in C with modular device drivers organized by category (sensors, display, audio, input, actuators). Dependencies include ESP-IDF versions 4.4 through 5.3+ depending on the release branch; targets ESP32 and related SoC variants via the official development board ecosystem. Components are managed via ESP-IDF's component manager in v2.0+.
+**Chinese specificity:** Maintained by Espressif Systems (乐鑫), Shanghai-based fabless designer of the ESP8266 and ESP32 SoC families widely used in Chinese IoT manufacturing; this library is the official driver and framework collection bundled with their platform. No formal tie to Chinese standards or cloud services beyond Espressif's own ecosystem.
+**Western equivalent:** Arduino core libraries, Zephyr RTOS driver ecosystem (Linux Foundation), Mbed OS (Arm), Espressif's own ESP-IDF (which this extends rather than replaces).
 **Maturity:** Active (★ 43, 5 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/EspressifSystems/esp-iot-solution

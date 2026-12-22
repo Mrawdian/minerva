@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>paddlepaddle/paddle-lite — Minerva (FR)</title>
-<meta name="description" content="Paddle Lite为Paddle-Mobile的升级版，定位支持包括手机移动端在内更多场景的轻量化高效预测，支持更广泛的硬件和平台，是一个高性能、轻量级的深度学习预测引擎">
+<meta name="description" content="Déployer des modèles d&#x27;apprentissage profond entraînés dans PaddlePaddle sur des appareils mobiles, embarqués et périphériques avec des performances d&#x27;inférence optimisées. Fournit la conversion du f…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/paddlepaddle-paddle-lite.fr.html"><link rel="alternate" hreflang="en" href="/f/paddlepaddle-paddle-lite.html"><link rel="alternate" hreflang="fr" href="/f/paddlepaddle-paddle-lite.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="paddlepaddle/paddle-lite — Minerva (FR)">
-<meta property="og:description" content="Paddle Lite为Paddle-Mobile的升级版，定位支持包括手机移动端在内更多场景的轻量化高效预测，支持更广泛的硬件和平台，是一个高性能、轻量级的深度学习预测引擎">
+<meta property="og:description" content="Déployer des modèles d&#x27;apprentissage profond entraînés dans PaddlePaddle sur des appareils mobiles, embarqués et périphériques avec des performances d&#x27;inférence optimisées. Fournit la conversion du f…">
 <meta property="og:url" content="/f/paddlepaddle-paddle-lite.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="paddlepaddle/paddle-lite — Minerva (FR)">
-<meta name="twitter:description" content="Paddle Lite为Paddle-Mobile的升级版，定位支持包括手机移动端在内更多场景的轻量化高效预测，支持更广泛的硬件和平台，是一个高性能、轻量级的深度学习预测引擎">
+<meta name="twitter:description" content="Déployer des modèles d&#x27;apprentissage profond entraînés dans PaddlePaddle sur des appareils mobiles, embarqués et périphériques avec des performances d&#x27;inférence optimisées. Fournit la conversion du f…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,33 +185,33 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">88<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Framework · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>paddlepaddle/paddle-lite</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Paddle Lite为Paddle-Mobile的升级版，定位支持包括手机移动端在内更多场景的轻量化高效预测，支持更广泛的硬件和平台，是一个高性能、轻量级的深度学习预测引擎</p>
+      <p class="lede">Déployer des modèles d&#x27;apprentissage profond entraînés dans PaddlePaddle sur des appareils mobiles, embarqués et périphériques avec des performances d&#x27;inférence optimisées. Fournit la conversion du format de modèle à partir de frameworks comme Caffe, TensorFlow, PyTorch via X2Paddle, et applique la quantification, la fusion de noyaux et l&#x27;optimisation des opérateurs pour réduire la taille du modèle et la latence.</p>
       <h2>Comment ça marche</h2>
-      <p>#  Paddle Lite</p>
+      <p>Paddle Lite est un moteur d&#x27;inférence écrit en C++ avec une architecture modulaire supportant plusieurs backends : backends ARM CPU, x86, OpenCL, Metal et NPU (Huawei Kirin/Ascend, Qualcomm QNN, Kunlun XPU, Cambricon). L&#x27;outil opt effectue l&#x27;optimisation du modèle et l&#x27;analyse de la couverture des opérateurs. Il expose les API C++, Java et Python. Les modèles sont préparés via l&#x27;API save_inference_model de PaddlePaddle, convertis via X2Paddle si nécessaire, puis optimisés via opt avant le déploiement à l&#x27;exécution via des bibliothèques précompilées ou une compilation source basée sur Docker.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Développé par Baidu en tant que successeur de Paddle-Mobile dans l&#x27;écosystème PaddlePaddle. L&#x27;intégration avec les NPU Huawei Kirin/Ascend et Kunlun XPU (accélérateurs de puces chinoises) reflète l&#x27;accent mis sur les plateformes matérielles chinoises ; largement déployé dans les services internes de Baidu et par les entreprises chinoises.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Linux Foundation/Meta), MediaPipe (Google), CoreML (Apple)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>171 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>53</dd></div>
+      <div class="r"><dt>Forks</dt><dd>54</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-10</dd></div>
       <a class="src" href="https://gitee.com/paddlepaddle/paddle-lite" target="_blank" rel="noopener">Voir sur Gitee →</a>
     </aside>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-idf.fr.html"><div class="t"><span class="s tnum">★ 89</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-idf</h4><p>ESP-IDF 是由乐鑫官方推出的针对 ESP32 和 ESP32-S2 系列芯片的开发框架。ESP-IDF 国内镜像仓库，Issues 和 PRs 请仍旧提交到 github。</p></a>
+  <h4>EspressifSystems/esp-idf</h4><p>Fournit un framework de développement et un système de compilation pour la programmation des SoCs Espressif ESP32 et ESP32-S2, incluant le bootloader, la génération de table de partition et les utilitaires de programmation. Abstrait l&#x27;accès aux registres spécifiques au matériel et les pilotes de périphériques derrière une API C unifiée.</p></a>
 <a class="rc" href="tencent-ncnn.fr.html"><div class="t"><span class="s tnum">★ 82</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>Tencent/ncnn</h4><p>ncnn ncnn 是腾讯优图实验室首个开源项目，是一个为手机端极致优化的高性能神经网络前向计算框架</p></a>
+  <h4>Tencent/ncnn</h4><p>Déployer des modèles d&#x27;apprentissage profond (PyTorch, ONNX, Caffe) sur des appareils mobiles, embarqués et edge avec une empreinte minimale et sans dépendances de runtime externes. Fournit une inférence CPU efficace sur processeurs ARM et accélération GPU via Vulkan.</p></a>
 <a class="rc" href="espressifsystems-esp-insights.fr.html"><div class="t"><span class="s tnum">★ 78</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-insights</h4><p>ESP Insights: A remote diagnostics/observability framework for connected devices</p></a></div></section>
+  <h4>EspressifSystems/esp-insights</h4><p>Collecter et transmettre les diagnostiques d&#x27;exécution (journaux d&#x27;erreurs/avertissements, traces de pile, métriques, vidages mémoire) depuis des dispositifs ESP32/ESP8266 déployés sur le terrain vers un tableau de bord cloud, permettant le débogage post-déploiement des défaillances spécifiques à l&#x27;environnement (interruptions Wi-Fi, plantages selon les modèles d&#x27;utilisation particuliers) sans accès physique.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

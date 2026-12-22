@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ByteDance/tangollvm — Minerva (FR)</title>
-<meta name="description" content="Bring LLVM optimizations (LTO, PGO) to Go — the LLVM side of ByteDance&#x27;s Tango toolchain.">
+<meta name="description" content="Activer les optimisations du compilateur LLVM (LTO, PGO) et la génération de code avancée pour les binaires Go sans introduire de dépendances runtime LLVM. Fournit l&#x27;abaissement IR LLVM conscient de…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/bytedance-tangollvm.fr.html"><link rel="alternate" hreflang="en" href="/f/bytedance-tangollvm.html"><link rel="alternate" hreflang="fr" href="/f/bytedance-tangollvm.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="ByteDance/tangollvm — Minerva (FR)">
-<meta property="og:description" content="Bring LLVM optimizations (LTO, PGO) to Go — the LLVM side of ByteDance&#x27;s Tango toolchain.">
+<meta property="og:description" content="Activer les optimisations du compilateur LLVM (LTO, PGO) et la génération de code avancée pour les binaires Go sans introduire de dépendances runtime LLVM. Fournit l&#x27;abaissement IR LLVM conscient de…">
 <meta property="og:url" content="/f/bytedance-tangollvm.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="ByteDance/tangollvm — Minerva (FR)">
-<meta name="twitter:description" content="Bring LLVM optimizations (LTO, PGO) to Go — the LLVM side of ByteDance&#x27;s Tango toolchain.">
+<meta name="twitter:description" content="Activer les optimisations du compilateur LLVM (LTO, PGO) et la génération de code avancée pour les binaires Go sans introduire de dépendances runtime LLVM. Fournit l&#x27;abaissement IR LLVM conscient de…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">60<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Tool · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>ByteDance/tangollvm</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Tool</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Bring LLVM optimizations (LTO, PGO) to Go — the LLVM side of ByteDance&#x27;s Tango toolchain.</p>
+      <p class="lede">Activer les optimisations du compilateur LLVM (LTO, PGO) et la génération de code avancée pour les binaires Go sans introduire de dépendances runtime LLVM. Fournit l&#x27;abaissement IR LLVM conscient de Go, la gestion ABI et le support GC via une branche LLVM corrigée intégrée à la distribution Tango Go de ByteDance.</p>
       <h2>Comment ça marche</h2>
-      <p>&lt;div align=&quot;center&quot;&gt;</p>
+      <p>TangoLLVM est une branche du monorepo LLVM (C++) qui ajoute des passes spécifiques à Go et la génération de code : support de la convention d&#x27;appel ABIInternal, motifs de croissance de pile/morestack, utilitaires GC/statepoint, et une API C minimale (llvm-c/TangoLLVM.h) consommée par le frontal compilateur Go de Tango. Le pipeline abaisse SSA Go à IR LLVM, compile en objets relocalisables ELF/MachO, et fusionne les résultats avec les sorties de la chaîne d&#x27;outils Go standard. La construction nécessite une chaîne d&#x27;outils C++17, CMake ≥3.20, et Ninja ; cible actuellement Linux/amd64 natif.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Hébergé sur Gitee/GitHub par ByteDance ; aucune spécificité particulièrement chinoise au-delà de l&#x27;auteur.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">LLVM upstream (llvm.org), optimisations du backend du compilateur Go dans gc upstream, extensions du compilateur Cilk</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Tool</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>0 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>0</dd></div>
@@ -219,9 +219,9 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="sophgo-fsbl.fr.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/fsbl</h4><p>fsbl project for cv18xx  series soc.</p></a>
+  <h4>sophgo/fsbl</h4><p>Fournir une implémentation de First Stage Boot Loader (FSBL) pour les SoCs de la série CV18xx agissant comme ATF BL2, permettant le démarrage de Linux et d&#x27;autres systèmes d&#x27;exploitation sur ces processeurs Sophgo sans dépendre de binaires de bootloader propriétaires.</p></a>
 <a class="rc" href="bouffalolab-bl-iot-sdk-components.fr.html"><div class="t"><span class="s tnum">★ 59</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>bouffalolab/bl_iot_sdk-components</h4><p>sub module for repository bl_iot_sdk_tiny</p></a>
+  <h4>bouffalolab/bl_iot_sdk-components</h4><p>Fournit des composants IoT modulaires et des pilotes en tant que sous-module pour le SDK IoT Bouffalo Lab, permettant aux développeurs d&#x27;intégrer la connectivité sans fil et les périphériques embarqués sans réimplémentation des interfaces matérielles de bas niveau.</p></a>
 <a class="rc" href="unitreerobotics-unilidar-sdk2.fr.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
   <h4>unitreerobotics/unilidar_sdk2</h4><p>Fournir un SDK C++ unifié et une couche d&#x27;intégration ROS/ROS2 pour le LiDAR Unitree L2 afin d&#x27;acquérir les données de nuage de points et d&#x27;IMU, configurer les paramètres du capteur et publier les données vers le middleware de robotique sans pilotes propriétaires fermés.</p></a></div></section>
 

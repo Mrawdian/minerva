@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-iot-bridge — Minerva (FR)</title>
-<meta name="description" content="ESP-IoT-Bridge is a smart IoT bridge solution offered by Espressif.">
+<meta name="description" content="Permettre aux SoCs Espressif (ESP32 et variantes) de fonctionner comme ponts réseau reliant plusieurs types d&#x27;interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) pour fournir un accès Internet t…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/espressifsystems-esp-iot-bridge.fr.html"><link rel="alternate" hreflang="en" href="/f/espressifsystems-esp-iot-bridge.html"><link rel="alternate" hreflang="fr" href="/f/espressifsystems-esp-iot-bridge.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-iot-bridge — Minerva (FR)">
-<meta property="og:description" content="ESP-IoT-Bridge is a smart IoT bridge solution offered by Espressif.">
+<meta property="og:description" content="Permettre aux SoCs Espressif (ESP32 et variantes) de fonctionner comme ponts réseau reliant plusieurs types d&#x27;interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) pour fournir un accès Internet t…">
 <meta property="og:url" content="/f/espressifsystems-esp-iot-bridge.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-iot-bridge — Minerva (FR)">
-<meta name="twitter:description" content="ESP-IoT-Bridge is a smart IoT bridge solution offered by Espressif.">
+<meta name="twitter:description" content="Permettre aux SoCs Espressif (ESP32 et variantes) de fonctionner comme ponts réseau reliant plusieurs types d&#x27;interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) pour fournir un accès Internet t…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,30 +185,30 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">60<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Framework · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>EspressifSystems/esp-iot-bridge</h1>
-    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">ESP-IoT-Bridge is a smart IoT bridge solution offered by Espressif.</p>
+      <p class="lede">Permettre aux SoCs Espressif (ESP32 et variantes) de fonctionner comme ponts réseau reliant plusieurs types d&#x27;interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) pour fournir un accès Internet transparent aux hôtes ou autres appareils en réseau.</p>
       <h2>Comment ça marche</h2>
-      <p>- [中文版](README_CN.md)</p>
+      <p>La solution implémente un cadre de pont écrit en C pour ESP-IDF (Espressif IoT Development Framework), avec des composants modulaires traitant la conversion de protocoles entre différentes interfaces physiques (modes hôte SPI/SDIO/USB, Wi-Fi SoftAP/station, MAC Ethernet, intégration du modem cellulaire). Les exemples de référence couvrent l&#x27;émulation de routeur, l&#x27;exposition de NIC sans fil (USB/SPI/SDIO), la passerelle câblée, le point d&#x27;accès 4G et les scénarios hôte-MCU. Les valeurs par défaut sdkconfig par cible prennent en charge les variantes ESP32, C2, C3, C5, C6, C61, S2, S3, S31 et P4.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (乐鑫, Shanghai) — fabricant des SoCs ESP8266/ESP32 ; miroir Gitee officiel synchronisé depuis GitHub.</p>
+      <p>Espressif Systems (乐鑫, fournisseur de SoCs basé à Shanghai) maintient ceci comme l&#x27;implémentation de référence officielle pour son écosystème ESP32 sur le miroir Gitee synchronisé ; directement lié aux partenariats de modems cellulaires d&#x27;Espressif et au positionnement de l&#x27;IoT industriel en Chine.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">OpenWrt (routeur/pont Wi-Fi générique sur SoCs standards), Android Tethering Stack (pont cellulaire), mais aucun projet occidental unique ciblant la même abstraction de pont multi-interface centrée sur les MCU sur SPI/SDIO/USB/cellulaire dans un seul micrologiciel.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>10 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>0</dd></div>
@@ -218,10 +218,10 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-sophon-sail.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/sophon-sail</h4><p>Guide to deploying deep-learning inference networks and deep vision primitives on SOPHON TPU.</p></a>
-<a class="rc" href="alibaba-mnn.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>alibaba/MNN</h4><p>MNN is a blazing fast, lightweight deep learning framework, battle-tested by business-critical use cases in Alibaba</p></a>
+    <div class="rel-grid"><a class="rc" href="alibaba-mnn.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>alibaba/MNN</h4><p>Déployer des modèles d&#x27;apprentissage profond (LLM, modèles de diffusion, vision transformers) avec une faible latence et une empreinte mémoire réduite sur appareils mobiles, systèmes embarqués et matériel IoT ; activer l&#x27;inférence locale sans dépendance au cloud sur des architectures hétérogènes (SoC mobiles, DSP Qualcomm Hexagon, processeurs embarqués).</p></a>
+<a class="rc" href="sophgo-sophon-sail.fr.html"><div class="t"><span class="s tnum">★ 60</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/sophon-sail</h4><p>Simplifier le déploiement de l&#x27;inférence deep-learning et du prétraitement de vision (décodage, redimensionnement, normalisation) sur les accélérateurs TPU SOPHON en fournissant des APIs C++ et Python unifiées qui encapsulent les bibliothèques bas niveau libsophon, bmcv, sophon-ffmpeg et sophon-opencv avec des chemins accélérés par le matériel pour chaque étape.</p></a>
 <a class="rc" href="unitreerobotics-unitree-slam.fr.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
   <h4>unitreerobotics/unitree_slam</h4><p>Fournir une interface C++ et un code d&#x27;exemple pour intégrer le système SLAM propriétaire d&#x27;Unitree avec les robots quadrupèdes Unitree (série H1) via Ethernet, permettant aux développeurs d&#x27;accéder aux données de localisation et de cartographie du module SLAM embarqué du robot.</p></a></div></section>
 

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/R1-7A — Minerva (FR)</title>
-<meta name="description" content="R1-7A single-arm and dual-arm teleoperation, multi-camera recording and replay.">
+<meta name="description" content="Activer la téléopération de bras robot mono et dual 7-axes (R1-7A) à l&#x27;aide de contrôleurs PICO VR avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou sur matériel r…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/unitreerobotics-r1-7a.fr.html"><link rel="alternate" hreflang="en" href="/f/unitreerobotics-r1-7a.html"><link rel="alternate" hreflang="fr" href="/f/unitreerobotics-r1-7a.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/R1-7A — Minerva (FR)">
-<meta property="og:description" content="R1-7A single-arm and dual-arm teleoperation, multi-camera recording and replay.">
+<meta property="og:description" content="Activer la téléopération de bras robot mono et dual 7-axes (R1-7A) à l&#x27;aide de contrôleurs PICO VR avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou sur matériel r…">
 <meta property="og:url" content="/f/unitreerobotics-r1-7a.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/R1-7A — Minerva (FR)">
-<meta name="twitter:description" content="R1-7A single-arm and dual-arm teleoperation, multi-camera recording and replay.">
+<meta name="twitter:description" content="Activer la téléopération de bras robot mono et dual 7-axes (R1-7A) à l&#x27;aide de contrôleurs PICO VR avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou sur matériel r…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,32 +185,32 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">61<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Application · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/R1-7A</h1>
-    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag rob"><span class="d"></span>Robotique</span><span class="tag plain">Application</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">R1-7A single-arm and dual-arm teleoperation, multi-camera recording and replay.</p>
+      <p class="lede">Activer la téléopération de bras robot mono et dual 7-axes (R1-7A) à l&#x27;aide de contrôleurs PICO VR avec enregistrement multi-caméra synchronisé et rejeu de trajectoire en simulation ou sur matériel réel.</p>
       <h2>Comment ça marche</h2>
-      <p>&lt;div align=&quot;center&quot;&gt;</p>
+      <p>Cadre de téléopération basé sur Python utilisant les contrôleurs PICO XR pour le suivi de la pose du bras via XRoboToolkit; enregistre les états articulaires et les flux multi-caméra au format MCAP; prend en charge la simulation MuJoCo et le rejeu matériel en temps réel à 90 Hz boucle de contrôle et observation caméra 30 Hz. Les dépendances incluent Unitree SDK, MuJoCo, ROS2 (environnement conda), et modules série USB-to-485 4-canaux pour la communication matériel.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>Développé par Unitree Robotics, un fabricant chinois de systèmes robotiques quadrupèdes et humanoides; cible les bras R1-7A propriétaires Unitree et les préhenseurs Dex1. Aucune conformité aux normes chinoises citée; l&#x27;intégration principale est avec l&#x27;SDK moteur et les écosystèmes matériel propres à Unitree.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Aucun équivalent direct connu — spécifique au matériel Unitree; grossièrement comparable aux cadres de téléopération pour bras UR / ABB via ROS, mais l&#x27;intégration de Unitree avec PICO XR et la capture de données basée sur MCAP est distincte.</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Application</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>4 ★</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>13 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>0</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-11</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/R1-7A" target="_blank" rel="noopener">Voir sur GitHub →</a>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-uni-calib.fr.html"><div class="t"><span class="s tnum">★ 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/uni_calib</h4><p>A tool for robot camera calibration.</p></a>
-<a class="rc" href="unitreerobotics-d2-arm.fr.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/D2-Arm</h4><p>The warehouse contains delivery materials related to the D2 robotic arm.</p></a>
+  <h4>unitreerobotics/uni_calib</h4><p>Rationalisez l&#x27;étalonnage multi-caméra (intrinsèque, extrinsèque, hand-eye) pour robots quadrupèdes et humanoïdes en automatisant la capture d&#x27;images, le calcul d&#x27;étalonnage et le déploiement des résultats via une interface basée sur navigateur, éliminant les flux de travail d&#x27;étalonnage manuel et réduisant le temps de configuration.</p></a>
 <a class="rc" href="unitreerobotics-z1-ros.fr.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/z1_ros</h4><p>Fournir une pile de pilotes ROS pour le bras robotique Unitree Z1, comblant le fossé entre le SDK Z1 propriétaire (communication basée sur UDP) et le middleware de planification de mouvement MoveIt par le biais d&#x27;une couche d&#x27;abstraction matérielle.</p></a></div></section>
+  <h4>unitreerobotics/z1_ros</h4><p>Fournir une pile de pilotes ROS pour le bras robotique Unitree Z1, comblant le fossé entre le SDK Z1 propriétaire (communication basée sur UDP) et le middleware de planification de mouvement MoveIt par le biais d&#x27;une couche d&#x27;abstraction matérielle.</p></a>
+<a class="rc" href="unitreerobotics-d2-arm.fr.html"><div class="t"><span class="s tnum">★ 62</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/D2-Arm</h4><p>Fournit le SDK, le logiciel de contrôle et l&#x27;intégration ROS pour le bras robotique D2 d&#x27;Unitree. Résout spécifiquement l&#x27;absence de paquets de livraison ouverts regroupant le SDK Python (avec support UDP et série USB), l&#x27;interface de supervision basée Docker (ArmEcho) et les modèles URDF pour la simulation et la planification de mouvement.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Cette fiche vous a été utile ?</h3>

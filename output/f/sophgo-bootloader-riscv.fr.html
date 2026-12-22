@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/bootloader-riscv — Minerva (FR)</title>
-<meta name="description" content="Information not available">
+<meta name="description" content="Amorcer et initialiser les SoC basés sur RISC-V en fournissant un firmware de chargeur de démarrage qui gère le démarrage du CPU, l&#x27;initialisation de la mémoire et le transfert vers le système d&#x27;expl…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="/f/sophgo-bootloader-riscv.fr.html"><link rel="alternate" hreflang="en" href="/f/sophgo-bootloader-riscv.html"><link rel="alternate" hreflang="fr" href="/f/sophgo-bootloader-riscv.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/bootloader-riscv — Minerva (FR)">
-<meta property="og:description" content="Information not available">
+<meta property="og:description" content="Amorcer et initialiser les SoC basés sur RISC-V en fournissant un firmware de chargeur de démarrage qui gère le démarrage du CPU, l&#x27;initialisation de la mémoire et le transfert vers le système d&#x27;expl…">
 <meta property="og:url" content="/f/sophgo-bootloader-riscv.fr.html">
 <meta property="og:image" content="/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/bootloader-riscv — Minerva (FR)">
-<meta name="twitter:description" content="Information not available">
+<meta name="twitter:description" content="Amorcer et initialiser les SoC basés sur RISC-V en fournissant un firmware de chargeur de démarrage qui gère le démarrage du CPU, l&#x27;initialisation de la mémoire et le transfert vers le système d&#x27;expl…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,7 +174,7 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-21</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
   <span class="seg">100 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
@@ -185,33 +185,33 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">46<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆<span class="off">◇◇</span></span></div>
+    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
-    <div class="rmeta">Library · Actif</div>
+    <div class="rmeta">Board Support Package · Actif</div>
   </div>
   <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/bootloader-riscv</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Library</span><span class="tag plain">Actif</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embarqué</span><span class="tag plain">Board Support Package</span><span class="tag plain">Actif</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Information not available</p>
+      <p class="lede">Amorcer et initialiser les SoC basés sur RISC-V en fournissant un firmware de chargeur de démarrage qui gère le démarrage du CPU, l&#x27;initialisation de la mémoire et le transfert vers le système d&#x27;exploitation principal ou l&#x27;application.</p>
       <h2>Comment ça marche</h2>
-      <p>See the project README</p>
+      <p>Chargeur de démarrage RISC-V écrit dans un mélange d&#x27;assembleur (pour l&#x27;initialisation bas niveau) et C. Cible probablement les processeurs basés sur RISC-V de SOPHGO. Effectue des tâches telles que la configuration du mode de privilège, la configuration du gestionnaire de pièges, l&#x27;initialisation du contrôleur mémoire et le chargement de l&#x27;arborescence des périphériques avant de sauter au point d&#x27;entrée du noyau ou du système d&#x27;exploitation.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Chinese open-source project</p>
+      <p>SOPHGO est une entreprise chinoise de semi-conducteurs spécialisée dans les accélérateurs d&#x27;IA et les SoC RISC-V. Ce chargeur de démarrage fait partie de leur écosystème pour déployer des systèmes RISC-V dans leur gamme de produits.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Not identified</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">OpenSBI (RISC-V Foundation), U-Boot (chargeur de démarrage utilisé sur plusieurs architectures, y compris RISC-V)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
-      <div class="r"><dt>Type</dt><dd>Library</dd></div>
+      <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
       <div class="r"><dt>Langage</dt><dd>Anglais</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>26 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>44</dd></div>
+      <div class="r"><dt>Forks</dt><dd>45</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2026-11</dd></div>
       <a class="src" href="https://github.com/sophgo/bootloader-riscv" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>
@@ -219,9 +219,9 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="sipeed-maixpy.fr.html"><div class="t"><span class="s tnum">★ 47</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>Sipeed/MaixPy</h4><p>Sipeed/MaixPy 镜像仓库，star、 提问、贡献代码请到 https://github.com/sipeed/maixpy</p></a>
+  <h4>Sipeed/MaixPy</h4><p>Fournir une interface de programmation basée sur Python pour la vision IA embarquée sur systèmes embarqués à ressources limitées (cartes MaixCAM avec SoCs K210/v831/plus récents), fournie avec entraînement de modèles (MaixHub) et un IDE (MaixVision) pour réduire les frictions de développement de l&#x27;entraînement au déploiement.</p></a>
 <a class="rc" href="sipeed-maixcdk.fr.html"><div class="t"><span class="s tnum">★ 45</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>Sipeed/MaixCDK</h4><p>https://github.com/Sipeed/MaixCDK 同步镜像</p></a>
+  <h4>Sipeed/MaixCDK</h4><p>Fournir un SDK unifié C/C++ pour l&#x27;inférence IA en périphérie, la vision par machine et l&#x27;IoT sur les cartes Sipeed Maix-series et Linux, en abstrayant les interfaces périphériques spécifiques au matériel (caméra, affichage, accélérateurs) et en proposant des enveloppes pré-construites pour les algorithmes courants (détection d&#x27;objets, segmentation, reconnaissance QR/AprilTag).</p></a>
 <a class="rc" href="rtthread-rtthread-manual-doc.fr.html"><div class="t"><span class="s tnum">★ 43</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
   <h4>rtthread/rtthread-manual-doc</h4><p>Fournir une documentation complète et collaborative pour le noyau temps réel RT-Thread, couvrant la programmation, l&#x27;architecture et l&#x27;utilisation du système d&#x27;exploitation embarqué.</p></a></div></section>
 
