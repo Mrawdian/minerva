@@ -295,3 +295,14 @@ def test_force_regen_reprocesses_unchanged_repo(monkeypatch, tmp_path):
     monkeypatch.setattr(pipeline, "FORCE_REGEN", True)
     triage = pipeline._classify_only(SCORE, REPO, REPO["pushed_at"])
     assert triage["status"] == "NEEDS_LLM" and triage["sub_status"] == "REENRICH"
+
+
+def test_prune_stale_fiches_removes_dropped_repos(monkeypatch, tmp_path):
+    en_dir, fr_dir = _patch_dirs(monkeypatch, tmp_path)
+    en_dir.mkdir(); fr_dir.mkdir()
+    for d in (en_dir, fr_dir):
+        (d / "rtthread_rt-thread_fiche.md").write_text("x", encoding="utf-8")
+        (d / "acme_gone_fiche.md").write_text("x", encoding="utf-8")
+    assert pipeline._prune_stale_fiches({"rtthread/rt-thread"}) == 2
+    assert (en_dir / "rtthread_rt-thread_fiche.md").is_file()
+    assert not (en_dir / "acme_gone_fiche.md").exists() and not (fr_dir / "acme_gone_fiche.md").exists()

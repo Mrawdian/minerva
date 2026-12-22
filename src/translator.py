@@ -184,6 +184,19 @@ KNOWN_OWNERS = {
     "diffusion policy": "Columbia University", "u-boot": "DENX / community",
     "opensbi": "RISC-V International", "tesseract": "open source", "nodemcu": "open source",
     "micropython": "open source", "memfault": "Memfault",
+    "crazyflie": "Bitcraze", "ardupilot": "ArduPilot", "px4": "Dronecode Foundation",
+    "tensorrt-llm": "NVIDIA", "llama.cpp": "open source", "ollama": "Ollama",
+    "universal robots": "Universal Robots", "aws iot": "Amazon", "azure iot": "Microsoft",
+    "matter": "Connectivity Standards Alliance", "openthread": "Google",
+    "tensorflow lite micro": "Google", "edge impulse": "Edge Impulse",
+    "picovoice": "Picovoice", "arduino": "Arduino", "platformio": "PlatformIO",
+    "raspberry pi": "Raspberry Pi", "nvidia jetson": "NVIDIA", "jetpack": "NVIDIA",
+    "deepstream": "NVIDIA", "gstreamer": "open source", "ffmpeg": "open source",
+    "opencv": "open source", "trusted firmware-a": "Arm / Linaro", "arm trusted firmware": "Arm / Linaro",
+    "buildroot": "open source", "yocto": "Linux Foundation", "ros": "Open Robotics",
+    "gazebo": "Open Robotics", "drake": "Toyota Research Institute", "pinocchio": "open source",
+    "easyocr": "open source", "docling": "IBM", "home assistant": "Open Home Foundation",
+    "esphome": "Open Home Foundation", "zigbee2mqtt": "open source", "zigpy": "open source",
 }
 # Never acceptable as an equivalent (retired, not a product, or an algorithm).
 BANNED_EQUIVALENTS = ("google cloud iot core", "mobilenet", "dreamer", "stackdriver",
@@ -217,7 +230,10 @@ def normalize_equivalents(equivalent: str, upstream_hints: str = "") -> str:
             continue
         seen.update({base, key})
         owner = next((o for k, o in KNOWN_OWNERS.items() if key == k or key.startswith(k + " ")), None)
-        out.append(f"{name} ({owner})" if owner else item)
+        # An owner is shown only when it is on file: the model's own
+        # attributions were wrong too often ("vLLM (Meta)", "Surya (AI2)",
+        # "Ollama (Jared Kaplan et al.)"). A bare name cannot be a false credit.
+        out.append(f"{name} ({owner})" if owner else name)
     return ", ".join(out) if out else "None — no comparable non-Chinese project identified"
 
 
@@ -1150,7 +1166,9 @@ def generate_fiche_pair(repo: dict, readme: str | None,
 
     llm_en["equivalent_occidental"] = normalize_equivalents(
         llm_en.get("equivalent_occidental", ""),
-        upstream_hints=f"{full_name.split('/', 1)[-1]} {description}",
+        # README included: a project named there is what this repo builds on
+        # or ports (legged_gym for unitree_rl_gym, Crazyflie for esp-drone).
+        upstream_hints=f"{full_name.split('/', 1)[-1]} {description} {readme or ''}",
     )
 
     if llm_en.get("substance") == "insufficient":
