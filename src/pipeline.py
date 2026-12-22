@@ -414,7 +414,8 @@ def _classify_only(score_info: dict, repo: dict, prev_pa: str | None,
         return {"full_name": full_name, "status": "UNCHANGED",
                 "pushed_at": prev_pa or current_pa}
 
-    if status == "NEW" and _both_fiches_exist(full_name):
+    # (not under FORCE_REGEN: a stale pair on disk must not come back as-is)
+    if status == "NEW" and _both_fiches_exist(full_name) and not FORCE_REGEN:
         return {"full_name": full_name, "status": "BOOTSTRAP",
                 "pushed_at": current_pa}
 
@@ -723,6 +724,26 @@ class CollectionCollapseError(RuntimeError):
         self.deleted, self.prev = deleted, prev
 
 
+def _prune_stale_fiches(active: set[str]) -> int:
+    """Deletes fiche files (EN + FR) whose repo is no longer in the state.
+
+    Left on disk, a dropped repo's old fiche comes back through the BOOTSTRAP
+    short-circuit the next time the repo shows up as NEW — which republished a
+    pre-fix fiche on 2026-12-22."""
+    keep = {_fiche_path(fn, FICHES_DIR).name for fn in active}
+    removed = 0
+    for d in (FICHES_DIR, FICHES_FR_DIR):
+        if not d.is_dir():
+            continue
+        for path in d.glob("*_fiche.md"):
+            if path.name not in keep:
+                path.unlink()
+                removed += 1
+    if removed:
+        log.info(f"{removed} fichiers de fiches obsolètes supprimés (repos sortis du corpus)")
+    return removed
+
+
 class LLMEnrichmentError(RuntimeError):
     """The Claude enrichment calls mostly failed — refuse to publish the run."""
 
@@ -886,6 +907,7 @@ def run_pipeline(token: str | None = None, dry_run: bool = False) -> dict:
             log.info(f"{carried} entrées state préservées (owners avec fetch incomplet)")
 
     if not dry_run:
+        _prune_stale_fiches(set(stats["new_state_repos"]))
         _save_state(stats["new_state_repos"], skipped=stats.get("new_skipped_empty"))
         log.info(
             f"state.json sauvegardé : {len(stats['new_state_repos'])} repos"

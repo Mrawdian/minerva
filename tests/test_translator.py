@@ -624,7 +624,10 @@ def test_normalize_equivalents():
     assert n("TensorFlow Lite (Meta), MobileNet runtimes, ONNX Runtime (Linux Foundation/Meta)") == \
         "TensorFlow Lite (Google), ONNX Runtime (Microsoft)"
     # the project's own upstream is not its equivalent
-    assert n("vLLM (Meta), TGI (Hugging Face)", "vllm-tpu") == "TGI (Hugging Face)"
+    assert n("vLLM (Meta), TGI (Hugging Face)", "vllm-tpu") == "TGI"
+    # an owner we do not have on file is dropped rather than trusted
+    assert n("Ollama (Jared Kaplan et al.), Surya (AI2)") == "Ollama (Ollama), Surya (Datalab)"
+    assert n("Some Tool (Invented Corp)") == "Some Tool"
     # duplicates collapse
     assert n("Boston Dynamics SDK, Spot SDK (Boston Dynamics)") == "Boston Dynamics SDK"
     assert n("None — vendor-specific boot chain") == "None — vendor-specific boot chain"
