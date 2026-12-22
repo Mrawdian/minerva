@@ -344,6 +344,9 @@ def _both_fiches_exist(repo_full_name: str) -> bool:
 MIN_DESCRIPTION_CHARS = 40
 # Set MINERVA_FORCE_REGEN=1 to regenerate every fiche once (after a prompt change).
 FORCE_REGEN = os.environ.get("MINERVA_FORCE_REGEN", "").strip() in ("1", "true", "yes")
+# MINERVA_REGEN_ONLY="owner/repo,owner/repo": regenerate just these fiches
+# (after correcting a curated fact) without touching the rest of the corpus.
+REGEN_ONLY = {x.strip().lower() for x in os.environ.get("MINERVA_REGEN_ONLY", "").split(",") if x.strip()}
 
 
 def _fiche_is_fallback(repo_full_name: str) -> bool:
@@ -397,7 +400,7 @@ def _classify_only(score_info: dict, repo: dict, prev_pa: str | None,
 
     status = _classify(current_pa, prev_pa)
 
-    if status == "UNCHANGED" and FORCE_REGEN and _llm_available():
+    if status == "UNCHANGED" and _llm_available() and (FORCE_REGEN or full_name.lower() in REGEN_ONLY):
         # One-off full regeneration (prompt change): MINERVA_FORCE_REGEN=1.
         return {"full_name": full_name, "status": "NEEDS_LLM",
                 "sub_status": "REENRICH",
