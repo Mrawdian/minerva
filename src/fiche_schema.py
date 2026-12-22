@@ -28,7 +28,7 @@ def _is_recent_month(month: str, max_age_months: int = 18) -> bool:
     return age_months <= max_age_months
 
 
-_TITLE_RE = re.compile(r"^##\s+(.+?)(\s+\[MODIFIÉ\])?\s*$")
+_TITLE_RE = re.compile(r"^##\s+(.+?)(\s+\[(?:MODIFIÉ|UPDATED)\])?\s*$")
 _FIELD_RE = re.compile(r"^\*\*([^:*]+?)\s*:\*\*\s*(.*)$")
 _SCORE_RE = re.compile(r"\s*(\d+)")
 _STARS_RE = re.compile(r"★\s*(\d+)")

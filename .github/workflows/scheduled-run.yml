@@ -25,7 +25,12 @@ name: Weekly pipeline run
 on:
   schedule:
     - cron: "0 6 * * 1"   # Mondays 06:00 UTC
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      force_regen:
+        description: "Regenerate every fiche (use once after a prompt change)"
+        type: boolean
+        default: false
 
 concurrency:
   group: weekly-pipeline
@@ -84,6 +89,7 @@ jobs:
           GITEE_TOKEN: ${{ secrets.GITEE_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GITHUB_TOKEN: ${{ secrets.GH_API_TOKEN }}
+          MINERVA_FORCE_REGEN: ${{ inputs.force_regen && '1' || '' }}
         run: python src/pipeline.py
 
       - name: Append run history (ledger + history.jsonl)

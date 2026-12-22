@@ -29,7 +29,6 @@ PUB = ROOT / "publish"
 ALLOW_FILES = [
     "index.html",
     "dashboard.html",
-    "pro.html",
     "legal.html",
     "sitemap.xml",
     "robots.txt",
@@ -40,7 +39,8 @@ ALLOW_DIRS = {
     "f": "*.html",   # per-fiche pages, EN (.html) + FR (.fr.html)
 }
 # Copied when present, no error when absent (og.png exists only once rasterized).
-ALLOW_OPTIONAL = ["og.png"]
+# pro.html is built only when the commercial layer is live (see build_site.py).
+ALLOW_OPTIONAL = ["og.png", "pro.html"]
 
 
 def build() -> int:

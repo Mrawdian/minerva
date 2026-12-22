@@ -5,7 +5,7 @@
 [![CI](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/ci.yml)
 [![Run hebdo](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml/badge.svg)](https://github.com/Mrawdian/minerva/actions/workflows/scheduled-run.yml)
 [![Site en ligne](https://img.shields.io/badge/en%20ligne-mrawdian.github.io%2Fminerva-2f5d5a)](https://mrawdian.github.io/minerva/)
-![tests](https://img.shields.io/badge/tests-126%20passing-brightgreen)
+![tests](https://img.shields.io/badge/tests-134%20passing-brightgreen)
 ![license](https://img.shields.io/badge/license-Apache--2.0-blue)
 ![python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![output](https://img.shields.io/badge/sortie-EN%20%2B%20FR-6b46c1)
@@ -65,16 +65,16 @@ Diff incrémental : `state.json` mémorise `pushed_at` par repo. À chaque run, 
 - **4 domaines** couverts (Embarqué, IoT, Robotique, Edge AI) avec scoring sémantique
 - **Coût LLM** : ~$0.01 par repo (paire EN+FR, Haiku 4.5), bootstrap complet ~$2-4
 - **Rescoring sans LLM** possible via `scripts/rescore.py` ($0)
-- **Tests automatisés** : 126 tests pytest, CI GitHub Actions
+- **Tests automatisés** : 134 tests pytest, CI GitHub Actions
 
 ## 🚀 Démo en 30 secondes
 
 ```bash
-# 1. Cloner le repo et installer les dépendances
+# Rien à installer : le tableau de bord est en ligne —
+# https://mrawdian.github.io/minerva/dashboard.html
+# Copie locale (un seul fichier HTML autonome ; `pip install -r requirements.txt`
+# ne sert qu'à lancer le pipeline ou les tests) :
 git clone https://github.com/Mrawdian/minerva && cd minerva
-pip install -r requirements.txt
-
-# 2. Ouvrir le dashboard pré-généré (aucun token requis)
 start output/dashboard.html      # Windows
 xdg-open output/dashboard.html   # Linux
 open output/dashboard.html       # macOS
@@ -155,12 +155,14 @@ minerva/
 
 Définis dans `config/domains.json` avec des mots-clés bilingues CN/EN et des poids relatifs.
 
-| Domaine     | Exemples concrets repérés                                                    |
-|-------------|------------------------------------------------------------------------------|
-| Embarqué    | RT-Thread, AliOS-Things, TencentOS-tiny, ESP-IDF, OpenHarmony device drivers |
-| IoT         | LuatOS, OpenHarmony OS, BL-MCU SDK, MQTT/LwIP stacks                          |
-| Robotique   | RoboMaster RoboRTS, Unitree SDK, drones                                       |
-| Edge AI     | ncnn (Tencent), PaddleOCR, MNN, K230 KPU SDK, nncase, Sophgo tpu-mlir         |
+| Domaine     | Exemples actuellement dans le corpus                                    |
+|-------------|-------------------------------------------------------------------------|
+| Embarqué    | RT-Thread, ESP-IDF, SDK Bouffalo, composants du SDK Sophgo, SDK Kendryte K230 |
+| IoT         | LuatOS, ESP RainMaker, ESP-AT                                            |
+| Robotique   | Unitree SDK2, piles RL/téléopération Unitree, ESP-Drone                  |
+| Edge AI     | ncnn (Tencent), MNN (Alibaba), Paddle Lite, PaddleOCR, Sophgo tpu-mlir   |
+
+Le corpus bouge chaque semaine ; le [tableau de bord](https://mrawdian.github.io/minerva/dashboard.html) fait foi.
 
 ## ⚠️ Limitations connues
 
@@ -176,7 +178,7 @@ Définis dans `config/domains.json` avec des mots-clés bilingues CN/EN et des p
 
 - **Connecteur GitHub** pour les organisations chinoises absentes de Gitee (Bouffalo, Sophgo, Unitree, Kendryte, Allwinner) — `src/github_fetcher.py`, branché dans le pipeline, testé.
 - **Sortie bilingue native** — chaque run de `python src/pipeline.py` génère et maintient les deux jeux de fiches : anglais (par défaut) dans `output/fiches/`, français dans `output/fiches_fr/` — une seule génération de faits + traduction fidèle, zéro drift. README et CHANGELOG bilingues.
-- **Tests unitaires + CI GitHub Actions** — 126 tests pytest (`analyzer`, `translator`, `fetcher`, `github_fetcher`, `fiche_schema`).
+- **Tests unitaires + CI GitHub Actions** — 134 tests pytest (`analyzer`, `translator`, `fetcher`, `github_fetcher`, `fiche_schema`).
 - Filtrage des repos archivés / abandonnés (`translator.is_archived` : flag `archived`, statut `关闭`, staleness > 2 ans).
 
 ### Court terme

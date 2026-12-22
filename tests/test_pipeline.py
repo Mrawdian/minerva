@@ -69,9 +69,9 @@ def test_process_llm_modified_badges_both_languages(monkeypatch, tmp_path):
                                 "2026-01-01T00:00:00+00:00", dry_run=False)
 
     assert res["status"] == "MODIFIED"
-    for d in (en_dir, fr_dir):
+    for d, badge in ((en_dir, "[UPDATED]"), (fr_dir, "[MODIFIÉ]")):
         text = (d / "rtthread_rt-thread_fiche.md").read_text(encoding="utf-8")
-        assert "## rtthread/rt-thread [MODIFIÉ]" in text
+        assert f"## rtthread/rt-thread {badge}" in text
 
 
 def test_process_llm_empty_pair_marks_skipped_and_writes_nothing(monkeypatch, tmp_path):
@@ -268,3 +268,30 @@ def test_llm_collapse_threshold():
     assert pipeline._llm_collapse(ok=5, failed=20)
     assert not pipeline._llm_collapse(ok=0, failed=2)      # too few to conclude
     assert not pipeline._llm_collapse(ok=30, failed=4)     # flaky, not broken
+
+
+# ─── Content-quality pass (2026-12-22) ───────────────────────────────────────
+
+def test_process_llm_skips_repo_with_nothing_to_analyse(monkeypatch, tmp_path):
+    """No README and no real description → no LLM call, no fiche."""
+    en_dir, _ = _patch_dirs(monkeypatch, tmp_path)
+    monkeypatch.setattr(pipeline.fetcher, "fetch_readme",
+                        lambda owner, repo, branch="master": None)
+    called = []
+    monkeypatch.setattr(pipeline.translator, "generate_fiche_pair",
+                        lambda *a, **k: called.append(1) or (FICHE_EN, FICHE_FR))
+    bare = dict(REPO, description="mcu")
+
+    res = pipeline._process_llm(SCORE, bare, "NEW", REPO["pushed_at"], None,
+                                dry_run=False)
+
+    assert res["status"] == "SKIPPED_EMPTY"
+    assert not called and not en_dir.exists()
+
+
+def test_force_regen_reprocesses_unchanged_repo(monkeypatch, tmp_path):
+    _patch_dirs(monkeypatch, tmp_path)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    monkeypatch.setattr(pipeline, "FORCE_REGEN", True)
+    triage = pipeline._classify_only(SCORE, REPO, REPO["pushed_at"])
+    assert triage["status"] == "NEEDS_LLM" and triage["sub_status"] == "REENRICH"
