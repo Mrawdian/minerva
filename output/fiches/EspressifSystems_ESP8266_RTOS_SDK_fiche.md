@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Embedded
 **Relevance score:** 87/100
-**Problem solved:** Provides a legacy RTOS SDK for the ESP8266 single-core Xtensa Wi-Fi microcontroller. The repository maintains the ESP8266-specific API and drivers, though Espressif plans eventual migration to the unified ESP-IDF framework after v3.0.
-**How it works:** ESP8266_RTOS_SDK is the official SDK for Espressif's ESP8266 (single-core Xtensa L106, Wi-Fi 4). It includes a master branch for integration and release branches for production hotfixes. The repository bundles FreeRTOS, lwIP, mbedTLS, SPIFFS, and other third-party libraries; build requires the Xtensa LX106 GCC toolchain (v4.8.5 for SDK <3.0, v8.4.0 for v3.0+). Development uses a Makefile-based build system (make menuconfig). V3.0 will adopt esp-idf's framework structure to align with the multi-core ESP32 ecosystem.
-**Chinese specificity:** Espressif Systems (Shanghai, fabless) designed the ESP8266 and maintains this open-source SDK. The ESP8266 is ubiquitous in Chinese IoT and hobbyist projects; this repository is the canonical source for firmware development on the chip.
-**Western equivalent:** nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Zephyr (Linux Foundation)
+**Problem solved:** Provides an RTOS-based SDK and toolchain to develop firmware for the ESP8266 (single-core Xtensa L106 Wi-Fi SoC). The repository is now in maintenance mode; v3.x releases adopt esp-idf-style structure to maintain closer alignment with the ESP32 SDK family.
+**How it works:** The SDK is built on FreeRTOS, lwIP, and mbedTLS; it includes Wi-Fi drivers, TCP/IP stack, and peripheral drivers for the ESP8266. Development uses the xtensa-lx106-elf GCC toolchain (v8.4.0 for SDK v3.x, v4.8.5 for older versions). The project is organized as master (integration) and release branches; v3.x targets esp-idf-style framework while earlier versions use the legacy architecture. Build system uses Make.
+**Chinese specificity:** Espressif Systems (Shanghai, fabless) designed the ESP8266 chip. The SDK is the official and primary means to develop applications for this widely-deployed Chinese Wi-Fi module used in consumer IoT and industrial edge devices across Asia.
+**Western equivalent:** nRF5 SDK, Pico SDK (Raspberry Pi), STM32Cube (STMicroelectronics)
 **Maturity:** Active (★ 101 on Gitee, 67 forks, updated 2026-07)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/EspressifSystems/ESP8266_RTOS_SDK

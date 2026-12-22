@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alibaba/MNN — Minerva (FR)</title>
-<meta name="description" content="Fournir un moteur d&#x27;inférence embarqué pour modèles d&#x27;apprentissage profond sur systèmes mobiles et embarqués, avec support du déploiement de LLM et modèles de diffusion sans dépendance cloud. MNN op…">
+<meta name="description" content="Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence et l&#x27;entraînement sur des appareils mobiles, des systèmes embarqués et du matériel IoT avec une consommation minimale de mémoire et d&#x27;éne…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/alibaba-mnn.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/alibaba-mnn.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/alibaba-mnn.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="alibaba/MNN — Minerva (FR)">
-<meta property="og:description" content="Fournir un moteur d&#x27;inférence embarqué pour modèles d&#x27;apprentissage profond sur systèmes mobiles et embarqués, avec support du déploiement de LLM et modèles de diffusion sans dépendance cloud. MNN op…">
+<meta property="og:description" content="Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence et l&#x27;entraînement sur des appareils mobiles, des systèmes embarqués et du matériel IoT avec une consommation minimale de mémoire et d&#x27;éne…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/alibaba-mnn.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="alibaba/MNN — Minerva (FR)">
-<meta name="twitter:description" content="Fournir un moteur d&#x27;inférence embarqué pour modèles d&#x27;apprentissage profond sur systèmes mobiles et embarqués, avec support du déploiement de LLM et modèles de diffusion sans dépendance cloud. MNN op…">
+<meta name="twitter:description" content="Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence et l&#x27;entraînement sur des appareils mobiles, des systèmes embarqués et du matériel IoT avec une consommation minimale de mémoire et d&#x27;éne…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,11 +199,11 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir un moteur d&#x27;inférence embarqué pour modèles d&#x27;apprentissage profond sur systèmes mobiles et embarqués, avec support du déploiement de LLM et modèles de diffusion sans dépendance cloud. MNN optimise l&#x27;empreinte mémoire et la latence pour les appareils à ressources limitées (smartphones, matériel IoT).</p>
+      <p class="lede">Déployer des modèles d&#x27;apprentissage profond pour l&#x27;inférence et l&#x27;entraînement sur des appareils mobiles, des systèmes embarqués et du matériel IoT avec une consommation minimale de mémoire et d&#x27;énergie. MNN fournit un moteur d&#x27;inférence embarqué qui évite les allers-retours vers le cloud pour les tâches sensibles à la latence comme le traitement vidéo en temps réel, la recherche d&#x27;images et les systèmes de recommandation.</p>
       <h2>Comment ça marche</h2>
-      <p>MNN est un framework d&#x27;inférence C++ avec support multi-backend (CPU, GPU, Qualcomm Hexagon DSP). Le moteur central inclut la quantification de modèles (INT4/W4A16 QAT), la fusion d&#x27;opérateurs et l&#x27;optimisation mémoire. MNN-LLM encapsule les LLM populaires (Qwen, Baichuan, Zhipu, LLAMA) pour l&#x27;exécution embarquée. MNN-Diffusion fournit l&#x27;inférence Stable Diffusion. Le framework expose les APIs C++ et Python. MNN-Pocket-0.3B est un modèle de langage d&#x27;instructions de 300M paramètres optimisé pour le déploiement mobile, atteignant 350 tok/s sur iPhone.</p>
+      <p>MNN est un framework d&#x27;inférence C++ avec support multi-backend (CPU, GPU, NPU, Hexagon DSP). Il inclut MNN-LLM pour le déploiement de modèles de langage (supporte Qwen, Baichuan, Zhipu, Llama), MNN-Diffusion pour l&#x27;inférence stable diffusion, et des outils de quantification de modèles (INT4 QAT mentionné pour des modèles de 300M paramètres atteignant 350 tok/s sur appareils ARM). La base de code supporte les cibles Android, iOS et Linux embarqué. MNN-Pocket-0.3B est un modèle de suivi d&#x27;instructions de 300M paramètres optimisé pour mobile : le binaire quantisé INT4 occupe 173 MB et s&#x27;exécute sur iPhone.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Alibaba (Hangzhou) développe MNN pour un usage interne sur 30+ applications (Taobao, Tmall, Youku, DingTalk, Xianyu) couvrant 70+ scénarios. Le framework cible à la fois les Android/iOS courants et les LLM chinois (série Qwen, Baichuan).</p>
+      <p>MNN est le moteur d&#x27;inférence propriétaire d&#x27;Alibaba, déployé dans 30+ applications Alibaba (Taobao, Tmall, Youku, DingTalk, Xianyu) couvrant 70+ scénarios incluant le streaming en direct, les courtes vidéos et les systèmes de recommandation. Le framework s&#x27;intègre avec les modèles LLM chinois (Qwen, Baichuan, Zhipu) et inclut des applications comme MNN TaoAvatar pour l&#x27;IA multimodale hors ligne avec ASR/TTS chinois.</p>
       <h2 class="key">Équivalent occidental</h2>
       <div class="keyblock"><p style="margin:0">ONNX Runtime (Microsoft), MediaPipe</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>

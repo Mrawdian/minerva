@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tencent/ncnn — Minerva (FR)</title>
-<meta name="description" content="Déployer efficacement des modèles de deep learning sur des appareils à ressources limitées (téléphones mobiles, systèmes embarqués, appareils edge) sans dépendances runtime tierces. ncnn fournit un m…">
+<meta name="description" content="Déployer efficacement des modèles d&#x27;apprentissage profond sur des appareils mobiles, embarqués et de bureau sans dépendances de runtime tierces. Fournit l&#x27;inférence CPU et GPU Vulkan avec une emprein…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/tencent-ncnn.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/tencent-ncnn.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/tencent-ncnn.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Tencent/ncnn — Minerva (FR)">
-<meta property="og:description" content="Déployer efficacement des modèles de deep learning sur des appareils à ressources limitées (téléphones mobiles, systèmes embarqués, appareils edge) sans dépendances runtime tierces. ncnn fournit un m…">
+<meta property="og:description" content="Déployer efficacement des modèles d&#x27;apprentissage profond sur des appareils mobiles, embarqués et de bureau sans dépendances de runtime tierces. Fournit l&#x27;inférence CPU et GPU Vulkan avec une emprein…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/tencent-ncnn.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tencent/ncnn — Minerva (FR)">
-<meta name="twitter:description" content="Déployer efficacement des modèles de deep learning sur des appareils à ressources limitées (téléphones mobiles, systèmes embarqués, appareils edge) sans dépendances runtime tierces. ncnn fournit un m…">
+<meta name="twitter:description" content="Déployer efficacement des modèles d&#x27;apprentissage profond sur des appareils mobiles, embarqués et de bureau sans dépendances de runtime tierces. Fournit l&#x27;inférence CPU et GPU Vulkan avec une emprein…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Déployer efficacement des modèles de deep learning sur des appareils à ressources limitées (téléphones mobiles, systèmes embarqués, appareils edge) sans dépendances runtime tierces. ncnn fournit un moteur d&#x27;inférence léger optimisé pour l&#x27;exécution CPU et GPU Vulkan avec outils de conversion de modèles depuis PyTorch, ONNX et Caffe.</p>
+      <p class="lede">Déployer efficacement des modèles d&#x27;apprentissage profond sur des appareils mobiles, embarqués et de bureau sans dépendances de runtime tierces. Fournit l&#x27;inférence CPU et GPU Vulkan avec une empreinte mémoire minimale et des outils pour convertir les modèles PyTorch, ONNX et Caffe au format ncnn optimisé.</p>
       <h2>Comment ça marche</h2>
-      <p>ncnn est un framework d&#x27;inférence C++ avec API C et bindings Python. Le noyau supporte l&#x27;optimisation CPU ARM NEON, l&#x27;ordonnancement multi-cœur, l&#x27;accélération GPU Vulkan, la quantification int8/fp16 et l&#x27;allocation mémoire explicite. Le pipeline de conversion de modèles utilise pnnx (PyTorch vers ncnn), onnx2ncnn et caffe2ncnn. Les plates-formes supportées incluent Linux, Windows, macOS, Android, iOS, WebAssembly, HarmonyOS, Raspberry Pi et Jetson (cibles ARM et x86). Aucune dépendance BLAS ou NNPACK requise.</p>
+      <p>ncnn est un moteur d&#x27;inférence C++ avec des liaisons C et Python. Il inclut pnnx, un convertisseur de modèles qui accepte les entrées PyTorch, ONNX et Caffe et produit le format de paramètres binaires/modèles de ncnn. Le runtime supporte les optimisations ARM NEON pour les processeurs mobiles, l&#x27;ordonnancement multi-cœurs CPU et l&#x27;accélération GPU Vulkan optionnelle. Il gère la quantification fp16 et int8, les couches personnalisées, avec chargement direct de modèles mappés en mémoire.</p>
       <h2>Spécificité chinoise</h2>
-      <p>ncnn est maintenu par le Tencent Youtu Lab (腾讯优图实验室), le groupe de recherche en vision par ordinateur de Tencent. Le framework est déployé en production dans plusieurs applications Tencent incluant WeChat (微信), QQ et Pitu (天天P图), et cible les appareils mobiles Android et iOS courants basés sur ARM largement utilisés en Chine.</p>
+      <p>Développé par Tencent Youtu Lab (腾讯优图实验室), le groupe de recherche en vision par ordinateur de Tencent. ncnn est déployé dans les applications à grande échelle de Tencent, notamment WeChat, QQ, Qzone et Pitu (天天P图), indiquant une intégration dans l&#x27;écosystème social et de messagerie le plus grand de Chine.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), PyTorch Mobile (Meta)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), CoreML</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Library</dd></div>
@@ -220,10 +220,10 @@ aside .src:hover{background:var(--signal-2)}
   <section class="related"><div class="lbl">Autres fiches en Edge AI</div>
     <div class="rel-grid"><a class="rc" href="paddlepaddle-paddle-lite.fr.html"><div class="t"><span class="s tnum">score 88</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
   <h4>paddlepaddle/paddle-lite</h4><p>Déployer des modèles d&#x27;inférence d&#x27;apprentissage profond entraînés dans PaddlePaddle sur des appareils mobiles, embarqués et périphériques avec un encombrement et une latence minimaux. Prend en charge plusieurs accélérateurs matériels (CPU ARM, NPU, XPU, QNN) et plateformes mobiles (Android, iOS) via un seul moteur d&#x27;inférence.</p></a>
-<a class="rc" href="sophgo-llm-tpu.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative quantifiés (LLM, VLM, synthèse vocale, embedding) sur les accélérateurs d&#x27;inférence TPU BM1684X/BM1688 de Sophgo sans optimisation manuelle couche par couche ; le projet fournit des convertisseurs de modèles (HuggingFace → bmodel), des stacks d&#x27;exécution et des implémentations de référence pour l&#x27;inférence.</p></a>
 <a class="rc" href="espressifsystems-esp-skainet.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>EspressifSystems/esp-skainet</h4><p>Activer la détection de mot de réveil hors ligne et la reconnaissance de commandes vocales sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans dépendance au cloud. Fournir les modèles WakeNet et MultiNet pré-entraînés optimisés pour une consommation faible en mémoire et en énergie, avec support des mots de réveil personnalisés et jusqu&#x27;à 200 commandes.</p></a></div></section>
+  <h4>EspressifSystems/esp-skainet</h4><p>Activer la détection de mot de réveil hors ligne et la reconnaissance de commandes vocales sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans dépendance au cloud. Fournir les modèles WakeNet et MultiNet pré-entraînés optimisés pour une consommation faible en mémoire et en énergie, avec support des mots de réveil personnalisés et jusqu&#x27;à 200 commandes.</p></a>
+<a class="rc" href="sophgo-llm-tpu.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/LLM-TPU</h4><p>Déployer des modèles d&#x27;IA générative quantifiés (LLM, VLM, synthèse vocale, embedding) sur les accélérateurs d&#x27;inférence TPU BM1684X/BM1688 de Sophgo sans optimisation manuelle couche par couche ; le projet fournit des convertisseurs de modèles (HuggingFace → bmodel), des stacks d&#x27;exécution et des implémentations de référence pour l&#x27;inférence.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

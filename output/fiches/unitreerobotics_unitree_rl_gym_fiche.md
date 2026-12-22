@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 61/100
-**Problem solved:** Provides a reinforcement learning training framework for Unitree quadrupedal and humanoid robots, enabling policy training in NVIDIA Isaac Gym and deployment to both simulators (MuJoCo) and physical robots via the Unitree SDK.
-**How it works:** Built on legged_gym (ETH Zurich RSL), the framework uses NVIDIA Isaac Gym for RL training with rsl_rl algorithms, MuJoCo for sim-to-sim validation, and unitree_sdk2_python for real robot deployment. Training targets quadrupeds (Go2) and humanoids (H1, G1) with Python scripts for train, play, and deploy phases. Deployment supports both Python-based inference over DDS/UDP network interfaces and C++ binary wrappers compiled via CMake.
-**Chinese specificity:** Unitree Robotics (Hangzhou) manufactures Go2, B2, H1, G1 and other quadrupedal/humanoid robots; this repository provides the official RL training pipeline integrated with Unitree's proprietary SDK2 for communicating with these robots over DDS.
-**Western equivalent:** Isaac Sim RL workflows (NVIDIA), Learning from Demonstrations frameworks in MuJoCo
+**Problem solved:** Train reinforcement learning policies for Unitree legged robots (Go2, B2, H1, G1) in simulation using Isaac Gym, then deploy trained policies to physical hardware or other simulators via a standard Sim2Real workflow.
+**How it works:** The framework extends ETH Zurich's legged_gym with robot-specific configs (task definitions, terrain parameters, reward functions) for Unitree quadrupeds and humanoids. Training runs in NVIDIA Isaac Gym with PyTorch-based RL algorithms (rsl_rl). Policies are validated in MuJoCo via deploy_mujoco for sim-to-sim transfer, then deployed to real robots via deploy_real (Python + unitree_sdk2_python over DDS for newer robots, or UDP for legacy models) and optional C++ wrappers. Main language: Python for training/inference; C++ for real-time hardware deployment.
+**Chinese specificity:** Unitree Robotics (Hangzhou) develops the Go2, H1, G1, and B2 robots that this codebase targets. The deployment pipeline integrates Unitree's unitree_sdk2_python to communicate with these robots over DDS.
+**Western equivalent:** Isaac Lab (NVIDIA), Gym + baselines3 / Stable-Baselines3, MobileRobots ROS packages
 **Maturity:** Experimental (★ 3722, 627 forks, updated 2025-07)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/unitree_rl_gym

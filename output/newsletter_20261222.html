@@ -49,7 +49,7 @@ footer { margin-top: 30px; padding-top: 16px; border-top: 1px solid #e5e7eb;
 
 <h1>Minerva Newsletter</h1>
 <p class="subtitle">Open source China intelligence embedded/IoT/robotics/edge-AI · 2026-12-22<br>
-Last pipeline run: 2026-12-22T16:04:36+00:00</p>
+Last pipeline run: 2026-12-22T16:22:50+00:00</p>
 
 <div class="stats">
   <div class="stat"><div class="num">72</div><div class="lbl">Active fiches</div></div>
@@ -127,8 +127,8 @@ Last pipeline run: 2026-12-22T16:04:36+00:00</p>
     <span class='tag stars'>★ 101</span>
     <span class='tag date'>push 2026-07</span>
   </div>
-  <p class="probleme">Provides a legacy RTOS SDK for the ESP8266 single-core Xtensa Wi-Fi microcontroller. The repository maintains the ESP8266-specific API and drivers, though Espressif plans eventual migration to the unified ESP-IDF framework after v3.0.</p>
-  <p class="specificite"><em>Espressif Systems (Shanghai, fabless) designed the ESP8266 and maintains this open-source SDK. The ESP8266 is ubiquitous in Chinese IoT and hobbyist projects; this repository is the canonical source for firmware development on the chip.</em></p>
+  <p class="probleme">Provides an RTOS-based SDK and toolchain to develop firmware for the ESP8266 (single-core Xtensa L106 Wi-Fi SoC). The repository is now in maintenance mode; v3.x releases adopt esp-idf-style structure to maintain closer alignment with the ESP32 SDK family.</p>
+  <p class="specificite"><em>Espressif Systems (Shanghai, fabless) designed the ESP8266 chip. The SDK is the official and primary means to develop applications for this widely-deployed Chinese Wi-Fi module used in consumer IoT and industrial edge devices across Asia.</em></p>
 </article>
 
 
@@ -145,26 +145,8 @@ Last pipeline run: 2026-12-22T16:04:36+00:00</p>
     <span class='tag stars'>★ 308</span>
     <span class='tag date'>push 2026-12</span>
   </div>
-  <p class="probleme">Deploy deep learning models efficiently on resource-constrained devices (mobile phones, embedded systems, edge devices) without third-party runtime dependencies. ncnn provides a lightweight inference engine optimized for CPU and Vulkan GPU execution with model conversion tools from PyTorch, ONNX, and Caffe.</p>
-  <p class="specificite"><em>ncnn is maintained by Tencent Youtu Lab (腾讯优图实验室), Tencent&#x27;s computer vision research group. The framework is deployed in production across multiple Tencent applications including WeChat (微信), QQ, and Pitu (天天P图), and targets mainstream ARM-based Android and iOS mobile devices widely used in China.</em></p>
-</article>
-
-
-<article class="card highlight">
-  <header>
-    <span class="score score-high">78</span>
-    <a href="https://github.com/unitreerobotics/xr_teleoperate" target="_blank" rel="noopener">
-      <strong>unitreerobotics/xr_teleoperate</strong>
-    </a>
-  </header>
-  <div class="tags">
-    <span class="tag">Application</span>
-    <span class="tag domain">Robotics</span>
-    <span class='tag stars'>★ 1763</span>
-    <span class='tag date'>push 2026-11</span>
-  </div>
-  <p class="probleme">Enable remote teleoperation of Unitree humanoid robots (H1, G1, H2, R1) from XR devices (Apple Vision Pro, Meta Quest 3, PICO 4) by bridging the robot&#x27;s DDS-based control stack with XR input streams and video feedback over WebRTC.</p>
-  <p class="specificite"><em>Unitree Robotics (宇树科技, Hangzhou) manufactures the H1, G1, H2 and R1 humanoid robots and their integral actuators and sensors; this repository is Unitree&#x27;s official teleoperation framework for these robots.</em></p>
+  <p class="probleme">Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and Vulkan GPU inference with minimal memory footprint and tools to convert PyTorch, ONNX, and Caffe models to an optimized ncnn format.</p>
+  <p class="specificite"><em>Developed by Tencent Youtu Lab (腾讯优图实验室), Tencent&#x27;s computer vision research group. ncnn is deployed in Tencent&#x27;s large-scale applications including WeChat, QQ, Qzone, and Pitu (天天P图), indicating integration into China&#x27;s largest social and messaging ecosystem.</em></p>
 </article>
 
 
@@ -206,19 +188,19 @@ Last pipeline run: 2026-12-22T16:04:36+00:00</p>
 
 <article class="card highlight">
   <header>
-    <span class="score score-high">77</span>
-    <a href="https://github.com/unitreerobotics/unitree_rl_mjlab" target="_blank" rel="noopener">
-      <strong>unitreerobotics/unitree_rl_mjlab</strong>
+    <span class="score score-high">78</span>
+    <a href="https://github.com/unitreerobotics/xr_teleoperate" target="_blank" rel="noopener">
+      <strong>unitreerobotics/xr_teleoperate</strong>
     </a>
   </header>
   <div class="tags">
-    <span class="tag">Framework</span>
+    <span class="tag">Application</span>
     <span class="tag domain">Robotics</span>
-    <span class='tag stars'>★ 770</span>
-    <span class='tag date'>push 2026-12</span>
+    <span class='tag stars'>★ 1763</span>
+    <span class='tag date'>push 2026-11</span>
   </div>
-  <p class="probleme">Train locomotion and motion-tracking policies for Unitree robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to physical hardware. Provides abstractions and reference implementations for velocity tracking and whole-body motion imitation tasks.</p>
-  <p class="specificite"><em>Unitree Robotics (Hangzhou) develops the GO2, G1, H1_2, H2, and H2X quadruped and humanoid robots, which are the exclusive target platforms. This repository provides the official reference training and deployment framework for these robots.</em></p>
+  <p class="probleme">Enable remote teleoperation of Unitree humanoid robots (H1, G1, H2, R1) from XR devices (Apple Vision Pro, Meta Quest 3, PICO 4) by bridging the robot&#x27;s DDS-based control stack with XR input streams and video feedback over WebRTC.</p>
+  <p class="specificite"><em>Unitree Robotics (宇树科技, Hangzhou) manufactures the H1, G1, H2 and R1 humanoid robots and their integral actuators and sensors; this repository is Unitree&#x27;s official teleoperation framework for these robots.</em></p>
 </article>
 
 
@@ -237,6 +219,24 @@ Last pipeline run: 2026-12-22T16:04:36+00:00</p>
   </div>
   <p class="probleme">Enable Unitree humanoid and quadruped robots to execute complex multi-step manipulation and locomotion tasks using large language models and vision, without requiring task-specific training or data collection. Skills are structured as prompts and perception-driven tool functions that compose with LLM agents.</p>
   <p class="specificite"><em>Unitree Robotics (宇树科技), based in Hangzhou, designs quadruped robots (Go2, B2, A1, B1, Go1) and humanoids (H1, G1) that form the hardware targets. The framework integrates with multiple LLMs common in the Chinese AI market (DeepSeek, Qwen, Claude), extending Unitree&#x27;s existing open-source SDK ecosystem (unitree_sdk2, unitree_legged_sdk).</em></p>
+</article>
+
+
+<article class="card highlight">
+  <header>
+    <span class="score score-high">77</span>
+    <a href="https://github.com/unitreerobotics/unitree_rl_mjlab" target="_blank" rel="noopener">
+      <strong>unitreerobotics/unitree_rl_mjlab</strong>
+    </a>
+  </header>
+  <div class="tags">
+    <span class="tag">Framework</span>
+    <span class="tag domain">Robotics</span>
+    <span class='tag stars'>★ 770</span>
+    <span class='tag date'>push 2026-12</span>
+  </div>
+  <p class="probleme">Train locomotion and motion-tracking policies for Unitree robots (GO2, G1, H1_2, H2, H2X, A2, AS2, R1) in MuJoCo simulation and deploy them to physical hardware. Provides abstractions and reference implementations for velocity tracking and whole-body motion imitation tasks.</p>
+  <p class="specificite"><em>Unitree Robotics (Hangzhou) develops the GO2, G1, H1_2, H2, and H2X quadruped and humanoid robots, which are the exclusive target platforms. This repository provides the official reference training and deployment framework for these robots.</em></p>
 </article>
 
 <h2>🤖 Spotlight: new Edge AI domain (15 repos)</h2>
@@ -273,26 +273,8 @@ Last pipeline run: 2026-12-22T16:04:36+00:00</p>
     <span class='tag stars'>★ 308</span>
     <span class='tag date'>push 2026-12</span>
   </div>
-  <p class="probleme">Deploy deep learning models efficiently on resource-constrained devices (mobile phones, embedded systems, edge devices) without third-party runtime dependencies. ncnn provides a lightweight inference engine optimized for CPU and Vulkan GPU execution with model conversion tools from PyTorch, ONNX, and Caffe.</p>
-  <p class="specificite"><em>ncnn is maintained by Tencent Youtu Lab (腾讯优图实验室), Tencent&#x27;s computer vision research group. The framework is deployed in production across multiple Tencent applications including WeChat (微信), QQ, and Pitu (天天P图), and targets mainstream ARM-based Android and iOS mobile devices widely used in China.</em></p>
-</article>
-
-
-<article class="card">
-  <header>
-    <span class="score score-high">75</span>
-    <a href="https://github.com/sophgo/LLM-TPU" target="_blank" rel="noopener">
-      <strong>sophgo/LLM-TPU</strong>
-    </a>
-  </header>
-  <div class="tags">
-    <span class="tag">Framework</span>
-    <span class="tag domain edge-ai">Edge AI</span>
-    <span class='tag stars'>★ 325</span>
-    <span class='tag date'>push 2026-12</span>
-  </div>
-  <p class="probleme">Deploy quantized generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo&#x27;s BM1684X/BM1688 TPU inference accelerators without manual layer-by-layer optimization; the project provides model converters (HuggingFace → bmodel), runtime stacks, and reference implementations for inference.</p>
-  <p class="specificite"><em>Sophgo (算能科技), a Beijing-based fabless chip company, maintains this project as the official inference stack for its BM1684X/BM1688 TPU accelerators; the BM-series are purpose-built for edge generative AI on x86 and ARM servers, as well as embedded appliances in Chinese IoT deployments.</em></p>
+  <p class="probleme">Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and Vulkan GPU inference with minimal memory footprint and tools to convert PyTorch, ONNX, and Caffe models to an optimized ncnn format.</p>
+  <p class="specificite"><em>Developed by Tencent Youtu Lab (腾讯优图实验室), Tencent&#x27;s computer vision research group. ncnn is deployed in Tencent&#x27;s large-scale applications including WeChat, QQ, Qzone, and Pitu (天天P图), indicating integration into China&#x27;s largest social and messaging ecosystem.</em></p>
 </article>
 
 
@@ -311,6 +293,24 @@ Last pipeline run: 2026-12-22T16:04:36+00:00</p>
   </div>
   <p class="probleme">Enable offline wake-word detection and speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud dependency. Provide pre-trained WakeNet and MultiNet models optimized for low memory and power consumption, with support for custom wake words and up to 200 commands.</p>
   <p class="specificite"><em>Espressif (Shanghai, fabless) designed the ESP32 and ESP32-S3 chips used as the sole target platforms. Wake words include Chinese voice assistant names (&#x27;天猫精灵&#x27; / Tmall Genie, &#x27;小爱同学&#x27; / Xiao Ai Tong Xue) and command examples are in Simplified Chinese (&#x27;打开空调&#x27;, &#x27;打开卧室灯&#x27;).</em></p>
+</article>
+
+
+<article class="card">
+  <header>
+    <span class="score score-high">75</span>
+    <a href="https://github.com/sophgo/LLM-TPU" target="_blank" rel="noopener">
+      <strong>sophgo/LLM-TPU</strong>
+    </a>
+  </header>
+  <div class="tags">
+    <span class="tag">Framework</span>
+    <span class="tag domain edge-ai">Edge AI</span>
+    <span class='tag stars'>★ 325</span>
+    <span class='tag date'>push 2026-12</span>
+  </div>
+  <p class="probleme">Deploy quantized generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo&#x27;s BM1684X/BM1688 TPU inference accelerators without manual layer-by-layer optimization; the project provides model converters (HuggingFace → bmodel), runtime stacks, and reference implementations for inference.</p>
+  <p class="specificite"><em>Sophgo (算能科技), a Beijing-based fabless chip company, maintains this project as the official inference stack for its BM1684X/BM1688 TPU accelerators; the BM-series are purpose-built for edge generative AI on x86 and ARM servers, as well as embedded appliances in Chinese IoT deployments.</em></p>
 </article>
 
 
@@ -353,24 +353,6 @@ Last pipeline run: 2026-12-22T16:04:36+00:00</p>
 <article class="card">
   <header>
     <span class="score score-high">60</span>
-    <a href="https://gitee.com/alibaba/MNN" target="_blank" rel="noopener">
-      <strong>alibaba/MNN</strong>
-    </a>
-  </header>
-  <div class="tags">
-    <span class="tag">Framework</span>
-    <span class="tag domain edge-ai">Edge AI</span>
-    <span class='tag stars'>★ 11</span>
-    <span class='tag date'>push 2026-12</span>
-  </div>
-  <p class="probleme">Provide an on-device inference engine for deep learning models on mobile and embedded systems, with support for LLM and diffusion model deployment without cloud dependency. MNN optimizes memory footprint and latency for resource-constrained devices (smartphones, IoT hardware).</p>
-  <p class="specificite"><em>Alibaba (Hangzhou) develops MNN for internal use across 30+ apps (Taobao, Tmall, Youku, DingTalk, Xianyu) covering 70+ scenarios. The framework targets both mainstream Android/iOS and Chinese LLMs (Qwen series, Baichuan).</em></p>
-</article>
-
-
-<article class="card">
-  <header>
-    <span class="score score-high">60</span>
     <a href="https://github.com/sophgo/sophon-sail" target="_blank" rel="noopener">
       <strong>sophgo/sophon-sail</strong>
     </a>
@@ -383,6 +365,24 @@ Last pipeline run: 2026-12-22T16:04:36+00:00</p>
   </div>
   <p class="probleme">Provides a unified C++ and Python API layer for deploying deep-learning inference on SOPHON TPUs, abstracting hardware acceleration for video decoding, image preprocessing, and model inference.</p>
   <p class="specificite"><em>SAIL targets Sophgo&#x27;s BM1684/BM1684X/BM1688 TPU inference SoCs (ARM Cortex-A) and CV180x/CV181x/SG200x vision SoCs (T-Head C906 RISC-V cores), enabling deployment of deep-learning models on Sophgo&#x27;s proprietary accelerators for edge inference in Chinese embedded and industrial applications.</em></p>
+</article>
+
+
+<article class="card">
+  <header>
+    <span class="score score-high">60</span>
+    <a href="https://gitee.com/alibaba/MNN" target="_blank" rel="noopener">
+      <strong>alibaba/MNN</strong>
+    </a>
+  </header>
+  <div class="tags">
+    <span class="tag">Framework</span>
+    <span class="tag domain edge-ai">Edge AI</span>
+    <span class='tag stars'>★ 11</span>
+    <span class='tag date'>push 2026-12</span>
+  </div>
+  <p class="probleme">Deploy deep learning models for inference and training on mobile devices, embedded systems, and IoT hardware with minimal memory and power consumption. MNN provides an on-device inference engine that avoids cloud round-trips for latency-sensitive tasks like real-time video processing, image search, and recommendation systems.</p>
+  <p class="specificite"><em>MNN is Alibaba&#x27;s proprietary inference engine, deployed across 30+ Alibaba apps (Taobao, Tmall, Youku, DingTalk, Xianyu) covering 70+ scenarios including live-stream, short-video, and recommendation systems. The framework integrates with Chinese LLM models (Qwen, Baichuan, Zhipu) and includes apps like MNN TaoAvatar for offline multimodal AI with Chinese ASR/TTS.</em></p>
 </article>
 
 

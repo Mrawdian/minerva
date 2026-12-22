@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>openLuat/LuatOS — Minerva (FR)</title>
-<meta name="description" content="Activer les scripts Lua sur les modules cellulaires et Wi-Fi (série Air780, Air8000) et certains MCU pour prototyper rapidement les microprogrammes IoT sans développement C/C++. Abstrait l&#x27;hétérogéné…">
+<meta name="description" content="Fournir un environnement d&#x27;exécution de scripts basé sur Lua pour les modules cellulaires/Wi-Fi et les microcontrôleurs, permettant le prototypage rapide de microprogrammes IoT sans cycles de compila…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/openluat-luatos.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/openluat-luatos.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/openluat-luatos.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="openLuat/LuatOS — Minerva (FR)">
-<meta property="og:description" content="Activer les scripts Lua sur les modules cellulaires et Wi-Fi (série Air780, Air8000) et certains MCU pour prototyper rapidement les microprogrammes IoT sans développement C/C++. Abstrait l&#x27;hétérogéné…">
+<meta property="og:description" content="Fournir un environnement d&#x27;exécution de scripts basé sur Lua pour les modules cellulaires/Wi-Fi et les microcontrôleurs, permettant le prototypage rapide de microprogrammes IoT sans cycles de compila…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/openluat-luatos.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="openLuat/LuatOS — Minerva (FR)">
-<meta name="twitter:description" content="Activer les scripts Lua sur les modules cellulaires et Wi-Fi (série Air780, Air8000) et certains MCU pour prototyper rapidement les microprogrammes IoT sans développement C/C++. Abstrait l&#x27;hétérogéné…">
+<meta name="twitter:description" content="Fournir un environnement d&#x27;exécution de scripts basé sur Lua pour les modules cellulaires/Wi-Fi et les microcontrôleurs, permettant le prototypage rapide de microprogrammes IoT sans cycles de compila…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Activer les scripts Lua sur les modules cellulaires et Wi-Fi (série Air780, Air8000) et certains MCU pour prototyper rapidement les microprogrammes IoT sans développement C/C++. Abstrait l&#x27;hétérogénéité matérielle via des API Lua unifiées couvrant 74 bibliothèques principales et 55 bibliothèques d&#x27;extension.</p>
+      <p class="lede">Fournir un environnement d&#x27;exécution de scripts basé sur Lua pour les modules cellulaires/Wi-Fi et les microcontrôleurs, permettant le prototypage rapide de microprogrammes IoT sans cycles de compilation C/C++. Hezhou les regroupe avec ses propres modules cellulaires Air78x/Air810x et Wi-Fi.</p>
       <h2>Comment ça marche</h2>
-      <p>LuatOS est un noyau d&#x27;exécution basé sur Lua 5.3 (source dans le dossier `lua/`) étendu avec plus de 1000 API Lua pour le réseau, GPIO, UART, SPI, ADC et l&#x27;intégration cloud (source dans `components/` et `script/`). Le dossier `luat/` contient le framework principal ; `module/` contient les images microprogrammes et les démos pour les lignes de produits Hezhou Air780E (LTE Cat-M/NB-IoT), Air8000 (Wi-Fi + BLE) et Air8101 (MCU). L&#x27;outil CLI multiplateforme (luatos-cli) gère le chargement. Les cibles supportées couvrent ARM (MCU Air78x, Air81x) et potentiellement d&#x27;autres architectures ; les détails CPU exacts ne sont pas spécifiés dans le README.</p>
+      <p>LuatOS encapsule Lua 5.3 (modifié par Hezhou) avec ~74 bibliothèques centrales et ~55 bibliothèques d&#x27;extension (~1000 API au total) pour le contrôle des appareils, les réseaux et l&#x27;abstraction des périphériques. Le framework principal (dossier luat) gère l&#x27;ordonnancement des tâches et la dispatch des événements ; le dossier components contient les liaisons Lua pour Wi-Fi, LTE, GPIO, UART, SPI, I2C et le stockage. Cibles supportées : série Air8000/Air8101/Air780E de Hezhou (SoCs cellulaires/Wi-Fi), plus les ports communautaires vers ESP32-C3 (RISC-V) et un simulateur PC. Le système de compilation utilise GitHub Actions ; le flashage via Luatools propriétaire.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Hezhou (合宙通信), fournisseur de modules basé à Shanghai, fournit la série Air780E (modems LTE Cat-M/NB-IoT) et les familles Air8000/Air8101 comme cibles principales. Les couches microprogrammes et API sont adaptées à ces lignes de modules cellulaires et Wi-Fi Hezhou, avec support hérité pour Air724UG (génération antérieure).</p>
+      <p>Hezhou (fabricant shanghaïen de modules cellulaires) développe et maintient LuatOS comme couche de script native pour son Air780E (module LTE Cat.1 bis) et la série Air8000/Air8101. Le projet cible la pile matérielle propre de Hezhou, bien qu&#x27;il supporte également des SoCs tiers comme ESP32-C3.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">MicroPython (open source), CircuitPython, Mongoose OS</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">MicroPython (open source), CircuitPython, Arduino</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>

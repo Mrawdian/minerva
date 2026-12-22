@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_rl_gym — Minerva (FR)</title>
-<meta name="description" content="Fournit un framework d&#x27;entraînement par apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree, permettant l&#x27;entraînement de politiques dans NVIDIA Isaac Gym et le déploieme…">
+<meta name="description" content="Entraîner des politiques d&#x27;apprentissage par renforcement pour des robots bipèdes Unitree (Go2, B2, H1, G1) en simulation à l&#x27;aide d&#x27;Isaac Gym, puis déployer les politiques entraînées sur du matériel…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-gym.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-gym.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-gym.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_rl_gym — Minerva (FR)">
-<meta property="og:description" content="Fournit un framework d&#x27;entraînement par apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree, permettant l&#x27;entraînement de politiques dans NVIDIA Isaac Gym et le déploieme…">
+<meta property="og:description" content="Entraîner des politiques d&#x27;apprentissage par renforcement pour des robots bipèdes Unitree (Go2, B2, H1, G1) en simulation à l&#x27;aide d&#x27;Isaac Gym, puis déployer les politiques entraînées sur du matériel…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-gym.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_rl_gym — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un framework d&#x27;entraînement par apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree, permettant l&#x27;entraînement de politiques dans NVIDIA Isaac Gym et le déploieme…">
+<meta name="twitter:description" content="Entraîner des politiques d&#x27;apprentissage par renforcement pour des robots bipèdes Unitree (Go2, B2, H1, G1) en simulation à l&#x27;aide d&#x27;Isaac Gym, puis déployer les politiques entraînées sur du matériel…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un framework d&#x27;entraînement par apprentissage par renforcement pour les robots quadrupèdes et humanoïdes Unitree, permettant l&#x27;entraînement de politiques dans NVIDIA Isaac Gym et le déploiement sur simulateurs (MuJoCo) et robots physiques via le SDK Unitree.</p>
+      <p class="lede">Entraîner des politiques d&#x27;apprentissage par renforcement pour des robots bipèdes Unitree (Go2, B2, H1, G1) en simulation à l&#x27;aide d&#x27;Isaac Gym, puis déployer les politiques entraînées sur du matériel physique ou d&#x27;autres simulateurs via un flux de travail Sim2Real standard.</p>
       <h2>Comment ça marche</h2>
-      <p>Basé sur legged_gym (ETH Zurich RSL), le framework utilise NVIDIA Isaac Gym pour l&#x27;entraînement RL avec algorithmes rsl_rl, MuJoCo pour la validation sim-to-sim, et unitree_sdk2_python pour le déploiement sur robot réel. L&#x27;entraînement cible les quadrupèdes (Go2) et humanoïdes (H1, G1) avec des scripts Python pour les phases train, play et deploy. Le déploiement supporte à la fois l&#x27;inférence basée sur Python sur les interfaces réseau DDS/UDP et les wrappers binaires C++ compilés via CMake.</p>
+      <p>Le framework étend legged_gym de l&#x27;ETH Zurich avec des configurations spécifiques aux robots (définitions des tâches, paramètres du terrain, fonctions de récompense) pour les quadrupèdes et humanoïdes Unitree. L&#x27;entraînement s&#x27;exécute dans NVIDIA Isaac Gym avec des algorithmes d&#x27;apprentissage par renforcement basés sur PyTorch (rsl_rl). Les politiques sont validées dans MuJoCo via deploy_mujoco pour le transfert sim-to-sim, puis déployées sur les robots réels via deploy_real (Python + unitree_sdk2_python sur DDS pour les robots plus récents, ou UDP pour les modèles hérités) et des wrappers C++ optionnels. Langage principal : Python pour l&#x27;entraînement/inférence ; C++ pour le déploiement matériel temps réel.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (Hangzhou) fabrique les robots quadrupèdes/humanoïdes Go2, B2, H1, G1 et autres ; ce dépôt fournit le pipeline officiel d&#x27;entraînement RL intégré au SDK2 propriétaire Unitree pour communiquer avec ces robots via DDS.</p>
+      <p>Unitree Robotics (Hangzhou) développe les robots Go2, H1, G1 et B2 que ce codebase cible. Le pipeline de déploiement intègre unitree_sdk2_python d&#x27;Unitree pour communiquer avec ces robots sur DDS.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Workflows RL Isaac Sim (NVIDIA), frameworks Learning from Demonstrations dans MuJoCo</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Isaac Lab (NVIDIA), Gym + baselines3 / Stable-Baselines3, paquets ROS MobileRobots</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit une interface de contrôleur C++ pour la main dextère RH56 d&#x27;Unitree (fabriquée par Inspire Robots), permettant la commande moteur au niveau des articulations et la télémétrie d&#x27;état sur communication série/DDS pour l&#x27;intégration avec les humanoïdes Unitree H1 et G1.</p></a>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-uni-calib.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/uni_calib</h4><p>Simplifier l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, main-œil) pour robots Unitree via un établi basé sur navigateur qui automatise la capture d&#x27;images, exécute des algorithmes d&#x27;étalonnage et déploie les résultats sur le robot en un clic.</p></a>
 <a class="rc" href="unitreerobotics-r1-7a.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
   <h4>unitreerobotics/R1-7A</h4><p>Activer la téléopération et la collecte de données d&#x27;apprentissage par imitation pour les manipulateurs monobar et double-bras Unitree R1-7A en utilisant des contrôleurs de main PICO VR, avec enregistrement multi-caméra synchronisé et relecture de trajectoire en simulation ou sur matériel réel.</p></a>
-<a class="rc" href="unitreerobotics-uni-calib.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/uni_calib</h4><p>Simplifier l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, main-œil) pour robots Unitree via un établi basé sur navigateur qui automatise la capture d&#x27;images, exécute des algorithmes d&#x27;étalonnage et déploie les résultats sur le robot en un clic.</p></a></div></section>
+<a class="rc" href="unitreerobotics-dfx-inspire-service.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/dfx_inspire_service</h4><p>Fournit une interface de contrôleur C++ pour la main dextère RH56 d&#x27;Unitree (fabriquée par Inspire Robots), permettant la commande moteur au niveau des articulations et la télémétrie d&#x27;état sur communication série/DDS pour l&#x27;intégration avec les humanoïdes Unitree H1 et G1.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** IoT
 **Relevance score:** 72/100
-**Problem solved:** Enable Lua scripting on cellular and Wi-Fi modules (Air780, Air8000 series) and select MCUs to rapidly prototype IoT firmware without C/C++ development. Abstracts hardware heterogeneity via unified Lua APIs covering 74 core libraries and 55 extension libraries.
-**How it works:** LuatOS is a Lua 5.3-based runtime kernel (source in `lua/` folder) extended with 1000+ Lua APIs for networking, GPIO, UART, SPI, ADC, and cloud integration (source in `components/` and `script/`). The `luat/` folder contains the core framework; `module/` holds firmware images and demos for Hezhou Air780E (LTE Cat-M/NB-IoT), Air8000 (Wi-Fi + BLE), and Air8101 (MCU) product lines. Cross-platform CLI tool (luatos-cli) handles flashing. Supported targets span ARM (Air78x, Air81x MCUs) and potentially other architectures; exact CPU details not specified in README.
-**Chinese specificity:** Hezhou (合宙通信), Shanghai-based module vendor, provides the Air780E series (LTE Cat-M/NB-IoT modems) and Air8000/Air8101 families as primary targets. The firmware and API layers are tailored to these Hezhou cellular and Wi-Fi module lineups, with legacy support for Air724UG (previous generation).
-**Western equivalent:** MicroPython (open source), CircuitPython, Mongoose OS
+**Problem solved:** Provide a Lua-based scripting runtime for cellular/Wi-Fi modules and MCUs, allowing rapid prototyping of IoT firmware without C/C++ compilation cycles. Hezhou bundles this with its own Air78x/Air810x cellular and Wi-Fi modules.
+**How it works:** LuatOS wraps Lua 5.3 (modified by Hezhou) with ~74 core libraries and ~55 extension libraries (~1000 APIs total) for device control, networking, and peripheral abstraction. The core framework (luat folder) handles task scheduling and event dispatch; components folder contains Lua bindings for Wi-Fi, LTE, GPIO, UART, SPI, I2C, and storage. Supported targets: Hezhou's Air8000/Air8101/Air780E series (cellular/Wi-Fi SoCs), plus community ports to ESP32-C3 (RISC-V) and a PC simulator. Build system uses GitHub Actions; flashing via proprietary Luatools.
+**Chinese specificity:** Hezhou (Shanghai-based maker of cellular modules) develops and maintains LuatOS as the native scripting layer for its Air780E (LTE Cat.1 bis module) and Air8000/Air8101 series. The project targets Hezhou's own hardware stack, though it also supports third-party SoCs like ESP32-C3.
+**Western equivalent:** MicroPython (open source), CircuitPython, Arduino (Arduino)
 **Maturity:** Stable (★ 1916 on Gitee, 540 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **Gitee:** https://gitee.com/openLuat/LuatOS

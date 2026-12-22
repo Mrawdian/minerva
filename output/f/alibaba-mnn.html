@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alibaba/MNN — Minerva</title>
-<meta name="description" content="Provide an on-device inference engine for deep learning models on mobile and embedded systems, with support for LLM and diffusion model deployment without cloud dependency. MNN optimizes memory footp…">
+<meta name="description" content="Deploy deep learning models for inference and training on mobile devices, embedded systems, and IoT hardware with minimal memory and power consumption. MNN provides an on-device inference engine that…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/alibaba-mnn.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/alibaba-mnn.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/alibaba-mnn.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="alibaba/MNN — Minerva">
-<meta property="og:description" content="Provide an on-device inference engine for deep learning models on mobile and embedded systems, with support for LLM and diffusion model deployment without cloud dependency. MNN optimizes memory footp…">
+<meta property="og:description" content="Deploy deep learning models for inference and training on mobile devices, embedded systems, and IoT hardware with minimal memory and power consumption. MNN provides an on-device inference engine that…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/alibaba-mnn.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="alibaba/MNN — Minerva">
-<meta name="twitter:description" content="Provide an on-device inference engine for deep learning models on mobile and embedded systems, with support for LLM and diffusion model deployment without cloud dependency. MNN optimizes memory footp…">
+<meta name="twitter:description" content="Deploy deep learning models for inference and training on mobile devices, embedded systems, and IoT hardware with minimal memory and power consumption. MNN provides an on-device inference engine that…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,11 +199,11 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide an on-device inference engine for deep learning models on mobile and embedded systems, with support for LLM and diffusion model deployment without cloud dependency. MNN optimizes memory footprint and latency for resource-constrained devices (smartphones, IoT hardware).</p>
+      <p class="lede">Deploy deep learning models for inference and training on mobile devices, embedded systems, and IoT hardware with minimal memory and power consumption. MNN provides an on-device inference engine that avoids cloud round-trips for latency-sensitive tasks like real-time video processing, image search, and recommendation systems.</p>
       <h2>How it works</h2>
-      <p>MNN is a C++ inference framework with multi-backend support (CPU, GPU, Qualcomm Hexagon DSP). The core engine includes model quantization (INT4/W4A16 QAT), operator fusion, and memory optimization. MNN-LLM wraps popular LLMs (Qwen, Baichuan, Zhipu, LLAMA) for on-device execution. MNN-Diffusion provides Stable Diffusion inference. The framework exposes C++ and Python APIs. MNN-Pocket-0.3B is a 300M-parameter instruction-following LM fine-tuned for mobile deployment, achieving 350 tok/s on iPhone.</p>
+      <p>MNN is a C++ inference framework with multi-backend support (CPU, GPU, NPU, Hexagon DSP). It includes MNN-LLM for language model deployment (supports Qwen, Baichuan, Zhipu, Llama), MNN-Diffusion for stable diffusion inference, and model quantization tools (INT4 QAT mentioned for 300M-param models achieving 350 tok/s on ARM devices). The codebase supports Android, iOS, and embedded Linux targets. MNN-Pocket-0.3B is a 300M-parameter instruction-following model optimized for mobile: INT4 quantized binary occupies 173 MB and runs on iPhone.</p>
       <h2>Chinese specificity</h2>
-      <p>Alibaba (Hangzhou) develops MNN for internal use across 30+ apps (Taobao, Tmall, Youku, DingTalk, Xianyu) covering 70+ scenarios. The framework targets both mainstream Android/iOS and Chinese LLMs (Qwen series, Baichuan).</p>
+      <p>MNN is Alibaba&#x27;s proprietary inference engine, deployed across 30+ Alibaba apps (Taobao, Tmall, Youku, DingTalk, Xianyu) covering 70+ scenarios including live-stream, short-video, and recommendation systems. The framework integrates with Chinese LLM models (Qwen, Baichuan, Zhipu) and includes apps like MNN TaoAvatar for offline multimodal AI with Chinese ASR/TTS.</p>
       <h2 class="key">Western equivalent</h2>
       <div class="keyblock"><p style="margin:0">ONNX Runtime (Microsoft), MediaPipe</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>

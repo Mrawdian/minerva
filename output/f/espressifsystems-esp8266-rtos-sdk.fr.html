@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/ESP8266_RTOS_SDK — Minerva (FR)</title>
-<meta name="description" content="Fournit un SDK RTOS hérité pour le microcontrôleur Wi-Fi Xtensa single-core ESP8266. Le dépôt maintient l&#x27;API et les pilotes spécifiques à l&#x27;ESP8266, bien qu&#x27;Espressif envisage une migration éventuel…">
+<meta name="description" content="Fournit un SDK et une chaîne d&#x27;outils basés sur RTOS pour développer le firmware de l&#x27;ESP8266 (SoC Wi-Fi Xtensa L106 single-core). Le dépôt est désormais en mode maintenance ; les versions v3.x adopt…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp8266-rtos-sdk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp8266-rtos-sdk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp8266-rtos-sdk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/ESP8266_RTOS_SDK — Minerva (FR)">
-<meta property="og:description" content="Fournit un SDK RTOS hérité pour le microcontrôleur Wi-Fi Xtensa single-core ESP8266. Le dépôt maintient l&#x27;API et les pilotes spécifiques à l&#x27;ESP8266, bien qu&#x27;Espressif envisage une migration éventuel…">
+<meta property="og:description" content="Fournit un SDK et une chaîne d&#x27;outils basés sur RTOS pour développer le firmware de l&#x27;ESP8266 (SoC Wi-Fi Xtensa L106 single-core). Le dépôt est désormais en mode maintenance ; les versions v3.x adopt…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp8266-rtos-sdk.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/ESP8266_RTOS_SDK — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un SDK RTOS hérité pour le microcontrôleur Wi-Fi Xtensa single-core ESP8266. Le dépôt maintient l&#x27;API et les pilotes spécifiques à l&#x27;ESP8266, bien qu&#x27;Espressif envisage une migration éventuel…">
+<meta name="twitter:description" content="Fournit un SDK et une chaîne d&#x27;outils basés sur RTOS pour développer le firmware de l&#x27;ESP8266 (SoC Wi-Fi Xtensa L106 single-core). Le dépôt est désormais en mode maintenance ; les versions v3.x adopt…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un SDK RTOS hérité pour le microcontrôleur Wi-Fi Xtensa single-core ESP8266. Le dépôt maintient l&#x27;API et les pilotes spécifiques à l&#x27;ESP8266, bien qu&#x27;Espressif envisage une migration éventuelle vers le framework ESP-IDF unifié après v3.0.</p>
+      <p class="lede">Fournit un SDK et une chaîne d&#x27;outils basés sur RTOS pour développer le firmware de l&#x27;ESP8266 (SoC Wi-Fi Xtensa L106 single-core). Le dépôt est désormais en mode maintenance ; les versions v3.x adoptent une structure de style esp-idf pour maintenir un alignement plus étroit avec la famille SDK ESP32.</p>
       <h2>Comment ça marche</h2>
-      <p>ESP8266_RTOS_SDK est le SDK officiel de l&#x27;ESP8266 d&#x27;Espressif (single-core Xtensa L106, Wi-Fi 4). Il inclut une branche master pour l&#x27;intégration et des branches de publication pour les correctifs de production. Le dépôt regroupe FreeRTOS, lwIP, mbedTLS, SPIFFS et d&#x27;autres bibliothèques tierces ; la compilation nécessite la chaîne d&#x27;outils GCC Xtensa LX106 (v4.8.5 pour SDK &lt;3.0, v8.4.0 pour v3.0+). Le développement utilise un système de compilation basé sur Makefile (make menuconfig). V3.0 adoptera la structure du framework esp-idf pour s&#x27;aligner avec l&#x27;écosystème multi-core ESP32.</p>
+      <p>Le SDK est construit sur FreeRTOS, lwIP et mbedTLS ; il inclut les pilotes Wi-Fi, la pile TCP/IP et les pilotes périphériques pour l&#x27;ESP8266. Le développement utilise la chaîne d&#x27;outils GCC xtensa-lx106-elf (v8.4.0 pour SDK v3.x, v4.8.5 pour les versions antérieures). Le projet est organisé en branches master (intégration) et release ; v3.x cible le framework de style esp-idf tandis que les versions antérieures utilisent l&#x27;architecture héritée. Le système de build utilise Make.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (Shanghai, fabless) a conçu l&#x27;ESP8266 et maintient ce SDK open-source. L&#x27;ESP8266 est omniprésent dans les projets IoT et de loisir chinois ; ce dépôt est la source canonique pour le développement de firmware sur la puce.</p>
+      <p>Espressif Systems (Shanghai, fabless) a conçu la puce ESP8266. Le SDK est le moyen officiel et principal de développer des applications pour ce module Wi-Fi chinois largement déployé utilisé dans les appareils IoT grand public et les dispositifs périphériques industriels à travers l&#x27;Asie.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Zephyr (Linux Foundation)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF5 SDK, Pico SDK (Raspberry Pi), STM32Cube (STMicroelectronics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
