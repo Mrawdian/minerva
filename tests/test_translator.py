@@ -632,3 +632,39 @@ def test_normalize_equivalents():
     assert n("Boston Dynamics SDK, Spot SDK (Boston Dynamics)") == "Boston Dynamics SDK"
     assert n("None — vendor-specific boot chain") == "None — vendor-specific boot chain"
     assert n("Google Cloud IoT Core (Google)").startswith("None — ")
+
+
+# ─── Curated per-repository notes (2026-12-23) ───────────────────────────────
+
+def test_repo_notes_reach_the_prompt_and_equivalent_is_curated(monkeypatch):
+    captured = []
+
+    class _Block:
+        text = ('{"substance": "ok", "domaine": "Robotics", "probleme_resolu": "p", '
+                '"comment_ca_marche": "c", "specificite_chinoise": "s", "type": "Library", '
+                '"equivalent_occidental": "Boston Dynamics Spot SDK, ANYmal ROS2 integration"}')
+
+    class _Resp:
+        content = [_Block()]
+
+    class _Messages:
+        def create(self, **kwargs):
+            captured.append(kwargs)
+            return _Resp()
+
+    class _Client:
+        def __init__(self, **kwargs):
+            self.messages = _Messages()
+
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    monkeypatch.setattr(translator, "Anthropic", _Client)
+    repo = {"full_name": "unitreerobotics/unitree_ros2", "description": "ROS2 support",
+            "stargazers_count": 900, "forks_count": 200,
+            "pushed_at": "2026-11-01T00:00:00+00:00", "_minerva_source": "github"}
+    fiche_en, _ = translator.generate_fiche_pair(repo, "# readme", _PAIR_SCORE)
+
+    prompt = captured[0]["messages"][0]["content"]
+    assert "does NOT wrap or depend on unitree_sdk2" in prompt
+    assert "**Western equivalent:** spot_ros2" in fiche_en
+    assert translator.get_repo_notes("UnitreeRobotics/Unitree_ROS2")["equivalent"] == "spot_ros2"
+    assert translator.get_repo_notes("acme/unknown") == {}

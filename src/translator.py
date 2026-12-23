@@ -264,6 +264,56 @@ _CITIES = ("Shanghai", "Beijing", "Shenzhen", "Hangzhou", "Nanjing", "Dongguan",
            "Hefei", "Tianjin", "Chongqing", "Hong Kong", "Taipei", "Hsinchu")
 
 
+# ─── Curated per-repository notes (2026-12-23) ──────────────────────────────
+# Each entry was checked against the repository itself (README, build files,
+# directory layout) after a fact-check found 7 of the 8 most-used Unitree
+# fiches wrong on points a user of the repo spots at once (unitree_ros2
+# described as a wrapper around unitree_sdk2 when its README says the
+# opposite; unitree_lerobot called a fork). "notes" is injected into the
+# prompt and overrides the README excerpt and the model's own knowledge;
+# "equivalent", when present, is written verbatim to the fiche.
+REPO_NOTES: dict[str, dict[str, str]] = {
+    "unitreerobotics/unitree_rl_gym": {
+        "notes": "Supported robots are Go2, H1, H1_2 and G1 only (no B2). It is Unitree's adaptation of legged_gym (ETH Zurich, Robotic Systems Lab) and trains in NVIDIA Isaac Gym; MuJoCo is used only for sim-to-sim checks. Real deployment uses unitree_sdk2_python over DDS only: there is no UDP path. The only C++ code is one G1 LibTorch deployment example; Python is the main deployment path.",
+        "equivalent": "None — it is Unitree's own adaptation of legged_gym (ETH Zurich)",
+    },
+    "unitreerobotics/unitree_sdk2": {
+        "notes": "The library is shipped as a prebuilt static binary for x86_64 and aarch64 (no library sources in the repository); CMake only builds the examples and installs it. It is an SDK (Type: Library). Communication is DDS (CycloneDDS).",
+        "equivalent": "Spot SDK (Boston Dynamics)",
+    },
+    "unitreerobotics/unitree_rl_lab": {
+        "notes": "It is a set of Unitree robot tasks built on NVIDIA Isaac Lab. Training runs in Isaac Lab; unitree_mujoco is used only for sim-to-sim validation of the compiled C++ controller before real deployment.",
+        "equivalent": "None — it is Unitree's task package for Isaac Lab (NVIDIA)",
+    },
+    "unitreerobotics/unitree_mujoco": {
+        "notes": "It is a simulator built on MuJoCo (Google DeepMind) that exposes the same DDS interface as the real robots, so programs written with unitree_sdk2, unitree_sdk2_python or unitree_ros2 run against it unchanged. DDS / CycloneDDS is an open standard and open source: only the message definitions are Unitree's. Do not state any CPU-architecture restriction.",
+    },
+    "unitreerobotics/xr_teleoperate": {
+        "notes": "BrainCo is a supported dexterous hand (an end-effector), alongside Unitree Dex1-1, Dex3-1 and Inspire hands — it is not an input device. Input modes are XR hand tracking or XR controller tracking. The code builds on OpenTeleVision / TeleVision (UC San Diego), Vuer and dex-retargeting. WebRTC video is optional.",
+        "equivalent": "None — it builds on OpenTeleVision (UC San Diego) and adapts it to Unitree humanoids",
+    },
+    "unitreerobotics/unitree_ros2": {
+        "notes": "It does NOT wrap or depend on unitree_sdk2. Unitree robots speak CycloneDDS natively, and ROS 2 also runs on DDS, so ROS 2 messages talk to the robot directly, 'without wrapping the SDK interface' (README). The repository only provides ROS 2 message packages (unitree_go, unitree_hg, unitree_api) and examples; there is no bridge or adapter process.",
+        "equivalent": "spot_ros2",
+    },
+    "unitreerobotics/unitree_lerobot": {
+        "notes": "It is NOT a fork of LeRobot: upstream huggingface/lerobot is included as a git submodule, with Unitree's own conversion and evaluation code beside it. It does not collect data: collection is done by the separate teleoperation repository (xr_teleoperate, formerly avp_teleoperate). This repository converts that data to the LeRobot dataset format, trains policies, and evaluates them on a G1 (real robot or unitree_sim_isaaclab); conversion also covers Z1 arms.",
+        "equivalent": "None — it is Unitree's integration layer for LeRobot (Hugging Face)",
+    },
+    "unitreerobotics/unitree_rl_mjlab": {
+        "notes": "Supported robots are GO2, A2, AS2, G1, R1, H1_2, H2 and H2X. It is built on mjlab (the mujocolab project: an Isaac Lab-style API on MuJoCo-Warp). Isaac Gym is an NVIDIA product and is not used here. ETH Zurich's lab is the Robotic Systems Lab.",
+        "equivalent": "None — it is Unitree's task package for mjlab",
+    },
+}
+
+
+_REPO_NOTES_LC = {k.lower(): v for k, v in REPO_NOTES.items()}
+
+
+def get_repo_notes(full_name: str) -> dict[str, str]:
+    return _REPO_NOTES_LC.get((full_name or "").lower(), {})
+
+
 def unsupported_cities(text: str, *context: str) -> list[str]:
     """Cities stated in `text` that appear in none of the `context` strings
     (curated org facts, README, description) — i.e. guessed headquarters."""
@@ -834,6 +884,7 @@ def _call_claude_for_fiche(
                 f"EMBEDDING HINT (cosine similarity, often wrong for SDK repos): domain = {dom}.\n\n"
             )
         host = "GitHub" if source == "github" else "Gitee"
+        repo_notes = get_repo_notes(repo_name).get("notes", "")
         if source == "github":
             host_note = "This repository is hosted on GitHub."
         else:
@@ -858,6 +909,9 @@ DETECTED CHIPSETS (Hi*, RK*, STM32*, ESP32*, GD32*, MM32*, Air*):
 
 ORG FACTS (curated, trustworthy — the ONLY source of company identity besides the README):
 {org_context if org_context else "(none on file — do not state headquarters, ownership or subsidiaries)"}
+
+REPO NOTES (curated, checked against this repository — they OVERRIDE the README excerpt and your own knowledge; never contradict them):
+{repo_notes if repo_notes else "(none on file)"}
 {retry_note}
 ---
 
@@ -1170,6 +1224,9 @@ def generate_fiche_pair(repo: dict, readme: str | None,
         # or ports (legged_gym for unitree_rl_gym, Crazyflie for esp-drone).
         upstream_hints=f"{full_name.split('/', 1)[-1]} {description} {readme or ''}",
     )
+    curated_equivalent = get_repo_notes(full_name).get("equivalent")
+    if curated_equivalent:
+        llm_en["equivalent_occidental"] = curated_equivalent
 
     if llm_en.get("substance") == "insufficient":
         log.info(f"Fiche écartée (substance insuffisante selon le LLM) : {full_name}")
