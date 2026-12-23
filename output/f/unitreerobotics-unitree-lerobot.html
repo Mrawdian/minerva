@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_lerobot — Minerva</title>
-<meta name="description" content="Adapt the LeRobot imitation-learning framework to train and validate policies on Unitree humanoid and dexterous-hand data, converting proprietary collection formats to LeRobot&#x27;s dataset structure and…">
+<meta name="description" content="Enable training and deployment of imitation-learning policies on Unitree humanoid and dexterous-hand robots using the LeRobot framework, with data conversion from Unitree&#x27;s teleoperation format and r…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-lerobot.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-lerobot.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-lerobot.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_lerobot — Minerva">
-<meta property="og:description" content="Adapt the LeRobot imitation-learning framework to train and validate policies on Unitree humanoid and dexterous-hand data, converting proprietary collection formats to LeRobot&#x27;s dataset structure and…">
+<meta property="og:description" content="Enable training and deployment of imitation-learning policies on Unitree humanoid and dexterous-hand robots using the LeRobot framework, with data conversion from Unitree&#x27;s teleoperation format and r…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-lerobot.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_lerobot — Minerva">
-<meta name="twitter:description" content="Adapt the LeRobot imitation-learning framework to train and validate policies on Unitree humanoid and dexterous-hand data, converting proprietary collection formats to LeRobot&#x27;s dataset structure and…">
+<meta name="twitter:description" content="Enable training and deployment of imitation-learning policies on Unitree humanoid and dexterous-hand robots using the LeRobot framework, with data conversion from Unitree&#x27;s teleoperation format and r…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,11 +199,11 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Adapt the LeRobot imitation-learning framework to train and validate policies on Unitree humanoid and dexterous-hand data, converting proprietary collection formats to LeRobot&#x27;s dataset structure and evaluating trained models on real G1 robots.</p>
+      <p class="lede">Enable training and deployment of imitation-learning policies on Unitree humanoid and dexterous-hand robots using the LeRobot framework, with data conversion from Unitree&#x27;s teleoperation format and real-robot evaluation on G1.</p>
       <h2>How it works</h2>
-      <p>The repository wraps LeRobot (Python, PyTorch) as a git submodule and adds Unitree-specific modules: `utils/` for data conversion from Unitree teleoperation datasets, and `eval_robot/` for inference on G1 hardware via unitree_sdk2_python (DDS-based communication). Policies supported include pi05 and groot from LeRobot. Evaluation includes simulation verification via unitree_sim_isaaclab (NVIDIA Isaac Lab). The codebase targets Unitree G1 humanoid, Dex1/Dex3 dexterous hands, Z1 arms, and legacy Inspire1/BrainCo hands.</p>
+      <p>The repository wraps Hugging Face&#x27;s LeRobot (included as a git submodule at commit 0878c68) with Unitree-specific modules: a data-conversion utility (utils/) that transforms teleoperation JSON + images into LeRobot dataset v3.0 format, and an inference harness (eval_robot/) that runs trained policies on a G1 humanoid via unitree_sdk2_python over DDS. Policies supported include Diffusion Policy, PI05, and GRooT. Main languages are Python and C++; dependencies include LeRobot (PyTorch), unitree_sdk2_python (DDS client), and optionally unitree_sim_isaaclab for sim validation.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (Hangzhou) is a leading manufacturer of quadruped and humanoid robots (Go1, Go2, A1, B1, B2, H1, G1) and dexterous end-effectors. This repository integrates training pipelines for Unitree&#x27;s proprietary teleoperation data, using their open-source unitree_sdk2_python SDK which communicates via DDS, and validates policies on real Unitree hardware unavailable outside their ecosystem.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures the G1 humanoid, the Z1 arm, and dexterous hands (Dex1, Dex3) with proprietary actuators; this repository integrates those platforms&#x27; motion capture and control via the company&#x27;s unitree_sdk2_python DDS middleware. Support for third-party hands (Inspire RH56, BrainCo) is also included.</p>
       <h2 class="key">Western equivalent</h2>
       <div class="keyblock"><p style="margin:0">None — it is Unitree&#x27;s integration layer for LeRobot (Hugging Face)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
@@ -220,10 +220,10 @@ aside .src:hover{background:var(--signal-2)}
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-rl-lab.html"><div class="t"><span class="s tnum">score 76</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
   <h4>unitreerobotics/unitree_rl_lab</h4><p>Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA Isaac Lab, enabling policy development and sim-to-real transfer via compiled C++ controllers.</p></a>
-<a class="rc" href="unitreerobotics-unitree-rl-mjlab.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Train reinforcement learning policies for Unitree legged and humanoid robots using MuJoCo physics simulation, then deploy trained policies to real hardware through sim-to-real transfer. Provides task-specific environments (velocity tracking, motion imitation) and an end-to-end workflow from simulation through real-world execution.</p></a>
 <a class="rc" href="unitreerobotics-unitree-robotskills.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_robotskills</h4><p>Enable Unitree humanoid and quadruped robots to execute high-level manipulation and navigation tasks autonomously by composing reusable skill modules that interface with large language models and agent harnesses, eliminating the need for per-task data collection or model retraining.</p></a></div></section>
+  <h4>unitreerobotics/unitree_robotskills</h4><p>Enable Unitree humanoid and quadruped robots to execute high-level manipulation and navigation tasks autonomously by composing reusable skill modules that interface with large language models and agent harnesses, eliminating the need for per-task data collection or model retraining.</p></a>
+<a class="rc" href="unitreerobotics-unitree-rl-mjlab.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Train reinforcement learning policies for Unitree legged and humanoid robots using MuJoCo physics simulation, then deploy trained policies to real hardware through sim-to-real transfer. Provides task-specific environments (velocity tracking, motion imitation) and an end-to-end workflow from simulation through real-world execution.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

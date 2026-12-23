@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_mujoco — Minerva (FR)</title>
-<meta name="description" content="Fournit un simulateur basé sur MuJoCo qui expose la même interface de messages DDS (LowCmd, LowState, SportModeState, IMUState) que les robots Unitree physiques, permettant au code de contrôle écrit…">
+<meta name="description" content="Fournir un simulateur basé sur MuJoCo qui expose la même interface de messages DDS que les robots Unitree, permettant aux programmes de contrôle écrits avec unitree_sdk2, unitree_sdk2_python ou unitr…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-mujoco.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-mujoco.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-mujoco.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_mujoco — Minerva (FR)">
-<meta property="og:description" content="Fournit un simulateur basé sur MuJoCo qui expose la même interface de messages DDS (LowCmd, LowState, SportModeState, IMUState) que les robots Unitree physiques, permettant au code de contrôle écrit…">
+<meta property="og:description" content="Fournir un simulateur basé sur MuJoCo qui expose la même interface de messages DDS que les robots Unitree, permettant aux programmes de contrôle écrits avec unitree_sdk2, unitree_sdk2_python ou unitr…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-mujoco.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_mujoco — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un simulateur basé sur MuJoCo qui expose la même interface de messages DDS (LowCmd, LowState, SportModeState, IMUState) que les robots Unitree physiques, permettant au code de contrôle écrit…">
+<meta name="twitter:description" content="Fournir un simulateur basé sur MuJoCo qui expose la même interface de messages DDS que les robots Unitree, permettant aux programmes de contrôle écrits avec unitree_sdk2, unitree_sdk2_python ou unitr…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un simulateur basé sur MuJoCo qui expose la même interface de messages DDS (LowCmd, LowState, SportModeState, IMUState) que les robots Unitree physiques, permettant au code de contrôle écrit pour unitree_sdk2, unitree_sdk2_python et unitree_ros2 de s&#x27;exécuter inchangé entre la simulation et le matériel sans portage de code.</p>
+      <p class="lede">Fournir un simulateur basé sur MuJoCo qui expose la même interface de messages DDS que les robots Unitree, permettant aux programmes de contrôle écrits avec unitree_sdk2, unitree_sdk2_python ou unitree_ros2 de fonctionner sans modification de code entre la simulation et le matériel réel.</p>
       <h2>Comment ça marche</h2>
-      <p>Le simulateur est implémenté en deux versions : une variante C++ (recommandée) construite sur unitree_sdk2 et MuJoCo, et une variante Python utilisant unitree_sdk2_python et MuJoCo. Il inclut des fichiers de modèle de robot MJCF pour Go2, B2, H1, G1 et AS2, plus un outil de génération de terrain. La communication s&#x27;effectue via DDS (CycloneDDS, une norme ouverte), reflétant les messages de contrôle moteur bas niveau des robots réels (LowCmd pour les commandes, LowState pour le retour d&#x27;information). Les dépendances incluent libyaml-cpp, libspdlog, Boost, GLFW3 et MuJoCo 3.3.6.</p>
+      <p>Le simulateur encapsule MuJoCo (le moteur physique de Google DeepMind) avec une couche middleware DDS qui reproduit les types de messages bas-niveau et mode sport du robot réel (LowCmd, LowState, SportModeState, IMUState). Deux implémentations sont fournies : C++ (recommandée, utilisant unitree_sdk2 et MuJoCo 3.3.6) et Python (unitree_sdk2_python). Des fichiers de modèles robots MJCF pour Go2, B2, H1, G1 et AS2 sont inclus ; un outil de génération de terrain permet des scénarios de simulation complexes.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) est un fabricant chinois de robots quadrupèdes et humanoïdes. Le simulateur s&#x27;intègre à l&#x27;écosystème SDK d&#x27;Unitree (unitree_sdk2, unitree_sdk2_python, unitree_ros2) et simule directement les plateformes Unitree (Go2, B2, H1, G1, AS2).</p>
+      <p>Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go2, B2, H1, G1, AS2) qui communiquent via unitree_sdk2 sur DDS ; ce simulateur cible directement les protocoles de messages et les configurations matérielles de ces robots.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Isaac Sim (NVIDIA) avec la pile ROS 2 de NVIDIA (NVIDIA), les liaisons Python MuJoCo (Google DeepMind) associées à un middleware robot générique (Google DeepMind), Gazebo (Open Robotics) avec des plugins robot personnalisés (Open Robotics)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Aucun — il s&#x27;agit du pont DDS d&#x27;Unitree pour MuJoCo (Google DeepMind)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -218,10 +218,10 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-point-lio-unilidar.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/point_lio_unilidar</h4><p>Adapter l&#x27;algorithme d&#x27;odométrie lidar-inertielle Point-LIO pour fonctionner avec les capteurs LiDAR L1 et L2 d&#x27;Unitree destinés aux robots mobiles basse vitesse. Fournit l&#x27;intégration ROS et des fichiers launch d&#x27;exemple pour le SLAM et la cartographie en temps réel.</p></a>
-<a class="rc" href="unitreerobotics-unitree-ros2.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-ros2.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
   <h4>unitreerobotics/unitree_ros2</h4><p>Permettre aux développeurs ROS 2 de contrôler les robots quadrupèdes (Go2, B2) et humanoïdes (H1) de Unitree en utilisant les messages ROS 2 standard et l&#x27;intergiciel DDS, sans encapsuler le SDK propriétaire.</p></a>
+<a class="rc" href="unitreerobotics-point-lio-unilidar.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/point_lio_unilidar</h4><p>Adapter l&#x27;algorithme d&#x27;odométrie lidar-inertielle Point-LIO pour fonctionner avec les capteurs LiDAR L1 et L2 d&#x27;Unitree destinés aux robots mobiles basse vitesse. Fournit l&#x27;intégration ROS et des fichiers launch d&#x27;exemple pour le SLAM et la cartographie en temps réel.</p></a>
 <a class="rc" href="unitreerobotics-unitree-ros.fr.html"><div class="t"><span class="s tnum">score 70</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
   <h4>unitreerobotics/unitree_ros</h4><p>Fournit des environnements de simulation ROS et des interfaces de contrôle articulaire bas niveau (couple, position, vitesse) pour les quadrupèdes, humanoïdes, bras et mains dextères Unitree dans Gazebo, permettant le développement de contrôleurs au niveau articulaire sans accès au matériel physique.</p></a></div></section>
 

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/xr_teleoperate — Minerva (FR)</title>
-<meta name="description" content="Activer la téléopération des robots humanoïdes Unitree (H1, G1, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en utilisant le suivi des mains et du corps pour une téléopération…">
+<meta name="description" content="Activer le pilotage à distance des robots humanoïdes Unitree (H1, G1, H2, R1) via des casques XR (Apple Vision Pro, Meta Quest, PICO) par suivi de la main ou entrée contrôleur, avec streaming vidéo e…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-xr-teleoperate.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-xr-teleoperate.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-xr-teleoperate.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/xr_teleoperate — Minerva (FR)">
-<meta property="og:description" content="Activer la téléopération des robots humanoïdes Unitree (H1, G1, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en utilisant le suivi des mains et du corps pour une téléopération…">
+<meta property="og:description" content="Activer le pilotage à distance des robots humanoïdes Unitree (H1, G1, H2, R1) via des casques XR (Apple Vision Pro, Meta Quest, PICO) par suivi de la main ou entrée contrôleur, avec streaming vidéo e…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-xr-teleoperate.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/xr_teleoperate — Minerva (FR)">
-<meta name="twitter:description" content="Activer la téléopération des robots humanoïdes Unitree (H1, G1, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en utilisant le suivi des mains et du corps pour une téléopération…">
+<meta name="twitter:description" content="Activer le pilotage à distance des robots humanoïdes Unitree (H1, G1, H2, R1) via des casques XR (Apple Vision Pro, Meta Quest, PICO) par suivi de la main ou entrée contrôleur, avec streaming vidéo e…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,11 +199,11 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Activer la téléopération des robots humanoïdes Unitree (H1, G1, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en utilisant le suivi des mains et du corps pour une téléopération naturelle sans entrée manuelle de joystick.</p>
+      <p class="lede">Activer le pilotage à distance des robots humanoïdes Unitree (H1, G1, H2, R1) via des casques XR (Apple Vision Pro, Meta Quest, PICO) par suivi de la main ou entrée contrôleur, avec streaming vidéo en temps réel et retargeting de la main vers les effecteurs compatibles.</p>
       <h2>Comment ça marche</h2>
-      <p>Application Python construite sur unitree_sdk2_python (communication basée sur DDS avec les robots Unitree), intégrant la pile OpenTeleVision/TeleVision pour le streaming vidéo XR (via PyTurboJPEG), dex-retargeting pour la correspondance des poses des mains avec les effecteurs dextères (mains Unitree Dex1/Dex3, BrainCo, Inspire), et HTTPS/WebRTC pour la connectivité sécurisée du casque. S&#x27;exécute sur Ubuntu 20.04/22.04 ; utilise Pinocchio pour la cinématique, conda pour la gestion des dépendances (Python 3.10, numpy 1.26.4).</p>
+      <p>Application Python construite sur unitree_sdk2_python (communication basée sur DDS avec les robots Unitree sur le réseau), pinocchio pour la cinématique inverse, dex-retargeting pour le mappage de la pose de la main aux commandes d&#x27;effecteur, et deux sous-modules personnalisés : teleimager (streaming vidéo JPEG sur ZeroMQ) et televuer (lien Vuer basé sur WebSocket/HTTPS/WebRTC vers les casques XR). Supporte Ubuntu 20.04+ avec conda pour la gestion de l&#x27;environnement ; la communication avec le robot est agnostique au matériel (standard DDS) mais limitée aux humanoïdes Unitree et mains compatibles (Dex1-1, Dex3-1, BrainCo, Inspire RH56).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (Hangzhou) développe les robots humanoïdes cibles (H1, G1, H2, R1) et les mains dextères (Dex1-1, Dex3-1) ; ce dépôt fournit le logiciel de téléopération de référence pour les robots annoncés publiquement par Unitree, intégrant leurs protocoles de contrôle des mains propriétaires.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) développe les robots humanoïdes H1, G1, H2, R1 et les mains dextres Dex1/Dex3 que ce système de téléopération cible ; le projet utilise le protocole propriétaire teleimager d&#x27;Unitree et la pile DDS unitree_sdk2_python.</p>
       <h2 class="key">Équivalent occidental</h2>
       <div class="keyblock"><p style="margin:0">Aucun — il s&#x27;appuie sur OpenTeleVision (UC San Diego) et l&#x27;adapte aux humanoïdes Unitree</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
@@ -218,10 +218,10 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-rl-mjlab.fr.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Entraîner des politiques d&#x27;apprentissage par renforcement pour robots bipèdes et humanoïdes Unitree en utilisant la simulation physique MuJoCo, puis déployer les politiques entraînées sur du matériel réel via transfert sim-to-real. Fournit des environnements spécifiques à des tâches (suivi de vélocité, imitation de mouvement) et un workflow de bout en bout depuis la simulation jusqu&#x27;à l&#x27;exécution en monde réel.</p></a>
-<a class="rc" href="unitreerobotics-unitree-robotskills.fr.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-robotskills.fr.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
   <h4>unitreerobotics/unitree_robotskills</h4><p>Permettre aux robots humanoïdes et quadrupèdes Unitree d&#x27;exécuter de manière autonome des tâches de manipulation et navigation de haut niveau en composant des modules de compétence réutilisables qui s&#x27;interfacent avec des modèles de langage volumineux et des cadres d&#x27;agents, éliminant le besoin de collecte de données par tâche ou de réentraînement du modèle.</p></a>
+<a class="rc" href="unitreerobotics-unitree-rl-mjlab.fr.html"><div class="t"><span class="s tnum">score 77</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
+  <h4>unitreerobotics/unitree_rl_mjlab</h4><p>Entraîner des politiques d&#x27;apprentissage par renforcement pour robots bipèdes et humanoïdes Unitree en utilisant la simulation physique MuJoCo, puis déployer les politiques entraînées sur du matériel réel via transfert sim-to-real. Fournit des environnements spécifiques à des tâches (suivi de vélocité, imitation de mouvement) et un workflow de bout en bout depuis la simulation jusqu&#x27;à l&#x27;exécution en monde réel.</p></a>
 <a class="rc" href="unitreerobotics-unitree-rl-lab.fr.html"><div class="t"><span class="s tnum">score 76</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
   <h4>unitreerobotics/unitree_rl_lab</h4><p>Fournit des environnements d&#x27;entraînement par apprentissage par renforcement pour les robots humanoïdes et quadrupèdes Unitree (Go2, H1, G1) construits sur NVIDIA Isaac Lab, permettant le développement de politiques et le transfert sim-to-real via des contrôleurs C++ compilés.</p></a></div></section>
 
