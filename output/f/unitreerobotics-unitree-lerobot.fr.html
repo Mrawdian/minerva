@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_lerobot — Minerva (FR)</title>
-<meta name="description" content="Activer l&#x27;entraînement et le déploiement de politiques d&#x27;apprentissage par imitation sur les robots humanoides Unitree et les mains dextres en utilisant le framework LeRobot, avec conversion de donné…">
+<meta name="description" content="Activer l&#x27;entraînement et l&#x27;évaluation de politiques d&#x27;apprentissage par imitation sur les robots humanoïdes et manipulateurs Unitree en utilisant le framework LeRobot ; convertir les ensembles de do…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-lerobot.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-lerobot.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-lerobot.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_lerobot — Minerva (FR)">
-<meta property="og:description" content="Activer l&#x27;entraînement et le déploiement de politiques d&#x27;apprentissage par imitation sur les robots humanoides Unitree et les mains dextres en utilisant le framework LeRobot, avec conversion de donné…">
+<meta property="og:description" content="Activer l&#x27;entraînement et l&#x27;évaluation de politiques d&#x27;apprentissage par imitation sur les robots humanoïdes et manipulateurs Unitree en utilisant le framework LeRobot ; convertir les ensembles de do…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-lerobot.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_lerobot — Minerva (FR)">
-<meta name="twitter:description" content="Activer l&#x27;entraînement et le déploiement de politiques d&#x27;apprentissage par imitation sur les robots humanoides Unitree et les mains dextres en utilisant le framework LeRobot, avec conversion de donné…">
+<meta name="twitter:description" content="Activer l&#x27;entraînement et l&#x27;évaluation de politiques d&#x27;apprentissage par imitation sur les robots humanoïdes et manipulateurs Unitree en utilisant le framework LeRobot ; convertir les ensembles de do…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,11 +199,11 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Activer l&#x27;entraînement et le déploiement de politiques d&#x27;apprentissage par imitation sur les robots humanoides Unitree et les mains dextres en utilisant le framework LeRobot, avec conversion de données depuis le format de téléopération Unitree et évaluation sur robot réel G1.</p>
+      <p class="lede">Activer l&#x27;entraînement et l&#x27;évaluation de politiques d&#x27;apprentissage par imitation sur les robots humanoïdes et manipulateurs Unitree en utilisant le framework LeRobot ; convertir les ensembles de données de téléopération Unitree au format LeRobot et déployer les modèles entraînés pour l&#x27;inférence sur robot réel sur G1 et Z1.</p>
       <h2>Comment ça marche</h2>
-      <p>Le dépôt encapsule LeRobot de Hugging Face (inclus comme sous-module git au commit 0878c68) avec des modules spécifiques à Unitree : un utilitaire de conversion de données (utils/) qui transforme les JSON de téléopération + images au format LeRobot dataset v3.0, et un framework d&#x27;inférence (eval_robot/) qui exécute les politiques entraînées sur un humanoid G1 via unitree_sdk2_python sur DDS. Les politiques supportées incluent Diffusion Policy, PI05 et GRooT. Les langages principaux sont Python et C++ ; les dépendances incluent LeRobot (PyTorch), unitree_sdk2_python (client DDS), et optionnellement unitree_sim_isaaclab pour la validation en simulation.</p>
+      <p>Wrapper Python autour de LeRobot (inclus en tant que sous-module git au commit 0878c68) qui ajoute la conversion de données spécifique à Unitree, le déploiement de modèles et l&#x27;évaluation sur robot réel. Le répertoire `utils/` contient des outils de conversion de données pour transformer les ensembles de données de téléopération Unitree (JSON brut + images) au format LeRobot dataset v3.0 ; `eval_robot/` exécute l&#x27;inférence sur les robots G1 physiques via la bibliothèque unitree_sdk2_python (communication basée sur DDS). Supporte les politiques d&#x27;apprentissage par imitation incluant PI05 et GrOOT. Pas de C++, dépendance Python pure au pipeline d&#x27;entraînement basé sur PyTorch de LeRobot.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique l&#x27;humanoid G1, le bras Z1 et les mains dextres (Dex1, Dex3) avec des actionneurs propriétaires ; ce dépôt intègre la capture de mouvement et le contrôle de ces plateformes via le middleware DDS unitree_sdk2_python de l&#x27;entreprise. Le support des mains tierces (Inspire RH56, BrainCo) est également inclus.</p>
+      <p>Unitree Robotics (Hangzhou) développe des robots humanoïdes et quadrupèdes incluant l&#x27;humanoïde G1 et des mains dextères (Dex1, Dex3) ; ce référentiel s&#x27;intègre avec le SDK open-source unitree_sdk2_python pour la communication DDS avec G1 et convertit également les ensembles de données pour les manipulateurs Z1, avec support expérimental pour les robots Inspire et les mains dextères BrainCo.</p>
       <h2 class="key">Équivalent occidental</h2>
       <div class="keyblock"><p style="margin:0">Aucun — il s&#x27;agit de la couche d&#x27;intégration Unitree pour LeRobot (Hugging Face)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>

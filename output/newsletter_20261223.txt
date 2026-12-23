@@ -5,7 +5,7 @@ Subject: Minerva — Open Source China Intelligence — 2026-12-23
   Open source China intelligence: embedded / IoT / robotics / edge-AI
 ========================================================================
 
-Last pipeline run: 2026-12-23T08:47:31+00:00
+Last pipeline run: 2026-12-23T08:58:07+00:00
 
 ------------------------------------------------------------------------
 TOP 5 FINDINGS (by relevance score)

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/xr_teleoperate — Minerva</title>
-<meta name="description" content="Enable remote operation of Unitree humanoid robots (H1, G1, H2, R1) via XR headsets (Apple Vision Pro, Meta Quest, PICO) through hand tracking or controller input, with real-time video streaming and…">
+<meta name="description" content="Enable real-time teleoperation of Unitree humanoid robots (H1, G1, H2, R1) from XR headsets (Apple Vision Pro, Meta Quest, PICO) using hand and controller tracking with dexterous hand retargeting.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-xr-teleoperate.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-xr-teleoperate.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-xr-teleoperate.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/xr_teleoperate — Minerva">
-<meta property="og:description" content="Enable remote operation of Unitree humanoid robots (H1, G1, H2, R1) via XR headsets (Apple Vision Pro, Meta Quest, PICO) through hand tracking or controller input, with real-time video streaming and…">
+<meta property="og:description" content="Enable real-time teleoperation of Unitree humanoid robots (H1, G1, H2, R1) from XR headsets (Apple Vision Pro, Meta Quest, PICO) using hand and controller tracking with dexterous hand retargeting.">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-xr-teleoperate.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/xr_teleoperate — Minerva">
-<meta name="twitter:description" content="Enable remote operation of Unitree humanoid robots (H1, G1, H2, R1) via XR headsets (Apple Vision Pro, Meta Quest, PICO) through hand tracking or controller input, with real-time video streaming and…">
+<meta name="twitter:description" content="Enable real-time teleoperation of Unitree humanoid robots (H1, G1, H2, R1) from XR headsets (Apple Vision Pro, Meta Quest, PICO) using hand and controller tracking with dexterous hand retargeting.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,11 +199,11 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Enable remote operation of Unitree humanoid robots (H1, G1, H2, R1) via XR headsets (Apple Vision Pro, Meta Quest, PICO) through hand tracking or controller input, with real-time video streaming and hand retargeting to compatible end-effectors.</p>
+      <p class="lede">Enable real-time teleoperation of Unitree humanoid robots (H1, G1, H2, R1) from XR headsets (Apple Vision Pro, Meta Quest, PICO) using hand and controller tracking with dexterous hand retargeting.</p>
       <h2>How it works</h2>
-      <p>Python application built on unitree_sdk2_python (DDS-based communication with Unitree robots over the network), pinocchio for inverse kinematics, dex-retargeting for hand pose mapping to end-effector commands, and two custom submodules: teleimager (JPEG video streaming over ZeroMQ) and televuer (Vuer-based WebSocket/HTTPS/WebRTC link to XR headsets). Supports Ubuntu 20.04+ with conda for environment management; robot communication is hardware-agnostic (DDS standard) but limited to Unitree humanoids and compatible hands (Dex1-1, Dex3-1, BrainCo, Inspire RH56).</p>
+      <p>Python application built on unitree_sdk2_python (DDS/CycloneDDS for robot communication), teleimager submodule (ZeroMQ-based image streaming with optional WebRTC), and televuer submodule (Vuer protocol over HTTPS/WebSocket for XR client connection). Hand retargeting uses dex-retargeting library. Supports XR hand tracking or XR controller input (including walking commands). Tested on Ubuntu 20.04/22.04; supports multiple dexterous hands (Unitree Dex1-1, Dex3-1, BrainCo, Inspire).</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) develops the H1, G1, H2, R1 humanoid robots and Dex1/Dex3 dexterous hands that this teleoperation system targets; the project uses Unitree&#x27;s proprietary teleimager streaming protocol and unitree_sdk2_python DDS stack.</p>
+      <p>Unitree Robotics (Hangzhou) develops humanoid robots (H1, G1, H2, R1) and dexterous hands (Dex1, Dex3) with integrated actuators and sensors; this repository provides teleoperation firmware for Unitree&#x27;s proprietary robot platform via its open-source SDK.</p>
       <h2 class="key">Western equivalent</h2>
       <div class="keyblock"><p style="margin:0">None — it builds on OpenTeleVision (UC San Diego) and adapts it to Unitree humanoids</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>

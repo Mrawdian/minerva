@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/xr_teleoperate — Minerva (FR)</title>
-<meta name="description" content="Activer le pilotage à distance des robots humanoïdes Unitree (H1, G1, H2, R1) via des casques XR (Apple Vision Pro, Meta Quest, PICO) par suivi de la main ou entrée contrôleur, avec streaming vidéo e…">
+<meta name="description" content="Activer la téléopération en temps réel des robots humanoïdes Unitree (H1, G1, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en utilisant le suivi des mains et des contrôleurs av…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-xr-teleoperate.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-xr-teleoperate.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-xr-teleoperate.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/xr_teleoperate — Minerva (FR)">
-<meta property="og:description" content="Activer le pilotage à distance des robots humanoïdes Unitree (H1, G1, H2, R1) via des casques XR (Apple Vision Pro, Meta Quest, PICO) par suivi de la main ou entrée contrôleur, avec streaming vidéo e…">
+<meta property="og:description" content="Activer la téléopération en temps réel des robots humanoïdes Unitree (H1, G1, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en utilisant le suivi des mains et des contrôleurs av…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-xr-teleoperate.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/xr_teleoperate — Minerva (FR)">
-<meta name="twitter:description" content="Activer le pilotage à distance des robots humanoïdes Unitree (H1, G1, H2, R1) via des casques XR (Apple Vision Pro, Meta Quest, PICO) par suivi de la main ou entrée contrôleur, avec streaming vidéo e…">
+<meta name="twitter:description" content="Activer la téléopération en temps réel des robots humanoïdes Unitree (H1, G1, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en utilisant le suivi des mains et des contrôleurs av…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,11 +199,11 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Activer le pilotage à distance des robots humanoïdes Unitree (H1, G1, H2, R1) via des casques XR (Apple Vision Pro, Meta Quest, PICO) par suivi de la main ou entrée contrôleur, avec streaming vidéo en temps réel et retargeting de la main vers les effecteurs compatibles.</p>
+      <p class="lede">Activer la téléopération en temps réel des robots humanoïdes Unitree (H1, G1, H2, R1) à partir de casques XR (Apple Vision Pro, Meta Quest, PICO) en utilisant le suivi des mains et des contrôleurs avec retargeting de mains dextres.</p>
       <h2>Comment ça marche</h2>
-      <p>Application Python construite sur unitree_sdk2_python (communication basée sur DDS avec les robots Unitree sur le réseau), pinocchio pour la cinématique inverse, dex-retargeting pour le mappage de la pose de la main aux commandes d&#x27;effecteur, et deux sous-modules personnalisés : teleimager (streaming vidéo JPEG sur ZeroMQ) et televuer (lien Vuer basé sur WebSocket/HTTPS/WebRTC vers les casques XR). Supporte Ubuntu 20.04+ avec conda pour la gestion de l&#x27;environnement ; la communication avec le robot est agnostique au matériel (standard DDS) mais limitée aux humanoïdes Unitree et mains compatibles (Dex1-1, Dex3-1, BrainCo, Inspire RH56).</p>
+      <p>Application Python construite sur unitree_sdk2_python (DDS/CycloneDDS pour la communication robot), module teleimager (streaming d&#x27;images basé sur ZeroMQ avec WebRTC optionnel) et module televuer (protocole Vuer sur HTTPS/WebSocket pour la connexion client XR). Le retargeting des mains utilise la bibliothèque dex-retargeting. Supporte le suivi des mains XR ou l&#x27;entrée des contrôleurs XR (incluant les commandes de déplacement). Testé sur Ubuntu 20.04/22.04 ; supporte plusieurs mains dextres (Unitree Dex1-1, Dex3-1, BrainCo, Inspire).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) développe les robots humanoïdes H1, G1, H2, R1 et les mains dextres Dex1/Dex3 que ce système de téléopération cible ; le projet utilise le protocole propriétaire teleimager d&#x27;Unitree et la pile DDS unitree_sdk2_python.</p>
+      <p>Unitree Robotics (Hangzhou) développe des robots humanoïdes (H1, G1, H2, R1) et des mains dextres (Dex1, Dex3) avec actionneurs et capteurs intégrés ; ce référentiel fournit le micrologiciel de téléopération pour la plateforme robot propriétaire d&#x27;Unitree via son SDK open-source.</p>
       <h2 class="key">Équivalent occidental</h2>
       <div class="keyblock"><p style="margin:0">Aucun — il s&#x27;appuie sur OpenTeleVision (UC San Diego) et l&#x27;adapte aux humanoïdes Unitree</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
