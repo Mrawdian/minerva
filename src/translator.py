@@ -286,10 +286,11 @@ REPO_NOTES: dict[str, dict[str, str]] = {
         "equivalent": "None — it is Unitree's task package for Isaac Lab (NVIDIA)",
     },
     "unitreerobotics/unitree_mujoco": {
-        "notes": "It is a simulator built on MuJoCo (Google DeepMind) that exposes the same DDS interface as the real robots, so programs written with unitree_sdk2, unitree_sdk2_python or unitree_ros2 run against it unchanged. DDS / CycloneDDS is an open standard and open source: only the message definitions are Unitree's. Do not state any CPU-architecture restriction.",
+        "notes": "It is a simulator built on MuJoCo (Google DeepMind) that exposes the same DDS interface as the real robots, so programs written with unitree_sdk2, unitree_sdk2_python or unitree_ros2 run against it unchanged. DDS / CycloneDDS is an open standard and open source: only the message definitions are Unitree's. DDS is the open standard; CycloneDDS is one open-source implementation of it. Do not state any CPU-architecture restriction.",
+        "equivalent": "None — it is Unitree's DDS bridge for MuJoCo (Google DeepMind)",
     },
     "unitreerobotics/xr_teleoperate": {
-        "notes": "BrainCo is a supported dexterous hand (an end-effector), alongside Unitree Dex1-1, Dex3-1 and Inspire hands — it is not an input device. Input modes are XR hand tracking or XR controller tracking. The code builds on OpenTeleVision / TeleVision (UC San Diego), Vuer and dex-retargeting. WebRTC video is optional.",
+        "notes": "BrainCo is a supported dexterous hand (an end-effector), alongside Unitree Dex1-1, Dex3-1 and Inspire hands — it is not an input device. Input modes are XR hand tracking or XR controller tracking. There is no body tracking; in controller mode the XR controllers can also drive walking, so do not write that no joystick/controller input is needed. Image streaming is Unitree's own teleimager submodule; the headset link is the televuer submodule (Vuer over HTTPS/WebSocket; WebRTC optional). OpenTeleVision / TeleVision (UC San Diego) is acknowledged as the code base the project started from — it is not embedded as a streaming stack. Hand retargeting uses dex-retargeting.",
         "equivalent": "None — it builds on OpenTeleVision (UC San Diego) and adapts it to Unitree humanoids",
     },
     "unitreerobotics/unitree_ros2": {
@@ -297,7 +298,7 @@ REPO_NOTES: dict[str, dict[str, str]] = {
         "equivalent": "spot_ros2",
     },
     "unitreerobotics/unitree_lerobot": {
-        "notes": "It is NOT a fork of LeRobot: upstream huggingface/lerobot is included as a git submodule, with Unitree's own conversion and evaluation code beside it. It does not collect data: collection is done by the separate teleoperation repository (xr_teleoperate, formerly avp_teleoperate). This repository converts that data to the LeRobot dataset format, trains policies, and evaluates them on a G1 (real robot or unitree_sim_isaaclab); conversion also covers Z1 arms.",
+        "notes": "It is NOT a fork of LeRobot: upstream huggingface/lerobot is included as a git submodule, with Unitree's own conversion and evaluation code beside it. It does not collect data: collection is done by the separate teleoperation repository (xr_teleoperate, formerly avp_teleoperate). This repository converts that data to the LeRobot dataset format, trains policies, and evaluates them on a G1 (real robot or unitree_sim_isaaclab); conversion also covers Z1 arms. Inspire and BrainCo hands are third-party hands supported alongside Unitree's Dex1/Dex3 — they are not 'legacy'. The teleoperation data is plain JSON plus images, not a proprietary format.",
         "equivalent": "None — it is Unitree's integration layer for LeRobot (Hugging Face)",
     },
     "unitreerobotics/unitree_rl_mjlab": {
