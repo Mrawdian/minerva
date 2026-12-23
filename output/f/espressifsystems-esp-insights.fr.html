@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-insights — Minerva (FR)</title>
-<meta name="description" content="Activer les diagnostics distants et l&#x27;observabilité pour les appareils ESP32 en production. Capturer et télécharger les données d&#x27;exécution du micrologiciel (journaux, plantages, métriques, événement…">
+<meta name="description" content="Activer la surveillance à distance et les diagnostics des appareils ESP32 sur le terrain en capturant et téléchargeant les journaux d&#x27;erreurs, avertissements, raisons de réinitialisation, coredumps,…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-insights.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-insights.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-insights.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-insights — Minerva (FR)">
-<meta property="og:description" content="Activer les diagnostics distants et l&#x27;observabilité pour les appareils ESP32 en production. Capturer et télécharger les données d&#x27;exécution du micrologiciel (journaux, plantages, métriques, événement…">
+<meta property="og:description" content="Activer la surveillance à distance et les diagnostics des appareils ESP32 sur le terrain en capturant et téléchargeant les journaux d&#x27;erreurs, avertissements, raisons de réinitialisation, coredumps,…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-insights.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-insights — Minerva (FR)">
-<meta name="twitter:description" content="Activer les diagnostics distants et l&#x27;observabilité pour les appareils ESP32 en production. Capturer et télécharger les données d&#x27;exécution du micrologiciel (journaux, plantages, métriques, événement…">
+<meta name="twitter:description" content="Activer la surveillance à distance et les diagnostics des appareils ESP32 sur le terrain en capturant et téléchargeant les journaux d&#x27;erreurs, avertissements, raisons de réinitialisation, coredumps,…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">72 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
+  <span class="seg">74 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Activer les diagnostics distants et l&#x27;observabilité pour les appareils ESP32 en production. Capturer et télécharger les données d&#x27;exécution du micrologiciel (journaux, plantages, métriques, événements personnalisés) sur un tableau de bord en nuage pour le débogage de terrain sans accès physique.</p>
+      <p class="lede">Activer la surveillance à distance et les diagnostics des appareils ESP32 sur le terrain en capturant et téléchargeant les journaux d&#x27;erreurs, avertissements, raisons de réinitialisation, coredumps, métriques et événements personnalisés vers un tableau de bord cloud, sans nécessiter d&#x27;accès physique ou de débogage sur site.</p>
       <h2>Comment ça marche</h2>
-      <p>ESP Insights se compose d&#x27;un agent micrologiciel qui s&#x27;intègre aux applications ESP-IDF v5.1+ via menuconfig. L&#x27;agent se branche sur la structure de journalisation ESP (ESP_LOGE, ESP_LOGW) et capture les événements de diagnostic (événements personnalisés via ESP_DIAG_EVENT), les vidages de mémoire, les raisons des réinitialisations et les métriques (heap, RSSI Wi-Fi). Les données sont transportées via HTTPS vers le nuage ESP Insights ou le nuage ESP RainMaker. La base de code est en C/C++ et s&#x27;exécute sur les variantes Espressif Xtensa (ESP32, ESP32-S3) et RISC-V (ESP32-C3, ESP32-C6).</p>
+      <p>ESP Insights est un agent firmware qui s&#x27;intègre à ESP-IDF v5.1+ et s&#x27;exécute sur les microcontrôleurs de la famille ESP32 (cœurs Xtensa et RISC-V). Il se branche dans les macros de journalisation ESP (ESP_LOGE, ESP_LOGW) et les APIs d&#x27;événements personnalisés (ESP_DIAG_EVENT) pour capturer les données de diagnostics, puis les télécharge via HTTPS vers le cloud ESP Insights ou le cloud ESP RainMaker. L&#x27;agent suit l&#x27;utilisation du heap, la force du signal Wi-Fi, les raisons de réinitialisation et les traces de registres/pile des coredumps. La configuration se fait via menuconfig ; le langage principal est C avec intégration au système de compilation ESP-IDF.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (Shanghai, fabless) a conçu les puces ESP32 et ESP32-S3 (Wi-Fi 4 + Bluetooth) et le kit de développement logiciel open-source ESP-IDF sur lequel cet agent de diagnostic est construit. ESP Insights s&#x27;intègre à la plateforme en nuage ESP RainMaker propre à Espressif pour la connectivité en nuage des appareils.</p>
+      <p>Espressif Systems (Shanghai) a conçu la famille ESP32 (cœurs Xtensa et RISC-V avec variantes Wi-Fi 4 et Bluetooth). ESP Insights est le framework de diagnostics pour ces puces et s&#x27;intègre à la plateforme cloud IoT ESP RainMaker propre à Espressif.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">AWS IoT Device Defender (Amazon), Azure IoT Hub monitoring (Microsoft), Google Cloud IoT monitoring</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">AWS IoT Device Defender (Amazon), Azure IoT Hub diagnostics (Microsoft)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -219,9 +219,9 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en IoT</div>
     <div class="rel-grid"><a class="rc" href="espressifsystems-esp-at.fr.html"><div class="t"><span class="s tnum">score 73</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-at</h4><p>Fournir une interface de commande AT standardisée pour intégrer les SoCs Wi-Fi et Bluetooth d&#x27;Espressif (ESP32, ESP32-C3, ESP32-C6, etc.) en tant que modules de connectivité sans fil dans des systèmes hôtes avec un développement de firmware minimal. Abstrait le contrôle radio bas niveau derrière des protocoles de commande-réponse série simples pour les MCUs connectés par UART et les appareils Linux embarqués.</p></a>
-<a class="rc" href="openluat-luatos.fr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>openLuat/LuatOS</h4><p>Fournir un environnement d&#x27;exécution de scripts basé sur Lua pour les modules cellulaires/Wi-Fi et les microcontrôleurs, permettant le prototypage rapide de microprogrammes IoT sans cycles de compilation C/C++. Hezhou les regroupe avec ses propres modules cellulaires Air78x/Air810x et Wi-Fi.</p></a>
+  <h4>EspressifSystems/esp-at</h4><p>Fournir une interface de commandes AT normalisée pour les SoCs Espressif afin de permettre aux microcontrôleurs hôtes disposant de ressources minimales de communiquer avec la connectivité Wi-Fi et Bluetooth sans implémenter de pilotes complets de pile wireless. Réduit la complexité d&#x27;intégration pour les systèmes embarqués ajoutant une capacité wireless via liaison série ou SPI.</p></a>
+<a class="rc" href="espressifsystems-esp-iot-solution.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>EspressifSystems/esp-iot-solution</h4><p>Fournir des pilotes de périphériques unifiés, des frameworks basse consommation et des abstractions de sécurité/stockage construits sur ESP-IDF, réduisant le code répétitif et les travaux d&#x27;intégration pour les applications IoT sur les SoC ESP32.</p></a>
 <a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
   <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Exposer les capacités Wi-Fi, BLE et débogage USB d&#x27;un coprocesseur sans fil BL616CL de Bouffalo Lab vers un Arduino UNO R4 WiFi (MCU RA4M1) avec une API compatible WiFiS3, permettant aux croquis Arduino d&#x27;accéder aux services réseau et BLE via un pont série unifié.</p></a></div></section>
 

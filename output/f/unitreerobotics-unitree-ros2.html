@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_ros2 — Minerva</title>
-<meta name="description" content="Expose Unitree quadruped and humanoid robots (Go2, B2, H1) to ROS2 developers by wrapping the proprietary Unitree SDK2 (which uses CycloneDDS) into ROS2 message types, eliminating the need to learn t…">
+<meta name="description" content="Enable ROS 2 developers to control Unitree quadruped (Go2, B2) and humanoid (H1) robots using standard ROS 2 messages and DDS middleware, without wrapping the proprietary SDK.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-ros2.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-ros2.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-ros2.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_ros2 — Minerva">
-<meta property="og:description" content="Expose Unitree quadruped and humanoid robots (Go2, B2, H1) to ROS2 developers by wrapping the proprietary Unitree SDK2 (which uses CycloneDDS) into ROS2 message types, eliminating the need to learn t…">
+<meta property="og:description" content="Enable ROS 2 developers to control Unitree quadruped (Go2, B2) and humanoid (H1) robots using standard ROS 2 messages and DDS middleware, without wrapping the proprietary SDK.">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-ros2.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_ros2 — Minerva">
-<meta name="twitter:description" content="Expose Unitree quadruped and humanoid robots (Go2, B2, H1) to ROS2 developers by wrapping the proprietary Unitree SDK2 (which uses CycloneDDS) into ROS2 message types, eliminating the need to learn t…">
+<meta name="twitter:description" content="Enable ROS 2 developers to control Unitree quadruped (Go2, B2) and humanoid (H1) robots using standard ROS 2 messages and DDS middleware, without wrapping the proprietary SDK.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">72 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
+  <span class="seg">74 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Expose Unitree quadruped and humanoid robots (Go2, B2, H1) to ROS2 developers by wrapping the proprietary Unitree SDK2 (which uses CycloneDDS) into ROS2 message types, eliminating the need to learn the vendor SDK.</p>
+      <p class="lede">Enable ROS 2 developers to control Unitree quadruped (Go2, B2) and humanoid (H1) robots using standard ROS 2 messages and DDS middleware, without wrapping the proprietary SDK.</p>
       <h2>How it works</h2>
-      <p>The repository provides ROS2 packages that layer on top of Unitree SDK2 and CycloneDDS. It includes message definitions for Go2, B2, and H1 robots in cyclonedds_ws/unitree/unitree_go and cyclonedds_ws/unitree/unitree_api, plus example applications in a separate workspace. The code is built with colcon (ROS2 build system) and tested on Ubuntu 20.04 (ROS2 Foxy) and Ubuntu 22.04 (ROS2 Humble); compilation requires libyaml-cpp-dev, rmw-cyclonedds-cpp, and rosidl-generator-dds-idl. Developers can also use Docker or VS Code Dev Containers for the development environment.</p>
+      <p>The repository provides ROS 2 message packages (unitree_go, unitree_hg, unitree_api) that map directly to Unitree&#x27;s CycloneDDS protocol. Unitree robots natively communicate via CycloneDDS, and since ROS 2 uses DDS as its underlying middleware, the robot accepts ROS 2 topic messages without intermediate translation. The code is written in C++ and requires CycloneDDS 0.10.2 (or newer for ROS 2 Humble), libyaml-cpp, and standard ROS 2 build tools (colcon). Tested on Ubuntu 20.04 (ROS 2 Foxy) and Ubuntu 22.04 (ROS 2 Humble).</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures the Go2 and B2 quadrupeds and H1 humanoid, all of which use CycloneDDS-based communication in Unitree SDK2; this ROS2 adapter bridges those robots to the ROS2 middleware ecosystem.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) designs and manufactures quadruped (Go2, B2) and humanoid (H1) robots whose firmware natively implements CycloneDDS communication, allowing direct interoperability with ROS 2.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Boston Dynamics Spot SDK, ANYmal ROS2 integration, Clearpath Warthog/Husky ROS drivers</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">spot_ros2</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -218,10 +218,10 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
-    <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-mujoco.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_mujoco</h4><p>Enable developers to test and verify Unitree robot control programs in MuJoCo simulation before deployment to physical hardware, bridging unitree_sdk2 / unitree_sdk2_python and MuJoCo through a DDS-based message interface.</p></a>
-<a class="rc" href="unitreerobotics-point-lio-unilidar.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+    <div class="rel-grid"><a class="rc" href="unitreerobotics-point-lio-unilidar.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
   <h4>unitreerobotics/point_lio_unilidar</h4><p>Adapt the Point-LIO lidar-inertial odometry algorithm to work with Unitree&#x27;s L1 and L2 LiDAR sensors for low-speed mobile robots. Provides ROS integration and example launch files for real-time SLAM and mapping.</p></a>
+<a class="rc" href="unitreerobotics-unitree-mujoco.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
+  <h4>unitreerobotics/unitree_mujoco</h4><p>Provides a MuJoCo-based simulator that exposes the same DDS message interface (LowCmd, LowState, SportModeState, IMUState) as physical Unitree robots, allowing control code written for unitree_sdk2, unitree_sdk2_python, and unitree_ros2 to run unchanged between simulation and hardware without code porting.</p></a>
 <a class="rc" href="unitreerobotics-unitree-ros.html"><div class="t"><span class="s tnum">score 70</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
   <h4>unitreerobotics/unitree_ros</h4><p>Provides ROS simulation environments and low-level joint control interfaces (torque, position, velocity) for Unitree quadrupeds, humanoids, arms and dexterous hands in Gazebo, enabling joint-level controller development without access to physical hardware.</p></a></div></section>
 

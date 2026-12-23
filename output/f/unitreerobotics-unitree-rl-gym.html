@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_rl_gym — Minerva</title>
-<meta name="description" content="Train reinforcement learning policies for Unitree legged robots (Go2, B2, H1, G1) in simulation using Isaac Gym, then deploy trained policies to physical hardware or other simulators via a standard S…">
+<meta name="description" content="Train locomotion policies for Unitree quadruped and humanoid robots (Go2, H1, H1_2, G1) in NVIDIA Isaac Gym using reinforcement learning, then deploy trained policies to physical robots via DDS commu…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-gym.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-gym.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-gym.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_rl_gym — Minerva">
-<meta property="og:description" content="Train reinforcement learning policies for Unitree legged robots (Go2, B2, H1, G1) in simulation using Isaac Gym, then deploy trained policies to physical hardware or other simulators via a standard S…">
+<meta property="og:description" content="Train locomotion policies for Unitree quadruped and humanoid robots (Go2, H1, H1_2, G1) in NVIDIA Isaac Gym using reinforcement learning, then deploy trained policies to physical robots via DDS commu…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-gym.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_rl_gym — Minerva">
-<meta name="twitter:description" content="Train reinforcement learning policies for Unitree legged robots (Go2, B2, H1, G1) in simulation using Isaac Gym, then deploy trained policies to physical hardware or other simulators via a standard S…">
+<meta name="twitter:description" content="Train locomotion policies for Unitree quadruped and humanoid robots (Go2, H1, H1_2, G1) in NVIDIA Isaac Gym using reinforcement learning, then deploy trained policies to physical robots via DDS commu…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">72 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
+  <span class="seg">74 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,19 +199,19 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Train reinforcement learning policies for Unitree legged robots (Go2, B2, H1, G1) in simulation using Isaac Gym, then deploy trained policies to physical hardware or other simulators via a standard Sim2Real workflow.</p>
+      <p class="lede">Train locomotion policies for Unitree quadruped and humanoid robots (Go2, H1, H1_2, G1) in NVIDIA Isaac Gym using reinforcement learning, then deploy trained policies to physical robots via DDS communication.</p>
       <h2>How it works</h2>
-      <p>The framework extends ETH Zurich&#x27;s legged_gym with robot-specific configs (task definitions, terrain parameters, reward functions) for Unitree quadrupeds and humanoids. Training runs in NVIDIA Isaac Gym with PyTorch-based RL algorithms (rsl_rl). Policies are validated in MuJoCo via deploy_mujoco for sim-to-sim transfer, then deployed to real robots via deploy_real (Python + unitree_sdk2_python over DDS for newer robots, or UDP for legacy models) and optional C++ wrappers. Main language: Python for training/inference; C++ for real-time hardware deployment.</p>
+      <p>Python-based training framework built on legged_gym (ETH Zurich) and NVIDIA Isaac Gym; uses PPO-style RL algorithms via rsl_rl (Robotic Systems Lab). Training generates policies in PyTorch; deployment path uses unitree_sdk2_python (DDS middleware) to communicate with physical robots over Ethernet. MuJoCo included only for sim-to-sim validation. Single C++ example for G1 uses LibTorch for inference; primary deployment remains Python.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (Hangzhou) develops the Go2, H1, G1, and B2 robots that this codebase targets. The deployment pipeline integrates Unitree&#x27;s unitree_sdk2_python to communicate with these robots over DDS.</p>
+      <p>Unitree Robotics (Hangzhou) develops the quadruped Go2 and humanoid H1/G1 robots that this framework targets. The repository integrates Unitree&#x27;s unitree_sdk2_python to deploy trained policies to these robots over DDS.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Isaac Lab (NVIDIA), Gym + baselines3 / Stable-Baselines3, MobileRobots ROS packages</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">None — it is Unitree&#x27;s own adaptation of legged_gym (ETH Zurich)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
       <div class="r"><dt>Stars</dt><dd>3 722 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>627</dd></div>
+      <div class="r"><dt>Forks</dt><dd>626</dd></div>
       <div class="r"><dt>Last push</dt><dd>2025-07</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree_rl_gym" target="_blank" rel="noopener">View on GitHub →</a>
     </aside>

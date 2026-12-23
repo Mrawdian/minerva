@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 68/100
-**Problem solved:** Expose Unitree quadruped and humanoid robots (Go2, B2, H1) to ROS2 developers by wrapping the proprietary Unitree SDK2 (which uses CycloneDDS) into ROS2 message types, eliminating the need to learn the vendor SDK.
-**How it works:** The repository provides ROS2 packages that layer on top of Unitree SDK2 and CycloneDDS. It includes message definitions for Go2, B2, and H1 robots in cyclonedds_ws/unitree/unitree_go and cyclonedds_ws/unitree/unitree_api, plus example applications in a separate workspace. The code is built with colcon (ROS2 build system) and tested on Ubuntu 20.04 (ROS2 Foxy) and Ubuntu 22.04 (ROS2 Humble); compilation requires libyaml-cpp-dev, rmw-cyclonedds-cpp, and rosidl-generator-dds-idl. Developers can also use Docker or VS Code Dev Containers for the development environment.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures the Go2 and B2 quadrupeds and H1 humanoid, all of which use CycloneDDS-based communication in Unitree SDK2; this ROS2 adapter bridges those robots to the ROS2 middleware ecosystem.
-**Western equivalent:** Boston Dynamics Spot SDK, ANYmal ROS2 integration, Clearpath Warthog/Husky ROS drivers
+**Problem solved:** Enable ROS 2 developers to control Unitree quadruped (Go2, B2) and humanoid (H1) robots using standard ROS 2 messages and DDS middleware, without wrapping the proprietary SDK.
+**How it works:** The repository provides ROS 2 message packages (unitree_go, unitree_hg, unitree_api) that map directly to Unitree's CycloneDDS protocol. Unitree robots natively communicate via CycloneDDS, and since ROS 2 uses DDS as its underlying middleware, the robot accepts ROS 2 topic messages without intermediate translation. The code is written in C++ and requires CycloneDDS 0.10.2 (or newer for ROS 2 Humble), libyaml-cpp, and standard ROS 2 build tools (colcon). Tested on Ubuntu 20.04 (ROS 2 Foxy) and Ubuntu 22.04 (ROS 2 Humble).
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) designs and manufactures quadruped (Go2, B2) and humanoid (H1) robots whose firmware natively implements CycloneDDS communication, allowing direct interoperability with ROS 2.
+**Western equivalent:** spot_ros2
 **Maturity:** Stable (★ 915, 268 forks, updated 2026-07)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/unitree_ros2

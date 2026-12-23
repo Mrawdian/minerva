@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-idf — Minerva</title>
-<meta name="description" content="Provides an integrated SDK and build system for developing firmware on Espressif&#x27;s ESP32 family SoCs. Abstracts hardware-specific register access, peripheral drivers, and RTOS scheduling behind a uni…">
+<meta name="description" content="Provide a unified SDK and build system for developing firmware across Espressif&#x27;s ESP32 family of SoCs (Wi-Fi/Bluetooth MCUs with Xtensa or RISC-V cores). Abstracts hardware differences and periphera…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-idf.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-idf.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-idf.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-idf — Minerva">
-<meta property="og:description" content="Provides an integrated SDK and build system for developing firmware on Espressif&#x27;s ESP32 family SoCs. Abstracts hardware-specific register access, peripheral drivers, and RTOS scheduling behind a uni…">
+<meta property="og:description" content="Provide a unified SDK and build system for developing firmware across Espressif&#x27;s ESP32 family of SoCs (Wi-Fi/Bluetooth MCUs with Xtensa or RISC-V cores). Abstracts hardware differences and periphera…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-idf.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-idf — Minerva">
-<meta name="twitter:description" content="Provides an integrated SDK and build system for developing firmware on Espressif&#x27;s ESP32 family SoCs. Abstracts hardware-specific register access, peripheral drivers, and RTOS scheduling behind a uni…">
+<meta name="twitter:description" content="Provide a unified SDK and build system for developing firmware across Espressif&#x27;s ESP32 family of SoCs (Wi-Fi/Bluetooth MCUs with Xtensa or RISC-V cores). Abstracts hardware differences and periphera…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">72 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
+  <span class="seg">74 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,18 +199,18 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides an integrated SDK and build system for developing firmware on Espressif&#x27;s ESP32 family SoCs. Abstracts hardware-specific register access, peripheral drivers, and RTOS scheduling behind a unified C API and build toolchain.</p>
+      <p class="lede">Provide a unified SDK and build system for developing firmware across Espressif&#x27;s ESP32 family of SoCs (Wi-Fi/Bluetooth MCUs with Xtensa or RISC-V cores). Abstracts hardware differences and peripheral drivers into a consistent API.</p>
       <h2>How it works</h2>
-      <p>ESP-IDF is a CMake-based build framework written in Python and C for compiling applications targeting Espressif SoCs (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C6, ESP32-H2, ESP32-P4). It bundles FreeRTOS as the kernel, driver libraries for Wi-Fi, Bluetooth, GPIO, SPI, UART, and other peripherals, plus development tools (esptool.py for flashing). Supported host OSes: Windows, Linux, macOS. Applications are written in C/C++ and configured via Kconfig-based menus.</p>
+      <p>ESP-IDF is a CMake-based build framework written in Python and C, integrating a FreeRTOS port, HAL drivers, and middleware (TLS, HTTP, Bluetooth, Wi-Fi stacks). It supports ESP32 (dual-core Xtensa LX6, Wi-Fi 4 + BLE 4.2), ESP32-S2 (single-core Xtensa LX7, Wi-Fi 4), ESP32-S3 (dual-core Xtensa LX7, Wi-Fi 4 + BLE 5), ESP32-C3/C6/H2 (RISC-V variants with Wi-Fi 6 or 802.15.4 on some models), and ESP32-P4 (dual-core RISC-V, no radio). Runs on Windows, Linux, and macOS; each chip series has version-specific documentation.</p>
       <h2>Chinese specificity</h2>
-      <p>ESP-IDF is maintained by Espressif Systems (Shanghai, fabless chip designer). It targets Espressif&#x27;s proprietary Xtensa and RISC-V SoCs, which integrate Wi-Fi 4/6, Bluetooth LE, and low-power peripherals for IoT and edge computing deployments.</p>
+      <p>ESP-IDF is Espressif Systems&#x27; (Shanghai, fabless) official SDK for its proprietary ESP32 family, which dominates the Chinese IoT and embedded market. The Gitee repository is an official mirror; active development occurs on GitHub.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi), Arduino core (Arduino)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Zephyr (Linux Foundation), Nordic nRF Connect SDK, STM32Cube (STMicroelectronics)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
-      <div class="r"><dt>Stars</dt><dd>900 ★</dd></div>
+      <div class="r"><dt>Stars</dt><dd>901 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>397</dd></div>
       <div class="r"><dt>Last push</dt><dd>2026-12</dd></div>
       <a class="src" href="https://gitee.com/EspressifSystems/esp-idf" target="_blank" rel="noopener">View on Gitee →</a>

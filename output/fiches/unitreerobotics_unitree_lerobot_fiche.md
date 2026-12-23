@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 76/100
-**Problem solved:** Enable training and deployment of imitation-learning policies on Unitree humanoid and dexterous-hand hardware using the LeRobot framework, with data conversion tools and real-world inference validation for G1 robot with Dex1/Dex3/BrainCo/Inspire1 hands.
-**How it works:** A fork of LeRobot (Hugging Face's imitation-learning framework, written in Python) integrated with Unitree's SDK2 (DDS-based) for data collection, conversion, and model deployment. Includes a utils module for Unitree dataset processing, an eval_robot module for real-machine inference, and simulation verification via Isaac Lab. Supports LeRobot policies (pi05, groot) and multiple dexterous-hand backends; relies on PyTorch for training.
-**Chinese specificity:** Unitree Robotics (Hangzhou) develops the G1 humanoid and Dex1/Dex3 end-effectors; this repository adapts the upstream LeRobot framework to their hardware via unitree_sdk2_python, which uses DDS/CycloneDDS for robot communication.
-**Western equivalent:** PyBullet with imitation-learning examples, Gym-based learning repositories, ALOHA/Mobile ALOHA derivatives
+**Problem solved:** Adapt the LeRobot imitation-learning framework to train and validate policies on Unitree humanoid and dexterous-hand data, converting proprietary collection formats to LeRobot's dataset structure and evaluating trained models on real G1 robots.
+**How it works:** The repository wraps LeRobot (Python, PyTorch) as a git submodule and adds Unitree-specific modules: `utils/` for data conversion from Unitree teleoperation datasets, and `eval_robot/` for inference on G1 hardware via unitree_sdk2_python (DDS-based communication). Policies supported include pi05 and groot from LeRobot. Evaluation includes simulation verification via unitree_sim_isaaclab (NVIDIA Isaac Lab). The codebase targets Unitree G1 humanoid, Dex1/Dex3 dexterous hands, Z1 arms, and legacy Inspire1/BrainCo hands.
+**Chinese specificity:** Unitree Robotics (Hangzhou) is a leading manufacturer of quadruped and humanoid robots (Go1, Go2, A1, B1, B2, H1, G1) and dexterous end-effectors. This repository integrates training pipelines for Unitree's proprietary teleoperation data, using their open-source unitree_sdk2_python SDK which communicates via DDS, and validates policies on real Unitree hardware unavailable outside their ecosystem.
+**Western equivalent:** None — it is Unitree's integration layer for LeRobot (Hugging Face)
 **Maturity:** Stable (★ 797, 147 forks, updated 2026-05)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/unitree_lerobot

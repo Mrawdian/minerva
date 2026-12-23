@@ -1,11 +1,11 @@
-Subject: Minerva — Open Source China Intelligence — 2026-12-22
+Subject: Minerva — Open Source China Intelligence — 2026-12-23
 
 ========================================================================
-  MINERVA NEWSLETTER — 2026-12-22
+  MINERVA NEWSLETTER — 2026-12-23
   Open source China intelligence: embedded / IoT / robotics / edge-AI
 ========================================================================
 
-Last pipeline run: 2026-12-22T16:22:50+00:00
+Last pipeline run: 2026-12-23T08:36:43+00:00
 
 ------------------------------------------------------------------------
 TOP 5 FINDINGS (by relevance score)
@@ -15,8 +15,8 @@ TOP 5 FINDINGS (by relevance score)
    Provide a scalable, open-source RTOS for resource-constrained MCUs (3 KB Flash, 1.2 KB RAM minimum) through to multi-core 64-bit ARM and RISC-V systems, with unified kernel architecture and standardi…
    https://gitee.com/rtthread/rt-thread
 
-2. [ 89/100] EspressifSystems/esp-idf  (★900)
-   Provides an integrated SDK and build system for developing firmware on Espressif's ESP32 family SoCs. Abstracts hardware-specific register access, peripheral drivers, and RTOS scheduling behind a uni…
+2. [ 89/100] EspressifSystems/esp-idf  (★901)
+   Provide a unified SDK and build system for developing firmware across Espressif's ESP32 family of SoCs (Wi-Fi/Bluetooth MCUs with Xtensa or RISC-V cores). Abstracts hardware differences and periphera…
    https://gitee.com/EspressifSystems/esp-idf
 
 3. [ 88/100] paddlepaddle/paddle-lite  (★171)
@@ -35,26 +35,26 @@ TOP 5 FINDINGS (by relevance score)
 KEY STATS
 ------------------------------------------------------------------------
 
-  Active fiches         : 72
+  Active fiches         : 74
   Monitored accounts    : 11
   Edge AI repos         : 15
   Big tech repos (8 orgs): 5
 
   Distribution by domain:
-    - Robotics                 32  (44.4%)
-    - Embedded                 16  (22.2%)
-    - Edge AI                  15  (20.8%)
-    - IoT                       9  (12.5%)
+    - Robotics                 32  (43.2%)
+    - Embedded                 18  (24.3%)
+    - Edge AI                  15  (20.3%)
+    - IoT                       9  (12.2%)
 
   Distribution by type:
-    - Framework                47  (65.3%)
-    - Library                   8  (11.1%)
-    - Board Support Package     7  (9.7%)
-    - Tool                      5  (6.9%)
-    - Application               2  (2.8%)
-    - Driver                    2  (2.8%)
+    - Framework                47  (63.5%)
+    - Library                   8  (10.8%)
+    - Board Support Package     7  (9.5%)
+    - Tool                      5  (6.8%)
+    - Driver                    3  (4.1%)
+    - Application               2  (2.7%)
 
 ------------------------------------------------------------------------
 See the interactive dashboard: output/dashboard.html
-Rich version                 : output/newsletter_20261222.html
+Rich version                 : output/newsletter_20261223.html
 ------------------------------------------------------------------------

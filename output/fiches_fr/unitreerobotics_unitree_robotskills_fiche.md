@@ -1,13 +1,13 @@
 ---
-## unitreerobotics/unitree_robotskills
+## unitreerobotics/unitree_robotskills [MODIFIÉ]
 **Type :** Framework
 **Domaine :** Robotique
 **Score de pertinence :** 77/100
-**Problème résolu :** Permettre aux robots humanoïdes et quadrupèdes Unitree d'exécuter des tâches complexes de manipulation et de locomotion multi-étapes en utilisant des modèles de langage volumineux et la vision, sans nécessiter d'entraînement spécifique aux tâches ni de collecte de données. Les compétences sont structurées comme des invites et des fonctions d'outils pilotées par la perception qui se composent avec des agents LLM.
-**Comment ça marche :** Le référentiel contient 16 compétences de tâches organisées en répertoires, chacun avec une spécification SKILL.md et des implémentations d'outils Python. Les compétences interfacent avec les robots Unitree (G1-D, R1-D, R1-7a) via le unitree_sdk2 (qui utilise DDS/CycloneDDS pour la communication) ; elles acceptent les instructions en langage naturel acheminées via Claude Code, Codex, DeepSeek, Qwen ou d'autres harnais d'agents. Les outils invoquent les API de contrôle robotique, la fusion de capteurs (caméras de profondeur/RGB, retour proprioceptif) et les modèles de perception (modèles vision-langage pour la compréhension de scène, moteurs de jeux de plateau pour la logique). Le framework est agnostique par rapport au LLM de base ; les compétences sont testées contre GPT-6 Astra, Claude 3.5+, DeepSeek V4.1 Flash, Qwen 3.8 et modèles similaires.
-**Spécificité chinoise :** Unitree Robotics (宇树科技), basée à Hangzhou, conçoit des robots quadrupèdes (Go2, B2, A1, B1, Go1) et des humanoïdes (H1, G1) qui forment les cibles matérielles. Le framework s'intègre avec plusieurs LLM courants sur le marché IA chinois (DeepSeek, Qwen, Claude), étendant l'écosystème SDK open-source existant d'Unitree (unitree_sdk2, unitree_legged_sdk).
-**Équivalent occidental :** LeRobot (Hugging Face), Isaac Lab (NVIDIA)
-**Maturité :** Actif (★ 370, 47 forks, mis à jour 2026-12)
+**Problème résolu :** Permettre aux robots humanoïdes et quadrupèdes Unitree d'exécuter de manière autonome des tâches de manipulation et navigation de haut niveau en composant des modules de compétence réutilisables qui s'interfacent avec des modèles de langage volumineux et des cadres d'agents, éliminant le besoin de collecte de données par tâche ou de réentraînement du modèle.
+**Comment ça marche :** Le dépôt se compose de 16 modules de compétence (chacun contenant une spécification SKILL.md et un code d'implémentation Python/C++) qui exposent les capacités du robot (navigation, vision, contrôle du bras, contrôle de la pince) comme outils appelables pour des agents basés sur LLM (DeepSeek, Claude, GPT, Qwen). Chaque module encapsule le SDK Unitree (unitree_sdk2 sur DDS pour les robots plus récents, unitree_legged_sdk sur UDP pour les plus anciens) et utilise des modèles de vision et des algorithmes de planification pour décomposer les tâches en langage naturel en séquences d'actions primitives du robot. Les compétences sont testées sur les robots humanoïdes Unitree R1-D, bras 7-DOF R1-7a et humanoïde G1-D.
+**Spécificité chinoise :** Unitree Robotics (宇树科技, Hangzhou) conçoit et fabrique des robots humanoïdes et quadrupèdes incluant les modèles G1, R1-D et R1-7a ; ce dépôt est la bibliothèque de compétences officielle d'Unitree pour son propre matériel robotique et ses SDK propriétaires.
+**Équivalent occidental :** LeRobot (Hugging Face) — cadre d'apprentissage et de contrôle robotique open-source (Hugging Face), Isaac Lab (NVIDIA) — simulation robotique et entraînement de politique pour le matériel supporté par NVIDIA (NVIDIA)
+**Maturité :** Actif (★ 371, 47 forks, mis à jour 2026-12)
 **Langue :** Bilingue CN-EN
 **GitHub :** https://github.com/unitreerobotics/unitree_robotskills
 ---

@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_sim_isaaclab — Minerva (FR)</title>
-<meta name="description" content="Fournit une plateforme de simulation pour les robots Unitree (bases mobiles, humanoides, manipulateurs avec mains dextères) construite sur NVIDIA Isaac Lab, permettant la collecte de données, l&#x27;intég…">
+<meta name="description" content="Fournir un environnement de simulation pour robots humanoïdes et mobiles Unitree (G1, H2-D, R1-A7-D, etc.) construit sur NVIDIA Isaac Lab, permettant la collecte de données, la téléopération, la vali…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sim-isaaclab.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sim-isaaclab.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sim-isaaclab.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_sim_isaaclab — Minerva (FR)">
-<meta property="og:description" content="Fournit une plateforme de simulation pour les robots Unitree (bases mobiles, humanoides, manipulateurs avec mains dextères) construite sur NVIDIA Isaac Lab, permettant la collecte de données, l&#x27;intég…">
+<meta property="og:description" content="Fournir un environnement de simulation pour robots humanoïdes et mobiles Unitree (G1, H2-D, R1-A7-D, etc.) construit sur NVIDIA Isaac Lab, permettant la collecte de données, la téléopération, la vali…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sim-isaaclab.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_sim_isaaclab — Minerva (FR)">
-<meta name="twitter:description" content="Fournit une plateforme de simulation pour les robots Unitree (bases mobiles, humanoides, manipulateurs avec mains dextères) construite sur NVIDIA Isaac Lab, permettant la collecte de données, l&#x27;intég…">
+<meta name="twitter:description" content="Fournir un environnement de simulation pour robots humanoïdes et mobiles Unitree (G1, H2-D, R1-A7-D, etc.) construit sur NVIDIA Isaac Lab, permettant la collecte de données, la téléopération, la vali…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">72 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
+  <span class="seg">74 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit une plateforme de simulation pour les robots Unitree (bases mobiles, humanoides, manipulateurs avec mains dextères) construite sur NVIDIA Isaac Lab, permettant la collecte de données, l&#x27;intégration de la téléopération et la validation de politique sans nécessiter de matériel physique.</p>
+      <p class="lede">Fournir un environnement de simulation pour robots humanoïdes et mobiles Unitree (G1, H2-D, R1-A7-D, etc.) construit sur NVIDIA Isaac Lab, permettant la collecte de données, la téléopération, la validation de modèles et l&#x27;entraînement d&#x27;agents avec la même interface de communication DDS que les robots physiques.</p>
       <h2>Comment ça marche</h2>
-      <p>Construite sur Isaac Lab 3.0 et Isaac Sim 6.2, la simulation s&#x27;exécute en Python 3.12 avec PyTorch 2.11 (CUDA 13.0) et communique via CycloneDDS (même protocole que les robots Unitree physiques via unitree_sdk2). Supporte plusieurs configurations de robot (H2-D, R1-A7-D, R1-7A, G1-D, G1 29-DoF) avec effecteurs optionnels (pinces Dex1, Dex3, LinkerHand O6). Inclut des environnements de tâches pour des scènes de maison, supermarché et usine ; peut s&#x27;intégrer avec xr_teleoperate pour la collecte de données basée sur la téléopération. Les modèles URDF sont convertis en USD et mis en cache par Isaac Sim.</p>
+      <p>Couche de simulation basée sur Python enrobant Isaac Lab 3.0 et Isaac Sim 6.2 ; prend en charge plusieurs morphologies de robots Unitree (bases sur roues, humanoïdes, effecteurs terminaux : Dex1, Dex3, LinkerHand) via conversion URDF vers USD ; communique via CycloneDDS (domaine 1) en utilisant le même protocole de message que le SDK du robot physique (unitree_sdk2) ; intègre PyTorch (2.11.0, CUDA 13.0) pour l&#x27;inférence et l&#x27;entraînement ; supporte la téléopération via le module xr_teleoperate ; poids fournis pour la validation en simulation uniquement.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) fabrique les plateformes robots (humanoïde G1, manipulateur mobile R1, base mobile H2-D, diverses mains dextères). Le simulateur cible les robots propriétaires d&#x27;Unitree et utilise CycloneDDS, la même pile middleware que celle des robots réels unitree_sdk2.</p>
+      <p>Unitree Robotics (Hangzhou) développe des robots humanoïdes et quadrupèdes (G1, H1, Go2, B2) et des mains dextres (Dex1, Dex3) qui communiquent via DDS ; ce simulateur étend leur écosystème open-source unitree_sdk2, en maintenant la compatibilité de protocole pour que le code entraîné en simulation puisse être transféré vers le matériel physique.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Gazebo (Open Robotics), Drake (Toyota Research Institute), infrastructure LeRobot data/sim (Hugging Face)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Isaac Sim / Isaac Lab (NVIDIA), Gazebo (Open Robotics), PyBullet</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>

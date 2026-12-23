@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_sim_isaaclab — Minerva</title>
-<meta name="description" content="Provides a simulation platform for Unitree robots (wheeled bases, humanoids, manipulators with dexterous hands) built on NVIDIA Isaac Lab, enabling data collection, teleoperation integration, and pol…">
+<meta name="description" content="Provide a simulation environment for Unitree humanoid and mobile robots (G1, H2-D, R1-A7-D, etc.) built on NVIDIA Isaac Lab, enabling data collection, teleoperation, model validation, and agent train…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sim-isaaclab.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sim-isaaclab.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sim-isaaclab.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_sim_isaaclab — Minerva">
-<meta property="og:description" content="Provides a simulation platform for Unitree robots (wheeled bases, humanoids, manipulators with dexterous hands) built on NVIDIA Isaac Lab, enabling data collection, teleoperation integration, and pol…">
+<meta property="og:description" content="Provide a simulation environment for Unitree humanoid and mobile robots (G1, H2-D, R1-A7-D, etc.) built on NVIDIA Isaac Lab, enabling data collection, teleoperation, model validation, and agent train…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sim-isaaclab.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_sim_isaaclab — Minerva">
-<meta name="twitter:description" content="Provides a simulation platform for Unitree robots (wheeled bases, humanoids, manipulators with dexterous hands) built on NVIDIA Isaac Lab, enabling data collection, teleoperation integration, and pol…">
+<meta name="twitter:description" content="Provide a simulation environment for Unitree humanoid and mobile robots (G1, H2-D, R1-A7-D, etc.) built on NVIDIA Isaac Lab, enabling data collection, teleoperation, model validation, and agent train…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">72 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
+  <span class="seg">74 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a simulation platform for Unitree robots (wheeled bases, humanoids, manipulators with dexterous hands) built on NVIDIA Isaac Lab, enabling data collection, teleoperation integration, and policy validation without requiring physical hardware.</p>
+      <p class="lede">Provide a simulation environment for Unitree humanoid and mobile robots (G1, H2-D, R1-A7-D, etc.) built on NVIDIA Isaac Lab, enabling data collection, teleoperation, model validation, and agent training with the same DDS communication interface as physical robots.</p>
       <h2>How it works</h2>
-      <p>Built on Isaac Lab 3.0 and Isaac Sim 6.2, the simulator runs in Python 3.12 with PyTorch 2.11 (CUDA 13.0) and communicates over CycloneDDS (same protocol as physical Unitree robots via unitree_sdk2). Supports multiple robot configurations (H2-D, R1-A7-D, R1-7A, G1-D, G1 29-DoF) with optional end-effectors (Dex1, Dex3 grippers, LinkerHand O6). Includes task environments for home, supermarket, and factory scenes; can integrate with xr_teleoperate for teleoperation-based data collection. URDF models are converted to USD and cached by Isaac Sim.</p>
+      <p>Python-based simulation layer wrapping Isaac Lab 3.0 and Isaac Sim 6.2; supports multiple Unitree robot morphologies (wheeled bases, humanoids, end-effectors: Dex1, Dex3, LinkerHand) through URDF-to-USD conversion; communicates via CycloneDDS (domain 1) using the same message protocol as the physical robot SDK (unitree_sdk2); integrates PyTorch (2.11.0, CUDA 13.0) for inference and training; supports teleoperation via xr_teleoperate module; weights provided for simulation-only validation.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures the robot platforms (G1 humanoid, R1 wheeled manipulator, H2-D wheeled base, various dexterous hands). The simulator targets Unitree&#x27;s proprietary robots and uses CycloneDDS, the same middleware stack as the real robots&#x27; unitree_sdk2.</p>
+      <p>Unitree Robotics (Hangzhou) develops humanoid and quadruped robots (G1, H1, Go2, B2) and dexterous hands (Dex1, Dex3) that communicate through DDS; this simulator extends their open-source unitree_sdk2 ecosystem, maintaining protocol compatibility so code trained in simulation can transfer to physical hardware.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Gazebo (Open Robotics), Drake (Toyota Research Institute), LeRobot data/sim infrastructure (Hugging Face)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Isaac Sim / Isaac Lab (NVIDIA), Gazebo (Open Robotics), PyBullet</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>

@@ -1,40 +1,27 @@
 {
-  "last_run": "2026-12-22T16:22:50+00:00",
+  "last_run": "2026-12-23T08:36:43+00:00",
   "repos": {
     "rtthread/rt-thread": "2026-12-22T02:38:01+08:00",
-    "EspressifSystems/esp-idf": "2026-12-21T06:07:40+08:00",
     "paddlepaddle/paddle-lite": "2026-10-19T00:19:11+08:00",
-    "EspressifSystems/esp-insights": "2026-12-18T06:06:32+08:00",
+    "EspressifSystems/ESP8266_RTOS_SDK": "2026-07-09T06:05:00+08:00",
+    "Tencent/ncnn": "2026-12-23T00:21:04+08:00",
     "sophgo/sophpi": "2026-12-03T02:06:50Z",
-    "unitreerobotics/xr_teleoperate": "2026-11-17T09:08:28Z",
-    "unitreerobotics/unitree_robotskills": "2026-12-22T14:03:30Z",
-    "unitreerobotics/unitree_rl_mjlab": "2026-12-10T03:13:16Z",
-    "unitreerobotics/unitree_rl_lab": "2026-12-03T14:13:34Z",
-    "unitreerobotics/unitree_lerobot": "2026-05-25T07:52:05Z",
     "EspressifSystems/esp-skainet": "2026-10-29T06:04:55+08:00",
     "sophgo/LLM-TPU": "2026-12-22T02:42:26Z",
     "EspressifSystems/esp-adf": "2026-12-16T06:04:32+08:00",
     "unitreerobotics/UniArmL1": "2026-08-28T10:18:32Z",
     "unitreerobotics/televuer": "2026-05-27T09:43:28Z",
-    "EspressifSystems/esp-at": "2026-12-19T06:06:09+08:00",
     "EspressifSystems/esp-drone": "2026-10-27T06:04:44+08:00",
     "unitreerobotics/Qmini": "2025-09-17T08:11:52Z",
     "paddlepaddle/PaddleOCR": "2026-12-05T12:45:05+08:00",
-    "EspressifSystems/esp-iot-solution": "2026-12-18T06:05:18+08:00",
     "sophgo/libsophon": "2026-12-16T09:55:41Z",
-    "unitreerobotics/unitree_sim_isaaclab": "2026-12-10T06:52:38Z",
     "sophgo/tpu-mlir": "2026-11-30T09:45:58Z",
     "unitreerobotics/unitree_ros": "2026-12-21T07:28:52Z",
     "bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge": "2026-11-10T10:43:01Z",
     "EspressifSystems/esp-box": "2026-06-02T06:24:21+08:00",
-    "EspressifSystems/esp-dev-kits": "2026-12-22T06:08:44+08:00",
-    "unitreerobotics/unitree_mujoco": "2026-09-07T13:21:09Z",
-    "unitreerobotics/unitree_ros2": "2026-07-02T12:45:51Z",
     "unitreerobotics/point_lio_unilidar": "2025-06-05T02:12:26Z",
     "bouffalolab/bl_iot_sdk": "2026-12-17T02:28:15Z",
-    "bouffalolab/bouffalo_sdk": "2026-12-22T14:56:27+08:00",
     "sophgo/osdrv": "2026-12-11T03:20:07Z",
-    "unitreerobotics/unitree_sdk2": "2026-12-21T09:08:20Z",
     "unitreerobotics/unitree_sdk2_python": "2026-09-21T12:06:16Z",
     "unitreerobotics/digital_servo": "2026-07-22T07:38:29Z",
     "unitreerobotics/unilidar_sdk2": "2025-03-10T04:18:28Z",
@@ -46,6 +33,7 @@
     "unitreerobotics/R1-7A": "2026-11-06T10:16:07Z",
     "unitreerobotics/dfx_inspire_service": "2025-09-11T08:48:34Z",
     "EspressifSystems/esp-iot-bridge": "2026-12-10T06:06:38+08:00",
+    "alibaba/MNN": "2026-12-23T00:11:42+08:00",
     "sophgo/sophon-sail": "2026-10-15T10:21:39Z",
     "unitreerobotics/unitree-motor-debugging-assistant": "2026-07-22T14:45:03Z",
     "unitreerobotics/z1_sdk": "2025-09-22T08:42:09Z",
@@ -68,11 +56,25 @@
     "sophgo/vllm-tpu": "2025-12-17T12:56:04Z",
     "sophgo/torch-tpu": "2026-01-28T09:04:56Z",
     "bouffalolab/toolchain": "2026-12-18T09:44:50Z",
+    "unitreerobotics/unitree_rl_lab": "2026-12-03T14:13:34Z",
+    "unitreerobotics/xr_teleoperate": "2026-11-17T09:08:28Z",
+    "unitreerobotics/unitree_rl_mjlab": "2026-12-10T03:13:16Z",
+    "unitreerobotics/unitree_robotskills": "2026-12-23T04:01:59Z",
+    "unitreerobotics/unitree_lerobot": "2026-05-25T07:52:05Z",
+    "EspressifSystems/esp-idf": "2026-12-23T06:03:51+08:00",
+    "EspressifSystems/esp-insights": "2026-12-23T06:06:41+08:00",
+    "EspressifSystems/esp-at": "2026-12-23T06:04:13+08:00",
+    "EspressifSystems/esp-iot-solution": "2026-12-23T06:05:21+08:00",
+    "unitreerobotics/unitree_ros2": "2026-07-02T12:45:51Z",
+    "unitreerobotics/unitree_sim_isaaclab": "2026-12-23T03:55:58Z",
+    "EspressifSystems/esp-dev-kits": "2026-12-23T06:06:00+08:00",
+    "unitreerobotics/unitree_sdk2": "2026-12-23T03:28:24Z",
+    "unitreerobotics/unitree_mujoco": "2026-09-07T13:21:09Z",
+    "openLuat/LuatOS": "2026-12-23T15:37:19+08:00",
+    "bouffalolab/bouffalo_sdk": "2026-12-23T01:44:55Z",
     "unitreerobotics/unitree_rl_gym": "2025-07-25T10:20:22Z",
-    "EspressifSystems/ESP8266_RTOS_SDK": "2026-07-09T06:05:00+08:00",
-    "Tencent/ncnn": "2026-12-23T00:21:04+08:00",
-    "openLuat/LuatOS": "2026-12-22T21:22:30+08:00",
-    "alibaba/MNN": "2026-12-23T00:11:42+08:00"
+    "bouffalolab/bouffalo_sdk-drivers": "2026-12-23T01:45:44Z",
+    "rtthread/rtthread-manual-doc": ""
   },
   "scores": {
     "rtthread/rt-thread": {
@@ -427,11 +429,6 @@
       "at_pushed": "2026-12-02T09:06:55Z",
       "at_run": "2026-12-22T15:32:22+00:00"
     },
-    "bouffalolab/bouffalo_sdk-drivers": {
-      "reason": "empty_fiche",
-      "at_pushed": "2026-12-22T01:51:10Z",
-      "at_run": "2026-12-22T15:32:24+00:00"
-    },
     "Embedfire/ebf_hpm6750_hardware": {
       "reason": "empty_fiche",
       "at_pushed": "2025-03-08T10:49:30+08:00",
@@ -491,11 +488,6 @@
       "reason": "empty_fiche",
       "at_pushed": "2026-05-12T17:18:32+08:00",
       "at_run": "2026-12-22T15:33:14+00:00"
-    },
-    "rtthread/rtthread-manual-doc": {
-      "reason": "empty_fiche",
-      "at_pushed": "",
-      "at_run": "2026-12-22T16:22:47+00:00"
     }
   }
 }

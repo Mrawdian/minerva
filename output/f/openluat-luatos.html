@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>openLuat/LuatOS — Minerva</title>
-<meta name="description" content="Provide a Lua-based scripting runtime for cellular/Wi-Fi modules and MCUs, allowing rapid prototyping of IoT firmware without C/C++ compilation cycles. Hezhou bundles this with its own Air78x/Air810x…">
+<meta name="description" content="Provide a Lua scripting runtime and development framework for cellular/Wi-Fi modules and MCUs, allowing developers to write business logic in Lua instead of C/C++ and deploy it on proprietary Hezhou…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/openluat-luatos.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/openluat-luatos.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/openluat-luatos.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="openLuat/LuatOS — Minerva">
-<meta property="og:description" content="Provide a Lua-based scripting runtime for cellular/Wi-Fi modules and MCUs, allowing rapid prototyping of IoT firmware without C/C++ compilation cycles. Hezhou bundles this with its own Air78x/Air810x…">
+<meta property="og:description" content="Provide a Lua scripting runtime and development framework for cellular/Wi-Fi modules and MCUs, allowing developers to write business logic in Lua instead of C/C++ and deploy it on proprietary Hezhou…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/openluat-luatos.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="openLuat/LuatOS — Minerva">
-<meta name="twitter:description" content="Provide a Lua-based scripting runtime for cellular/Wi-Fi modules and MCUs, allowing rapid prototyping of IoT firmware without C/C++ compilation cycles. Hezhou bundles this with its own Air78x/Air810x…">
+<meta name="twitter:description" content="Provide a Lua scripting runtime and development framework for cellular/Wi-Fi modules and MCUs, allowing developers to write business logic in Lua instead of C/C++ and deploy it on proprietary Hezhou…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">72 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
+  <span class="seg">74 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=openLuat">openLuat</a><span class="sep">/</span><span>LuatOS</span><span style="margin-left:auto"><a href="openluat-luatos.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-iot);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">72<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">IoT</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>openLuat/LuatOS</h1>
-    <div class="tags"><span class="tag iot"><span class="d"></span>IoT</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
+    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Framework</span><span class="tag plain">Stable</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a Lua-based scripting runtime for cellular/Wi-Fi modules and MCUs, allowing rapid prototyping of IoT firmware without C/C++ compilation cycles. Hezhou bundles this with its own Air78x/Air810x cellular and Wi-Fi modules.</p>
+      <p class="lede">Provide a Lua scripting runtime and development framework for cellular/Wi-Fi modules and MCUs, allowing developers to write business logic in Lua instead of C/C++ and deploy it on proprietary Hezhou Air-series modules or supported third-party platforms.</p>
       <h2>How it works</h2>
-      <p>LuatOS wraps Lua 5.3 (modified by Hezhou) with ~74 core libraries and ~55 extension libraries (~1000 APIs total) for device control, networking, and peripheral abstraction. The core framework (luat folder) handles task scheduling and event dispatch; components folder contains Lua bindings for Wi-Fi, LTE, GPIO, UART, SPI, I2C, and storage. Supported targets: Hezhou&#x27;s Air8000/Air8101/Air780E series (cellular/Wi-Fi SoCs), plus community ports to ESP32-C3 (RISC-V) and a PC simulator. Build system uses GitHub Actions; flashing via proprietary Luatools.</p>
+      <p>LuatOS is a Lua 5.3-based virtual machine (VM source in /lua, optimized by Hezhou) wrapped in a core framework (/luat) that exposes 74 core libraries, 55 extension libraries, and over 1000 APIs through Lua bindings. The runtime supports Hezhou cellular modules (Air780E LTE Cat.1 bis, Air8000/Air8101 series) and can run on ARM MCUs (via BSP in /module), a PC simulator, and third-party targets like ESP32-C3 (RISC-V). Components (/components) provide firmware, device drivers, and demo projects; a cross-platform CLI tool (luatos-cli) handles flashing and development.</p>
       <h2>Chinese specificity</h2>
-      <p>Hezhou (Shanghai-based maker of cellular modules) develops and maintains LuatOS as the native scripting layer for its Air780E (LTE Cat.1 bis module) and Air8000/Air8101 series. The project targets Hezhou&#x27;s own hardware stack, though it also supports third-party SoCs like ESP32-C3.</p>
+      <p>Hezhou (合宙通信), a Shanghai-based maker of cellular and Wi-Fi modules, develops and maintains LuatOS as its primary scripting framework. The runtime is specifically optimized for Hezhou&#x27;s Air780E (LTE Cat.1 bis module) and Air8000/Air8101 MCU series, with firmware and reference designs bundled in the repository.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">MicroPython (open source), CircuitPython, Arduino (Arduino)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">MicroPython (open source), CircuitPython, Espruino</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -217,13 +217,13 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in IoT</div>
-    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-at.html"><div class="t"><span class="s tnum">score 73</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-at</h4><p>Provide a standardized AT command interface for integrating Espressif Wi-Fi and Bluetooth SoCs (ESP32, ESP32-C3, ESP32-C6, etc.) as wireless connectivity modules into host systems with minimal firmware development. Abstracts low-level radio control behind simple serial command-response protocols for UART-connected MCUs and embedded Linux devices.</p></a>
-<a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Expose Wi-Fi, BLE, and USB debug capabilities from a Bouffalo Lab BL616CL wireless coprocessor to an Arduino UNO R4 WiFi (RA4M1 MCU) with a WiFiS3-compatible API, enabling Arduino sketches to access network and BLE services over a unified serial bridge.</p></a>
-<a class="rc" href="espressifsystems-esp-box.html"><div class="t"><span class="s tnum">score 68</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-box</h4><p>Provide a unified firmware and application framework for prototyping and deploying AIoT applications (voice assistants, AI chatbots, Matter controllers, HMI interfaces) on the ESP32-S3 family. Abstracts common tasks like Wi-Fi provisioning, cloud connectivity, and peripheral management.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Embedded</div>
+    <div class="rel-grid"><a class="rc" href="sophgo-libsophon.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>sophgo/libsophon</h4><p>Provides Linux kernel drivers and runtime libraries (bmlib, TPU runtime, bmcv) for Sophgo&#x27;s BM168x and SG200x AI inference SoCs, enabling application code to invoke TPU, VPU, JPU, and VPP accelerators.</p></a>
+<a class="rc" href="espressifsystems-esp-adf.html"><div class="t"><span class="s tnum">score 74</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>EspressifSystems/esp-adf</h4><p>Provide a high-level application framework for audio, video, and IoT products on ESP32 and ESP32-S2, abstracting away low-level ESP-IDF details with modular product-oriented services (audio/video playback, battery monitoring, OTA). ADF v3.0 completely redesigns the architecture around a General Multimedia Framework (ESP-GMF) to reduce resource consumption and enable multiplatform development (MicroPython, Arduino, C/C++).</p></a>
+<a class="rc" href="espressifsystems-esp-dev-kits.html"><div class="t"><span class="s tnum">score 68</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
+  <h4>EspressifSystems/esp-dev-kits</h4><p>Provides unified documentation, hardware resources, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), enabling rapid prototyping and evaluation of these platforms for IoT and embedded applications.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

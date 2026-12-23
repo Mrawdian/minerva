@@ -3,10 +3,10 @@
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 76/100
-**Problem solved:** Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA IsaacLab, with support for sim-to-sim validation using MuJoCo and direct sim-to-real deployment via unitree_sdk2.
-**How it works:** The project wraps NVIDIA IsaacLab (GPU-accelerated physics simulation) to define RL training tasks for Unitree robots. It includes Python-based task definitions and configurations for training policies, plus C++ robot controllers (using unitree_sdk2 for hardware communication over DDS and unitree_mujoco for MuJoCo simulation). Supported robots are the quadruped Go2, humanoids H1 and G1-29dof. Deployment uses CMake-compiled controllers that link against unitree_sdk2 to command the real robot via Ethernet.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures the Go2 quadruped, H1 and G1 humanoid robots, and their own actuators and sensors. The repository integrates Unitree's unitree_sdk2 (which uses DDS for robot communication) and unitree_mujoco for physics-based training and validation.
-**Western equivalent:** legged_gym (ETH Zurich), Isaac Gym / Isaac Lab (NVIDIA)
+**Problem solved:** Provides reinforcement learning training environments for Unitree humanoid and quadruped robots (Go2, H1, G1) built on NVIDIA Isaac Lab, enabling policy development and sim-to-real transfer via compiled C++ controllers.
+**How it works:** The repository defines robot morphologies and RL tasks in Python using Isaac Lab's simulation framework; policies are trained in GPU-accelerated simulation, exported, and compiled into C++ control binaries via unitree_sdk2 (which uses DDS for real-time robot communication). Training leverages PyTorch within Isaac Lab; deployment is validated first in MuJoCo (unitree_mujoco) for sim-to-sim checks, then transferred to real robots over Ethernet. The codebase is Python + C++ with CMake build scripts.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) designs the Go2, H1, and G1 robots, which are controlled via unitree_sdk2 (Unitree's open-source SDK using DDS middleware). This lab integrates Unitree's modular actuators and sensor stack into NVIDIA's physics engine for humanoid and quadruped control research.
+**Western equivalent:** None — it is Unitree's task package for Isaac Lab (NVIDIA)
 **Maturity:** Stable (★ 1508, 361 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/unitree_rl_lab

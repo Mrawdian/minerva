@@ -1,12 +1,12 @@
 ---
-## unitreerobotics/unitree_sim_isaaclab
+## unitreerobotics/unitree_sim_isaaclab [UPDATED]
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 71/100
-**Problem solved:** Provides a simulation platform for Unitree robots (wheeled bases, humanoids, manipulators with dexterous hands) built on NVIDIA Isaac Lab, enabling data collection, teleoperation integration, and policy validation without requiring physical hardware.
-**How it works:** Built on Isaac Lab 3.0 and Isaac Sim 6.2, the simulator runs in Python 3.12 with PyTorch 2.11 (CUDA 13.0) and communicates over CycloneDDS (same protocol as physical Unitree robots via unitree_sdk2). Supports multiple robot configurations (H2-D, R1-A7-D, R1-7A, G1-D, G1 29-DoF) with optional end-effectors (Dex1, Dex3 grippers, LinkerHand O6). Includes task environments for home, supermarket, and factory scenes; can integrate with xr_teleoperate for teleoperation-based data collection. URDF models are converted to USD and cached by Isaac Sim.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) manufactures the robot platforms (G1 humanoid, R1 wheeled manipulator, H2-D wheeled base, various dexterous hands). The simulator targets Unitree's proprietary robots and uses CycloneDDS, the same middleware stack as the real robots' unitree_sdk2.
-**Western equivalent:** Gazebo (Open Robotics), Drake (Toyota Research Institute), LeRobot data/sim infrastructure (Hugging Face)
+**Problem solved:** Provide a simulation environment for Unitree humanoid and mobile robots (G1, H2-D, R1-A7-D, etc.) built on NVIDIA Isaac Lab, enabling data collection, teleoperation, model validation, and agent training with the same DDS communication interface as physical robots.
+**How it works:** Python-based simulation layer wrapping Isaac Lab 3.0 and Isaac Sim 6.2; supports multiple Unitree robot morphologies (wheeled bases, humanoids, end-effectors: Dex1, Dex3, LinkerHand) through URDF-to-USD conversion; communicates via CycloneDDS (domain 1) using the same message protocol as the physical robot SDK (unitree_sdk2); integrates PyTorch (2.11.0, CUDA 13.0) for inference and training; supports teleoperation via xr_teleoperate module; weights provided for simulation-only validation.
+**Chinese specificity:** Unitree Robotics (Hangzhou) develops humanoid and quadruped robots (G1, H1, Go2, B2) and dexterous hands (Dex1, Dex3) that communicate through DDS; this simulator extends their open-source unitree_sdk2 ecosystem, maintaining protocol compatibility so code trained in simulation can transfer to physical hardware.
+**Western equivalent:** Isaac Sim / Isaac Lab (NVIDIA), Gazebo (Open Robotics), PyBullet
 **Maturity:** Stable (★ 586, 174 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/unitreerobotics/unitree_sim_isaaclab

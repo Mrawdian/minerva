@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_rl_gym — Minerva (FR)</title>
-<meta name="description" content="Entraîner des politiques d&#x27;apprentissage par renforcement pour des robots bipèdes Unitree (Go2, B2, H1, G1) en simulation à l&#x27;aide d&#x27;Isaac Gym, puis déployer les politiques entraînées sur du matériel…">
+<meta name="description" content="Entraîner des politiques de locomotion pour les robots quadrupèdes et humanoïdes Unitree (Go2, H1, H1_2, G1) dans NVIDIA Isaac Gym en utilisant l&#x27;apprentissage par renforcement, puis déployer les pol…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-gym.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-gym.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-gym.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_rl_gym — Minerva (FR)">
-<meta property="og:description" content="Entraîner des politiques d&#x27;apprentissage par renforcement pour des robots bipèdes Unitree (Go2, B2, H1, G1) en simulation à l&#x27;aide d&#x27;Isaac Gym, puis déployer les politiques entraînées sur du matériel…">
+<meta property="og:description" content="Entraîner des politiques de locomotion pour les robots quadrupèdes et humanoïdes Unitree (Go2, H1, H1_2, G1) dans NVIDIA Isaac Gym en utilisant l&#x27;apprentissage par renforcement, puis déployer les pol…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-rl-gym.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_rl_gym — Minerva (FR)">
-<meta name="twitter:description" content="Entraîner des politiques d&#x27;apprentissage par renforcement pour des robots bipèdes Unitree (Go2, B2, H1, G1) en simulation à l&#x27;aide d&#x27;Isaac Gym, puis déployer les politiques entraînées sur du matériel…">
+<meta name="twitter:description" content="Entraîner des politiques de locomotion pour les robots quadrupèdes et humanoïdes Unitree (Go2, H1, H1_2, G1) dans NVIDIA Isaac Gym en utilisant l&#x27;apprentissage par renforcement, puis déployer les pol…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">72 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
+  <span class="seg">74 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,19 +199,19 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Entraîner des politiques d&#x27;apprentissage par renforcement pour des robots bipèdes Unitree (Go2, B2, H1, G1) en simulation à l&#x27;aide d&#x27;Isaac Gym, puis déployer les politiques entraînées sur du matériel physique ou d&#x27;autres simulateurs via un flux de travail Sim2Real standard.</p>
+      <p class="lede">Entraîner des politiques de locomotion pour les robots quadrupèdes et humanoïdes Unitree (Go2, H1, H1_2, G1) dans NVIDIA Isaac Gym en utilisant l&#x27;apprentissage par renforcement, puis déployer les politiques entraînées sur les robots physiques via la communication DDS.</p>
       <h2>Comment ça marche</h2>
-      <p>Le framework étend legged_gym de l&#x27;ETH Zurich avec des configurations spécifiques aux robots (définitions des tâches, paramètres du terrain, fonctions de récompense) pour les quadrupèdes et humanoïdes Unitree. L&#x27;entraînement s&#x27;exécute dans NVIDIA Isaac Gym avec des algorithmes d&#x27;apprentissage par renforcement basés sur PyTorch (rsl_rl). Les politiques sont validées dans MuJoCo via deploy_mujoco pour le transfert sim-to-sim, puis déployées sur les robots réels via deploy_real (Python + unitree_sdk2_python sur DDS pour les robots plus récents, ou UDP pour les modèles hérités) et des wrappers C++ optionnels. Langage principal : Python pour l&#x27;entraînement/inférence ; C++ pour le déploiement matériel temps réel.</p>
+      <p>Framework d&#x27;entraînement basé sur Python construit sur legged_gym (ETH Zurich) et NVIDIA Isaac Gym ; utilise des algorithmes RL de style PPO via rsl_rl (Robotic Systems Lab). L&#x27;entraînement génère des politiques en PyTorch ; le chemin de déploiement utilise unitree_sdk2_python (middleware DDS) pour communiquer avec les robots physiques via Ethernet. MuJoCo inclus uniquement pour la validation sim-to-sim. Un exemple C++ unique pour G1 utilise LibTorch pour l&#x27;inférence ; le déploiement principal reste Python.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (Hangzhou) développe les robots Go2, H1, G1 et B2 que ce codebase cible. Le pipeline de déploiement intègre unitree_sdk2_python d&#x27;Unitree pour communiquer avec ces robots sur DDS.</p>
+      <p>Unitree Robotics (Hangzhou) développe les robots quadrupède Go2 et humanoïdes H1/G1 que ce framework cible. Le référentiel intègre unitree_sdk2_python d&#x27;Unitree pour déployer les politiques entraînées sur ces robots via DDS.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Isaac Lab (NVIDIA), Gym + baselines3 / Stable-Baselines3, paquets ROS MobileRobots</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Aucun — il s&#x27;agit de l&#x27;adaptation propre d&#x27;Unitree de legged_gym (ETH Zurich)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
       <div class="r"><dt>Étoiles</dt><dd>3 722 ★</dd></div>
-      <div class="r"><dt>Forks</dt><dd>627</dd></div>
+      <div class="r"><dt>Forks</dt><dd>626</dd></div>
       <div class="r"><dt>Dernier push</dt><dd>2025-07</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree_rl_gym" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>

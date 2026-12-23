@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-dev-kits — Minerva (FR)</title>
-<meta name="description" content="Fournit une documentation unifiée, des schémas matériels, des exemples de firmware et des guides utilisateur pour les cartes de développement Espressif sur plusieurs variantes de SoC ESP32 (ESP32, ES…">
+<meta name="description" content="Fournit une documentation unifiée, des ressources matérielles, des micrologiciels et du code de démonstration pour les cartes de développement Espressif couvrant plusieurs familles de SoC (ESP32, ESP…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-dev-kits.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-dev-kits.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-dev-kits.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-dev-kits — Minerva (FR)">
-<meta property="og:description" content="Fournit une documentation unifiée, des schémas matériels, des exemples de firmware et des guides utilisateur pour les cartes de développement Espressif sur plusieurs variantes de SoC ESP32 (ESP32, ES…">
+<meta property="og:description" content="Fournit une documentation unifiée, des ressources matérielles, des micrologiciels et du code de démonstration pour les cartes de développement Espressif couvrant plusieurs familles de SoC (ESP32, ESP…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-dev-kits.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-dev-kits — Minerva (FR)">
-<meta name="twitter:description" content="Fournit une documentation unifiée, des schémas matériels, des exemples de firmware et des guides utilisateur pour les cartes de développement Espressif sur plusieurs variantes de SoC ESP32 (ESP32, ES…">
+<meta name="twitter:description" content="Fournit une documentation unifiée, des ressources matérielles, des micrologiciels et du code de démonstration pour les cartes de développement Espressif couvrant plusieurs familles de SoC (ESP32, ESP…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">72 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
+  <span class="seg">74 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit une documentation unifiée, des schémas matériels, des exemples de firmware et des guides utilisateur pour les cartes de développement Espressif sur plusieurs variantes de SoC ESP32 (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), permettant aux développeurs d&#x27;évaluer rapidement et de prototyper des applications IoT sur des cartes spécifiques sans rassembler des ressources fragmentées.</p>
+      <p class="lede">Fournit une documentation unifiée, des ressources matérielles, des micrologiciels et du code de démonstration pour les cartes de développement Espressif couvrant plusieurs familles de SoC (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), permettant le prototypage rapide et l&#x27;évaluation de ces plateformes pour les applications IoT et embarquées.</p>
       <h2>Comment ça marche</h2>
-      <p>Le référentiel contient des matériels de support au niveau des cartes : diagrammes de brochage, descriptions des ressources matérielles (cartographie GPIO, périphériques), code firmware de référence et guides utilisateur étape par étape pour plus de 20 cartes de développement. Tout le code d&#x27;exemple est construit sur ESP-IDF (le SDK open-source officiel Apache 2.0 pour les familles ESP32), écrit en C, et cible les cœurs Xtensa LX6/LX7 ou RISC-V selon le SoC. Les cartes incluent des variantes Wi-Fi 4 (ESP32, ESP32-S2, ESP32-S3, ESP32-C3) et Wi-Fi 6 (ESP32-S31), plus le support Bluetooth 5 LE sur la plupart des variantes, et 802.15.4 sur ESP32-C6/ESP32-H2.</p>
+      <p>esp-dev-kits est un référentiel de documentation et micrologiciels regroupant des guides utilisateur, des schémas matériels et des applications d&#x27;exemple pour les cartes de développement Espressif. Tout le code de démonstration se compile par rapport à ESP-IDF (le SDK officiel pour les SoC Espressif). Le référentiel couvre les cartes basées sur les cœurs Xtensa LX6/LX7 (ESP32, ESP32-S2, ESP32-S3) et les cœurs RISC-V (ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), supportant Wi-Fi 4/6, Bluetooth LE/Classic et 802.15.4 selon le SoC cible. Le contenu est disponible en chinois et en anglais.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (乐鑫科技), société fabless de semi-conducteurs basée à Shanghai, conçoit la famille de SoC Wi-Fi et Bluetooth ESP32 ; ce référentiel documente les cartes de développement officielles de l&#x27;entreprise et l&#x27;intégration avec l&#x27;écosystème ESP-IDF.</p>
+      <p>Espressif Systems (乐鑫科技, Shanghai) est un concepteur de puces fabless qui produit la famille de SoC Wi-Fi et Bluetooth ESP32. Ce référentiel documente les cartes de développement propriétaires d&#x27;Espressif et s&#x27;intègre avec ESP-IDF, le SDK officiel open-source.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), écosystème STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -218,12 +218,12 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
-    <div class="rel-grid"><a class="rc" href="bouffalolab-bouffalo-sdk.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>bouffalolab/bouffalo_sdk</h4><p>Unifier le développement du firmware sur quatre familles de microcontrôleurs sans fil RISC-V Bouffalo Lab (BL602, BL702, BL616, BL618) en fusionnant les référentiels bl_mcu_sdk et bl_iot_sdk séparés en un seul arbre source avec HAL, système de compilation et middleware cohérents. Élimine le besoin de maintenir et porter le code sur plusieurs SDK séparés.</p></a>
-<a class="rc" href="sophgo-osdrv.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+    <div class="rel-grid"><a class="rc" href="sophgo-osdrv.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
   <h4>sophgo/osdrv</h4><p>Fournir des pilotes en espace noyau pour la série de SoC vision CV18xx afin de permettre l&#x27;intégration avec les systèmes basés sur Linux. Les pilotes abstraient le contrôle matériel, la gestion de la mémoire et l&#x27;accès aux périphériques pour les applications ciblant les processeurs vision RISC-V et ARM de Sophgo.</p></a>
-<a class="rc" href="espressifsystems-esp-iot-solution.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-iot-solution</h4><p>Fournit une collection de pilotes de périphériques (capteurs, affichages, audio, entrée, actionneurs) et code d&#x27;infrastructure pour la faible consommation, la sécurité et le stockage sur les SoC ESP32, étendant les capacités d&#x27;ESP-IDF pour réduire le temps de développement des applications IoT.</p></a></div></section>
+<a class="rc" href="bouffalolab-bouffalo-sdk.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>bouffalolab/bouffalo_sdk</h4><p>Unifier le développement du micrologiciel sur quatre familles de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602, BL702, BL616, BL618) sous un seul SDK, système de compilation et couche d&#x27;abstraction matérielle (LHAL), éliminant la fragmentation entre l&#x27;ancien bl_mcu_sdk et bl_iot_sdk.</p></a>
+<a class="rc" href="sophgo-libsophon.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
+  <h4>sophgo/libsophon</h4><p>Fournit les pilotes du noyau Linux et les bibliothèques d&#x27;exécution (bmlib, TPU runtime, bmcv) pour les SoCs d&#x27;inférence IA BM168x et SG200x de Sophgo, permettant au code applicatif d&#x27;invoquer les accélérateurs TPU, VPU, JPU et VPP.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

@@ -1,13 +1,13 @@
 ---
-## unitreerobotics/unitree_sdk2
+## unitreerobotics/unitree_sdk2 [UPDATED]
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 66/100
-**Problem solved:** Provide a unified C++ SDK for Unitree's current generation quadruped and humanoid robots (Go2, B2, H1, G1) using DDS-based communication, abstracting hardware control and state queries into a reusable library.
-**How it works:** unitree_sdk2 is a C++ library built with CMake that wraps DDS (CycloneDDS) messaging for robot communication. It targets Ubuntu 20.04 on aarch64 and x86_64 CPUs; examples show integration via standard CMake find_package(). Dependencies include libyaml-cpp for configuration, Eigen for linear algebra, and Boost. The library replaces the older UDP-based unitree_legged_sdk used by Go1/A1/B1.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) designs and manufactures quadruped robots (Go2, B2) and humanoids (H1, G1), as well as robotic arms (Z1) and proprietary actuators and LiDARs; this SDK controls their current-generation platforms.
-**Western equivalent:** ROS 2 (Open Robotics), Spot SDK (Boston Dynamics), Isaac SDK
-**Maturity:** Stable (★ 1501, 409 forks, updated 2026-12)
+**Problem solved:** Provide a unified control and communication interface for Unitree's current-generation quadruped and humanoid robots (Go2, B2, H1, G1) using DDS middleware, replacing the UDP-based legged_sdk used in older platforms.
+**How it works:** The SDK is distributed as prebuilt static libraries (x86_64 and aarch64) with CMake-based example builds and installation scripts. It wraps CycloneDDS 0.10.2 (prebuilt in thirdparty/) as the communication backbone between host controllers and robots. Examples are written in C++ and compiled with GCC 9.4.0 on Ubuntu 20.04 LTS; the project requires CMake ≥3.10, Eigen3, Boost, libyaml-cpp, and libfmt as runtime dependencies. Targets are aarch64 (on-robot compute) and x86_64 (remote controllers).
+**Chinese specificity:** Unitree Robotics (Hangzhou) manufactures a portfolio of legged robots (Go2, B2, A1, Go1, B1 quadrupeds and H1, G1 humanoids) and dexterous end-effectors; this SDK is their current standard programming interface for Go2, B2, H1, and G1 platforms.
+**Western equivalent:** Spot SDK (Boston Dynamics)
+**Maturity:** Stable (★ 1502, 409 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/unitree_sdk2
 ---

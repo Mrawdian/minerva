@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-iot-solution — Minerva</title>
-<meta name="description" content="Provides a collection of device drivers (sensors, displays, audio, input, actuators) and framework code for low-power, security, and storage on ESP32 SoCs, extending ESP-IDF capabilities to reduce de…">
+<meta name="description" content="Provide unified device drivers, low-power frameworks, and security/storage abstractions built atop ESP-IDF, reducing boilerplate and integration work for IoT applications on ESP32 SoCs.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-solution.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-solution.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-solution.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-iot-solution — Minerva">
-<meta property="og:description" content="Provides a collection of device drivers (sensors, displays, audio, input, actuators) and framework code for low-power, security, and storage on ESP32 SoCs, extending ESP-IDF capabilities to reduce de…">
+<meta property="og:description" content="Provide unified device drivers, low-power frameworks, and security/storage abstractions built atop ESP-IDF, reducing boilerplate and integration work for IoT applications on ESP32 SoCs.">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-solution.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-iot-solution — Minerva">
-<meta name="twitter:description" content="Provides a collection of device drivers (sensors, displays, audio, input, actuators) and framework code for low-power, security, and storage on ESP32 SoCs, extending ESP-IDF capabilities to reduce de…">
+<meta name="twitter:description" content="Provide unified device drivers, low-power frameworks, and security/storage abstractions built atop ESP-IDF, reducing boilerplate and integration work for IoT applications on ESP32 SoCs.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-22</span>
-  <span class="seg">72 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
+  <span class="seg">74 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=EspressifSystems">EspressifSystems</a><span class="sep">/</span><span>esp-iot-solution</span><span style="margin-left:auto"><a href="espressifsystems-esp-iot-solution.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-iot);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">71<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">IoT</span></div>
     <div class="rmeta">Framework · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>EspressifSystems/esp-iot-solution</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag iot"><span class="d"></span>IoT</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a collection of device drivers (sensors, displays, audio, input, actuators) and framework code for low-power, security, and storage on ESP32 SoCs, extending ESP-IDF capabilities to reduce development time for IoT applications.</p>
+      <p class="lede">Provide unified device drivers, low-power frameworks, and security/storage abstractions built atop ESP-IDF, reducing boilerplate and integration work for IoT applications on ESP32 SoCs.</p>
       <h2>How it works</h2>
-      <p>ESP-IoT-Solution is a component library built on top of ESP-IDF (Espressif&#x27;s official SDK). It includes pre-written drivers for common peripherals and sensors, middleware for power management and security, and documentation. The codebase is in C/C++, organized as reusable components, and supports the ESP32 family (Xtensa LX6/LX7, Wi-Fi 4, Bluetooth variants). Version 2.0+ uses a component manager and requires ESP-IDF 4.4–5.3; master branch targets ESP-IDF ≥5.3.</p>
+      <p>esp-iot-solution extends ESP-IDF with pre-built components for sensors (humidity, gas, motion), displays (LCD, OLED), audio (I2S codec), input devices, and actuators; a board abstraction layer (boards component) unifies development across ESP32/ESP32-S2/ESP32-S3/ESP32-C3/ESP32-C6 variants (Xtensa and RISC-V cores). Written in C/C++ and documented with practical examples; depends on ESP-IDF v5.3+ and builds via idf.py and ESP-IDF&#x27;s component manager.</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif Systems (Shanghai, fabless) designs the ESP32 family of SoCs for which this library is developed. The project targets Espressif&#x27;s Wi-Fi + Bluetooth microcontrollers, which are widely adopted in Chinese IoT and smart home devices.</p>
+      <p>Espressif (Shanghai) designs the ESP32 family of Wi-Fi 4 and Bluetooth SoCs; this library targets the full Espressif portfolio from low-power ESP32-H2 (Bluetooth 5 LE only) through dual-core Wi-Fi 6 variants, with bilingual documentation.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32CubeL, Pico SDK (Raspberry Pi)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -217,13 +217,13 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="sophgo-libsophon.html"><div class="t"><span class="s tnum">score 71</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/libsophon</h4><p>Provides Linux kernel drivers and runtime libraries (bmlib, TPU runtime, bmcv) for Sophgo&#x27;s BM168x and SG200x AI inference SoCs, enabling application code to invoke TPU, VPU, JPU, and VPP accelerators.</p></a>
-<a class="rc" href="espressifsystems-esp-adf.html"><div class="t"><span class="s tnum">score 74</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-adf</h4><p>Provide a high-level application framework for audio, video, and IoT products on ESP32 and ESP32-S2, abstracting away low-level ESP-IDF details with modular product-oriented services (audio/video playback, battery monitoring, OTA). ADF v3.0 completely redesigns the architecture around a General Multimedia Framework (ESP-GMF) to reduce resource consumption and enable multiplatform development (MicroPython, Arduino, C/C++).</p></a>
-<a class="rc" href="espressifsystems-esp-dev-kits.html"><div class="t"><span class="s tnum">score 68</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-dev-kits</h4><p>Provides unified documentation, hardware schematics, firmware examples, and user guides for Espressif development boards across multiple ESP32 SoC variants (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), enabling developers to quickly evaluate and prototype IoT applications on specific boards without assembling fragmented resources.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in IoT</div>
+    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-at.html"><div class="t"><span class="s tnum">score 73</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>EspressifSystems/esp-at</h4><p>Provide a standardized AT command interface for Espressif SoCs to enable host microcontrollers with minimal resources to communicate with Wi-Fi and Bluetooth connectivity without implementing full wireless stack drivers. Reduces integration complexity for embedded systems adding wireless capability via serial or SPI.</p></a>
+<a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Expose Wi-Fi, BLE, and USB debug capabilities from a Bouffalo Lab BL616CL wireless coprocessor to an Arduino UNO R4 WiFi (RA4M1 MCU) with a WiFiS3-compatible API, enabling Arduino sketches to access network and BLE services over a unified serial bridge.</p></a>
+<a class="rc" href="espressifsystems-esp-box.html"><div class="t"><span class="s tnum">score 68</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>EspressifSystems/esp-box</h4><p>Provide a unified firmware and application framework for prototyping and deploying AIoT applications (voice assistants, AI chatbots, Matter controllers, HMI interfaces) on the ESP32-S3 family. Abstracts common tasks like Wi-Fi provisioning, cloud connectivity, and peripheral management.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>
