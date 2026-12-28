@@ -1,12 +1,12 @@
 ---
-## sophgo/libsophon
+## sophgo/libsophon [UPDATED]
 **Type:** Framework
-**Domain:** Embedded
+**Domain:** Edge AI
 **Relevance score:** 71/100
-**Problem solved:** Provides Linux kernel drivers and runtime libraries (bmlib, TPU runtime, bmcv) for Sophgo's BM168x and SG200x AI inference SoCs, enabling application code to invoke TPU, VPU, JPU, and VPP accelerators.
-**How it works:** libsophon comprises Linux kernel drivers (for TPU/VPU/JPU/VPP modules), bmlib runtime abstraction layer, TPU inference runtime with static quantization support (int8), bmcv image processing library, and administrative tools (bm-smi). Written in C/C++; built with CMake/Ninja; supports x86_64 PCIe host, ARM64, and Loongarch64 via cross-compilation toolchains; firmware loaded via /lib/firmware. Test programs include bmrt_test for inference and bm-smi for device monitoring.
-**Chinese specificity:** Sophgo (算能科技) is a Beijing-based fabless chip company that designs the BM1684/BM1684X/BM1688 TPU inference SoCs (with ARM Cortex-A cores) and CV180x/CV181x/SG200x vision SoCs (built on T-Head C906 RISC-V cores, with SG2000/SG2002 also carrying Cortex-A53) that this runtime targets; also supports SG2042/SG2044 RISC-V server CPUs.
-**Western equivalent:** NVIDIA CUDA Toolkit, Intel OpenVINO, Qualcomm Hexagon SDK
+**Problem solved:** Provides a Linux kernel driver and userspace runtime library stack (TPU/VPU/JPU/VPP modules, bmlib, TPU runtime, bmcv image processing) to execute inference workloads on Sophgo BM168x and SG200x AI accelerators.
+**How it works:** libsophon comprises Linux kernel drivers for TPU, VPU, JPU, and VPP hardware units; a runtime library (bmlib) for memory and device management; a TPU inference runtime (bmrt) supporting static INT8 quantized models; and bmcv for image/video processing on-chip. Written in C/C++, it builds via CMake/Ninja targeting PCIe (x86_64, ARM64) and LoongArch64 host architectures, with cross-compilation toolchains provided. TPU models are loaded and executed through bmrt_test and other runtime utilities; firmware binaries (a53lite_pkg.bin) are loaded into the BM1684/BM1684X Socs (ARM Cortex-A CPU + dedicated accelerators).
+**Chinese specificity:** Sophgo (算能科技), a Beijing-based fabless chip company, designs the BM168x TPU inference SoCs and SG200x vision SoCs (which combine T-Head RISC-V C906 cores with ARM Cortex-A53 on SG2002) that this runtime targets. The library is essential to operating Sophgo accelerators deployed in Milk-V Duo boards and edge inference appliances.
+**Western equivalent:** NVIDIA CUDA Toolkit, Intel oneAPI, Qualcomm Hexagon SDK
 **Maturity:** Active (★ 28, 17 forks, updated 2026-12)
 **Language:** Bilingual CN-EN
 **GitHub:** https://github.com/sophgo/libsophon

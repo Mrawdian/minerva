@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/bouffalo_sdk-drivers — Minerva (FR)</title>
-<meta name="description" content="Fournir une couche d&#x27;abstraction matérielle (HAL), des paramètres RF et des pilotes au niveau du SoC pour la famille de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602/BL604, BL702/BL704/BL70…">
+<meta name="description" content="Fournit une couche d&#x27;abstraction matérielle (HAL), des paramètres RF et des pilotes au niveau du SoC pour le portefeuille de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602/BL604, BL702/BL704…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/bouffalolab-bouffalo-sdk-drivers.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/bouffalolab-bouffalo-sdk-drivers.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/bouffalolab-bouffalo-sdk-drivers.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/bouffalo_sdk-drivers — Minerva (FR)">
-<meta property="og:description" content="Fournir une couche d&#x27;abstraction matérielle (HAL), des paramètres RF et des pilotes au niveau du SoC pour la famille de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602/BL604, BL702/BL704/BL70…">
+<meta property="og:description" content="Fournit une couche d&#x27;abstraction matérielle (HAL), des paramètres RF et des pilotes au niveau du SoC pour le portefeuille de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602/BL604, BL702/BL704…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/bouffalolab-bouffalo-sdk-drivers.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/bouffalo_sdk-drivers — Minerva (FR)">
-<meta name="twitter:description" content="Fournir une couche d&#x27;abstraction matérielle (HAL), des paramètres RF et des pilotes au niveau du SoC pour la famille de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602/BL604, BL702/BL704/BL70…">
+<meta name="twitter:description" content="Fournit une couche d&#x27;abstraction matérielle (HAL), des paramètres RF et des pilotes au niveau du SoC pour le portefeuille de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602/BL604, BL702/BL704…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir une couche d&#x27;abstraction matérielle (HAL), des paramètres RF et des pilotes au niveau du SoC pour la famille de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808), permettant le développement de microprogrammes sans accès direct aux registres.</p>
+      <p class="lede">Fournit une couche d&#x27;abstraction matérielle (HAL), des paramètres RF et des pilotes au niveau du SoC pour le portefeuille de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808), permettant le développement de firmware sans manipulation directe des registres.</p>
       <h2>Comment ça marche</h2>
-      <p>Le référentiel contient du code de pilote bas niveau (lhal), des tableaux de paramètres d&#x27;accord RF (rfparam) et des pilotes spécifiques au SoC pour les microcontrôleurs RISC-V de Bouffalo Lab. Il est écrit en C et sert de couche d&#x27;abstraction matérielle pour le SDK Bouffalo. Les cibles prises en charge incluent BL602/BL604 (Wi-Fi + BLE), BL702/BL704/BL706 (BLE + Zigbee), BL616/BL618 (Wi-Fi 6 + BLE + Zigbee) et BL808 (multicœur avec cœurs RISC-V T-Head). L&#x27;absence de support PR indique qu&#x27;il s&#x27;agit d&#x27;un miroir en lecture seule ou d&#x27;une distribution du fournisseur.</p>
+      <p>Le dépôt contient des abstractions HAL, des paramètres d&#x27;étalonnage RF et des pilotes SoC écrits en C pour les microcontrôleurs RISC-V multicœurs de Bouffalo (qui utilisent des cœurs CPU T-Head dans certaines variantes). Il sert de fondation bas niveau pour le SDK Bouffalo plus large, gérant la gestion de l&#x27;horloge, le contrôle des périphériques et la configuration du sous-système sans fil. La base de code est organisée par famille de puces et n&#x27;accepte pas de demandes d&#x27;extraction (maintenue uniquement par Bouffalo Lab).</p>
       <h2>Spécificité chinoise</h2>
-      <p>Bouffalo Lab (博流智能) est une entreprise fabless indépendante basée à Nankin conçevant des microcontrôleurs sans fil RISC-V avec Wi-Fi, BLE et Zigbee intégrés ; ce référentiel fournit la pile de pilotes pour tout le portefeuille de puces.</p>
+      <p>Bouffalo Lab (博流智能), une entreprise fabless indépendante basée à Nankin, conçoit ce SDK pour cibler ses propres microcontrôleurs sans fil RISC-V : BL602/BL604 (Wi-Fi + BLE), BL702/BL704/BL706 (BLE + Zigbee), BL616/BL618 (Wi-Fi 6 + BLE + Zigbee) et BL808 (multicœur).</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), couche Zephyr Board Support Package (Linux Foundation)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Driver</dd></div>
@@ -219,9 +219,9 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="bouffalolab-bouffalo-sdk.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>bouffalolab/bouffalo_sdk</h4><p>Unifier le développement du micrologiciel sur quatre familles de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602, BL702, BL616, BL618) sous un seul SDK, système de compilation et couche d&#x27;abstraction matérielle (LHAL), éliminant la fragmentation entre l&#x27;ancien bl_mcu_sdk et bl_iot_sdk.</p></a>
+  <h4>bouffalolab/bouffalo_sdk</h4><p>Unifier le développement du firmware pour une famille de MCU wireless RISC-V Bouffalo (BL602, BL702, BL616, BL618) sous un seul SDK, système de compilation et couche d&#x27;abstraction périphérique au lieu de maintenir des dépôts bl_mcu_sdk et bl_iot_sdk séparés.</p></a>
 <a class="rc" href="sophgo-osdrv.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/osdrv</h4><p>Fournir des pilotes en espace noyau pour la série de SoC vision CV18xx afin de permettre l&#x27;intégration avec les systèmes basés sur Linux. Les pilotes abstraient le contrôle matériel, la gestion de la mémoire et l&#x27;accès aux périphériques pour les applications ciblant les processeurs vision RISC-V et ARM de Sophgo.</p></a>
+  <h4>sophgo/osdrv</h4><p>Fournir des pilotes en mode noyau pour la famille de SoC vision CV18xx de Sophgo, permettant à Linux de gérer les périphériques et l&#x27;accélération matérielle sur des cartes comme Milk-V Duo (qui associent des cœurs RISC-V et ARM).</p></a>
 <a class="rc" href="rtthread-smart-build.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
   <h4>rtthread/smart-build</h4><p>Construire le noyau, le système de fichiers racine et le chargeur d&#x27;amorçage pour RT-Thread (睿赛德科技) RTOS sur ARM et autres architectures en utilisant le système de recettes basé sur des couches d&#x27;OpenEmbedded et Bitbake.</p></a></div></section>
 

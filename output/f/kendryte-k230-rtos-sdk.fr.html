@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kendryte/k230_rtos_sdk — Minerva (FR)</title>
-<meta name="description" content="Fournit un SDK complet et une chaîne d&#x27;outils pour construire des applications embarquées sur le SoC K230 (cœur RISC-V T-Head C908 avec accélérateur KPU) utilisant RT-Smart RTOS, incluant des images…">
+<meta name="description" content="Fournit un SDK complet basé sur un RTOS et un environnement de développement pour le SoC K230, permettant aux développeurs de construire des applications embarquées sur RT-Smart avec le support intég…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/kendryte-k230-rtos-sdk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/kendryte-k230-rtos-sdk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/kendryte-k230-rtos-sdk.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="kendryte/k230_rtos_sdk — Minerva (FR)">
-<meta property="og:description" content="Fournit un SDK complet et une chaîne d&#x27;outils pour construire des applications embarquées sur le SoC K230 (cœur RISC-V T-Head C908 avec accélérateur KPU) utilisant RT-Smart RTOS, incluant des images…">
+<meta property="og:description" content="Fournit un SDK complet basé sur un RTOS et un environnement de développement pour le SoC K230, permettant aux développeurs de construire des applications embarquées sur RT-Smart avec le support intég…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/kendryte-k230-rtos-sdk.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="kendryte/k230_rtos_sdk — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un SDK complet et une chaîne d&#x27;outils pour construire des applications embarquées sur le SoC K230 (cœur RISC-V T-Head C908 avec accélérateur KPU) utilisant RT-Smart RTOS, incluant des images…">
+<meta name="twitter:description" content="Fournit un SDK complet basé sur un RTOS et un environnement de développement pour le SoC K230, permettant aux développeurs de construire des applications embarquées sur RT-Smart avec le support intég…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,11 +199,11 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un SDK complet et une chaîne d&#x27;outils pour construire des applications embarquées sur le SoC K230 (cœur RISC-V T-Head C908 avec accélérateur KPU) utilisant RT-Smart RTOS, incluant des images firmware de build quotidiens et stables, une documentation de compilation, et une couche d&#x27;intégration MicroPython pour le prototypage rapide.</p>
+      <p class="lede">Fournit un SDK complet basé sur un RTOS et un environnement de développement pour le SoC K230, permettant aux développeurs de construire des applications embarquées sur RT-Smart avec le support intégré de MicroPython pour le prototypage rapide.</p>
       <h2>Comment ça marche</h2>
-      <p>Le SDK est construit autour de RT-Smart, un OS microkernel temps réel, ciblant le SoC K230 avec cœurs RISC-V T-Head C908 duaux et KPU intégré (unité de traitement neuronal). Le développement est supporté via deux méthodes de compilation : environnement de build basé Docker (recommandé pour la reproductibilité) et Ubuntu natif 20.04/22.04 LTS. Le projet CanMV_K230 fournit des liaisons MicroPython pour simplifier l&#x27;évaluation matérielle. Des images pré-compilées sont disponibles à partir des builds quotidiens et des releases stables ; le flashage est effectué via dd (Linux) ou les outils du fabricant (Windows).</p>
+      <p>Le SDK est construit sur le SoC K230 (qui intègre les cœurs RISC-V T-Head C908 et un accélérateur KPU) associé au système d&#x27;exploitation temps réel RT-Smart. Il inclut une chaîne d&#x27;outils, un système de build (basé sur Docker ou natif Ubuntu), et CanMV_K230 comme implémentation de référence utilisant MicroPython. Le projet fournit des images de compilation quotidiennes et des versions stables distribuées via la communauté des développeurs Canaan, avec le support des outils de programmation pour Linux et Windows.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Canaan Inc. (嘉楠科技) développe le SoC K230 combinant les cœurs RISC-V T-Head avec son propre accélérateur KPU pour l&#x27;inférence IA en périphérie. Le SDK est étroitement couplé à RT-Smart, le RTOS chinois de Shanghai, et intègre l&#x27;écosystème du compilateur nncase de Canaan pour le KPU.</p>
+      <p>Canaan Inc. (嘉楠科技) développe le SoC K230 avec des cœurs RISC-V et un accélérateur KPU (Krypton Processing Unit) propriétaire ; RT-Smart est un système d&#x27;exploitation temps réel chinois. Le SDK cible la plateforme K230 de Canaan et intègre nncase (compilateur de modèles de Canaan pour les charges de travail IA edge sur le KPU).</p>
       <h2 class="key">Équivalent occidental</h2>
       <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
@@ -219,9 +219,9 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="sophgo-ramdisk.fr.html"><div class="t"><span class="s tnum">score 53</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/ramdisk</h4><p>Construire et configurer des systèmes de fichiers racine pour les SoCs de vision Sophgo CV18xx, en automatisant l&#x27;assemblage des fichiers spécifiques à la plateforme et indépendants de la plateforme, des images du noyau et des binaires de device-tree en artefacts de ramdisk amorçables.</p></a>
+  <h4>sophgo/ramdisk</h4><p>Construire et configurer des systèmes de fichiers racine (ramdisk et images disque) pour les SoC de vision Sophgo CV18xx, en organisant les fichiers indépendants et dépendants de la plate-forme et en générant des artefacts itb (FIT) amorçables.</p></a>
 <a class="rc" href="sophgo-bootloader-arm64.fr.html"><div class="t"><span class="s tnum">score 56</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/bootloader-arm64</h4><p>Fournit le code du chargeur d&#x27;amorçage et du package de support de la carte (BSP) pour les puces IA Sophon de Sophgo (TPU SoCs BM1684/BM1684X/BM1688 et TPU SoCs de vision SG200x), permettant le démarrage complet du système d&#x27;exploitation sur les architectures ARM Cortex-A et RISC-V T-Head.</p></a>
+  <h4>sophgo/bootloader-arm64</h4><p>Fournir un bootloader et un package de support de carte (BSP) pour les SoC d&#x27;inférence IA BM1684/BM1684X/BM1688 de Sophgo pour activer le démarrage du noyau Linux et l&#x27;initialisation du système sur les cœurs ARM Cortex-A.</p></a>
 <a class="rc" href="rtthread-rtthread-manual-doc.fr.html"><div class="t"><span class="s tnum">score 42</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
   <h4>rtthread/rtthread-manual-doc</h4><p>Fournir une documentation complète et des guides de programmation pour RT-Thread RTOS afin d&#x27;aider les développeurs à comprendre l&#x27;architecture du noyau, la gestion des threads, l&#x27;ordonnancement, les primitives de synchronisation, la gestion de la mémoire, les pilotes de périphériques et l&#x27;intégration avec les plateformes MCU chinoises.</p></a></div></section>
 

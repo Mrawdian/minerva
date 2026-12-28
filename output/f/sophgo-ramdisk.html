@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/ramdisk — Minerva</title>
-<meta name="description" content="Build and configure root filesystems for Sophgo CV18xx vision SoCs, automating the assembly of platform-specific and platform-independent files, kernel images, and device-tree binaries into bootable…">
+<meta name="description" content="Build and configure root filesystems (ramdisk and disk images) for Sophgo CV18xx vision SoCs, organizing platform-independent and platform-dependent files and generating bootable itb (FIT) artifacts.">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-ramdisk.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-ramdisk.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-ramdisk.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/ramdisk — Minerva">
-<meta property="og:description" content="Build and configure root filesystems for Sophgo CV18xx vision SoCs, automating the assembly of platform-specific and platform-independent files, kernel images, and device-tree binaries into bootable…">
+<meta property="og:description" content="Build and configure root filesystems (ramdisk and disk images) for Sophgo CV18xx vision SoCs, organizing platform-independent and platform-dependent files and generating bootable itb (FIT) artifacts.">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-ramdisk.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/ramdisk — Minerva">
-<meta name="twitter:description" content="Build and configure root filesystems for Sophgo CV18xx vision SoCs, automating the assembly of platform-specific and platform-independent files, kernel images, and device-tree binaries into bootable…">
+<meta name="twitter:description" content="Build and configure root filesystems (ramdisk and disk images) for Sophgo CV18xx vision SoCs, organizing platform-independent and platform-dependent files and generating bootable itb (FIT) artifacts.">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Build and configure root filesystems for Sophgo CV18xx vision SoCs, automating the assembly of platform-specific and platform-independent files, kernel images, and device-tree binaries into bootable ramdisk artifacts.</p>
+      <p class="lede">Build and configure root filesystems (ramdisk and disk images) for Sophgo CV18xx vision SoCs, organizing platform-independent and platform-dependent files and generating bootable itb (FIT) artifacts.</p>
       <h2>How it works</h2>
-      <p>The repository provides a build framework with three main components: prebuild (cross-compilation headers and libraries for CV18xx), target (filesystem overlay system merging platform-dependent files from overlay/ into common/ base), and tools (scripts to generate ramdisk and ITB device-tree binaries). It is primarily shell/Makefile-based, designed for Sophgo&#x27;s CV180x/CV181x vision SoCs built on T-Head C906 RISC-V cores. The overlay mechanism separates SoC-specific customizations from shared kernel and rootfs content.</p>
+      <p>The repository provides directory structure and tooling to assemble a rootfs from a common base layer (common/) overlaid with SoC-variant configurations (overlay/). Configuration files in .txt format specify file lists for ramdisk content; .its files drive FIT image generation. Prebuild contains cross-compilation headers and libraries; tools/ holds shell scripts and binaries for image creation. Targets are CV180x and CV181x (T-Head C906 RISC-V cores), and by extension SG200x variants used in Milk-V Duo boards.</p>
       <h2>Chinese specificity</h2>
-      <p>Sophgo (Beijing fabless chip company) designed the CV18xx and SG200x vision SoCs that this ramdisk configuration targets; these chips power platforms like Milk-V Duo and other RISC-V-based edge-AI boards.</p>
+      <p>Sophgo (Beijing, fabless) designs the CV180x/CV181x vision SoCs at the core of this ramdisk configuration. The CV18xx family combines T-Head RISC-V CPU cores with dedicated vision processing, deployed in edge-inference platforms like Milk-V Duo.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">Buildroot (open source), Yocto Project (Linux Foundation), OpenWRT</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Buildroot (open source), Yocto Project (Linux Foundation), OpenWrt, each providing rootfs assembly frameworks for embedded Linux on various SoCs</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -219,9 +219,9 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="sophgo-bootloader-arm64.html"><div class="t"><span class="s tnum">score 56</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/bootloader-arm64</h4><p>Provides bootloader and Board Support Package (BSP) code for Sophgo&#x27;s Sophon AI chips (BM1684/BM1684X/BM1688 TPU SoCs and SG200x vision SoCs), enabling full-stack OS bring-up on ARM Cortex-A and T-Head RISC-V architectures.</p></a>
+  <h4>sophgo/bootloader-arm64</h4><p>Provide a bootloader and board support package (BSP) for Sophgo&#x27;s BM1684/BM1684X/BM1688 AI inference SoCs to enable Linux kernel boot and system initialization on ARM Cortex-A cores.</p></a>
 <a class="rc" href="kendryte-k230-rtos-sdk.html"><div class="t"><span class="s tnum">score 50</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>kendryte/k230_rtos_sdk</h4><p>Provides a complete SDK and toolchain for building embedded applications on the K230 SoC (T-Head C908 RISC-V core with KPU accelerator) using RT-Smart RTOS, including daily-build and stable firmware images, build documentation, and a MicroPython integration layer for rapid prototyping.</p></a>
+  <h4>kendryte/k230_rtos_sdk</h4><p>Provides a complete RTOS-based SDK and development environment for the K230 SoC, enabling developers to build embedded applications on RT-Smart with integrated MicroPython support for rapid prototyping.</p></a>
 <a class="rc" href="rtthread-smart-build.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
   <h4>rtthread/smart-build</h4><p>Build kernel, rootfs and bootloader for RT-Thread (睿赛德科技) RTOS on ARM and other architectures using OpenEmbedded&#x27;s layer-based recipe system and Bitbake.</p></a></div></section>
 

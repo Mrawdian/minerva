@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/libsophon — Minerva</title>
-<meta name="description" content="Provides Linux kernel drivers and runtime libraries (bmlib, TPU runtime, bmcv) for Sophgo&#x27;s BM168x and SG200x AI inference SoCs, enabling application code to invoke TPU, VPU, JPU, and VPP accelerator…">
+<meta name="description" content="Provides a Linux kernel driver and userspace runtime library stack (TPU/VPU/JPU/VPP modules, bmlib, TPU runtime, bmcv image processing) to execute inference workloads on Sophgo BM168x and SG200x AI a…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-libsophon.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-libsophon.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-libsophon.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/libsophon — Minerva">
-<meta property="og:description" content="Provides Linux kernel drivers and runtime libraries (bmlib, TPU runtime, bmcv) for Sophgo&#x27;s BM168x and SG200x AI inference SoCs, enabling application code to invoke TPU, VPU, JPU, and VPP accelerator…">
+<meta property="og:description" content="Provides a Linux kernel driver and userspace runtime library stack (TPU/VPU/JPU/VPP modules, bmlib, TPU runtime, bmcv image processing) to execute inference workloads on Sophgo BM168x and SG200x AI a…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-libsophon.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/libsophon — Minerva">
-<meta name="twitter:description" content="Provides Linux kernel drivers and runtime libraries (bmlib, TPU runtime, bmcv) for Sophgo&#x27;s BM168x and SG200x AI inference SoCs, enabling application code to invoke TPU, VPU, JPU, and VPP accelerator…">
+<meta name="twitter:description" content="Provides a Linux kernel driver and userspace runtime library stack (TPU/VPU/JPU/VPP modules, bmlib, TPU runtime, bmcv image processing) to execute inference workloads on Sophgo BM168x and SG200x AI a…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -183,29 +183,29 @@ aside .src:hover{background:var(--signal-2)}
 <div class="wrap">
   <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../dashboard.html">Dashboard</a><span class="sep">/</span><a href="../dashboard.html?owner=sophgo">sophgo</a><span class="sep">/</span><span>libsophon</span><span style="margin-left:auto"><a href="sophgo-libsophon.fr.html" style="color:var(--signal);font-weight:600">FR →</a></span></div>
 
-  <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
+  <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">71<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
-    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Embedded</span></div>
+    <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Framework · Active</div>
   </div>
   <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/libsophon</h1>
-    <div class="tags"><span class="tag emb"><span class="d"></span>Embedded</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
+    <div class="tags"><span class="tag edge"><span class="d"></span>Edge AI</span><span class="tag plain">Framework</span><span class="tag plain">Active</span></div>
   </header>
 
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides Linux kernel drivers and runtime libraries (bmlib, TPU runtime, bmcv) for Sophgo&#x27;s BM168x and SG200x AI inference SoCs, enabling application code to invoke TPU, VPU, JPU, and VPP accelerators.</p>
+      <p class="lede">Provides a Linux kernel driver and userspace runtime library stack (TPU/VPU/JPU/VPP modules, bmlib, TPU runtime, bmcv image processing) to execute inference workloads on Sophgo BM168x and SG200x AI accelerators.</p>
       <h2>How it works</h2>
-      <p>libsophon comprises Linux kernel drivers (for TPU/VPU/JPU/VPP modules), bmlib runtime abstraction layer, TPU inference runtime with static quantization support (int8), bmcv image processing library, and administrative tools (bm-smi). Written in C/C++; built with CMake/Ninja; supports x86_64 PCIe host, ARM64, and Loongarch64 via cross-compilation toolchains; firmware loaded via /lib/firmware. Test programs include bmrt_test for inference and bm-smi for device monitoring.</p>
+      <p>libsophon comprises Linux kernel drivers for TPU, VPU, JPU, and VPP hardware units; a runtime library (bmlib) for memory and device management; a TPU inference runtime (bmrt) supporting static INT8 quantized models; and bmcv for image/video processing on-chip. Written in C/C++, it builds via CMake/Ninja targeting PCIe (x86_64, ARM64) and LoongArch64 host architectures, with cross-compilation toolchains provided. TPU models are loaded and executed through bmrt_test and other runtime utilities; firmware binaries (a53lite_pkg.bin) are loaded into the BM1684/BM1684X Socs (ARM Cortex-A CPU + dedicated accelerators).</p>
       <h2>Chinese specificity</h2>
-      <p>Sophgo (算能科技) is a Beijing-based fabless chip company that designs the BM1684/BM1684X/BM1688 TPU inference SoCs (with ARM Cortex-A cores) and CV180x/CV181x/SG200x vision SoCs (built on T-Head C906 RISC-V cores, with SG2000/SG2002 also carrying Cortex-A53) that this runtime targets; also supports SG2042/SG2044 RISC-V server CPUs.</p>
+      <p>Sophgo (算能科技), a Beijing-based fabless chip company, designs the BM168x TPU inference SoCs and SG200x vision SoCs (which combine T-Head RISC-V C906 cores with ARM Cortex-A53 on SG2002) that this runtime targets. The library is essential to operating Sophgo accelerators deployed in Milk-V Duo boards and edge inference appliances.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">NVIDIA CUDA Toolkit, Intel OpenVINO, Qualcomm Hexagon SDK</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">NVIDIA CUDA Toolkit, Intel oneAPI, Qualcomm Hexagon SDK</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -217,13 +217,13 @@ aside .src:hover{background:var(--signal-2)}
     </aside>
   </div>
 
-  <section class="related"><div class="lbl">Other fiches in Embedded</div>
-    <div class="rel-grid"><a class="rc" href="openluat-luatos.html"><div class="t"><span class="s tnum">score 72</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>openLuat/LuatOS</h4><p>Provide a Lua scripting runtime and development framework for cellular/Wi-Fi modules and MCUs, allowing developers to write business logic in Lua instead of C/C++ and deploy it on proprietary Hezhou Air-series modules or supported third-party platforms.</p></a>
-<a class="rc" href="espressifsystems-esp-adf.html"><div class="t"><span class="s tnum">score 74</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-adf</h4><p>Provide a high-level application framework for audio, video, and IoT products on ESP32 and ESP32-S2, abstracting away low-level ESP-IDF details with modular product-oriented services (audio/video playback, battery monitoring, OTA). ADF v3.0 completely redesigns the architecture around a General Multimedia Framework (ESP-GMF) to reduce resource consumption and enable multiplatform development (MicroPython, Arduino, C/C++).</p></a>
-<a class="rc" href="espressifsystems-esp-dev-kits.html"><div class="t"><span class="s tnum">score 68</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>EspressifSystems/esp-dev-kits</h4><p>Provides unified documentation, hardware resources, firmware, and demo code for Espressif development boards across multiple SoC families (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), enabling rapid prototyping and evaluation of these platforms for IoT and embedded applications.</p></a></div></section>
+  <section class="related"><div class="lbl">Other fiches in Edge AI</div>
+    <div class="rel-grid"><a class="rc" href="paddlepaddle-paddleocr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>paddlepaddle/PaddleOCR</h4><p>Extract text and document structure from PDFs and images into machine-readable formats (JSON/Markdown) suitable for LLM pipelines and document parsing workflows. Provides multilingual OCR and layout analysis as a unified library, eliminating the need to chain separate closed-source or single-language tools.</p></a>
+<a class="rc" href="sophgo-tpu-mlir.html"><div class="t"><span class="s tnum">score 70</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/tpu-mlir</h4><p>Convert trained neural networks (PyTorch, ONNX, TFLite, Caffe) into optimized bmodel binaries for inference on Sophgo TPU SoCs, with integrated quantization (INT8, BF16, F16), calibration, and LLM-specific tooling.</p></a>
+<a class="rc" href="espressifsystems-esp-skainet.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>EspressifSystems/esp-skainet</h4><p>Enable offline wake-word detection and speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud dependency. Provide pre-trained WakeNet and MultiNet models optimized for low memory and power consumption, with support for custom wake words and up to 200 commands.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

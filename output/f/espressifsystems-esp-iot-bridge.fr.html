@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-iot-bridge — Minerva (FR)</title>
-<meta name="description" content="Fournit un framework permettant aux puces ESP32 de fonctionner comme passerelles réseau, acheminant de manière transparente le trafic entre plusieurs interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) pour…">
+<meta name="description" content="Fournir un framework et un micrologiciel de référence pour configurer les puces ESP32 afin de relier plusieurs interfaces réseau (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) et agir en tant que pass…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-iot-bridge — Minerva (FR)">
-<meta property="og:description" content="Fournit un framework permettant aux puces ESP32 de fonctionner comme passerelles réseau, acheminant de manière transparente le trafic entre plusieurs interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) pour…">
+<meta property="og:description" content="Fournir un framework et un micrologiciel de référence pour configurer les puces ESP32 afin de relier plusieurs interfaces réseau (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) et agir en tant que pass…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-iot-bridge — Minerva (FR)">
-<meta name="twitter:description" content="Fournit un framework permettant aux puces ESP32 de fonctionner comme passerelles réseau, acheminant de manière transparente le trafic entre plusieurs interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) pour…">
+<meta name="twitter:description" content="Fournir un framework et un micrologiciel de référence pour configurer les puces ESP32 afin de relier plusieurs interfaces réseau (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) et agir en tant que pass…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit un framework permettant aux puces ESP32 de fonctionner comme passerelles réseau, acheminant de manière transparente le trafic entre plusieurs interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) pour permettre aux appareils IoT de partager la connectivité internet avec des hôtes ou d&#x27;agir comme points d&#x27;accès cellulaires/sans fil.</p>
+      <p class="lede">Fournir un framework et un micrologiciel de référence pour configurer les puces ESP32 afin de relier plusieurs interfaces réseau (SPI, SDIO, USB, Wi-Fi, Ethernet, cellulaire) et agir en tant que passerelles Internet, cartes réseau sans fil/filaires ou points d&#x27;accès sans développement à partir de zéro.</p>
       <h2>Comment ça marche</h2>
-      <p>ESP-IoT-Bridge est un framework basé sur ESP-IDF offrant une architecture de composants réutilisables (`iot_bridge`) combinée à des applications exemple. Il supporte plusieurs scénarios de double connectivité : un appareil se connecte via une interface (p. ex. Wi-Fi ou Ethernet vers le WAN) tandis que les hôtes se connectent via une autre (USB, SPI, SDIO, ou Wi-Fi SoftAP). Les exemples ciblent ESP32, ESP32-C2, C3, C5, C6, C61, S2, S3, S31, et P4 (tous cœurs Xtensa ou RISC-V Espressif). Il intègre des modules optionnels tels que Wi-Fi Mesh Lite et Rainmaker, et gère le pontage de modems 4G via des modules cellulaires.</p>
+      <p>ESP-IoT-Bridge est un framework basé sur ESP-IDF qui regroupe des exemples de référence pour les scénarios de passerelle courants : mode routeur Wi-Fi, pontage d&#x27;interface réseau USB/SPI/SDIO, commutation LAN Ethernet et conversion de point d&#x27;accès 4G cellulaire. Le code est principalement en C (micrologiciel) ; les exemples ciblent ESP32, ESP32-S2, ESP32-S3, ESP32-C2, ESP32-C3, ESP32-C5, ESP32-C6, ESP32-S31 et ESP32-P4 (cœurs Xtensa et RISC-V). Il exploite la pile TCP/IP lwIP et les périphériques pour les modes hôte/esclave SPI/SDIO/USB.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (Shanghai) conçoit la famille de SoCs ESP32 (cœurs Xtensa et RISC-V avec radios Wi-Fi, Bluetooth et 802.15.4). Ce framework est spécifiquement optimisé pour le portefeuille de puces d&#x27;Espressif, y compris les appareils plus récents comme l&#x27;ESP32-P4 (RISC-V, compatible Ethernet) et l&#x27;ESP32-C6 (Wi-Fi 6).</p>
+      <p>Espressif (Shanghai, fabless) a conçu la famille ESP32 (cœurs Xtensa et RISC-V avec Wi-Fi 4/6, Bluetooth LE) et publie ESP-IDF en tant que SDK de référence ; ce dépôt démontre la stratégie de connectivité IoT d&#x27;Espressif dans toute sa gamme de produits ESP.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">OpenThread Border Router (Google), exemples nRF5340 DK avec pontage réseau, exemples Zephyr pour la connectivité multi-interfaces (Linux Foundation)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>

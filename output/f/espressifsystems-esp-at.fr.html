@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-at — Minerva (FR)</title>
-<meta name="description" content="Fournir une interface de commandes AT normalisée pour les SoCs Espressif afin de permettre aux microcontrôleurs hôtes disposant de ressources minimales de communiquer avec la connectivité Wi-Fi et Bl…">
+<meta name="description" content="Fournir une interface de commandes AT standardisée pour l&#x27;intégration rapide des SoCs Wi-Fi et Bluetooth d&#x27;Espressif dans les systèmes hôtes sans nécessiter de développement firmware approfondi. Rédu…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-at.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-at.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-at.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-at — Minerva (FR)">
-<meta property="og:description" content="Fournir une interface de commandes AT normalisée pour les SoCs Espressif afin de permettre aux microcontrôleurs hôtes disposant de ressources minimales de communiquer avec la connectivité Wi-Fi et Bl…">
+<meta property="og:description" content="Fournir une interface de commandes AT standardisée pour l&#x27;intégration rapide des SoCs Wi-Fi et Bluetooth d&#x27;Espressif dans les systèmes hôtes sans nécessiter de développement firmware approfondi. Rédu…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-at.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-at — Minerva (FR)">
-<meta name="twitter:description" content="Fournir une interface de commandes AT normalisée pour les SoCs Espressif afin de permettre aux microcontrôleurs hôtes disposant de ressources minimales de communiquer avec la connectivité Wi-Fi et Bl…">
+<meta name="twitter:description" content="Fournir une interface de commandes AT standardisée pour l&#x27;intégration rapide des SoCs Wi-Fi et Bluetooth d&#x27;Espressif dans les systèmes hôtes sans nécessiter de développement firmware approfondi. Rédu…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir une interface de commandes AT normalisée pour les SoCs Espressif afin de permettre aux microcontrôleurs hôtes disposant de ressources minimales de communiquer avec la connectivité Wi-Fi et Bluetooth sans implémenter de pilotes complets de pile wireless. Réduit la complexité d&#x27;intégration pour les systèmes embarqués ajoutant une capacité wireless via liaison série ou SPI.</p>
+      <p class="lede">Fournir une interface de commandes AT standardisée pour l&#x27;intégration rapide des SoCs Wi-Fi et Bluetooth d&#x27;Espressif dans les systèmes hôtes sans nécessiter de développement firmware approfondi. Réduit le délai de mise sur le marché pour les produits ayant besoin de connectivité sans fil comme module complémentaire.</p>
       <h2>Comment ça marche</h2>
-      <p>ESP-AT est un framework firmware construit sur ESP-IDF (pour les familles ESP32) et ESP8266_RTOS_SDK (pour ESP8266). Il expose des commandes AT via UART/SPI qu&#x27;un MCU hôte peut envoyer pour contrôler les fonctions Wi-Fi, Bluetooth Classic, BLE et 802.15.4 sur le SoC Espressif cible (architecture Xtensa ou RISC-V selon la puce). Le framework inclut un analyseur de commandes, un gestionnaire de protocole et des hooks de personnalisation pour les commandes AT définies par l&#x27;utilisateur. Les images firmware sont pré-construites et mises à disposition pour ESP8266, ESP32, ESP32-S2, ESP32-C2/C3/C5/C6/C61 et sont développées en C avec documentation de support en anglais et mandarin.</p>
+      <p>ESP-AT est un framework de commandes exécuté directement sur les SoCs Espressif (ESP32, ESP32-C3, ESP32-C5, ESP32-C6, ESP32-C61, ESP32-S2). Il expose les fonctionnalités Wi-Fi, Bluetooth et TCP/IP par des commandes AT série, permettant à un hôte peu gourmand en ressources (MCU ou Linux embarqué) de contrôler le module radio via UART. Construit sur ESP-IDF et ESP8266_RTOS_SDK, écrit en C. Cible les variantes simple cœur (Xtensa LX7, RISC-V) et double cœur (Xtensa LX6, RISC-V). Supporte Windows, Linux, macOS pour les outils.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Espressif Systems (Shanghai, fabless) conçoit les SoCs Wi-Fi et Bluetooth ESP32 et ESP32-C series construits sur des cœurs Xtensa et RISC-V ; ce framework AT est leur solution officielle pour intégrer ces puces comme modules wireless dans des systèmes hôtes externes, largement utilisée dans les applications IoT et industrielles chinoises.</p>
+      <p>Espressif Systems (Shanghai) conçoit la famille de SoCs Wi-Fi 4 et Bluetooth ESP32 et maintient ESP-AT comme framework de commandes officiel pour ces puces. Ce projet permet l&#x27;intégration des radios Espressif dans les produits en Chine et mondialement.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK avec couche de commandes AT (Nordic Semiconductor), firmware Arduino MKR WiFi AT (Arduino), pilote hôte TI CC3135 avec commandes AT</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), SimpleLink SDK, Pico SDK (Raspberry Pi)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -218,8 +218,8 @@ aside .src:hover{background:var(--signal-2)}
   </div>
 
   <section class="related"><div class="lbl">Autres fiches en IoT</div>
-    <div class="rel-grid"><a class="rc" href="espressifsystems-esp-iot-solution.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag iot"><span class="d"></span>IoT</span></div>
-  <h4>EspressifSystems/esp-iot-solution</h4><p>Fournir des pilotes de périphériques unifiés, des frameworks basse consommation et des abstractions de sécurité/stockage construits sur ESP-IDF, réduisant le code répétitif et les travaux d&#x27;intégration pour les applications IoT sur les SoC ESP32.</p></a>
+    <div class="rel-grid"><a class="rc" href="openluat-luatos.fr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag iot"><span class="d"></span>IoT</span></div>
+  <h4>openLuat/LuatOS</h4><p>Fournir un environnement d&#x27;exécution Lua et un SDK pour le développement rapide d&#x27;applications sur des modules cellulaires et Wi-Fi, permettant aux développeurs d&#x27;écrire la logique métier en Lua au lieu de C/C++.</p></a>
 <a class="rc" href="bouffalolab-arduino-bouffalo-uno-r4-wifi-usb-bridge.fr.html"><div class="t"><span class="s tnum">score 69</span><span class="tag iot"><span class="d"></span>IoT</span></div>
   <h4>bouffalolab/arduino-bouffalo-uno-r4-wifi-usb-bridge</h4><p>Exposer les capacités Wi-Fi, BLE et débogage USB d&#x27;un coprocesseur sans fil BL616CL de Bouffalo Lab vers un Arduino UNO R4 WiFi (MCU RA4M1) avec une API compatible WiFiS3, permettant aux croquis Arduino d&#x27;accéder aux services réseau et BLE via un pont série unifié.</p></a>
 <a class="rc" href="espressifsystems-esp-insights.fr.html"><div class="t"><span class="s tnum">score 78</span><span class="tag iot"><span class="d"></span>IoT</span></div>

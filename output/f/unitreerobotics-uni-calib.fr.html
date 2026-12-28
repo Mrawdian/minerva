@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/uni_calib — Minerva (FR)</title>
-<meta name="description" content="Simplifier l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, main-œil) pour robots Unitree via un établi basé sur navigateur qui automatise la capture d&#x27;images, exécute des algorithmes d&#x27;étalonna…">
+<meta name="description" content="Rationalisez l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, œil-main) pour les robots humanoïdes et quadrupèdes Unitree via un établi basé sur navigateur. Automatisez la détection de plateau,…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uni-calib.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uni-calib.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-uni-calib.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/uni_calib — Minerva (FR)">
-<meta property="og:description" content="Simplifier l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, main-œil) pour robots Unitree via un établi basé sur navigateur qui automatise la capture d&#x27;images, exécute des algorithmes d&#x27;étalonna…">
+<meta property="og:description" content="Rationalisez l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, œil-main) pour les robots humanoïdes et quadrupèdes Unitree via un établi basé sur navigateur. Automatisez la détection de plateau,…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-uni-calib.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/uni_calib — Minerva (FR)">
-<meta name="twitter:description" content="Simplifier l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, main-œil) pour robots Unitree via un établi basé sur navigateur qui automatise la capture d&#x27;images, exécute des algorithmes d&#x27;étalonna…">
+<meta name="twitter:description" content="Rationalisez l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, œil-main) pour les robots humanoïdes et quadrupèdes Unitree via un établi basé sur navigateur. Automatisez la détection de plateau,…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,20 +199,20 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Simplifier l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, main-œil) pour robots Unitree via un établi basé sur navigateur qui automatise la capture d&#x27;images, exécute des algorithmes d&#x27;étalonnage et déploie les résultats sur le robot en un clic.</p>
+      <p class="lede">Rationalisez l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, œil-main) pour les robots humanoïdes et quadrupèdes Unitree via un établi basé sur navigateur. Automatisez la détection de plateau, la guidance de mise au point en direct et le déploiement en un clic des résultats d&#x27;étalonnage vers le système embarqué du robot.</p>
       <h2>Comment ça marche</h2>
-      <p>UNICALIB est un outil basé sur navigateur écrit en TypeScript/JavaScript (frontend) qui communique avec les robots Unitree via leur SDK pour capturer les flux vidéo en direct. Il prend en charge l&#x27;étalonnage intrinsèque (Pinhole avec distorsion radiale/tangentielle, Fisheye Kannala-Brandt KB4), l&#x27;étalonnage extrinsèque pour les têtes stéréoscopiques et l&#x27;étalonnage main-œil (modes œil-en-main et œil-vers-main). L&#x27;étalonnage utilise la détection de damier ou de marqueurs ChArUco ; les résultats sont calculés côté serveur (probablement basé sur OpenCV, bien que non explicitement énoncé) et copiés sur les robots exécutant unitree_sdk2 (G1_D, H2-D, Go2, B2) ou unitree_legged_sdk (ancien Go1/A1/B1). La vérification de la mise au point et la validation des paramètres de plateau fournissent des contrôles de qualité pendant la capture.</p>
+      <p>UNICALIB est un établi basé sur navigateur (interface TypeScript/JavaScript) qui capture les images des caméras du robot, exécute des algorithmes d&#x27;étalonnage basés sur OpenCV (intrinsèque : Pinhole FOV ≤120° et Fisheye Kannala-Brandt FOV &gt;120° ; extrinsèque : multi-caméras ; œil-main : modes eye-in-hand et eye-to-hand), et valide la géométrie du plateau (damier simple ou ChArUco) en temps réel. Il prend en charge la capture d&#x27;images en direct à partir de robots Unitree (G1_D, G1 29-DoF, G1+, R1-A7-D, H2-D) via leurs chaînes cinématiques définies dans les fichiers URDF ; les dossiers d&#x27;images personnalisés sont également acceptés. Les résultats (matrices d&#x27;étalonnage) sont copiés vers le robot via une intégration en un clic.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (Hangzhou) est le fournisseur ; cet outil est construit spécifiquement pour l&#x27;étalonnage des caméras sur les robots quadrupèdes (Go2, B2, A1, Go1, B1) et humanoïdes (H1, G1, H2-D) d&#x27;Unitree qui communiquent via unitree_sdk2 (basé sur DDS) ou unitree_legged_sdk (basé sur UDP) open-source.</p>
+      <p>Unitree Robotics (Hangzhou) fabrique des robots humanoïdes (G1, G1+, H1) et quadrupèdes (Go2, B2) ; cet outil est conçu spécifiquement pour étalonner les caméras intégrales aux robots Unitree et leurs bras modulaires (Z1) et mains dextres (Dex1, Dex3).</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Kalibr, Basler pylon Camera Software Suite et ROS 2 camera_calibration package (Open Robotics) — bien que UNICALIB soit intégré de bout en bout avec une plateforme robot spécifique plutôt qu&#x27;une suite d&#x27;étalonnage à usage général</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Kalibr (ETH Zurich) — framework d&#x27;étalonnage de caméra et caméra-IMU ; ROS camera_calibration (Willow Garage / Open Robotics) — étalonnage intrinsèque mono-caméra ; outils internes de Boston Dynamics (non publics) — étalonnage œil-main pour bras humanoïdes</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Tool</dd></div>
       <div class="r"><dt>Langage</dt><dd>Bilingue CN-EN</dd></div>
-      <div class="r"><dt>Étoiles</dt><dd>7 ★</dd></div>
+      <div class="r"><dt>Étoiles</dt><dd>9 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>0</dd></div>
-      <div class="r"><dt>Dernier push</dt><dd>2026-11</dd></div>
+      <div class="r"><dt>Dernier push</dt><dd>2026-12</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/uni_calib" target="_blank" rel="noopener">Voir sur GitHub →</a>
     </aside>
   </div>

@@ -1,11 +1,11 @@
-Subject: Minerva — Open Source China Intelligence — 2026-12-23
+Subject: Minerva — Open Source China Intelligence — 2026-12-28
 
 ========================================================================
-  MINERVA NEWSLETTER — 2026-12-23
+  MINERVA NEWSLETTER — 2026-12-28
   Open source China intelligence: embedded / IoT / robotics / edge-AI
 ========================================================================
 
-Last pipeline run: 2026-12-23T08:58:07+00:00
+Last pipeline run: 2026-12-28T15:51:12+00:00
 
 ------------------------------------------------------------------------
 TOP 5 FINDINGS (by relevance score)
@@ -15,8 +15,8 @@ TOP 5 FINDINGS (by relevance score)
    Provide a scalable, open-source RTOS for resource-constrained MCUs (3 KB Flash, 1.2 KB RAM minimum) through to multi-core 64-bit ARM and RISC-V systems, with unified kernel architecture and standardi…
    https://gitee.com/rtthread/rt-thread
 
-2. [ 89/100] EspressifSystems/esp-idf  (★901)
-   Provide a unified SDK and build system for developing firmware across Espressif's ESP32 family of SoCs (Wi-Fi/Bluetooth MCUs with Xtensa or RISC-V cores). Abstracts hardware differences and periphera…
+2. [ 89/100] EspressifSystems/esp-idf  (★908)
+   Provides a unified SDK and build system for firmware development on Espressif ESP32 and ESP32-S2/S3/C-series SoCs, abstracting hardware complexity and offering standardized APIs for Wi-Fi, Bluetooth,…
    https://gitee.com/EspressifSystems/esp-idf
 
 3. [ 88/100] paddlepaddle/paddle-lite  (★171)
@@ -28,33 +28,33 @@ TOP 5 FINDINGS (by relevance score)
    https://gitee.com/EspressifSystems/ESP8266_RTOS_SDK
 
 5. [ 82/100] Tencent/ncnn  (★308)
-   Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides CPU and Vulkan GPU inference with minimal memory footprint and tool…
+   Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides fast CPU and Vulkan GPU inference with model conversion from PyTorc…
    https://gitee.com/Tencent/ncnn
 
 ------------------------------------------------------------------------
 KEY STATS
 ------------------------------------------------------------------------
 
-  Active fiches         : 74
+  Active fiches         : 77
   Monitored accounts    : 11
-  Edge AI repos         : 15
+  Edge AI repos         : 17
   Big tech repos (8 orgs): 5
 
   Distribution by domain:
-    - Robotics                 32  (43.2%)
-    - Embedded                 18  (24.3%)
-    - Edge AI                  15  (20.3%)
-    - IoT                       9  (12.2%)
+    - Robotics                 34  (44.2%)
+    - Embedded                 17  (22.1%)
+    - Edge AI                  17  (22.1%)
+    - IoT                       9  (11.7%)
 
   Distribution by type:
-    - Framework                47  (63.5%)
-    - Library                   8  (10.8%)
-    - Board Support Package     7  (9.5%)
-    - Tool                      5  (6.8%)
-    - Driver                    3  (4.1%)
-    - Application               2  (2.7%)
+    - Framework                47  (61.0%)
+    - Library                   8  (10.4%)
+    - Board Support Package     7  (9.1%)
+    - Tool                      6  (7.8%)
+    - Application               4  (5.2%)
+    - Driver                    3  (3.9%)
 
 ------------------------------------------------------------------------
 See the interactive dashboard: output/dashboard.html
-Rich version                 : output/newsletter_20261223.html
+Rich version                 : output/newsletter_20261228.html
 ------------------------------------------------------------------------

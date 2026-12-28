@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bouffalolab/bouffalo_sdk-drivers — Minerva</title>
-<meta name="description" content="Provide hardware abstraction layer (HAL), RF parameter, and SoC-level drivers for Bouffalo Lab&#x27;s RISC-V wireless MCU family (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808), enabling firmware dev…">
+<meta name="description" content="Provides hardware abstraction layer (HAL), RF parameter, and SoC-level drivers for Bouffalo Lab&#x27;s RISC-V wireless MCU portfolio (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808), enabling firmware…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/bouffalolab-bouffalo-sdk-drivers.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/bouffalolab-bouffalo-sdk-drivers.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/bouffalolab-bouffalo-sdk-drivers.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="bouffalolab/bouffalo_sdk-drivers — Minerva">
-<meta property="og:description" content="Provide hardware abstraction layer (HAL), RF parameter, and SoC-level drivers for Bouffalo Lab&#x27;s RISC-V wireless MCU family (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808), enabling firmware dev…">
+<meta property="og:description" content="Provides hardware abstraction layer (HAL), RF parameter, and SoC-level drivers for Bouffalo Lab&#x27;s RISC-V wireless MCU portfolio (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808), enabling firmware…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/bouffalolab-bouffalo-sdk-drivers.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="bouffalolab/bouffalo_sdk-drivers — Minerva">
-<meta name="twitter:description" content="Provide hardware abstraction layer (HAL), RF parameter, and SoC-level drivers for Bouffalo Lab&#x27;s RISC-V wireless MCU family (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808), enabling firmware dev…">
+<meta name="twitter:description" content="Provides hardware abstraction layer (HAL), RF parameter, and SoC-level drivers for Bouffalo Lab&#x27;s RISC-V wireless MCU portfolio (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808), enabling firmware…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide hardware abstraction layer (HAL), RF parameter, and SoC-level drivers for Bouffalo Lab&#x27;s RISC-V wireless MCU family (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808), enabling firmware development without direct register access.</p>
+      <p class="lede">Provides hardware abstraction layer (HAL), RF parameter, and SoC-level drivers for Bouffalo Lab&#x27;s RISC-V wireless MCU portfolio (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808), enabling firmware development without direct register manipulation.</p>
       <h2>How it works</h2>
-      <p>The repository contains low-level driver code (lhal), RF tuning parameter tables (rfparam), and SoC-specific drivers for Bouffalo Lab&#x27;s RISC-V MCUs. It is written in C and serves as a hardware abstraction layer for the Bouffalo SDK. Supported targets include BL602/BL604 (Wi-Fi + BLE), BL702/BL704/BL706 (BLE + Zigbee), BL616/BL618 (Wi-Fi 6 + BLE + Zigbee), and BL808 (multi-core with T-Head RISC-V cores). No PR support indicates this is a read-only mirror or vendor distribution.</p>
+      <p>The repository contains HAL abstractions, RF calibration parameters, and SoC drivers written in C for Bouffalo&#x27;s multi-core RISC-V MCUs (which use T-Head CPU cores in some variants). It serves as a low-level foundation for the broader Bouffalo SDK, handling clock management, peripheral control, and wireless subsystem configuration. The codebase is organized by chip family and does not accept pull requests (maintained by Bouffalo Lab only).</p>
       <h2>Chinese specificity</h2>
-      <p>Bouffalo Lab (博流智能) is a Nanjing-based independent fabless company designing RISC-V wireless MCUs with integrated Wi-Fi, BLE, and Zigbee; this repository supplies the driver stack for their entire chip portfolio.</p>
+      <p>Bouffalo Lab (博流智能), a Nanjing-based independent fabless company, designs this SDK to target its own RISC-V wireless MCUs: BL602/BL604 (Wi-Fi + BLE), BL702/BL704/BL706 (BLE + Zigbee), BL616/BL618 (Wi-Fi 6 + BLE + Zigbee), and BL808 (multi-core).</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Zephyr Board Support Package layer (Linux Foundation)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Driver</dd></div>
@@ -219,9 +219,9 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Embedded</div>
     <div class="rel-grid"><a class="rc" href="bouffalolab-bouffalo-sdk.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>bouffalolab/bouffalo_sdk</h4><p>Unify firmware development across four Bouffalo Lab RISC-V wireless MCU families (BL602, BL702, BL616, BL618) under a single SDK, build system, and hardware abstraction layer (LHAL), eliminating fragmentation between the former bl_mcu_sdk and bl_iot_sdk.</p></a>
+  <h4>bouffalolab/bouffalo_sdk</h4><p>Unify firmware development for a family of Bouffalo RISC-V wireless MCUs (BL602, BL702, BL616, BL618) under a single SDK, build system, and peripheral abstraction layer instead of maintaining separate bl_mcu_sdk and bl_iot_sdk repositories.</p></a>
 <a class="rc" href="sophgo-osdrv.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
-  <h4>sophgo/osdrv</h4><p>Provide kernel-space drivers for the CV18xx vision SoC series to enable integration with Linux-based systems. The drivers abstract hardware control, memory management, and peripheral access for applications targeting Sophgo&#x27;s RISC-V and ARM-based vision processors.</p></a>
+  <h4>sophgo/osdrv</h4><p>Provide kernel-space drivers for Sophgo&#x27;s CV18xx vision SoC family, enabling Linux to manage peripherals and hardware acceleration on boards like Milk-V Duo (which pair RISC-V and ARM cores).</p></a>
 <a class="rc" href="rtthread-smart-build.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embedded</span></div>
   <h4>rtthread/smart-build</h4><p>Build kernel, rootfs and bootloader for RT-Thread (睿赛德科技) RTOS on ARM and other architectures using OpenEmbedded&#x27;s layer-based recipe system and Bitbake.</p></a></div></section>
 

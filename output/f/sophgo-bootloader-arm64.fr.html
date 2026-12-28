@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/bootloader-arm64 — Minerva (FR)</title>
-<meta name="description" content="Fournit le code du chargeur d&#x27;amorçage et du package de support de la carte (BSP) pour les puces IA Sophon de Sophgo (TPU SoCs BM1684/BM1684X/BM1688 et TPU SoCs de vision SG200x), permettant le démar…">
+<meta name="description" content="Fournir un bootloader et un package de support de carte (BSP) pour les SoC d&#x27;inférence IA BM1684/BM1684X/BM1688 de Sophgo pour activer le démarrage du noyau Linux et l&#x27;initialisation du système sur l…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-bootloader-arm64.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-bootloader-arm64.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-bootloader-arm64.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/bootloader-arm64 — Minerva (FR)">
-<meta property="og:description" content="Fournit le code du chargeur d&#x27;amorçage et du package de support de la carte (BSP) pour les puces IA Sophon de Sophgo (TPU SoCs BM1684/BM1684X/BM1688 et TPU SoCs de vision SG200x), permettant le démar…">
+<meta property="og:description" content="Fournir un bootloader et un package de support de carte (BSP) pour les SoC d&#x27;inférence IA BM1684/BM1684X/BM1688 de Sophgo pour activer le démarrage du noyau Linux et l&#x27;initialisation du système sur l…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-bootloader-arm64.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/bootloader-arm64 — Minerva (FR)">
-<meta name="twitter:description" content="Fournit le code du chargeur d&#x27;amorçage et du package de support de la carte (BSP) pour les puces IA Sophon de Sophgo (TPU SoCs BM1684/BM1684X/BM1688 et TPU SoCs de vision SG200x), permettant le démar…">
+<meta name="twitter:description" content="Fournir un bootloader et un package de support de carte (BSP) pour les SoC d&#x27;inférence IA BM1684/BM1684X/BM1688 de Sophgo pour activer le démarrage du noyau Linux et l&#x27;initialisation du système sur l…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournit le code du chargeur d&#x27;amorçage et du package de support de la carte (BSP) pour les puces IA Sophon de Sophgo (TPU SoCs BM1684/BM1684X/BM1688 et TPU SoCs de vision SG200x), permettant le démarrage complet du système d&#x27;exploitation sur les architectures ARM Cortex-A et RISC-V T-Head.</p>
+      <p class="lede">Fournir un bootloader et un package de support de carte (BSP) pour les SoC d&#x27;inférence IA BM1684/BM1684X/BM1688 de Sophgo pour activer le démarrage du noyau Linux et l&#x27;initialisation du système sur les cœurs ARM Cortex-A.</p>
       <h2>Comment ça marche</h2>
-      <p>Le système de compilation (chaîne d&#x27;outils basée sur Python téléchargée via DFSS, configuration d&#x27;environnement bash) génère un chargeur d&#x27;amorçage et un BSP Linux ciblant ARM64 (aarch64-linux-gnu). La compilation dépend de GCC Linaro 6.3.1, du compilateur device-tree, des outils U-Boot et d&#x27;un système de fichiers racine Ubuntu basé sur focal. La compilation produit des paquets .deb pour les modules du noyau, les bibliothèques middleware FFmpeg/OpenCV et la exécution libsophon ; le résultat est destiné à s&#x27;exécuter sur les cartes de classe BM1684.</p>
+      <p>Le référentiel contient le code source du bootloader et les scripts de compilation ciblant les SoC d&#x27;inférence TPU de la famille BM1684 de Sophgo (architecture ARM Cortex-A). Le système de compilation repose sur une chaîne d&#x27;outils de compilation croisée ARM Linaro GCC 6.3.1, un système de fichiers de base Ubuntu focal, et des outils de compilation de device-tree (dtc, u-boot-tools). Le processus de compilation génère des images du noyau, des binaires device-tree, et des paquets de système de fichiers (format .deb) qui s&#x27;intègrent avec libsophon (la bibliothèque d&#x27;exécution Sophgo) et les composants middleware (FFmpeg, OpenCV). La compilation est orchestrée via des scripts shell avec DFSS (un outil de miroir Tsinghua) pour les téléchargements de chaîne d&#x27;outils et de distribution.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Sophgo (Beijing) est une fabless company de conception de puces qui conçoit les TPU SoCs d&#x27;inférence BM1684/BM1684X/BM1688 et les TPU SoCs de vision SG200x/SG2000/SG2002 (construits sur les cœurs RISC-V T-Head et ARM Cortex-A53) ciblés par ce chargeur d&#x27;amorçage.</p>
+      <p>Sophgo (算能科技), une fabless company de conception de puces basée à Pékin, conçoit les SoC d&#x27;inférence TPU BM1684/BM1684X/BM1688 pour lesquels ce bootloader est le point d&#x27;entrée ; la chaîne de compilation inclut des paquets middleware spécifiques à Sophgo (sophon-ffmpeg, sophon-opencv) et s&#x27;intègre avec libsophon, la bibliothèque d&#x27;exécution de Sophgo.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Yocto Project (Linux Foundation), Buildroot (open source)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Yocto Project (Linux Foundation), bootloaders SoC personnalisés pour accélérateurs d&#x27;inférence</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Board Support Package</dd></div>
@@ -219,7 +219,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="sophgo-ramdisk.fr.html"><div class="t"><span class="s tnum">score 53</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>sophgo/ramdisk</h4><p>Construire et configurer des systèmes de fichiers racine pour les SoCs de vision Sophgo CV18xx, en automatisant l&#x27;assemblage des fichiers spécifiques à la plateforme et indépendants de la plateforme, des images du noyau et des binaires de device-tree en artefacts de ramdisk amorçables.</p></a>
+  <h4>sophgo/ramdisk</h4><p>Construire et configurer des systèmes de fichiers racine (ramdisk et images disque) pour les SoC de vision Sophgo CV18xx, en organisant les fichiers indépendants et dépendants de la plate-forme et en générant des artefacts itb (FIT) amorçables.</p></a>
 <a class="rc" href="rtthread-smart-build.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
   <h4>rtthread/smart-build</h4><p>Construire le noyau, le système de fichiers racine et le chargeur d&#x27;amorçage pour RT-Thread (睿赛德科技) RTOS sur ARM et autres architectures en utilisant le système de recettes basé sur des couches d&#x27;OpenEmbedded et Bitbake.</p></a>
 <a class="rc" href="sophgo-fsbl.fr.html"><div class="t"><span class="s tnum">score 61</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>

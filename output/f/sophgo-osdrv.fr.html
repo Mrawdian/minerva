@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/osdrv — Minerva (FR)</title>
-<meta name="description" content="Fournir des pilotes en espace noyau pour la série de SoC vision CV18xx afin de permettre l&#x27;intégration avec les systèmes basés sur Linux. Les pilotes abstraient le contrôle matériel, la gestion de la…">
+<meta name="description" content="Fournir des pilotes en mode noyau pour la famille de SoC vision CV18xx de Sophgo, permettant à Linux de gérer les périphériques et l&#x27;accélération matérielle sur des cartes comme Milk-V Duo (qui assoc…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-osdrv.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-osdrv.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-osdrv.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/osdrv — Minerva (FR)">
-<meta property="og:description" content="Fournir des pilotes en espace noyau pour la série de SoC vision CV18xx afin de permettre l&#x27;intégration avec les systèmes basés sur Linux. Les pilotes abstraient le contrôle matériel, la gestion de la…">
+<meta property="og:description" content="Fournir des pilotes en mode noyau pour la famille de SoC vision CV18xx de Sophgo, permettant à Linux de gérer les périphériques et l&#x27;accélération matérielle sur des cartes comme Milk-V Duo (qui assoc…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-osdrv.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/osdrv — Minerva (FR)">
-<meta name="twitter:description" content="Fournir des pilotes en espace noyau pour la série de SoC vision CV18xx afin de permettre l&#x27;intégration avec les systèmes basés sur Linux. Les pilotes abstraient le contrôle matériel, la gestion de la…">
+<meta name="twitter:description" content="Fournir des pilotes en mode noyau pour la famille de SoC vision CV18xx de Sophgo, permettant à Linux de gérer les périphériques et l&#x27;accélération matérielle sur des cartes comme Milk-V Duo (qui assoc…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche · FR</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir des pilotes en espace noyau pour la série de SoC vision CV18xx afin de permettre l&#x27;intégration avec les systèmes basés sur Linux. Les pilotes abstraient le contrôle matériel, la gestion de la mémoire et l&#x27;accès aux périphériques pour les applications ciblant les processeurs vision RISC-V et ARM de Sophgo.</p>
+      <p class="lede">Fournir des pilotes en mode noyau pour la famille de SoC vision CV18xx de Sophgo, permettant à Linux de gérer les périphériques et l&#x27;accélération matérielle sur des cartes comme Milk-V Duo (qui associent des cœurs RISC-V et ARM).</p>
       <h2>Comment ça marche</h2>
-      <p>Il s&#x27;agit d&#x27;un ensemble de pilotes de noyau Linux pour les SoC vision CV180x et CV181x de Sophgo (et dérivés SG200x). Écrit en C, il implémente des pilotes de périphériques pour les sous-systèmes et périphériques principaux, exposant les capacités matérielles via des interfaces noyau Linux (/dev, sysfs ou APIs standards du noyau Linux). Les composants CV18xx utilisent des cœurs RISC-V T-Head C906 avec support optionnel ARM Cortex-A53 ; les pilotes gèrent l&#x27;initialisation spécifique au SoC, la gestion de l&#x27;horloge/énergie et le contrôle E/S requis pour le traitement multimédia et l&#x27;intégration de capteurs sur les cartes Milk-V Duo et similaires.</p>
+      <p>Pilotes de noyau Linux écrits en C ciblant les SoC CV180x/CV181x/SG200x de Sophgo, qui intègrent les cœurs RISC-V C906 T-Head et les processeurs ARM Cortex-A53. Le dépôt fournit les pilotes de périphériques de bas niveau (cartographie mémoire, horloge, sous-systèmes E/S) requis par le noyau Linux pour interagir avec les périphériques SoC et les accélérateurs. Se compile en tant que module noyau ou intégré dans l&#x27;image du noyau pour les cartes basées sur CV18xx.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Sophgo (Beijing, sans fonderie) a conçu la famille CV180x/CV181x/SG200x comme processeurs vision en périphérie construits sur des cœurs RISC-V T-Head. Ces SoC sont utilisés dans les cartes Milk-V Duo et autres appareils IoT/IA en périphérie chinois ; ce référentiel de pilotes fournit la couche d&#x27;intégration du noyau Linux que ces plates-formes requièrent.</p>
+      <p>Sophgo (Beijing) est une société de conception de puces sans fonderie qui conçoit les SoC vision CV18xx/SG200x utilisés dans les cartes Milk-V Duo ; ces SoC combinent les cœurs RISC-V T-Head avec les contextes d&#x27;exécution ARM. Ce dépôt de pilotes est une infrastructure essentielle pour le support Linux sur les modules de calcul open-hardware de Sophgo.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Arbres de pilotes de noyau Linux pour des familles de SoC, par exemple pilotes pour Raspberry Pi ou cartes ARM/RISC-V similaires ; pilotes de noyau NXP i.MX</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">Xilinx Zynq Linux BSP, Altera SoC EDS, pilotes de noyau Linux Raspberry Pi (Raspberry Pi Foundation) — aucun n&#x27;est un équivalent exact car CV18xx est une famille spécifique de SoC vision (Raspberry Pi), mais ceux-ci représentent des pilotes de noyau fournis par le fournisseur similaires pour les SoC hétérogènes</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Driver</dd></div>
@@ -219,11 +219,11 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Embarqué</div>
     <div class="rel-grid"><a class="rc" href="bouffalolab-bouffalo-sdk.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>bouffalolab/bouffalo_sdk</h4><p>Unifier le développement du micrologiciel sur quatre familles de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602, BL702, BL616, BL618) sous un seul SDK, système de compilation et couche d&#x27;abstraction matérielle (LHAL), éliminant la fragmentation entre l&#x27;ancien bl_mcu_sdk et bl_iot_sdk.</p></a>
+  <h4>bouffalolab/bouffalo_sdk</h4><p>Unifier le développement du firmware pour une famille de MCU wireless RISC-V Bouffalo (BL602, BL702, BL616, BL618) sous un seul SDK, système de compilation et couche d&#x27;abstraction périphérique au lieu de maintenir des dépôts bl_mcu_sdk et bl_iot_sdk séparés.</p></a>
 <a class="rc" href="espressifsystems-esp-dev-kits.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>EspressifSystems/esp-dev-kits</h4><p>Fournit une documentation unifiée, des ressources matérielles, des micrologiciels et du code de démonstration pour les cartes de développement Espressif couvrant plusieurs familles de SoC (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), permettant le prototypage rapide et l&#x27;évaluation de ces plateformes pour les applications IoT et embarquées.</p></a>
+  <h4>EspressifSystems/esp-dev-kits</h4><p>Fournit une documentation unifiée, des ressources matérielles, des micrologiciels et du code de démonstration pour les cartes de développement Espressif sur plusieurs variantes de SoC (ESP32, ESP32-S2, ESP32-S3, ESP32-C3, ESP32-C5, ESP32-P4, ESP32-S31), permettant aux développeurs d&#x27;évaluer rapidement et de prototyper des applications IoT sur des cibles matérielles spécifiques.</p></a>
 <a class="rc" href="bouffalolab-bouffalo-sdk-drivers.fr.html"><div class="t"><span class="s tnum">score 64</span><span class="tag emb"><span class="d"></span>Embarqué</span></div>
-  <h4>bouffalolab/bouffalo_sdk-drivers</h4><p>Fournir une couche d&#x27;abstraction matérielle (HAL), des paramètres RF et des pilotes au niveau du SoC pour la famille de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808), permettant le développement de microprogrammes sans accès direct aux registres.</p></a></div></section>
+  <h4>bouffalolab/bouffalo_sdk-drivers</h4><p>Fournit une couche d&#x27;abstraction matérielle (HAL), des paramètres RF et des pilotes au niveau du SoC pour le portefeuille de microcontrôleurs sans fil RISC-V de Bouffalo Lab (BL602/BL604, BL702/BL704/BL706, BL616/BL618, BL808), permettant le développement de firmware sans manipulation directe des registres.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>

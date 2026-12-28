@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>alibaba/MNN — Minerva</title>
-<meta name="description" content="Deploy deep learning models for inference and training on mobile devices, embedded systems, and IoT hardware with minimal memory and power consumption. MNN provides an on-device inference engine that…">
+<meta name="description" content="Deploy deep learning models for inference on mobile devices, IoT, and embedded systems with minimal memory footprint and latency. MNN provides a runtime engine that optimizes model execution across d…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/alibaba-mnn.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/alibaba-mnn.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/alibaba-mnn.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="alibaba/MNN — Minerva">
-<meta property="og:description" content="Deploy deep learning models for inference and training on mobile devices, embedded systems, and IoT hardware with minimal memory and power consumption. MNN provides an on-device inference engine that…">
+<meta property="og:description" content="Deploy deep learning models for inference on mobile devices, IoT, and embedded systems with minimal memory footprint and latency. MNN provides a runtime engine that optimizes model execution across d…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/alibaba-mnn.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="alibaba/MNN — Minerva">
-<meta name="twitter:description" content="Deploy deep learning models for inference and training on mobile devices, embedded systems, and IoT hardware with minimal memory and power consumption. MNN provides an on-device inference engine that…">
+<meta name="twitter:description" content="Deploy deep learning models for inference on mobile devices, IoT, and embedded systems with minimal memory footprint and latency. MNN provides a runtime engine that optimizes model execution across d…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,18 +199,18 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Deploy deep learning models for inference and training on mobile devices, embedded systems, and IoT hardware with minimal memory and power consumption. MNN provides an on-device inference engine that avoids cloud round-trips for latency-sensitive tasks like real-time video processing, image search, and recommendation systems.</p>
+      <p class="lede">Deploy deep learning models for inference on mobile devices, IoT, and embedded systems with minimal memory footprint and latency. MNN provides a runtime engine that optimizes model execution across diverse hardware with support for quantization, model compilation, and hardware acceleration.</p>
       <h2>How it works</h2>
-      <p>MNN is a C++ inference framework with multi-backend support (CPU, GPU, NPU, Hexagon DSP). It includes MNN-LLM for language model deployment (supports Qwen, Baichuan, Zhipu, Llama), MNN-Diffusion for stable diffusion inference, and model quantization tools (INT4 QAT mentioned for 300M-param models achieving 350 tok/s on ARM devices). The codebase supports Android, iOS, and embedded Linux targets. MNN-Pocket-0.3B is a 300M-parameter instruction-following model optimized for mobile: INT4 quantized binary occupies 173 MB and runs on iPhone.</p>
+      <p>MNN is a C++-based inference engine that accepts trained models (supporting ONNX, TensorFlow, PyTorch via conversion) and compiles them to optimized binary code for target devices. It includes backends for CPU (ARM NEON, x86), GPU (Vulkan, Metal), and specialized accelerators (Qualcomm Hexagon DSP). MNN-LLM extends the core engine to serve large language models on-device with quantization support (INT4 W4A16 QAT). MNN-Diffusion similarly enables stable diffusion inference on mobile. The framework is written in C++ with bindings for Python and mobile platforms (iOS/Android via JNI).</p>
       <h2>Chinese specificity</h2>
-      <p>MNN is Alibaba&#x27;s proprietary inference engine, deployed across 30+ Alibaba apps (Taobao, Tmall, Youku, DingTalk, Xianyu) covering 70+ scenarios including live-stream, short-video, and recommendation systems. The framework integrates with Chinese LLM models (Qwen, Baichuan, Zhipu) and includes apps like MNN TaoAvatar for offline multimodal AI with Chinese ASR/TTS.</p>
+      <p>MNN is Alibaba&#x27;s proprietary inference engine, deployed across 30+ Alibaba apps (Taobao, Tmall, Youku, DingTalk). The MNN-Pocket-0.3B model is a 300M-parameter LLM designed for Chinese/English and trained specifically for mobile resource constraints, available on ModelScope and Hugging Face.</p>
       <h2 class="key">Western equivalent</h2>
       <div class="keyblock"><p style="margin:0">ONNX Runtime (Microsoft), MediaPipe</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>Bilingual CN-EN</dd></div>
-      <div class="r"><dt>Stars</dt><dd>11 ★</dd></div>
+      <div class="r"><dt>Stars</dt><dd>10 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>9</dd></div>
       <div class="r"><dt>Last push</dt><dd>2026-12</dd></div>
       <a class="src" href="https://gitee.com/alibaba/MNN" target="_blank" rel="noopener">View on Gitee →</a>

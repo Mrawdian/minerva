@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>sophgo/LLM-TPU — Minerva</title>
-<meta name="description" content="Deploy quantized generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo&#x27;s BM1684X/BM1688 TPU inference accelerators without manual layer-by-layer optimization; the project provides mode…">
+<meta name="description" content="Deploy mainstream generative AI models (LLM, VLM, embeddings, TTS) on Sophgo BM1684X/BM1688 TPU inference SoCs without writing low-level TPU code. Provides one-click model compilation from HuggingFac…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/sophgo-llm-tpu.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/sophgo-llm-tpu.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/sophgo-llm-tpu.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="sophgo/LLM-TPU — Minerva">
-<meta property="og:description" content="Deploy quantized generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo&#x27;s BM1684X/BM1688 TPU inference accelerators without manual layer-by-layer optimization; the project provides mode…">
+<meta property="og:description" content="Deploy mainstream generative AI models (LLM, VLM, embeddings, TTS) on Sophgo BM1684X/BM1688 TPU inference SoCs without writing low-level TPU code. Provides one-click model compilation from HuggingFac…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/sophgo-llm-tpu.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="sophgo/LLM-TPU — Minerva">
-<meta name="twitter:description" content="Deploy quantized generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo&#x27;s BM1684X/BM1688 TPU inference accelerators without manual layer-by-layer optimization; the project provides mode…">
+<meta name="twitter:description" content="Deploy mainstream generative AI models (LLM, VLM, embeddings, TTS) on Sophgo BM1684X/BM1688 TPU inference SoCs without writing low-level TPU code. Provides one-click model compilation from HuggingFac…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Deploy quantized generative AI models (LLM, VLM, text-to-speech, embedding) on Sophgo&#x27;s BM1684X/BM1688 TPU inference accelerators without manual layer-by-layer optimization; the project provides model converters (HuggingFace → bmodel), runtime stacks, and reference implementations for inference.</p>
+      <p class="lede">Deploy mainstream generative AI models (LLM, VLM, embeddings, TTS) on Sophgo BM1684X/BM1688 TPU inference SoCs without writing low-level TPU code. Provides one-click model compilation from HuggingFace weights to bmodel format and reference inference implementations.</p>
       <h2>How it works</h2>
-      <p>LLM-TPU is an inference framework that accepts HuggingFace model weights via a Python converter script (llm_convert.py), compiles them to Sophgo&#x27;s proprietary bmodel format, and executes on BM1684X/BM1688 TPU SoCs (ARM Cortex-A cores). The stack includes Python and C++ demo applications for text generation, vision-language tasks (image/video input), audio processing (TTS, embeddings), and multi-chip parallelism. Models support AWQ/GPTQ quantization and KV-cache optimization for lower latency.</p>
+      <p>LLM-TPU is a compiler and runtime framework that converts popular open-source models (Qwen, Llama, DeepSeek, InternVL, MiniCPM, etc.) to Sophgo&#x27;s proprietary bmodel intermediate representation via llm_convert.py, then executes them on BM1684X/BM1688 (ARM Cortex-A cores with integrated TPU blocks). The project supplies Python and C++ reference implementations for each model, supporting quantization (AWQ/GPTQ), KV-cache optimization, and multi-chip parallelism. Inference runs on the ARM host CPU or offloads compute to the TPU block.</p>
       <h2>Chinese specificity</h2>
-      <p>Sophgo (算能科技), a Beijing-based fabless chip company, maintains this project as the official inference stack for its BM1684X/BM1688 TPU accelerators; the BM-series are purpose-built for edge generative AI on x86 and ARM servers, as well as embedded appliances in Chinese IoT deployments.</p>
+      <p>Sophgo (算能科技), a Beijing-based fabless semiconductor company, designs the BM1684X/BM1688 TPU inference SoCs which this repository targets. The project is officially maintained by Sophgo and enables deployment of mainstream AI models on its proprietary TPU architecture.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), vLLM (UC Berkeley)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), ONNX Runtime (Microsoft), Apache TVM (Apache Software Foundation)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -222,8 +222,8 @@ aside .src:hover{background:var(--signal-2)}
   <h4>EspressifSystems/esp-skainet</h4><p>Enable offline wake-word detection and speech command recognition on resource-constrained ESP32/ESP32-S3 microcontrollers without cloud dependency. Provide pre-trained WakeNet and MultiNet models optimized for low memory and power consumption, with support for custom wake words and up to 200 commands.</p></a>
 <a class="rc" href="paddlepaddle-paddleocr.html"><div class="t"><span class="s tnum">score 72</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
   <h4>paddlepaddle/PaddleOCR</h4><p>Extract text and document structure from PDFs and images into machine-readable formats (JSON/Markdown) suitable for LLM pipelines and document parsing workflows. Provides multilingual OCR and layout analysis as a unified library, eliminating the need to chain separate closed-source or single-language tools.</p></a>
-<a class="rc" href="sophgo-tpu-mlir.html"><div class="t"><span class="s tnum">score 70</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>sophgo/tpu-mlir</h4><p>Convert trained neural networks (PyTorch, ONNX, TFLite, Caffe) into optimized bmodel binaries for inference on Sophgo TPU SoCs, with integrated quantization (INT8, BF16, F16), calibration, and LLM-specific tooling.</p></a></div></section>
+<a class="rc" href="sophgo-libsophon.html"><div class="t"><span class="s tnum">score 71</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
+  <h4>sophgo/libsophon</h4><p>Provides a Linux kernel driver and userspace runtime library stack (TPU/VPU/JPU/VPP modules, bmlib, TPU runtime, bmcv image processing) to execute inference workloads on Sophgo BM168x and SG200x AI accelerators.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>

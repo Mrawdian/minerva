@@ -1,13 +1,13 @@
 ---
-## unitreerobotics/unitree_ros
+## unitreerobotics/unitree_ros [UPDATED]
 **Type:** Framework
 **Domain:** Robotics
 **Relevance score:** 70/100
-**Problem solved:** Provides ROS simulation environments and low-level joint control interfaces (torque, position, velocity) for Unitree quadrupeds, humanoids, arms and dexterous hands in Gazebo, enabling joint-level controller development without access to physical hardware.
-**How it works:** The repository contains URDF/SDF robot descriptions organized by morphology (quadrupeds, humanoids, arms, hands) and launch files to spawn models in Gazebo with joint controllers. It is a pure ROS package collection written in XML and Python, with no external inference or compilation requirements. It integrates with standard Gazebo joint interfaces for torque/position/velocity commands. The package provides low-level control only; for high-level locomotion (walking gaits), users must compile against unitree_sdk2 (DDS-based for Go2/B2/H1/G1) or unitree_legged_sdk (UDP-based for older robots like Go1/A1/B1) to control real hardware.
-**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) designs and manufactures quadruped robots (Go1, Go2, A1, B1, B2), humanoids (H1, G1), the Z1 robotic arm and dexterous hands. This repository provides simulation models and Gazebo integration for the full Unitree product line, enabling domestic and international developers to prototype control algorithms.
-**Western equivalent:** ROS2 control framework, Webots robot simulator, Isaac Sim (NVIDIA)
-**Maturity:** Stable (★ 1678, 470 forks, updated 2026-12)
+**Problem solved:** Provides ROS simulation packages and URDF models for Unitree quadruped, humanoid, and manipulator robots in Gazebo, enabling low-level joint control (torque, position, angular velocity) for over 25 robot variants during development before deployment to physical hardware.
+**How it works:** The repository contains URDF descriptions and launch files for each Unitree robot model organized under robots/. It integrates with Gazebo simulator via ROS for joint-level control, supporting quadrupeds (A1, Go1, Go2, B1, B2, As2, AlienGo, Laikago), humanoids (H1, G1, R1, H2), mobile manipulators, and dexterous hands with varying DOF counts (12 to 61). Real robot control uses the companion unitree_ros_to_real package and corresponding hardware SDKs (unitree_sdk2 over DDS for newer robots, unitree_legged_sdk over UDP for older ones). Written in C++ and Python within ROS 1 and ROS 2 ecosystems.
+**Chinese specificity:** Unitree Robotics (宇树科技, Hangzhou) designs and manufactures quadruped robots (Go1, Go2, A1, B1, B2), humanoid robots (H1, G1), the Z1 robotic arm, and proprietary actuators; this repository provides simulation and ROS interfaces for Unitree's full product lineup.
+**Western equivalent:** Isaac Sim with robot description files (NVIDIA), CoppeliaSim, Webots
+**Maturity:** Stable (★ 1680, 472 forks, updated 2026-12)
 **Language:** English
 **GitHub:** https://github.com/unitreerobotics/unitree_ros
 ---

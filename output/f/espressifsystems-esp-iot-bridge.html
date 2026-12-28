@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>EspressifSystems/esp-iot-bridge — Minerva</title>
-<meta name="description" content="Provides a framework for ESP32 chips to function as network bridges, transparently forwarding traffic between multiple interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) to enable IoT devices to share inte…">
+<meta name="description" content="Provide a reference firmware and framework for configuring ESP32 chips to bridge multiple network interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellular) and act as Internet gateways, wireless/wired N…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="EspressifSystems/esp-iot-bridge — Minerva">
-<meta property="og:description" content="Provides a framework for ESP32 chips to function as network bridges, transparently forwarding traffic between multiple interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) to enable IoT devices to share inte…">
+<meta property="og:description" content="Provide a reference firmware and framework for configuring ESP32 chips to bridge multiple network interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellular) and act as Internet gateways, wireless/wired N…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/espressifsystems-esp-iot-bridge.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="EspressifSystems/esp-iot-bridge — Minerva">
-<meta name="twitter:description" content="Provides a framework for ESP32 chips to function as network bridges, transparently forwarding traffic between multiple interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) to enable IoT devices to share inte…">
+<meta name="twitter:description" content="Provide a reference firmware and framework for configuring ESP32 chips to bridge multiple network interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellular) and act as Internet gateways, wireless/wired N…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -174,8 +174,8 @@ aside .src:hover{background:var(--signal-2)}
   </span>
 </div></nav>
 <div class="status-line"><div class="wrap srow">
-  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-23</span>
-  <span class="seg">74 fiches</span>
+  <span class="seg"><span class="dot"></span><span class="accent">Snapshot</span>&nbsp;· as of 2026-12-28</span>
+  <span class="seg">77 fiches</span>
   <span class="seg">reading: fiche</span>
   <span class="ticks"><i></i><i></i><i></i><i></i><i></i></span>
 </div></div>
@@ -199,13 +199,13 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provides a framework for ESP32 chips to function as network bridges, transparently forwarding traffic between multiple interfaces (Wi-Fi, Ethernet, USB, SPI, SDIO) to enable IoT devices to share internet connectivity with hosts or act as cellular/wireless hotspots.</p>
+      <p class="lede">Provide a reference firmware and framework for configuring ESP32 chips to bridge multiple network interfaces (SPI, SDIO, USB, Wi-Fi, Ethernet, cellular) and act as Internet gateways, wireless/wired NICs, or hotspots without building from scratch.</p>
       <h2>How it works</h2>
-      <p>ESP-IoT-Bridge is an ESP-IDF-based framework offering a reusable component architecture (`iot_bridge`) combined with example applications. It supports multiple dual-connectivity scenarios: a device connects via one interface (e.g. Wi-Fi or Ethernet to WAN) while hosts attach via another (USB, SPI, SDIO, or Wi-Fi SoftAP). The examples target ESP32, ESP32-C2, C3, C5, C6, C61, S2, S3, S31, and P4 (all Xtensa or RISC-V Espressif cores). It integrates optional modules such as Wi-Fi Mesh Lite and Rainmaker, and handles 4G modem bridging via cellular modules.</p>
+      <p>ESP-IoT-Bridge is an ESP-IDF-based framework that bundles reference examples for common gateway scenarios: Wi-Fi router mode, USB/SPI/SDIO network interface bridging, Ethernet LAN switching, and 4G cellular hotspot conversion. Code is primarily C (firmware); examples target ESP32, ESP32-S2, ESP32-S3, ESP32-C2, ESP32-C3, ESP32-C5, ESP32-C6, ESP32-S31, and ESP32-P4 (Xtensa and RISC-V cores). It leverages the lwIP TCP/IP stack and peripherals for SPI/SDIO/USB host/slave modes.</p>
       <h2>Chinese specificity</h2>
-      <p>Espressif Systems (Shanghai) designs the ESP32 family of SoCs (Xtensa and RISC-V cores with Wi-Fi, Bluetooth, and 802.15.4 radios). This framework is specifically tuned for Espressif&#x27;s chip portfolio, including newer devices like the ESP32-P4 (RISC-V, Ethernet-capable) and ESP32-C6 (Wi-Fi 6).</p>
+      <p>Espressif (Shanghai, fabless) designed the ESP32 family (Xtensa and RISC-V cores with Wi-Fi 4/6, Bluetooth LE) and publishes ESP-IDF as the reference SDK; this repository demonstrates Espressif&#x27;s IoT connectivity strategy across its entire ESP product line.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">OpenThread Border Router (Google), nRF5340 DK examples with network bridging, Zephyr samples for multi-interface connectivity (Linux Foundation)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">nRF Connect SDK (Nordic Semiconductor), STM32Cube (STMicroelectronics), Pico SDK (Raspberry Pi)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
