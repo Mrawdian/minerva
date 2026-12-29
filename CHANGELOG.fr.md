@@ -4,6 +4,11 @@
 Toutes les évolutions notables du projet Minerva sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.26.1] — 2026-12-29
+
+### Ajouté
+- `frozen_repos` dans `config/sources.json` : les fiches vérifiées à la main contre le README d'origine ne sont plus réécrites par le run hebdomadaire quand le dépôt bouge (ni par `MINERVA_FORCE_REGEN`) ; seul un `MINERVA_REGEN_ONLY` explicite les régénère. Cinq fiches Unitree gelées.
+
 ## [0.26.0] — 2026-12-22
 
 ### Modifié — Passe qualité du contenu après deux audits indépendants à froid
