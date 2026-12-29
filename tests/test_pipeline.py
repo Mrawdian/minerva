@@ -306,3 +306,19 @@ def test_prune_stale_fiches_removes_dropped_repos(monkeypatch, tmp_path):
     assert pipeline._prune_stale_fiches({"rtthread/rt-thread"}) == 2
     assert (en_dir / "rtthread_rt-thread_fiche.md").is_file()
     assert not (en_dir / "acme_gone_fiche.md").exists() and not (fr_dir / "acme_gone_fiche.md").exists()
+
+
+def test_frozen_fiche_survives_repo_update_and_force_regen(monkeypatch, tmp_path):
+    en_dir, fr_dir = _patch_dirs(monkeypatch, tmp_path)
+    en_dir.mkdir(exist_ok=True); fr_dir.mkdir(exist_ok=True)
+    for d in (en_dir, fr_dir):
+        pipeline._fiche_path(SCORE["repo_full_name"], d).write_text("x", encoding="utf-8")
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    monkeypatch.setattr(pipeline, "FORCE_REGEN", True)
+    monkeypatch.setattr(pipeline, "FROZEN", {SCORE["repo_full_name"].lower()})
+    old = "2020-01-01T00:00:00+00:00"
+    triage = pipeline._classify_only(SCORE, REPO, prev_pa=old)
+    assert triage == {"full_name": SCORE["repo_full_name"], "status": "UNCHANGED", "pushed_at": old}
+    # an explicit MINERVA_REGEN_ONLY still wins
+    monkeypatch.setattr(pipeline, "REGEN_ONLY", {SCORE["repo_full_name"].lower()})
+    assert pipeline._classify_only(SCORE, REPO, prev_pa=old)["status"] == "NEEDS_LLM"

@@ -347,6 +347,11 @@ FORCE_REGEN = os.environ.get("MINERVA_FORCE_REGEN", "").strip() in ("1", "true",
 # MINERVA_REGEN_ONLY="owner/repo,owner/repo": regenerate just these fiches
 # (after correcting a curated fact) without touching the rest of the corpus.
 REGEN_ONLY = {x.strip().lower() for x in os.environ.get("MINERVA_REGEN_ONLY", "").split(",") if x.strip()}
+# Frozen fiches (config/sources.json → frozen_repos): fiches that were checked
+# by hand against the upstream README. A weekly run must not silently rewrite
+# them when the repo moves; only an explicit MINERVA_REGEN_ONLY does. Filled
+# by run_pipeline().
+FROZEN: set[str] = set()
 
 
 def _fiche_is_fallback(repo_full_name: str) -> bool:
@@ -397,6 +402,12 @@ def _classify_only(score_info: dict, repo: dict, prev_pa: str | None,
         if prev_skipped_pa and prev_skipped_pa == current_pa:
             return {"full_name": full_name, "status": "SKIPPED_EMPTY",
                     "current_pa": current_pa}
+
+    # Hand-verified fiche: keep it as-is whatever the repo did. prev_pa is
+    # carried forward, so unfreezing regenerates it on the next run.
+    if (full_name.lower() in FROZEN and full_name.lower() not in REGEN_ONLY
+            and prev_pa and _both_fiches_exist(full_name)):
+        return {"full_name": full_name, "status": "UNCHANGED", "pushed_at": prev_pa}
 
     status = _classify(current_pa, prev_pa)
 
@@ -842,6 +853,11 @@ def run_pipeline(token: str | None = None, dry_run: bool = False) -> dict:
             del repos[fn]
         if dropped:
             log.info(f"Exclusions curées : {len(dropped)} repos écartés ({', '.join(sorted(dropped))})")
+
+    FROZEN.clear()
+    FROZEN.update(x.lower() for x in sources.get("frozen_repos", []))
+    if FROZEN:
+        log.info(f"Fiches gelées (vérifiées à la main) : {len(FROZEN)}")
 
     log.info(f"Total repos uniques : {len(repos)}")
     if failed_owners:

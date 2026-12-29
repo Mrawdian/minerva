@@ -69,5 +69,12 @@
     "kendryte/k230_rtos_docs",
     "Embedfire/linux-firmware",
     "rtthread/rsoc-rtt"
+  ],
+  "frozen_repos": [
+    "unitreerobotics/unitree_rl_gym",
+    "unitreerobotics/unitree_rl_lab",
+    "unitreerobotics/unitree_ros2",
+    "unitreerobotics/unitree_mujoco",
+    "unitreerobotics/unitree_rl_mjlab"
   ]
 }
