@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unitree_sdk2 — Minerva</title>
-<meta name="description" content="Provide a unified C++ SDK for Unitree quadruped and humanoid robots (Go2, B2, H1, G1) with DDS-based communication, replacing the older UDP-based legged_sdk and enabling cross-platform teleoperation…">
+<meta name="description" content="Provide a unified control and communication interface for Unitree&#x27;s current-generation quadruped and humanoid robots (Go2, B2, H1, G1) using DDS middleware, replacing the UDP-based legged_sdk used in…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unitree_sdk2 — Minerva">
-<meta property="og:description" content="Provide a unified C++ SDK for Unitree quadruped and humanoid robots (Go2, B2, H1, G1) with DDS-based communication, replacing the older UDP-based legged_sdk and enabling cross-platform teleoperation…">
+<meta property="og:description" content="Provide a unified control and communication interface for Unitree&#x27;s current-generation quadruped and humanoid robots (Go2, B2, H1, G1) using DDS middleware, replacing the UDP-based legged_sdk used in…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unitree-sdk2.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unitree_sdk2 — Minerva">
-<meta name="twitter:description" content="Provide a unified C++ SDK for Unitree quadruped and humanoid robots (Go2, B2, H1, G1) with DDS-based communication, replacing the older UDP-based legged_sdk and enabling cross-platform teleoperation…">
+<meta name="twitter:description" content="Provide a unified control and communication interface for Unitree&#x27;s current-generation quadruped and humanoid robots (Go2, B2, H1, G1) using DDS middleware, replacing the UDP-based legged_sdk used in…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -199,18 +199,18 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Provide a unified C++ SDK for Unitree quadruped and humanoid robots (Go2, B2, H1, G1) with DDS-based communication, replacing the older UDP-based legged_sdk and enabling cross-platform teleoperation and control.</p>
+      <p class="lede">Provide a unified control and communication interface for Unitree&#x27;s current-generation quadruped and humanoid robots (Go2, B2, H1, G1) using DDS middleware, replacing the UDP-based legged_sdk used in older platforms.</p>
       <h2>How it works</h2>
-      <p>The SDK is distributed as prebuilt static libraries (x86_64 and aarch64) with CMake-based example build system; it communicates via CycloneDDS (version 0.10.2, bundled), depends on libyaml-cpp, Eigen3, and Boost, and runs on Ubuntu 20.04 LTS. Source code is not included in the repository; installation copies headers and libraries to a system prefix or user-specified directory. Examples demonstrate robot state queries, motion commands, and sensor access over DDS.</p>
+      <p>The SDK is distributed as prebuilt static libraries (x86_64 and aarch64) with CMake-based example builds and installation scripts. It wraps CycloneDDS 0.10.2 (prebuilt in thirdparty/) as the communication backbone between host controllers and robots. Examples are written in C++ and compiled with GCC 9.4.0 on Ubuntu 20.04 LTS; the project requires CMake ≥3.10, Eigen3, Boost, libyaml-cpp, and libfmt as runtime dependencies. Targets are aarch64 (on-robot compute) and x86_64 (remote controllers).</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (Hangzhou) manufactures quadruped robots (Go2, B2, A1, Go1, B1) and humanoids (H1, G1) for which this SDK is the primary control interface. The company also produces proprietary actuators and LiDARs integrated into these platforms.</p>
+      <p>Unitree Robotics (Hangzhou) manufactures a portfolio of legged robots (Go2, B2, A1, Go1, B1 quadrupeds and H1, G1 humanoids) and dexterous end-effectors; this SDK is their current standard programming interface for Go2, B2, H1, and G1 platforms.</p>
       <h2 class="key">Western equivalent</h2>
       <div class="keyblock"><p style="margin:0">Spot SDK (Boston Dynamics)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
       <div class="r"><dt>Language</dt><dd>English</dd></div>
-      <div class="r"><dt>Stars</dt><dd>1 511 ★</dd></div>
+      <div class="r"><dt>Stars</dt><dd>1 502 ★</dd></div>
       <div class="r"><dt>Forks</dt><dd>409</dd></div>
       <div class="r"><dt>Last push</dt><dd>2026-12</dd></div>
       <a class="src" href="https://github.com/unitreerobotics/unitree_sdk2" target="_blank" rel="noopener">View on GitHub →</a>
