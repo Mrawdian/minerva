@@ -75,6 +75,7 @@
     "unitreerobotics/unitree_rl_lab",
     "unitreerobotics/unitree_ros2",
     "unitreerobotics/unitree_mujoco",
-    "unitreerobotics/unitree_rl_mjlab"
+    "unitreerobotics/unitree_rl_mjlab",
+    "unitreerobotics/unitree_sdk2"
   ]
 }
