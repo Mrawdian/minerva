@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">78<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
     <div class="rmeta">Board Support Package · Actif</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/sophpi</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Fournit un SDK unifié et un écosystème de paquets de support de carte pour les SoCs de vision CV180x/CV181x/SG200x de Sophgo, couvrant le bootloader, le noyau Linux, l&#x27;RTOS RT-Thread, AliOS, les pilotes de périphériques (capteurs, flash, panneaux d&#x27;affichage) et les bibliothèques TDL (inférence) pour accélérer la mise en place de dispositifs de vision embarquée et IoT.</p>
       <h2>Comment ça marche</h2>
       <p>Système de construction monolithique basé sur Git/repo (via manifeste repo et scripts shell) agrégeant les composants du micrologiciel : bootloader U-Boot, noyau Linux 5.10, noyau RTOS RT-Thread, pilotes de périphériques (capteurs d&#x27;image : GC2093, SC035HGS, OV OS08C10 ; contrôleurs flash : SPI-NOR/SPI-NAND ; panneaux d&#x27;affichage : protocoles BT656, RGB), SDK TDL pour inférence DNN (modèles YOLOv8, détection de points clés des mains) et applications de référence (caméra IP, sonnette intelligente). Cible les SoCs RISC-V T-Head C906 (CV180x/CV181x/SG200x) ; certaines cartes (SG2000/SG2002) intègrent également des cœurs ARM Cortex-A53. Langages principaux : C, scripts shell.</p>
+      
       <h2>Spécificité chinoise</h2>
       <p>Sophgo est une fabless basée à Pékin concevant les SoCs de vision CV180x/CV181x/SG200x (basés sur des cœurs RISC-V T-Head et utilisés dans les cartes Milk-V Duo). Le SDK intègre RT-Thread (un RTOS d&#x27;origine shanghaïenne) et cible les capteurs et périphériques courants dans la fabrication IoT chinoise (puce Wi-Fi AIC8800, KGD DDR3 Etron, contrôleurs flash de fournisseurs chinois).</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -227,7 +233,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20sophgo/sophpi%20%E2%80%94%20&amp;fiche=sophgo/sophpi">La signaler (issue GitHub)</a></p>
   </div>
 </div>

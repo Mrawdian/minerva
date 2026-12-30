@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">88<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Framework · Actif</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>paddlepaddle/paddle-lite</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Déployer des modèles d&#x27;inférence d&#x27;apprentissage profond entraînés dans PaddlePaddle sur des appareils mobiles, embarqués et périphériques avec un encombrement et une latence minimaux. Prend en charge plusieurs accélérateurs matériels (CPU ARM, NPU, XPU, QNN) et plateformes mobiles (Android, iOS) via un seul moteur d&#x27;inférence.</p>
       <h2>Comment ça marche</h2>
       <p>Paddle Lite est un moteur d&#x27;inférence C++/Java/Python qui accepte le format de modèle PaddlePaddle (ou les modèles convertis de Caffe, TensorFlow, PyTorch via l&#x27;outil X2Paddle). L&#x27;outil en ligne de commande opt optimise les modèles via la quantification, la fusion d&#x27;opérateurs et la sélection de noyau par matériel cible. Le moteur d&#x27;exécution prend en charge CPU ARM (32/64 bits), x86, OpenCL, Metal et les backends NPU incluant Huawei Kirin/Ascend, Kunlun XPU et Qualcomm QNN. Les binaires officiels sont disponibles pour Android, iOS, x86 et macOS ; la compilation croisée basée sur Docker est prise en charge.</p>
+      
       <h2>Spécificité chinoise</h2>
       <p>Développé par Baidu en tant que successeur de Paddle-Mobile. Cible explicitement le matériel NPU chinois incluant Huawei Kirin et Ascend, Kunlun XPU (de Kunlun) et les accélérateurs Cambricon ; s&#x27;intègre avec l&#x27;écosystème ML de production de Baidu et le zoo de modèles.</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -221,13 +227,13 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rel-grid"><a class="rc" href="tencent-ncnn.fr.html"><div class="t"><span class="s tnum">score 82</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
   <h4>Tencent/ncnn</h4><p>Déployer efficacement des modèles d&#x27;apprentissage profond sur des appareils mobiles, embarqués et de bureau sans dépendances de runtime tierces. Fournit une inférence CPU rapide et GPU Vulkan avec conversion de modèles à partir de formats PyTorch, ONNX et Caffe.</p></a>
 <a class="rc" href="kendryte-nncase.fr.html"><div class="t"><span class="s tnum">score 81</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>kendryte/nncase</h4><p>Compiler des modèles d&#x27;apprentissage profond en code optimisé pour les accélérateurs de réseaux de neurones KPU de Canaan (K210, K230), en abstraisant l&#x27;ensemble d&#x27;instructions spécifique à l&#x27;accélérateur et les contraintes de mémoire du développeur de modèles.</p></a>
+  <h4>kendryte/nncase</h4><p>Compiler des modèles d&#x27;apprentissage profond en code optimisé pour les accélérateurs de réseaux de neurones KPU de Canaan (K210, K510, K230), en abstraisant l&#x27;ensemble d&#x27;instructions spécifique à l&#x27;accélérateur et les contraintes de mémoire du développeur de modèles.</p></a>
 <a class="rc" href="espressifsystems-esp-skainet.fr.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
   <h4>EspressifSystems/esp-skainet</h4><p>Activer la détection de mot de réveil hors ligne et la reconnaissance de commandes vocales sur les microcontrôleurs ESP32/ESP32-S3 à ressources limitées sans dépendance au cloud. Fournir les modèles WakeNet et MultiNet pré-entraînés optimisés pour une consommation faible en mémoire et en énergie, avec support des mots de réveil personnalisés et jusqu&#x27;à 200 commandes.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20paddlepaddle/paddle-lite%20%E2%80%94%20&amp;fiche=paddlepaddle/paddle-lite">La signaler (issue GitHub)</a></p>
   </div>
 </div>

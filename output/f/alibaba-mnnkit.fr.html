@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">48<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Framework · Expérimental</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>alibaba/MNNKit</h1>
@@ -201,9 +206,12 @@ aside .src:hover{background:var(--signal-2)}
       <h2>Problème résolu</h2>
       <p class="lede">Fournir des modèles d&#x27;IA pré-entraînés et prêts pour la production (détection de visage, reconnaissance de gestes manuels, segmentation de portrait) packagés sous forme de SDK mobiles pour Android et iOS, éliminant le besoin pour les développeurs d&#x27;entraîner ou d&#x27;optimiser eux-mêmes les modèles. Exécuter l&#x27;inférence sur appareil via le moteur MNN sans dépendance cloud.</p>
       <h2>Comment ça marche</h2>
-      <p>MNNKit est une collection de SDK spécifiques aux tâches (publiés sous forme de bibliothèques Android AAR et iOS CocoaPods) construits au-dessus de MNN, le moteur d&#x27;inférence mobile d&#x27;Alibaba. Chaque SDK encapsule un modèle d&#x27;apprentissage profond entraîné et gère le prétraitement (correction de rotation via les paramètres inAngle/outAngle), l&#x27;inférence et la transformation des coordonnées en coordonnées d&#x27;écran. Les implémentations sont en Java/Kotlin (Android) et Objective-C (iOS) ; les dépendances incluent le runtime MNN, les bibliothèques natives Android/iOS et les chaînes d&#x27;outils de compilation standard (Gradle, CocoaPods). Aucune architecture CPU spécifique n&#x27;est mentionnée ; les cibles de déploiement sont Android 8.0+ et iOS 8.0+.</p>
+      <p>MNNKit est une collection de SDK spécifiques aux tâches (publiés sous forme de bibliothèques Android AAR et iOS CocoaPods) construits au-dessus de MNN, le moteur d&#x27;inférence mobile d&#x27;Alibaba. Chaque SDK encapsule un modèle d&#x27;apprentissage profond entraîné et gère le prétraitement (correction de rotation via les paramètres inAngle/outAngle), l&#x27;inférence et la transformation des coordonnées en coordonnées d&#x27;écran. Les implémentations sont en Java (Android) et Objective-C (iOS) ; les dépendances incluent le runtime MNN, les bibliothèques natives Android/iOS et les chaînes d&#x27;outils de compilation standard (Gradle, CocoaPods). Aucune architecture CPU spécifique n&#x27;est mentionnée ; les cibles de déploiement sont Android 4.1+ (API 16) et iOS 8.0+. Les SDK sont des binaires soumis aux « MNN Kit Terms of Service » d&#x27;Alibaba, qui interdisent de les revendre ou de les redistribuer à des fins commerciales, et ils envoient des statistiques d&#x27;usage par défaut (un appel d&#x27;API les désactive).</p>
+      <h2>Limites et conditions</h2>
+      <ul class="limits"><li>Utiliser le SDK vaut acceptation des conditions d&#x27;Alibaba, qui ne sont pas une licence open source.<blockquote>当您在软件中使用MNNKit相关SDK时，默认您已经阅读并同意协议《MNN Kit Terms of Service》 <a href="https://github.com/alibaba/MNNKit/blob/119722997d0e31afab29054659e666fb45fae819/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Ces conditions interdisent de revendre ou de redistribuer le SDK à des fins commerciales.<blockquote>Directly or indirectly sub-license, resell, or redistribute the “SDK” or “MNN Kit” for any commercial or profit-seeking purposes. <a href="https://github.com/alibaba/MNNKit/blob/119722997d0e31afab29054659e666fb45fae819/license" target="_blank" rel="noopener">license</a></blockquote></li><li>Le SDK collecte par défaut des données de performance et de stabilité ; un appel d&#x27;API désactive cette collecte.<blockquote>默认情况下，MNNKit会收集SDK运行时的性能、稳定性等数据 <a href="https://github.com/alibaba/MNNKit/blob/119722997d0e31afab29054659e666fb45fae819/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Sous iOS, il faut désactiver bitcode dans l&#x27;application.<blockquote>目前MNNKit SDK均不支持bitcode，应用集成时候需关闭bitcode选项。 <a href="https://github.com/alibaba/MNNKit/blob/119722997d0e31afab29054659e666fb45fae819/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li></ul>
+      <p class="limits-note">Essai, non exhaustif. Lu le 2026-12-30 dans <a href="https://github.com/alibaba/MNNKit/blob/119722997d0e31afab29054659e666fb45fae819/README.md" target="_blank" rel="noopener">README.md @ 1197229</a> ; chaque point en cite un passage.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Alibaba (Hangzhou) développe MNN et MNNKit dans le cadre de son écosystème technologique Taobao, avec des modèles affinés par l&#x27;utilisation à grande échelle en production dans les applications mobiles d&#x27;Alibaba et les grands événements commerciaux (par exemple, les ventes du Double Eleven). Les SDK sont distribués via les miroirs Maven Central d&#x27;Aliyun.</p>
+      <p>Alibaba (Hangzhou) développe MNN et MNNKit dans le cadre de son écosystème technologique Taobao, avec des modèles affinés par l&#x27;utilisation à grande échelle en production dans les applications mobiles d&#x27;Alibaba et les grands événements commerciaux (par exemple, les ventes du Double Eleven). Les SDK sont distribués via Maven Central, avec un miroir Aliyun pour les utilisateurs en Chine.</p>
       <h2 class="key">Équivalent occidental</h2>
       <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), MediaPipe, CoreML</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
@@ -227,7 +235,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20alibaba/MNNKit%20%E2%80%94%20&amp;fiche=alibaba/MNNKit">La signaler (issue GitHub)</a></p>
   </div>
 </div>

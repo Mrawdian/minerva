@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">82<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Completeness</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Status</span><span class="rval dom">not checked</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Library · Active</div>
   </div>
-  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = completeness: how well the fiche is filled in (length, metadata, recency), not whether it is right · <b>status</b> = whether the fiche was checked against the repository README — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>Tencent/ncnn</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides fast CPU and Vulkan GPU inference with model conversion from PyTorch, ONNX, and Caffe formats.</p>
       <h2>How it works</h2>
       <p>ncnn is a C++ inference engine with C and Python APIs, optimized for ARM NEON CPU inference and Vulkan GPU acceleration. It includes pnnx, a model converter that accepts PyTorch, ONNX, and Caffe formats and outputs ncnn&#x27;s param/bin files. The framework supports fp16 and int8 quantization, multi-input/multi-output graphs, and direct memory-mapped model loading. Builds on Linux, Windows, macOS, Android, iOS, WebAssembly, HarmonyOS, Raspberry Pi, Jetson, and other embedded targets.</p>
+      
       <h2>Chinese specificity</h2>
       <p>ncnn is maintained by Tencent Youtu Lab (腾讯优图实验室), Tencent&#x27;s computer vision research group headquartered in Shenzhen. The framework is deployed in several large Tencent consumer applications: QQ, WeChat, Qzone, and Pitu (天天P图).</p>
       <h2 class="key">Western equivalent</h2>
@@ -219,7 +225,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Edge AI</div>
     <div class="rel-grid"><a class="rc" href="kendryte-nncase.html"><div class="t"><span class="s tnum">score 81</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
-  <h4>kendryte/nncase</h4><p>Compile deep learning models into optimized code for Canaan&#x27;s KPU neural accelerators (K210, K230), abstracting the accelerator-specific instruction set and memory constraints from the model developer.</p></a>
+  <h4>kendryte/nncase</h4><p>Compile deep learning models into optimized code for Canaan&#x27;s KPU neural accelerators (K210, K510, K230), abstracting the accelerator-specific instruction set and memory constraints from the model developer.</p></a>
 <a class="rc" href="paddlepaddle-paddle-lite.html"><div class="t"><span class="s tnum">score 88</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
   <h4>paddlepaddle/paddle-lite</h4><p>Deploy deep-learning inference models trained in PaddlePaddle to mobile, embedded, and edge devices with minimal footprint and latency. Supports multiple hardware accelerators (ARM CPU, NPU, XPU, QNN) and mobile platforms (Android, iOS) via a single inference runtime.</p></a>
 <a class="rc" href="espressifsystems-esp-skainet.html"><div class="t"><span class="s tnum">score 75</span><span class="tag edge"><span class="d"></span>Edge AI</span></div>
@@ -227,7 +233,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>
-    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p>This fiche was generated by an LLM from the repository's description and README, without review. If you know this project, say what is off.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20Tencent/ncnn%20%E2%80%94%20&amp;fiche=Tencent/ncnn">Report it (GitHub issue)</a></p>
   </div>
 </div>

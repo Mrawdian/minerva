@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">70<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_ros</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Fournit des paquets de simulation ROS et des modèles URDF pour robots quadrupèdes, humanoïdes et manipulateurs Unitree dans Gazebo, permettant un contrôle articulaire de bas niveau (couple, position, vitesse angulaire) pour plus de 25 variantes de robots pendant le développement avant le déploiement sur du matériel physique.</p>
       <h2>Comment ça marche</h2>
       <p>Le dépôt contient des descriptions URDF et des fichiers de lancement pour chaque modèle de robot Unitree organisés sous robots/. Il s&#x27;intègre avec le simulateur Gazebo via ROS pour le contrôle au niveau des articulations, supportant les quadrupèdes (A1, Go1, Go2, B1, B2, As2, AlienGo, Laikago), les humanoïdes (H1, G1, R1, H2), les manipulateurs mobiles et les mains dextres avec des nombres de DDL variables (12 à 61). Le contrôle du robot réel utilise le paquet unitree_ros_to_real associé et les kits SDK matériel correspondants (unitree_sdk2 sur DDS pour les robots plus récents, unitree_legged_sdk sur UDP pour les plus anciens). Écrit en C++ et Python dans les écosystèmes ROS 1 et ROS 2.</p>
+      
       <h2>Spécificité chinoise</h2>
       <p>Unitree Robotics (宇树科技, Hangzhou) conçoit et fabrique des robots quadrupèdes (Go1, Go2, A1, B1, B2), des robots humanoïdes (H1, G1), le bras robotique Z1 et des actionneurs propriétaires ; ce dépôt fournit des interfaces de simulation et ROS pour l&#x27;ensemble de la gamme de produits Unitree.</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -221,13 +227,13 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-sim-isaaclab.fr.html"><div class="t"><span class="s tnum">score 71</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
   <h4>unitreerobotics/unitree_sim_isaaclab</h4><p>Fournir un environnement de simulation pour robots humanoïdes et mobiles Unitree (G1, H2-D, R1-A7-D, etc.) construit sur NVIDIA Isaac Lab, permettant la collecte de données, la téléopération, la validation de modèles et l&#x27;entraînement d&#x27;agents avec la même interface de communication DDS que les robots physiques.</p></a>
 <a class="rc" href="unitreerobotics-unitree-mujoco.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_mujoco</h4><p>Fournir un simulateur basé sur MuJoCo qui expose la même interface de messages DDS que les robots Unitree, permettant aux programmes de contrôle écrits avec unitree_sdk2, unitree_sdk2_python ou unitree_ros2 de fonctionner sans modification de code entre la simulation et le matériel réel.</p></a>
+  <h4>unitreerobotics/unitree_mujoco</h4><p>Fournir un simulateur basé sur MuJoCo qui expose la même interface de messages DDS que les robots Unitree, permettant aux programmes de contrôle écrits avec unitree_sdk2, unitree_sdk2_python ou unitree_ros2 d&#x27;être testés en simulation avant de tourner sur le robot réel.</p></a>
 <a class="rc" href="unitreerobotics-unitree-ros2.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
   <h4>unitreerobotics/unitree_ros2</h4><p>Permettre aux développeurs ROS 2 de contrôler les robots quadrupèdes (Go2, B2) et humanoïdes (H1) de Unitree en utilisant les messages ROS 2 standard et l&#x27;intergiciel DDS, sans encapsuler le SDK propriétaire.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_ros%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_ros">La signaler (issue GitHub)</a></p>
   </div>
 </div>

@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">100<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
     <div class="rmeta">RTOS · Stable</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>rtthread/rt-thread</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Fournir un RTOS open-source scalable pour MCUs à ressources limitées (3 KB Flash, 1,2 KB RAM minimum) jusqu&#x27;aux systèmes ARM 64-bit multi-cœurs et RISC-V, avec architecture de noyau unifiée et APIs standardisées (POSIX, CMSIS) sur toutes les cibles supportées.</p>
       <h2>Comment ça marche</h2>
       <p>RT-Thread est un noyau RTOS en langage C avec architecture en couches : noyau (threading, ordonnancement, primitives de synchronisation, gestion mémoire, minuteurs), libcpu/BSP (démarrage spécifique au CPU et pilotes périphériques), et composants modulaires (VFS, FinSH CLI, frameworks réseau, frameworks périphériques). Il supporte ARM Cortex-M0/M3/M4/M7, ARM Cortex-A (64-bit multi-cœurs), MIPS32/64, et cibles RISC-V via BSPs par fournisseur. La version standard inclut un gestionnaire de paquets ; la version Nano est un noyau minimal pour contraintes extrêmes de ressources. Compilable avec GCC, Keil, IAR.</p>
+      
       <h2>Spécificité chinoise</h2>
       <p>RT-Thread (睿赛德科技, Shanghai Real-Thread) est un RTOS open-source basé à Shanghai lancé en 2006. L&#x27;écosystème inclut des BSPs natifs pour les fournisseurs de MCUs chinois : GigaDevice GD32, WCH CH32, HPMicro MCUs RISC-V, Bouffalo Lab, Allwinner, et Loongson ; Espressif ESP32 est également supporté.</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -227,7 +233,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20rtthread/rt-thread%20%E2%80%94%20&amp;fiche=rtthread/rt-thread">La signaler (issue GitHub)</a></p>
   </div>
 </div>

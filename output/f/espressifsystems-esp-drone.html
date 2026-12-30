@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">73<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Completeness</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Status</span><span class="rval dom">not checked</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
     <div class="rmeta">Application · Active</div>
   </div>
-  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = completeness: how well the fiche is filled in (length, metadata, recency), not whether it is right · <b>status</b> = whether the fiche was checked against the repository README — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>EspressifSystems/esp-drone</h1>
@@ -201,7 +206,10 @@ aside .src:hover{background:var(--signal-2)}
       <h2>Problem solved</h2>
       <p class="lede">Provide a lightweight, educational open-source quadrotor platform built on Espressif Wi-Fi SoCs, with flight control derived from Crazyflie and mobile app control over Wi-Fi for STEAM education and prototyping.</p>
       <h2>How it works</h2>
-      <p>ESP-Drone runs on ESP32 and ESP32-S2 (single-core Xtensa LX7, Wi-Fi 4) using the ESP-IDF framework (C/C++). The flight-control core is ported from the Crazyflie firmware (GPL-3.0). Support includes stabilize mode, height-hold, and position-hold modes via iOS/Android mobile apps or cfclient over Wi-Fi; optional ESP-NOW joystick control via ESP-BOX-3. Hardware designs and schematics are provided; height and position hold require extension boards with sensors (barometer, optical flow).</p>
+      <p>ESP-Drone runs on ESP32 and ESP32-S2 (single-core Xtensa LX7, Wi-Fi 4) using the ESP-IDF framework (C/C++). The flight-control core is ported from the Crazyflie firmware (GPL-3.0). Support includes stabilize mode, height-hold, and position-hold modes via iOS/Android mobile apps or cfclient over Wi-Fi; optional ESP-NOW joystick control via ESP-BOX-3. Hardware designs and schematics are provided; height and position hold require extension boards. Espressif has offered only limited support on this project since December 2022.</p>
+      <h2>Limits &amp; conditions</h2>
+      <ul class="limits"><li>Espressif only offers limited support on this project since December 2022.<blockquote>From December 2022, we will offer limited support on this project <a href="https://github.com/espressif/esp-drone/blob/9d5a4f85199ea056f40472b2248e10dcb6988b5c/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Only two ESP-IDF branches are supported.<blockquote>Supported ESP-IDF branches are release/v5.5 and release/v6.1 only. <a href="https://github.com/espressif/esp-drone/blob/9d5a4f85199ea056f40472b2248e10dcb6988b5c/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>ESP32-P4 and ESP32-S31 are not ready to fly as is.<blockquote>ESP32-P4 currently uses a no-radio diagnostic profile, and P4/S31 flight hardware still requires board-specific pin maps and validation. <a href="https://github.com/espressif/esp-drone/blob/9d5a4f85199ea056f40472b2248e10dcb6988b5c/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Holding height or position needs extension boards.<blockquote>to implement Height-hold/Position-hold mode, extension boards are needed. <a href="https://github.com/espressif/esp-drone/blob/9d5a4f85199ea056f40472b2248e10dcb6988b5c/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>The flight core is under GPL-3.0, which applies to what you derive from it.<blockquote>The flight-control core is derived from the Crazyflie open-source project and is licensed under GPL-3.0. <a href="https://github.com/espressif/esp-drone/blob/9d5a4f85199ea056f40472b2248e10dcb6988b5c/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li></ul>
+      <p class="limits-note">Pilot, not exhaustive. Read on 2026-12-30 in <a href="https://github.com/espressif/esp-drone/blob/9d5a4f85199ea056f40472b2248e10dcb6988b5c/README.md" target="_blank" rel="noopener">README.md @ 9d5a4f8</a>; each point quotes it.</p>
       <h2>Chinese specificity</h2>
       <p>Espressif Systems (Shanghai) designed the ESP32 and ESP32-S2 SoCs that form the hardware foundation of this project. The repository targets Espressif&#x27;s Wi-Fi microcontrollers as the primary platform for drone flight control.</p>
       <h2 class="key">Western equivalent</h2>
@@ -227,7 +235,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>
-    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p>This fiche was generated by an LLM from the repository's description and README, without review. If you know this project, say what is off.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20EspressifSystems/esp-drone%20%E2%80%94%20&amp;fiche=EspressifSystems/esp-drone">Report it (GitHub issue)</a></p>
   </div>
 </div>

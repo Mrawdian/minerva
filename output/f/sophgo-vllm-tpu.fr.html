@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">43<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Framework · Expérimental</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/vllm-tpu</h1>
@@ -201,7 +206,10 @@ aside .src:hover{background:var(--signal-2)}
       <h2>Problème résolu</h2>
       <p class="lede">Portage du framework d&#x27;inférence de grands modèles de langage vLLM pour fonctionner sur l&#x27;unité de traitement tenseur SG2260 de Sophgo, permettant le déploiement de LLM (Llama, Qwen, DeepSeek) avec quantification et support multi-puce sur les TPU Sophgo.</p>
       <h2>Comment ça marche</h2>
-      <p>Fork de vLLM v0.11.0 adaptée pour s&#x27;exécuter sur le matériel TPU Sophgo SG2260. Supporte les modes d&#x27;inférence C-model (CPU) et device (TPU) via les paquets Torch-TPU wheel ; gère la réorganisation des poids de modèle pour les variantes quantifiées (w4a16, FP8, BF16, FP16). Déploiement via conteneurs Docker avec mappage d&#x27;exécution sur la pile de pilotes/runtime tpuv7 ; supporte les topologies multi-puce via la configuration de la variable d&#x27;environnement CHIP_MAP.</p>
+      <p>Fork de vLLM v0.11.0 adaptée pour s&#x27;exécuter sur le matériel TPU Sophgo SG2260. Supporte les modes d&#x27;inférence C-model (CPU) et device (TPU) via les paquets Torch-TPU wheel ; gère la réorganisation des poids de modèle pour les variantes quantifiées (w4a16, FP8, BF16, FP16). Déploiement via conteneurs Docker avec mappage d&#x27;exécution sur la pile de pilotes/runtime tpuv7 ; supporte les topologies multi-puce via la configuration de la variable d&#x27;environnement CHIP_MAP. Pour l&#x27;image Docker, le pilote et le runtime, le README renvoie à un serveur FTP sur une adresse IP privée (172.28.141.89) : l&#x27;installation ne peut donc pas être suivie telle quelle hors du réseau de Sophgo.</p>
+      <h2>Limites et conditions</h2>
+      <ul class="limits"><li>L&#x27;image Docker, le code et les poids sont sur un serveur FTP à une adresse IP privée : hors du réseau de Sophgo, il faut une autre source.<blockquote>vLLM项目代码、docker镜像、主要模型权重/数据集等资源在 FTP 服务器上存放路径： ftp://172.28.141.89/LLMs/vLLM <a href="https://github.com/sophgo/vllm-tpu/blob/9b474f2480628e98e6b0a9b7faad41f35c17012d/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Même chose pour le pilote et le runtime.<blockquote>驱动和运行时软件包在 FTP 服务器ftp://172.28.141.89/sg2260/tpuv7-runtime/ <a href="https://github.com/sophgo/vllm-tpu/blob/9b474f2480628e98e6b0a9b7faad41f35c17012d/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Après chaque mise à jour de vLLM, supprimer le cache des poids réordonnés des modèles quantifiés.<blockquote>因此在更新vLLM版本时应该删除重排的权重文件目录以便于重新生成。 <a href="https://github.com/sophgo/vllm-tpu/blob/9b474f2480628e98e6b0a9b7faad41f35c17012d/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Sur ce TPU, les étapes prefill et decode d&#x27;un même lot s&#x27;exécutent encore l&#x27;une après l&#x27;autre.<blockquote>当前TPU架构暂不支持指令级并行，导致batch内的Decode和Prefill仍需顺序处理。 <a href="https://github.com/sophgo/vllm-tpu/blob/9b474f2480628e98e6b0a9b7faad41f35c17012d/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li></ul>
+      <p class="limits-note">Essai, non exhaustif. Lu le 2026-12-30 dans <a href="https://github.com/sophgo/vllm-tpu/blob/9b474f2480628e98e6b0a9b7faad41f35c17012d/README.md" target="_blank" rel="noopener">README.md @ 9b474f2</a> ; chaque point en cite un passage.</p>
       <h2>Spécificité chinoise</h2>
       <p>Sophgo (算能科技), concepteur de puces fabless basé à Pékin, produit l&#x27;unité de traitement tenseur SG2260 ; ce dépôt cible la plateforme d&#x27;inférence accélérée par TPU de Sophgo comme cible matérielle principale, s&#x27;intégrant à l&#x27;écosystème propriétaire de pilotes et runtime tpuv7 de Sophgo.</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -227,7 +235,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20sophgo/vllm-tpu%20%E2%80%94%20&amp;fiche=sophgo/vllm-tpu">La signaler (issue GitHub)</a></p>
   </div>
 </div>

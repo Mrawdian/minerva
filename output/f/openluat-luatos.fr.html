@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-iot);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">72<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">IoT</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>openLuat/LuatOS</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Fournir un environnement d&#x27;exécution Lua et un SDK pour le développement rapide d&#x27;applications sur des modules cellulaires et Wi-Fi, permettant aux développeurs d&#x27;écrire la logique métier en Lua au lieu de C/C++.</p>
       <h2>Comment ça marche</h2>
       <p>LuatOS est une machine virtuelle Lua 5.3 (intégrée dans l&#x27;environnement d&#x27;exécution) étendue avec 74 bibliothèques principales et 55 bibliothèques d&#x27;extension totalisant plus de 1000 API. L&#x27;infrastructure principale (dossier `luat`) gère l&#x27;initialisation et l&#x27;ordonnancement ; le dossier `components` contient les liaisons Lua vers les périphériques matériels (GPIO, UART, SPI, I2C, pile cellulaire, Wi-Fi, etc.) ; le dossier `module` contient les projets de microprogramme et de référence pour Hezhou Air780E (LTE Cat.1 bis), série Air8000 (également LTE), MCU Air8101, et cibles tierces incluant ESP32-C3 (RISC-V). Le système de compilation utilise GitHub Actions pour l&#x27;automatisation.</p>
+      
       <h2>Spécificité chinoise</h2>
       <p>Hezhou (合宙通信), un fabricant de modules basé à Shanghai, a conçu LuatOS comme couche de script native pour sa famille de modules LTE Cat.1 bis Air780E et sa série Air8000/Air8101. L&#x27;environnement d&#x27;exécution est officiellement destiné aux produits cellulaires et MCU propres à Hezhou.</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -227,7 +233,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20openLuat/LuatOS%20%E2%80%94%20&amp;fiche=openLuat/LuatOS">La signaler (issue GitHub)</a></p>
   </div>
 </div>

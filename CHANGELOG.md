@@ -4,6 +4,25 @@
 All notable changes to the Minerva project are recorded here.
 Format inspired by [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.27.0] — 2026-12-30
+
+Fixes after an external review (ChatGPT). Each finding was reproduced in the code
+or re-read in the source README before being acted on.
+
+### Fixed
+- **README cleaning deleted sentences.** The code-block regex paired the end of a short block with the start of the next one and dropped the prose between them; HTML blocks and licence sections were removed with their content. On the 54 GitHub READMEs of the corpus, 36 lost at least one sentence, e.g. nncase's warning that its K230/K510 parts are not open source. Fences are now paired line by line, tags are removed but not their text, only standard licence paragraphs go, and the window grows from 3,500 to 16,000 characters.
+- **An unreachable seed lost its fiches.** It was protected from the deletion list but not carried in the state, so its EN and FR files were pruned without a warning.
+- **An unreachable README was treated as a missing one**, which could file a repo as "empty" until its next push. The repo is now retried on the next run and its fiche kept.
+- A fiche whose EN or FR file is missing is regenerated even if the repo did not move (frozen fiches excepted).
+- **Newsletter**: it listed the top-scored fiches every week and announced changes from last July as "this week". It now reports the last run only (new, updated, removed), from `output/history.jsonl`, and refuses to run on stale history.
+- **Fiches corrected** against their README: nncase, MNNKit, unilidar_sdk2, unitree_sdk2_python, digital_servo, unitree_mujoco, vllm-tpu, zigpy-blz, esp-drone; one absurd "Western equivalent" removed from unitree_dex5s_vision_teleop. The facts are also in `REPO_NOTES`, so a regeneration keeps them.
+
+### Changed
+- **"Confidence" is now "Completeness".** The tier measures how well a fiche is filled in, not whether it is right (73 of 77 were High). A separate status says whether the fiche was checked against the README (6 of 77, the frozen ones).
+
+### Added
+- **Pilot: "Limits & conditions"** on 10 fiche pages (EN + FR): 33 points in `config/limits.json`, each with an exact quote and a link to the source at a fixed commit. `scripts/check_limits.py` verifies that every quote exists in its source.
+
 ## [0.26.1] — 2026-12-29
 
 ### Added

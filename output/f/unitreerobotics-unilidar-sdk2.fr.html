@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>unitreerobotics/unilidar_sdk2 — Minerva (FR)</title>
-<meta name="description" content="Fournir une interface unifiée pour acquérir des données de nuage de points et d&#x27;IMU à partir du LiDAR Unitree L2, et pour configurer ses paramètres de fonctionnement (mode de champ de vision, distanc…">
+<meta name="description" content="Fournir une interface unifiée pour acquérir des données de nuage de points et d&#x27;IMU à partir du LiDAR Unitree L2, et pour configurer son mode de travail (champ de vision standard ou grand angle, mesu…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unilidar-sdk2.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unilidar-sdk2.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/unitreerobotics-unilidar-sdk2.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="unitreerobotics/unilidar_sdk2 — Minerva (FR)">
-<meta property="og:description" content="Fournir une interface unifiée pour acquérir des données de nuage de points et d&#x27;IMU à partir du LiDAR Unitree L2, et pour configurer ses paramètres de fonctionnement (mode de champ de vision, distanc…">
+<meta property="og:description" content="Fournir une interface unifiée pour acquérir des données de nuage de points et d&#x27;IMU à partir du LiDAR Unitree L2, et pour configurer son mode de travail (champ de vision standard ou grand angle, mesu…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/unitreerobotics-unilidar-sdk2.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="unitreerobotics/unilidar_sdk2 — Minerva (FR)">
-<meta name="twitter:description" content="Fournir une interface unifiée pour acquérir des données de nuage de points et d&#x27;IMU à partir du LiDAR Unitree L2, et pour configurer ses paramètres de fonctionnement (mode de champ de vision, distanc…">
+<meta name="twitter:description" content="Fournir une interface unifiée pour acquérir des données de nuage de points et d&#x27;IMU à partir du LiDAR Unitree L2, et pour configurer son mode de travail (champ de vision standard ou grand angle, mesu…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">66<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Framework · Expérimental</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unilidar_sdk2</h1>
@@ -199,13 +204,16 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Fournir une interface unifiée pour acquérir des données de nuage de points et d&#x27;IMU à partir du LiDAR Unitree L2, et pour configurer ses paramètres de fonctionnement (mode de champ de vision, distance de portée, fréquence de balayage). Le SDK inclut des liaisons C++ natives plus des paquets d&#x27;intégration ROS1 et ROS2.</p>
+      <p class="lede">Fournir une interface unifiée pour acquérir des données de nuage de points et d&#x27;IMU à partir du LiDAR Unitree L2, et pour configurer son mode de travail (champ de vision standard ou grand angle, mesure 3D ou 2D, IMU activée ou non, liaison Ethernet ou série). Le SDK est une bibliothèque C++ accompagnée de paquets d&#x27;intégration ROS1 et ROS2.</p>
       <h2>Comment ça marche</h2>
-      <p>Le SDK est divisé en trois couches : (1) unitree_lidar_sdk, une bibliothèque C++ qui gère la communication UDP avec le matériel L2 et expose les accesseurs de nuage de points/IMU et les définisseurs de configuration ; (2) unitree_lidar_ros et unitree_lidar_ros2, qui encapsulent la couche C++ dans les éditeurs sensor_msgs de ROS. La compilation utilise CMake. La cible matérielle est le LiDAR Unitree L2 (un LiDAR de balayage 2D, non spécifié pour une architecture CPU particulière dans le README).</p>
+      <p>Le SDK est divisé en trois couches : (1) unitree_lidar_sdk, une bibliothèque C++ qui gère la communication UDP (Ethernet) ou série avec le matériel L2 et expose les accesseurs de nuage de points/IMU et les définisseurs de configuration ; (2) unitree_lidar_ros et unitree_lidar_ros2, qui encapsulent la couche C++ dans les éditeurs sensor_msgs de ROS. La compilation utilise CMake. La cible matérielle est le LiDAR Unitree L2 (mesure 3D par défaut, mode 2D disponible).</p>
+      <h2>Limites et conditions</h2>
+      <ul class="limits"><li>Le paquet ROS 1 n&#x27;a été vérifié que sur Ubuntu 20.04 avec ROS Noetic et PCL 1.10.<blockquote>We have verified that this package can successfully run in the following environment: - Ubuntu 20.04 - ROS noetic - PCL-1.10 <a href="https://github.com/unitreerobotics/unilidar_sdk2/blob/0e3c51f512e6b8ff60b8c32f160b412cb48445c2/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Le paquet ROS 2 n&#x27;a été vérifié que sur Ubuntu 20.04 avec ROS 2 Foxy et PCL 1.10.<blockquote>We have verified that this package can successfully run in the following environment: - Ubuntu 20.04 - ROS2 foxy - PCL-1.10 <a href="https://github.com/unitreerobotics/unilidar_sdk2/blob/0e3c51f512e6b8ff60b8c32f160b412cb48445c2/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Le LiDAR est livré en mode Ethernet : pour la liaison série, il faut d&#x27;abord s&#x27;y connecter en Ethernet et changer de mode.<blockquote>If you have not yet switched the communication mode to serial communication mode, you will need to use an Ethernet connection to communicate with the LiDAR first <a href="https://github.com/unitreerobotics/unilidar_sdk2/blob/0e3c51f512e6b8ff60b8c32f160b412cb48445c2/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li></ul>
+      <p class="limits-note">Essai, non exhaustif. Lu le 2026-12-30 dans <a href="https://github.com/unitreerobotics/unilidar_sdk2/blob/0e3c51f512e6b8ff60b8c32f160b412cb48445c2/README.md" target="_blank" rel="noopener">README.md @ 0e3c51f</a> ; chaque point en cite un passage.</p>
       <h2>Spécificité chinoise</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) conçoit et fabrique des robots à pattes et leurs propres capteurs LiDAR ; ce SDK est le pilote officiel du LiDAR Unitree L2, vendu comme produit au sein de l&#x27;écosystème robotique Unitree et couramment associé aux quadrupèdes et humanoides Unitree.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) conçoit et fabrique des robots à pattes et leurs propres capteurs LiDAR ; ce SDK est le pilote officiel du LiDAR Unitree L2.</p>
       <h2 class="key">Équivalent occidental</h2>
-      <div class="keyblock"><p style="margin:0">Écosystème ROS sensor_msgs / ROS2 sensor_msgs (Open Robotics), pilote Velodyne LAS, pilote ROS SICK LMS5xx</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
+      <div class="keyblock"><p style="margin:0">ouster-sdk (Ouster), sick_scan_xd (SICK)</p><div class="hint">← le pont qu'un annuaire ne vous donnera jamais</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -227,7 +235,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unilidar_sdk2%20%E2%80%94%20&amp;fiche=unitreerobotics/unilidar_sdk2">La signaler (issue GitHub)</a></p>
   </div>
 </div>

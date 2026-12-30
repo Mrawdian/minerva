@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-emb);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">61<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Embarqué</span></div>
     <div class="rmeta">Board Support Package · Actif</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/fsbl</h1>
@@ -202,6 +207,9 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Fournir un First Stage Boot Loader (FSBL) qui agit comme ATF BL2 pour les SoCs de la série CV18xx de Sophgo, en permettant la séquence initiale de chargement du microprogramme sur ces processeurs de vision.</p>
       <h2>Comment ça marche</h2>
       <p>FSBL est un bootloader bare-metal écrit en C/assembleur qui initialise le matériel et charge l&#x27;étape suivante (ATF BL2) sur les SoCs CV18xx. Les variantes CV180x et CV181x sont construites sur des cœurs RISC-V T-Head C906, tandis que les variantes SG200x incluent également des cœurs ARM Cortex-A53. Le projet s&#x27;intègre à l&#x27;initialisation des SoCs et à la gestion mémoire de Sophgo, sans dépendances externes listées au-delà des chaînes d&#x27;outils de compilation pour les cibles RISC-V et ARM.</p>
+      <h2>Limites et conditions</h2>
+      <ul class="limits"><li>L&#x27;ensemble du projet est sous GPL, car il contient du code U-Boot : une lecture BSD est exclue.<blockquote>The project as a whole is therefore distributed under the GPL; BSD licensing is not applicable. <a href="https://github.com/sophgo/fsbl/blob/5a80c127cf614dea7f534d5b5352886a1c720d37/README.rst" target="_blank" rel="noopener">README.rst</a></blockquote></li><li>Les licences varient selon les fichiers : vérifiez chaque fichier réutilisé.<blockquote>File-level SPDX headers remain authoritative for each individual file. <a href="https://github.com/sophgo/fsbl/blob/5a80c127cf614dea7f534d5b5352886a1c720d37/README.rst" target="_blank" rel="noopener">README.rst</a></blockquote></li></ul>
+      <p class="limits-note">Essai, non exhaustif. Lu le 2026-12-30 dans <a href="https://github.com/sophgo/fsbl/blob/5a80c127cf614dea7f534d5b5352886a1c720d37/README.rst" target="_blank" rel="noopener">README.rst @ 5a80c12</a> ; chaque point en cite un passage.</p>
       <h2>Spécificité chinoise</h2>
       <p>Sophgo (算能科技), une entreprise fabless basée à Pékin, conçoit les SoCs de vision CV180x/CV181x/SG200x que ce bootloader cible. Ces puces sont utilisées dans des cartes comme Milk-V Duo et servent la gamme de produits d&#x27;IA et de vision en périphérie de Sophgo.</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -227,7 +235,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20sophgo/fsbl%20%E2%80%94%20&amp;fiche=sophgo/fsbl">La signaler (issue GitHub)</a></p>
   </div>
 </div>

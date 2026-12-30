@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">68<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Framework · Expérimental</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/point_lio_unilidar</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Adapter l&#x27;algorithme d&#x27;odométrie lidar-inertielle Point-LIO pour fonctionner avec les capteurs LiDAR L1 et L2 d&#x27;Unitree destinés aux robots mobiles basse vitesse. Fournit l&#x27;intégration ROS et des fichiers launch d&#x27;exemple pour le SLAM et la cartographie en temps réel.</p>
       <h2>Comment ça marche</h2>
       <p>Implémentation C++ de Point-LIO encapsulée dans une architecture de nœud ROS. Dépend de Point-LIO (HKU-MARS), Eigen, PCL et ROS Noetic. S&#x27;intègre avec unilidar_sdk (pour L1) et unilidar_sdk2 (pour L2) d&#x27;Unitree via transmission de messages ROS. L&#x27;algorithme fusionne les nuages de points LiDAR et les données IMU pour estimer l&#x27;odométrie du robot et construire des cartes d&#x27;occupation. Peut fonctionner sur des données de capteurs en direct ou sur des ensembles de données rosbag enregistrés. Génère des cartes de nuages de points (.pcd) visualisables avec pcl_viewer.</p>
+      
       <h2>Spécificité chinoise</h2>
       <p>Unitree Robotics (Hangzhou) fabrique les capteurs LiDAR L1 et L2 et fournit les SDK propriétaires (unilidar_sdk, unilidar_sdk2) avec lesquels ce code s&#x27;intègre. Le package est conçu spécifiquement pour les produits LiDAR économiques à balayage non répétitif d&#x27;Unitree utilisés sur les quadrupèdes Unitree et autres plates-formes mobiles basse vitesse.</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -219,7 +225,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Autres fiches en Robotique</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-mujoco.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unitree_mujoco</h4><p>Fournir un simulateur basé sur MuJoCo qui expose la même interface de messages DDS que les robots Unitree, permettant aux programmes de contrôle écrits avec unitree_sdk2, unitree_sdk2_python ou unitree_ros2 de fonctionner sans modification de code entre la simulation et le matériel réel.</p></a>
+  <h4>unitreerobotics/unitree_mujoco</h4><p>Fournir un simulateur basé sur MuJoCo qui expose la même interface de messages DDS que les robots Unitree, permettant aux programmes de contrôle écrits avec unitree_sdk2, unitree_sdk2_python ou unitree_ros2 d&#x27;être testés en simulation avant de tourner sur le robot réel.</p></a>
 <a class="rc" href="unitreerobotics-unitree-ros2.fr.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
   <h4>unitreerobotics/unitree_ros2</h4><p>Permettre aux développeurs ROS 2 de contrôler les robots quadrupèdes (Go2, B2) et humanoïdes (H1) de Unitree en utilisant les messages ROS 2 standard et l&#x27;intergiciel DDS, sans encapsuler le SDK propriétaire.</p></a>
 <a class="rc" href="unitreerobotics-unitree-ros.fr.html"><div class="t"><span class="s tnum">score 70</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
@@ -227,7 +233,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/point_lio_unilidar%20%E2%80%94%20&amp;fiche=unitreerobotics/point_lio_unilidar">La signaler (issue GitHub)</a></p>
   </div>
 </div>

@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">66<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">✓ vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_sdk2</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Fournir une interface de contrôle et de communication unifiée pour les robots quadrupèdes et humanoïdes de génération actuelle d&#x27;Unitree (Go2, B2, H1, G1) en utilisant le middleware DDS, remplaçant le legged_sdk basé sur UDP utilisé dans les anciennes plates-formes.</p>
       <h2>Comment ça marche</h2>
       <p>Le SDK est distribué sous forme de bibliothèques statiques précompilées (x86_64 et aarch64) avec des compilations d&#x27;exemples basées sur CMake et des scripts d&#x27;installation. Il encapsule CycloneDDS 0.10.2 (précompilé dans thirdparty/) comme épine dorsale de communication entre les contrôleurs hôtes et les robots. Les exemples sont écrits en C++ et compilés avec GCC 9.4.0 sur Ubuntu 20.04 LTS ; le projet nécessite CMake ≥3.10, Eigen3, Boost, libyaml-cpp et libfmt comme dépendances d&#x27;exécution. Les cibles sont aarch64 (calcul embarqué) et x86_64 (contrôleurs distants).</p>
+      
       <h2>Spécificité chinoise</h2>
       <p>Unitree Robotics (Hangzhou) fabrique un portefeuille de robots à pattes (quadrupèdes Go2, B2, A1, Go1, B1 et humanoïdes H1, G1) et d&#x27;effecteurs terminaux dextéreux ; ce SDK est leur interface de programmation standard actuelle pour les plates-formes Go2, B2, H1 et G1.</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -223,11 +229,11 @@ aside .src:hover{background:var(--signal-2)}
 <a class="rc" href="unitreerobotics-digital-servo.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
   <h4>unitreerobotics/digital_servo</h4><p>Fournir des implémentations de référence pour contrôler les actionneurs servomoteurs articulaires sans balais J288/S288 d&#x27;Unitree sur un bus TTL semi-duplex, avec des exemples de communication basés sur PC (Python) et embarqués (STM32).</p></a>
 <a class="rc" href="unitreerobotics-unilidar-sdk2.fr.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotique</span></div>
-  <h4>unitreerobotics/unilidar_sdk2</h4><p>Fournir une interface unifiée pour acquérir des données de nuage de points et d&#x27;IMU à partir du LiDAR Unitree L2, et pour configurer ses paramètres de fonctionnement (mode de champ de vision, distance de portée, fréquence de balayage). Le SDK inclut des liaisons C++ natives plus des paquets d&#x27;intégration ROS1 et ROS2.</p></a></div></section>
+  <h4>unitreerobotics/unilidar_sdk2</h4><p>Fournir une interface unifiée pour acquérir des données de nuage de points et d&#x27;IMU à partir du LiDAR Unitree L2, et pour configurer son mode de travail (champ de vision standard ou grand angle, mesure 3D ou 2D, IMU activée ou non, liaison Ethernet ou série). Le SDK est une bibliothèque C++ accompagnée de paquets d&#x27;intégration ROS1 et ROS2.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été rédigée avec un LLM, puis vérifiée sur le README du dépôt. Le projet a pu évoluer depuis. Si vous le connaissez, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_sdk2%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_sdk2">La signaler (issue GitHub)</a></p>
   </div>
 </div>
