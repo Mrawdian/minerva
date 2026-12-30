@@ -1,7 +1,6 @@
-# Scoring: relevance & confidence
+# Scoring: relevance, completeness, check status
 
-Minerva surfaces two distinct, transparent signals per project. Neither is a
-black box — both are computed from observable data.
+Minerva surfaces three distinct signals per project. None is a black box.
 
 ## 1. Relevance score (0–100)
 
@@ -70,10 +69,13 @@ the similarity values) and reproducible (`tests/test_analyzer.py` +
 `tests/test_pipeline.py`; live calibration set of 17 known good/bad repos,
 17/17).
 
-## 2. Confidence tier (High / Medium / Low)
+## 2. Completeness tier (High / Medium / Low)
 
-*"How much can I trust this fiche's content?"* — a **data-quality** signal,
-separate from relevance.
+*"Is this fiche well filled in?"* — **not** *"is it right?"*. A long, fluent and
+wrong fiche scores High (73 of 77 fiches did on 2026-12-28, including several with
+factual errors). Until 0.27.0 this tier was displayed as "Confidence", which
+promised something it does not measure. The function and the `confidence` key of
+`output/repo_ledger.json` keep their name for compatibility.
 
 Computed by `confidence_tier(...)` in
 [`src/fiche_schema.py`](../src/fiche_schema.py) from observable signals:
@@ -96,19 +98,17 @@ Rules (deliberately simple and explainable):
 | **High** | "How it works" ≥ 160 chars **and** metadata present **and** recent **and** not flagged unverified |
 | **Medium** | everything in between |
 
-Shown as a `◆ High/Medium/Low` badge on each dashboard card. It is a **derived,
-presentation-layer signal** — computed from the fiche's own content, not stored in
-the markdown and requiring no extra LLM call.
+Shown as `◆` marks on the dashboard and fiche pages. It is a **derived,
+presentation-layer signal**: computed from the fiche's own content, not stored in
+the markdown, no extra LLM call.
 
-## Why two signals
+## 3. Check status (checked / not checked)
 
-A project can be highly relevant but have a thin fiche (no accessible README), or
-have a rich fiche but be only tangentially relevant. Separating **relevance** from
-**confidence** lets a user triage honestly — and keeps Minerva's output auditable,
-which matters for a professional/decision-support use case.
-
-> Roadmap: a **confidence v2** (source reliability × freshness × enrichment depth
-> × corroboration) is listed in [ROADMAP.md](../ROADMAP.md).
+*"Did anyone compare this fiche with the source README?"* It is a fact, not a
+computation: the fiche is **checked** if its repo is listed in `frozen_repos`
+(`config/sources.json`). Those fiches were compared with the README and the weekly
+run may not rewrite them, so the status stays true. Everything else is
+**not checked**, whatever its completeness.
 
 ## Honest limits of the relevance score (read this before quoting a number)
 

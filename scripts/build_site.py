@@ -41,7 +41,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
-from fiche_schema import confidence_tier, _is_recent_month  # noqa: E402 — shared confidence logic
+from fiche_schema import confidence_tier, load_checked_repos, _is_recent_month  # noqa: E402
 
 STATE_FILE = ROOT / "output" / "state.json"
 FICHES_DIR = ROOT / "output" / "fiches"
@@ -175,6 +175,8 @@ def build_items(state_repos, fiches_dir=None):
     already bilingual — EN and FR labels both resolve)."""
     fiches_dir = fiches_dir or FICHES_DIR
     items, skipped = [], 0
+    checked = load_checked_repos()
+    limits = load_limits()
     for full_name, pushed_at in state_repos.items():
         path = fiches_dir / f"{md_slug(full_name)}_fiche.md"
         if not path.is_file():
@@ -201,6 +203,8 @@ def build_items(state_repos, fiches_dir=None):
         confidence = confidence_tier(_prose, len(comment), _has_meta, _recent)
         items.append({
             "confidence": confidence,
+            "checked": title.lower() in checked,
+            "limits": limits.get(title.lower()),
             "full_name": title,
             "owner": owner,
             "modified": modified,
@@ -248,7 +252,7 @@ def src_label(it):
 
 
 def conf_dm(conf):
-    """Confidence as ink diamond marks (hue-neutral): High ◆◆◆, Medium ◆◆◇, Low ◆◇◇."""
+    """Completeness as ink diamond marks (hue-neutral): High ◆◆◆, Medium ◆◆◇, Low ◆◇◇."""
     n = {"High": 3, "Medium": 2, "Low": 1}.get(conf, 2)
     on, off = "◆" * n, "◇" * (3 - n)
     return f'{on}<span class="off">{off}</span>' if off else on
@@ -518,8 +522,11 @@ FICHE_L = {
         "problem": "Problem solved", "how": "How it works",
         "spec": "Chinese specificity", "equiv": "Western equivalent",
         "hint": "← the bridge a directory never gives you",
-        "score": "Score", "conf": "Confidence", "dom": "Domain",
-        "legend": "<b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md",
+        "score": "Score", "conf": "Completeness", "dom": "Domain",
+        "limits": "Limits &amp; conditions",
+        "limits_note": "Pilot, not exhaustive. Read on {date} in {src}; each point quotes it.",
+        "check": "Status", "checked": "✓ checked", "unchecked": "not checked",
+        "legend": "<b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = completeness: how well the fiche is filled in (length, metadata, recency), not whether it is right · <b>status</b> = whether the fiche was checked against the repository README — method in docs/SCORING.md",
         "type": "Type", "lang": "Language", "stars": "Stars", "forks": "Forks",
         "push": "Last push", "view_gh": "View on GitHub", "view_ge": "View on Gitee",
         "related": "Other fiches in {dom}", "read": "fiche",
@@ -531,8 +538,11 @@ FICHE_L = {
         "problem": "Problème résolu", "how": "Comment ça marche",
         "spec": "Spécificité chinoise", "equiv": "Équivalent occidental",
         "hint": "← le pont qu'un annuaire ne vous donnera jamais",
-        "score": "Score", "conf": "Confiance", "dom": "Domaine",
-        "legend": "<b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md",
+        "score": "Score", "conf": "Complétude", "dom": "Domaine",
+        "limits": "Limites et conditions",
+        "limits_note": "Essai, non exhaustif. Lu le {date} dans {src} ; chaque point en cite un passage.",
+        "check": "Statut", "checked": "✓ vérifiée", "unchecked": "non vérifiée",
+        "legend": "<b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md",
         "type": "Type", "lang": "Langage", "stars": "Étoiles", "forks": "Forks",
         "push": "Dernier push", "view_gh": "Voir sur GitHub", "view_ge": "Voir sur Gitee",
         "related": "Autres fiches en {dom}", "read": "fiche · FR",
@@ -591,7 +601,7 @@ def _render_proof_fiche(it) -> str:
     return f"""<article class="fiche">
   <div class="readout" style="--dom-color:{dom_color}">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">{it['score']}<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">{conf_dm(it.get('confidence',''))}</span></div>
+    <div class="rblock"><span class="rlab">Completeness</span><span class="rval conf">{conf_dm(it.get('confidence',''))}</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">{html.escape(dp)}</span></div>
     <div class="rmeta">{html.escape(it['maturite'])}</div>
   </div>
@@ -775,7 +785,7 @@ def build_landing(items, aggs, last_run: str = "") -> str:
     <li>Official Gitee &amp; GitHub APIs and public raw READMEs, within published rate limits</li>
     <li>Public repository metadata &amp; READMEs only — no private or personal data</li>
     <li>No code redistributed — original summaries + a link back to every source</li>
-    <li>Transparent relevance &amp; confidence scoring — every fiche is auditable</li>
+    <li>Every fiche says whether it was checked against the source README, or not yet</li>
   </ul>
 </div></section>
 
@@ -785,7 +795,7 @@ def build_landing(items, aggs, last_run: str = "") -> str:
         title="Minerva — Decision-ready intelligence on China's open-source hardware",
         description=f"{n} decision-ready EN/FR fiches on Chinese embedded, IoT, robotics and "
                     f"edge-AI open source (Gitee + GitHub) — with Western-equivalent mapping, "
-                    f"maturity and confidence. Tech scouting, competitive intelligence, sourcing.",
+                    f"maturity and check status. Tech scouting, competitive intelligence, sourcing.",
         canonical_path="/",
         body=body,
         page_css=LANDING_CSS,
@@ -946,6 +956,10 @@ FICHE_CSS = r"""
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -968,6 +982,37 @@ aside .src:hover{background:var(--signal-2)}
 @media(max-width:820px){.grid{grid-template-columns:1fr;gap:24px}.rel-grid{grid-template-columns:1fr}}
 """
 
+LIMITS_FILE = ROOT / "config" / "limits.json"
+
+
+def load_limits() -> dict[str, dict]:
+    """Sourced limits per repo, lowercased keys (pilot — see config/limits.json)."""
+    data = json.loads(LIMITS_FILE.read_text(encoding="utf-8"))
+    return {k.lower(): v for k, v in data.items() if not k.startswith("_")}
+
+
+def render_limits(full_name: str, entry: dict | None, lang: str) -> str:
+    """The "Limits & conditions" section: every claim shows the quote it rests on."""
+    if not entry:
+        return ""
+    L = FICHE_L[lang]
+    base = f"https://github.com/{entry.get('repo', full_name)}/blob/{entry['revision']}/"
+
+    def link(file: str, text: str) -> str:
+        return f'<a href="{html.escape(base + file)}" target="_blank" rel="noopener">{html.escape(text)}</a>'
+
+    points = "".join(
+        f"<li>{html.escape(p[lang])}<blockquote>{html.escape(p['quote'])} "
+        f"{link(p.get('file', entry['file']), p.get('file', entry['file']))}</blockquote></li>"
+        for p in entry["points"])
+    note = L["limits_note"].format(
+        date=html.escape(entry["read_on"]),
+        src=link(entry["file"], f"{entry['file']} @ {entry['revision'][:7]}"))
+    return f"""<h2>{L['limits']}</h2>
+      <ul class="limits">{points}</ul>
+      <p class="limits-note">{note}</p>"""
+
+
 def build_fiche(it, related, n_total, rank, last_run: str = "", lang: str = "en") -> str:
     L = FICHE_L[lang]
     ext = ".html" if lang == "en" else ".fr.html"
@@ -983,11 +1028,18 @@ def build_fiche(it, related, n_total, rank, last_run: str = "", lang: str = "en"
   </div>"""
     else:
         fb_h = "Something wrong in this fiche?" if lang == "en" else "Une erreur dans cette fiche ?"
-        fb_p = ("This fiche was generated by an LLM from the repository's description and README, "
-                "without human review. If you know this project, say what is off."
-                if lang == "en" else
-                "Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, "
-                "sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.")
+        if it.get("checked"):
+            fb_p = ("This fiche was written with an LLM, then checked against the repository's README. "
+                    "The project may have moved since. If you know it, say what is off."
+                    if lang == "en" else
+                    "Cette fiche a été rédigée avec un LLM, puis vérifiée sur le README du dépôt. "
+                    "Le projet a pu évoluer depuis. Si vous le connaissez, dites ce qui cloche.")
+        else:
+            fb_p = ("This fiche was generated by an LLM from the repository's description and README, "
+                    "without review. If you know this project, say what is off."
+                    if lang == "en" else
+                    "Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, "
+                    "sans relecture. Si vous connaissez ce projet, dites ce qui cloche.")
         fb_btn = "Report it (GitHub issue)" if lang == "en" else "La signaler (issue GitHub)"
         nlbox = f"""<div class="nlbox">
     <h3>{fb_h}</h3>
@@ -1009,6 +1061,7 @@ def build_fiche(it, related, n_total, rank, last_run: str = "", lang: str = "en"
   <div class="readout" style="--dom-color:{dom_color};margin-top:16px">
     <div class="rblock"><span class="rlab">{L['score']}</span><span class="rval tnum">{it['score']}<span class="unit">/100</span></span></div>
     <div class="rblock"><span class="rlab">{L['conf']}</span><span class="rval conf">{conf_dm(it.get('confidence',''))}</span></div>
+    <div class="rblock"><span class="rlab">{L['check']}</span><span class="rval dom">{L['checked' if it.get('checked') else 'unchecked']}</span></div>
     <div class="rblock"><span class="rlab">{L['dom']}</span><span class="rval dom">{html.escape(dp)}</span></div>
     <div class="rmeta">{html.escape(it['type'])} · {html.escape(it['status'] or '—')}</div>
   </div>
@@ -1025,6 +1078,7 @@ def build_fiche(it, related, n_total, rank, last_run: str = "", lang: str = "en"
       <p class="lede">{html.escape(it['probleme'])}</p>
       <h2>{L['how']}</h2>
       <p>{html.escape(it['comment'])}</p>
+      {render_limits(it['full_name'], it.get('limits'), lang)}
       <h2>{L['spec']}</h2>
       <p>{html.escape(it['specificite'])}</p>
       <h2 class="key">{L['equiv']}</h2>
@@ -1130,7 +1184,7 @@ def build_legal(items, last_run: str = "") -> str:
     repository authors.</p>
     <p>The analytical prose (problem solved, how it works, Chinese specificity, Western
     equivalent) is <b>generated by a large language model</b> and may contain errors —
-    fiches carry a confidence tier and may say "to be confirmed". Always verify at the
+    each fiche page says whether it was checked against the source README; most were not. Always verify at the
     source; every fiche links back to the original repository. No source code is
     redistributed.</p>
   </section>

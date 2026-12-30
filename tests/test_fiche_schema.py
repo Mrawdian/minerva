@@ -3,7 +3,7 @@
 import pytest
 from pydantic import ValidationError
 
-from fiche_schema import Fiche, FicheParseError, confidence_tier
+from fiche_schema import Fiche, FicheParseError, confidence_tier, load_checked_repos
 
 
 SAMPLE_FICHE = """---
@@ -134,3 +134,9 @@ def test_confidence_tier_unverified_downgrades():
 def test_fiche_confidence_is_valid_tier():
     f = Fiche.from_markdown(SAMPLE_FICHE)
     assert f.confidence in {"High", "Medium", "Low"}
+
+
+def test_checked_repos_come_from_the_frozen_list(tmp_path):
+    cfg = tmp_path / "sources.json"
+    cfg.write_text('{"frozen_repos": ["Owner/Repo"]}', encoding="utf-8")
+    assert load_checked_repos(cfg) == {"owner/repo"}

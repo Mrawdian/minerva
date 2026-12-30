@@ -1,0 +1,241 @@
+{
+  "_about": "Pilot (2026-12-30): what limits or conditions the use of a project, each point backed by an exact quote. Drafted by Claude from the READMEs; quotes are verified by scripts/check_limits.py. Not exhaustive. `repo` is given when the README was read on another host than the fiche's.",
+  "kendryte/nncase": {
+    "revision": "690f9c8ca993f558dde923270a5e8f39e65c4edf",
+    "file": "README.md",
+    "points": [
+      {
+        "en": "The K230 and K510 parts are not open source: compiling the repository does not give you a compiler for these chips.",
+        "fr": "Les parties K230 et K510 ne sont pas open source : compiler le dépôt ne donne pas de compilateur pour ces puces.",
+        "quote": "At present, the source code related to k510 and K230 chips is not open source, so it is not possible to use nncase-K510 and nncase-kpu (K230) directly by compiling source code."
+      },
+      {
+        "en": "On Windows, the K230 package is not installed by pip alone: its wheel has to be downloaded by hand.",
+        "fr": "Sous Windows, pip ne suffit pas pour le K230 : il faut télécharger le paquet à la main.",
+        "quote": "2. Download nncase_kpu-2.x.x-py2.py3-none-win_amd64.whl in below link."
+      },
+      {
+        "en": "Some model operators are not supported; you have to request them or write them.",
+        "fr": "Certains opérateurs de modèles ne sont pas pris en charge ; il faut les demander ou les écrire.",
+        "quote": "If there are operators in your model that nncase does not yet support, you can request them in the issue or implement them yourself and submit the PR."
+      }
+    ],
+    "read_on": "2026-12-30"
+  },
+  "alibaba/MNNKit": {
+    "repo": "alibaba/MNNKit",
+    "revision": "119722997d0e31afab29054659e666fb45fae819",
+    "file": "README.md",
+    "points": [
+      {
+        "en": "Using the SDK means accepting Alibaba's own terms of service, not an open-source licence.",
+        "fr": "Utiliser le SDK vaut acceptation des conditions d'Alibaba, qui ne sont pas une licence open source.",
+        "quote": "当您在软件中使用MNNKit相关SDK时，默认您已经阅读并同意协议《MNN Kit Terms of Service》"
+      },
+      {
+        "en": "These terms forbid reselling or redistributing the SDK commercially.",
+        "fr": "Ces conditions interdisent de revendre ou de redistribuer le SDK à des fins commerciales.",
+        "quote": "Directly or indirectly sub-license, resell, or redistribute the “SDK” or “MNN Kit” for any commercial or profit-seeking purposes.",
+        "file": "license"
+      },
+      {
+        "en": "The SDK collects performance and stability data by default; an API call turns it off.",
+        "fr": "Le SDK collecte par défaut des données de performance et de stabilité ; un appel d'API désactive cette collecte.",
+        "quote": "默认情况下，MNNKit会收集SDK运行时的性能、稳定性等数据"
+      },
+      {
+        "en": "On iOS, bitcode must be disabled in your app.",
+        "fr": "Sous iOS, il faut désactiver bitcode dans l'application.",
+        "quote": "目前MNNKit SDK均不支持bitcode，应用集成时候需关闭bitcode选项。"
+      }
+    ],
+    "read_on": "2026-12-30"
+  },
+  "unitreerobotics/unilidar_sdk2": {
+    "revision": "0e3c51f512e6b8ff60b8c32f160b412cb48445c2",
+    "file": "README.md",
+    "points": [
+      {
+        "en": "The ROS 1 package was only verified on Ubuntu 20.04 with ROS Noetic and PCL 1.10.",
+        "fr": "Le paquet ROS 1 n'a été vérifié que sur Ubuntu 20.04 avec ROS Noetic et PCL 1.10.",
+        "quote": "We have verified that this package can successfully run in the following environment: - Ubuntu 20.04 - ROS noetic - PCL-1.10"
+      },
+      {
+        "en": "The ROS 2 package was only verified on Ubuntu 20.04 with ROS 2 Foxy and PCL 1.10.",
+        "fr": "Le paquet ROS 2 n'a été vérifié que sur Ubuntu 20.04 avec ROS 2 Foxy et PCL 1.10.",
+        "quote": "We have verified that this package can successfully run in the following environment: - Ubuntu 20.04 - ROS2 foxy - PCL-1.10"
+      },
+      {
+        "en": "The LiDAR ships in Ethernet mode: using the serial link first requires an Ethernet connection to switch it.",
+        "fr": "Le LiDAR est livré en mode Ethernet : pour la liaison série, il faut d'abord s'y connecter en Ethernet et changer de mode.",
+        "quote": "If you have not yet switched the communication mode to serial communication mode, you will need to use an Ethernet connection to communicate with the LiDAR first"
+      }
+    ],
+    "read_on": "2026-12-30"
+  },
+  "unitreerobotics/unitree_sdk2_python": {
+    "revision": "814556d15970dd2ecf1c9984e845ca02ab07e206",
+    "file": "README.md",
+    "points": [
+      {
+        "en": "Safety: turn off the high-level motion service from the app before any low-level motor control.",
+        "fr": "Sécurité : couper le service de mouvement haut niveau depuis l'application avant tout contrôle moteur bas niveau.",
+        "quote": "First, use the app to turn off the high-level motion service (sport_mode) to prevent conflicting instructions."
+      },
+      {
+        "en": "The low-level example moves the robot: it applies a continuous torque to a hind leg.",
+        "fr": "L'exemple bas niveau fait bouger le robot : il applique un couple continu à une patte arrière.",
+        "quote": "the left hind leg calf joint will continuously output 1Nm of torque."
+      },
+      {
+        "en": "One exact CycloneDDS version is required.",
+        "fr": "Une version précise de CycloneDDS est exigée.",
+        "quote": "cyclonedds == 0.10.2"
+      }
+    ],
+    "read_on": "2026-12-30"
+  },
+  "unitreerobotics/digital_servo": {
+    "revision": "75c1ed63579dc7bb759e2990bd4b804c11b57daf",
+    "file": "README.md",
+    "points": [
+      {
+        "en": "The code is provided for non-commercial use.",
+        "fr": "Le code est fourni pour un usage non commercial.",
+        "quote": "Provided by Unitree for non-commercial research, education, and DIY development."
+      },
+      {
+        "en": "Commercial mass production needs Unitree's formal authorization.",
+        "fr": "La production commerciale en série demande une autorisation formelle d'Unitree.",
+        "quote": "For commercial mass-production use, contact Unitree official for formal authorization."
+      },
+      {
+        "en": "The bus speed is fixed at 6 Mbps: check that your UART can do it.",
+        "fr": "La vitesse du bus est fixée à 6 Mbps : vérifiez que votre UART la supporte.",
+        "quote": "| Baudrate | 6,000,000 bps | Fixed, not configurable |"
+      }
+    ],
+    "read_on": "2026-12-30"
+  },
+  "unitreerobotics/unitree_mujoco": {
+    "revision": "1eb6642e3f3fdfb7fb13a9794fd6a2dd93ea0e7d",
+    "file": "readme.md",
+    "points": [
+      {
+        "en": "Only low-level motor control is simulated, not the robot's high-level motion service.",
+        "fr": "Seul le contrôle moteur bas niveau est simulé, pas le service de mouvement haut niveau du robot.",
+        "quote": "Current version only supports low-level development, mainly used for sim to real verification of controller"
+      },
+      {
+        "en": "Position and speed readable in the simulator are not readable on the real robot in low-level mode.",
+        "fr": "La position et la vitesse lisibles dans le simulateur ne le sont plus sur le robot réel en mode bas niveau.",
+        "quote": "In the actual robot hardware, the SportModeState message is not readable after the built-in motion control service is turned off."
+      },
+      {
+        "en": "The supplied test program does not work as is for the G1 robot.",
+        "fr": "Le programme de test fourni ne convient pas tel quel au robot G1.",
+        "quote": "If you want to test G1 robot, you need to modify the program to use the unitree_hg message."
+      }
+    ],
+    "read_on": "2026-12-30"
+  },
+  "sophgo/vllm-tpu": {
+    "revision": "9b474f2480628e98e6b0a9b7faad41f35c17012d",
+    "file": "README.md",
+    "points": [
+      {
+        "en": "The Docker image, code and weights are on an FTP server at a private IP address: outside Sophgo's network, you need another source.",
+        "fr": "L'image Docker, le code et les poids sont sur un serveur FTP à une adresse IP privée : hors du réseau de Sophgo, il faut une autre source.",
+        "quote": "vLLM项目代码、docker镜像、主要模型权重/数据集等资源在 FTP 服务器上存放路径： ftp://172.28.141.89/LLMs/vLLM"
+      },
+      {
+        "en": "Same for the driver and the runtime.",
+        "fr": "Même chose pour le pilote et le runtime.",
+        "quote": "驱动和运行时软件包在 FTP 服务器ftp://172.28.141.89/sg2260/tpuv7-runtime/"
+      },
+      {
+        "en": "After each vLLM update, delete the cached reordered weights of quantized models.",
+        "fr": "Après chaque mise à jour de vLLM, supprimer le cache des poids réordonnés des modèles quantifiés.",
+        "quote": "因此在更新vLLM版本时应该删除重排的权重文件目录以便于重新生成。"
+      },
+      {
+        "en": "On this TPU, prefill and decode of a batch still run one after the other.",
+        "fr": "Sur ce TPU, les étapes prefill et decode d'un même lot s'exécutent encore l'une après l'autre.",
+        "quote": "当前TPU架构暂不支持指令级并行，导致batch内的Decode和Prefill仍需顺序处理。"
+      }
+    ],
+    "read_on": "2026-12-30"
+  },
+  "EspressifSystems/esp-drone": {
+    "repo": "espressif/esp-drone",
+    "revision": "9d5a4f85199ea056f40472b2248e10dcb6988b5c",
+    "file": "README.md",
+    "points": [
+      {
+        "en": "Espressif only offers limited support on this project since December 2022.",
+        "fr": "Espressif n'assure plus qu'un support limité sur ce projet depuis décembre 2022.",
+        "quote": "From December 2022, we will offer limited support on this project"
+      },
+      {
+        "en": "Only two ESP-IDF branches are supported.",
+        "fr": "Seules deux branches d'ESP-IDF sont prises en charge.",
+        "quote": "Supported ESP-IDF branches are release/v5.5 and release/v6.1 only."
+      },
+      {
+        "en": "ESP32-P4 and ESP32-S31 are not ready to fly as is.",
+        "fr": "ESP32-P4 et ESP32-S31 ne sont pas prêts à voler tels quels.",
+        "quote": "ESP32-P4 currently uses a no-radio diagnostic profile, and P4/S31 flight hardware still requires board-specific pin maps and validation."
+      },
+      {
+        "en": "Holding height or position needs extension boards.",
+        "fr": "Tenir l'altitude ou la position demande des cartes d'extension.",
+        "quote": "to implement Height-hold/Position-hold mode, extension boards are needed."
+      },
+      {
+        "en": "The flight core is under GPL-3.0, which applies to what you derive from it.",
+        "fr": "Le cœur de vol est sous GPL-3.0, qui s'applique à ce que vous en dérivez.",
+        "quote": "The flight-control core is derived from the Crazyflie open-source project and is licensed under GPL-3.0."
+      }
+    ],
+    "read_on": "2026-12-30"
+  },
+  "bouffalolab/zigpy-blz": {
+    "revision": "5f950eaedfdedc75c5e598454f29526101a46e80",
+    "file": "README.md",
+    "points": [
+      {
+        "en": "The radio firmware must match the protocol version of the library.",
+        "fr": "Le firmware de la radio doit correspondre à la version de protocole de la bibliothèque.",
+        "quote": "Ensure your firmware version matches the protocol version supported by this library."
+      },
+      {
+        "en": "The README lists three supported devices only.",
+        "fr": "Le README ne liste que trois matériels pris en charge.",
+        "quote": "Supported hardware includes: - Bouffalo Lab BL702 - Bouffalo Lab BL706 - ThirdReality Zigbee 3.0 USB Dongle"
+      },
+      {
+        "en": "With Home Assistant, the recommended route is a separate custom component.",
+        "fr": "Avec Home Assistant, la voie recommandée passe par un composant personnalisé séparé.",
+        "quote": "The easiest way to use zigpy-blz with Home Assistant is to install the BLZ Custom ZHA Component"
+      }
+    ],
+    "read_on": "2026-12-30"
+  },
+  "sophgo/fsbl": {
+    "revision": "5a80c127cf614dea7f534d5b5352886a1c720d37",
+    "file": "README.rst",
+    "points": [
+      {
+        "en": "The whole project is under the GPL because it contains U-Boot code: a BSD reading is excluded.",
+        "fr": "L'ensemble du projet est sous GPL, car il contient du code U-Boot : une lecture BSD est exclue.",
+        "quote": "The project as a whole is therefore distributed under the GPL; BSD licensing is not applicable."
+      },
+      {
+        "en": "Licences vary from file to file: check each file you reuse.",
+        "fr": "Les licences varient selon les fichiers : vérifiez chaque fichier réutilisé.",
+        "quote": "File-level SPDX headers remain authoritative for each individual file."
+      }
+    ],
+    "read_on": "2026-12-30"
+  }
+}

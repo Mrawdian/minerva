@@ -8,8 +8,10 @@ their own inline logic that will be migrated in a dedicated sprint (cf. TODO at
 the top of each).
 """
 
+import json
 import re
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Optional
 
 from pydantic import BaseModel, Field, computed_field
@@ -77,7 +79,7 @@ _OUT_LABELS = {
 
 
 # Generic fallback phrases emitted when the LLM/README was unavailable (EN + FR).
-# Their presence means the fiche is thin → lower confidence.
+# Their presence means the fiche is thin → lower completeness.
 _FALLBACK_MARKERS = (
     "Information not available", "See the project README", "Not identified",
     "Chinese open-source project",
@@ -88,10 +90,12 @@ _FALLBACK_MARKERS = (
 
 def confidence_tier(prose_all: str, main_prose_len: int,
                     has_metadata: bool, is_recent: bool = True) -> str:
-    """Transparent data-quality confidence tier for a fiche: High / Medium / Low.
+    """Completeness tier for a fiche: High / Medium / Low.
 
-    Not the *relevance* score (which measures topical fit); this measures how much
-    to trust the fiche's own content, derived only from observable signals:
+    Says how well the fiche is FILLED IN, not whether it is right: a fluent, long
+    and wrong fiche scores High. It is therefore displayed as "Completeness"; the
+    function and the ledger key keep their historical name. Whether a fiche was
+    checked is a separate fact, see load_checked_repos(). Observable signals:
       - fallback phrases present → the enrichment was thin,
       - an explicit "to be confirmed" flag from the model → unverified claim,
       - depth of the "How it works" field (real README-backed vs generic),
@@ -108,6 +112,16 @@ def confidence_tier(prose_all: str, main_prose_len: int,
     if main_prose_len >= 160 and has_metadata and is_recent and not unverified:
         return "High"
     return "Medium"
+
+
+def load_checked_repos(config_file: Path | None = None) -> set[str]:
+    """Lowercased names of the repos whose fiche was checked against the README.
+
+    Same list as the frozen fiches (config/sources.json → frozen_repos): a fiche
+    stays "checked" only because the weekly run is not allowed to rewrite it.
+    """
+    path = config_file or Path(__file__).resolve().parents[1] / "config" / "sources.json"
+    return {x.lower() for x in json.loads(path.read_text(encoding="utf-8")).get("frozen_repos", [])}
 
 
 class FicheParseError(ValueError):
@@ -176,7 +190,7 @@ class Fiche(BaseModel):
     @computed_field
     @property
     def confidence(self) -> str:
-        """Data-quality confidence tier (High/Medium/Low) — see confidence_tier."""
+        """Completeness tier (High/Medium/Low) — see confidence_tier."""
         prose_all = " ".join((self.probleme_resolu, self.comment_ca_marche,
                               self.specificite_chinoise, self.equivalent_occidental))
         has_meta = self.stars > 0 or bool(self.pushed_at_month)

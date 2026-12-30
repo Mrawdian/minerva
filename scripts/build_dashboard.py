@@ -45,7 +45,7 @@ def _watched_org_count() -> int:
     except Exception:
         return 0
 sys.path.insert(0, str(ROOT / "src"))
-from fiche_schema import confidence_tier, _is_recent_month  # noqa: E402 — shared confidence logic
+from fiche_schema import confidence_tier, load_checked_repos, _is_recent_month  # noqa: E402
 
 STATE_FILE = ROOT / "output" / "state.json"
 FICHES_DIR = ROOT / "output" / "fiches"
@@ -146,6 +146,7 @@ def build_items(state_repos: dict[str, str],
                 fiches_dir: Path = FICHES_DIR) -> tuple[list[dict], int]:
     items: list[dict] = []
     skipped = 0
+    checked = load_checked_repos()
     for full_name, pushed_at in state_repos.items():
         path = fiches_dir / f"{slugify(full_name)}_fiche.md"
         if not path.is_file():
@@ -176,6 +177,7 @@ def build_items(state_repos: dict[str, str],
             "probleme": _pick(fields, "probleme"),
             "comment": comment,
             "confidence": confidence,
+            "checked": title.lower() in checked,
             "specificite": _pick(fields, "specificite"),
             "equivalent": _pick(fields, "equivalent"),
             "maturite": maturity,
@@ -233,7 +235,7 @@ def fmt_stars(n: int) -> str:
 
 
 def conf_dm(conf: str) -> str:
-    """Confidence as ink diamond marks (hue-neutral): High ◆◆◆, Medium ◆◆◇, Low ◆◇◇."""
+    """Completeness as ink diamond marks (hue-neutral): High ◆◆◆, Medium ◆◆◇, Low ◆◇◇."""
     n = {"High": 3, "Medium": 2, "Low": 1}.get(conf, 0)
     if not n:
         return ""
@@ -410,7 +412,7 @@ nav.top .links .pro:hover { border-color: var(--signal); color: var(--signal); }
   color: var(--signal-2); background: var(--signal-soft); border: 1px solid var(--line-2);
   border-radius: var(--r-sm); padding: 1px 4px; margin-left: 5px; vertical-align: 1px; }
 
-/* READOUT — score/confidence/domain as a structural instrument panel (D5).
+/* READOUT — score/completeness/domain as a structural instrument panel (D5).
    The ONE readout slab for this page (inside Featured only) — do not add a
    second one elsewhere on the dashboard (stay calm; Runners-up/Explorer/
    Pipeline stay on the light surface register). */
@@ -680,7 +682,7 @@ footer a { color: var(--ink-2); } footer a:hover { color: var(--signal); }
   <article class="feature">
     <div class="readout" style="--dom-color:__FEAT_DOM_COLOR__">
       <div class="rblock"><span class="rlab" title="Coarse triage signal, 0-100 (semantic similarity + activity bonuses) — a sort key, not a measurement">Score</span><span class="rval tnum">__FEAT_SCORE__<span class="unit">/100</span></span></div>
-      <div class="rblock"><span class="rlab" title="Data-quality tier: enrichment depth, metadata, recency — ◆◆◆ High / ◆◆◇ Medium / ◆◇◇ Low">Confidence</span><span class="rval conf">__FEAT_CONF_DM__</span></div>
+      <div class="rblock"><span class="rlab" title="How well the fiche is filled in (length, metadata, recency), not whether it is right — ◆◆◆ High / ◆◆◇ Medium / ◆◇◇ Low">Completeness</span><span class="rval conf">__FEAT_CONF_DM__</span></div>
       <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">__FEAT_DOMAIN__</span></div>
       <div class="rmeta">highest-scored decision-grade fiche in this snapshot</div>
     </div>
@@ -742,7 +744,7 @@ footer a { color: var(--ink-2); } footer a:hover { color: var(--signal); }
     <button class="preset" data-preset="edge-ai">⚡ Edge-AI benchmarking</button>
     <button class="preset" data-preset="robotics">🤖 Robotics stacks</button>
     <button class="preset" data-preset="embedded">🔧 RTOS / BSP / firmware</button>
-    <button class="preset" data-preset="high-conf">◆ High-confidence only</button>
+    <button class="preset" data-preset="checked">✓ Checked against the README</button>
   </div>
 </section>
 
@@ -894,7 +896,7 @@ function domainTagClass(d) {
   const k = DOMAIN_KEY[d] || "";
   return k ? "dom-" + k : "";
 }
-// Confidence as ink diamond marks (hue-neutral): High ◆◆◆, Medium ◆◆◇, Low ◆◇◇ — same
+// Completeness as ink diamond marks (hue-neutral): High ◆◆◆, Medium ◆◆◇, Low ◆◇◇ — same
 // convention as build_site.py's conf_dm(). Text only, no color channel.
 function confMarks(conf) {
   const n = {"High": 3, "Medium": 2, "Low": 1}[conf] || 0;
@@ -916,7 +918,7 @@ populate("f-type",   uniq(FICHES.map(f => f.type)));
 populate("f-status", uniq(FICHES.map(f => f.status)));
 
 const state = {
-  q: "", owner: "", type: "", status: "", conf: "",
+  q: "", owner: "", type: "", status: "", checked: false,
   domains: new Set(),
   sort: "score-desc",
 };
@@ -930,7 +932,7 @@ function getFiltered() {
     if (state.owner && f.owner !== state.owner) return false;
     if (state.type && f.type !== state.type) return false;
     if (state.status && f.status !== state.status) return false;
-    if (state.conf && f.confidence !== state.conf) return false;
+    if (state.checked && !f.checked) return false;
     if (state.domains.size > 0) {
       const fDoms = (f.domaine || "").split(" / ").map(s => s.trim());
       if (!fDoms.some(d => state.domains.has(d))) return false;
@@ -967,7 +969,7 @@ function renderRow(f, idx) {
   el.dataset.idx = idx;
   const color = DOMAIN_COLOR[f.domaine_primary] || "var(--ink-4)";
   const conf = f.confidence
-    ? `<span class="rconf" title="${escapeHtml(f.confidence)} confidence">${confMarks(f.confidence)}</span>` : "";
+    ? `<span class="rconf" title="Completeness: ${escapeHtml(f.confidence)}">${confMarks(f.confidence)}</span>` : "";
   el.innerHTML = `
     <span class="rscore tnum">${f.score}</span>
     <span class="rdot" style="background:${color}"></span>
@@ -996,7 +998,8 @@ function renderDetail(f) {
       ${f.type ? `<span class="tag type">${escapeHtml(f.type)}</span>` : ""}
       ${f.domaine_primary ? `<span class="tag ${dKey}">${escapeHtml(f.domaine)}</span>` : ""}
       ${f.status ? `<span class="tag ${stCls}">${escapeHtml(f.status)}</span>` : ""}
-      ${f.confidence ? `<span class="conf"><span class="dm">${confMarks(f.confidence)}</span> ${escapeHtml(f.confidence)}</span>` : ""}
+      ${f.confidence ? `<span class="conf" title="How well the fiche is filled in (length, metadata, recency), not whether it is right — ◆◆◆ High / ◆◆◇ Medium / ◆◇◇ Low"><span class="dm">${confMarks(f.confidence)}</span> completeness: ${escapeHtml(f.confidence.toLowerCase())}</span>` : ""}
+      <span class="tag">${f.checked ? "✓ checked against the README" : "not checked"}</span>
       ${f.langue ? `<span class="tag">${escapeHtml(f.langue)}</span>` : ""}
     </div>
     <div class="d-meta">
@@ -1033,7 +1036,7 @@ function applyFilters() {
   if (state.owner) parts.push(state.owner);
   if (state.type) parts.push(state.type);
   if (state.status) parts.push(state.status);
-  if (state.conf) parts.push(state.conf + " confidence");
+  if (state.checked) parts.push("checked against the README");
   if (state.q) parts.push(`"${state.q}"`);
   $("r-active").textContent = parts.length ? "filter: " + parts.join(" · ") : "no active filter";
 
@@ -1075,12 +1078,12 @@ const PRESETS = {
   "edge-ai":   s => { s.domains = new Set(["Edge AI"]); s.sort = "stars-desc"; },
   "robotics":  s => { s.domains = new Set(["Robotics"]); },
   "embedded":  s => { s.domains = new Set(["Embedded"]); },
-  "high-conf": s => { s.conf = "High"; },
+  "checked": s => { s.checked = true; },
 };
 document.querySelectorAll(".preset[data-preset]").forEach(btn => {
   btn.addEventListener("click", () => {
     const wasActive = btn.classList.contains("active");
-    state.q = ""; state.owner = ""; state.type = ""; state.status = ""; state.conf = "";
+    state.q = ""; state.owner = ""; state.type = ""; state.status = ""; state.checked = false;
     state.domains = new Set(); state.sort = "score-desc";
     clearPresets();
     if (!wasActive) { PRESETS[btn.dataset.preset](state); btn.classList.add("active"); }
@@ -1089,7 +1092,7 @@ document.querySelectorAll(".preset[data-preset]").forEach(btn => {
 });
 
 $("reset").addEventListener("click", () => {
-  state.q = ""; state.owner = ""; state.type = ""; state.status = ""; state.conf = "";
+  state.q = ""; state.owner = ""; state.type = ""; state.status = ""; state.checked = false;
   state.domains.clear();
   state.sort = "score-desc";
   clearPresets(); syncUI();
