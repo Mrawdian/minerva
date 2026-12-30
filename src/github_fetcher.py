@@ -28,6 +28,8 @@ from collections import deque
 
 import requests
 
+from fetcher import ReadmeUnavailableError
+
 log = logging.getLogger("minerva.github_fetcher")
 
 API_BASE = "https://api.github.com"
@@ -219,10 +221,15 @@ def fetch_readme(owner: str, repo: str, branch: str | None = None) -> str | None
     (README.md, README.rst, README_zh.md…) and the default branch, so the
     `branch` parameter is not necessary (accepted for signature compatibility
     with fetcher.fetch_readme).
+
+    Returns None if the repo has no README (404); raises ReadmeUnavailableError
+    if we could not find out (network, rate limit, 5xx).
     """
     url = f"{API_BASE}/repos/{owner}/{repo}/readme"
-    _status, r = _get(url, accept="application/vnd.github.raw+json")
+    status, r = _get(url, accept="application/vnd.github.raw+json")
     if r is None:
+        if status != 404:
+            raise ReadmeUnavailableError(f"{owner}/{repo}", status)
         return None
     content = r.text
     if len(content.strip()) < 20:

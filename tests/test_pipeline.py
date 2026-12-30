@@ -322,3 +322,63 @@ def test_frozen_fiche_survives_repo_update_and_force_regen(monkeypatch, tmp_path
     # an explicit MINERVA_REGEN_ONLY still wins
     monkeypatch.setattr(pipeline, "REGEN_ONLY", {SCORE["repo_full_name"].lower()})
     assert pipeline._classify_only(SCORE, REPO, prev_pa=old)["status"] == "NEEDS_LLM"
+
+
+# ─── Injoignable n'est pas absent (0.27.0) ───────────────────────────────────
+
+def test_unreachable_readme_is_retried_not_marked_empty(monkeypatch, tmp_path):
+    en_dir, _ = _patch_dirs(monkeypatch, tmp_path)
+
+    def down(owner, repo, branch="master"):
+        raise pipeline.fetcher.ReadmeUnavailableError(f"{owner}/{repo}", None)
+    monkeypatch.setattr(pipeline.fetcher, "fetch_readme", down)
+    monkeypatch.setattr(pipeline.translator, "generate_fiche_pair",
+                        lambda *a, **k: (_ for _ in ()).throw(AssertionError("LLM called")))
+    old = "2026-01-01T00:00:00+00:00"
+    stats = pipeline._generate_fiches([SCORE], {REPO["full_name"]: dict(REPO, description="mcu")},
+                                      {REPO["full_name"]: old}, dry_run=False)
+    assert stats["readme_failed_count"] == 1
+    assert stats["new_skipped_empty"] == {}
+    assert stats["new_state_repos"] == {REPO["full_name"]: old}  # retried next run
+    assert not en_dir.exists()
+
+
+def test_unchanged_repo_with_missing_fr_fiche_is_regenerated(monkeypatch, tmp_path):
+    en_dir, fr_dir = _patch_dirs(monkeypatch, tmp_path)
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test")
+    _write_pair(en_dir, fr_dir, en=True, fr=False)
+    triage = pipeline._classify_only(SCORE, REPO, REPO["pushed_at"])
+    assert triage["status"] == "NEEDS_LLM" and triage["sub_status"] == "REENRICH"
+    # a frozen fiche is not rewritten for that
+    monkeypatch.setattr(pipeline, "FROZEN", {REPO["full_name"].lower()})
+    assert pipeline._classify_only(SCORE, REPO, REPO["pushed_at"])["status"] == "UNCHANGED"
+
+
+def test_carry_forward_keeps_what_deletion_detection_protects():
+    prev = {"openLuat/LuatOS": "t1", "vendor/gone": "t2", "failed/kept": "t3",
+            "ok/alive": "t4", "seed/dropped": "t5", "failed/excluded": "t6"}
+    repos = {"ok/alive": {}, "seed/dropped": {}}
+    new_state = {"ok/alive": "t9"}
+    carried = pipeline._carry_forward(
+        prev, new_state, repos, failed_owners={"failed"},
+        seed_names={"openluat/luatos", "seed/dropped"}, excluded={"failed/excluded"})
+    assert sorted(carried) == ["failed/kept", "openLuat/LuatOS"]
+    assert new_state == {"ok/alive": "t9", "openLuat/LuatOS": "t1", "failed/kept": "t3"}
+
+
+def test_unreachable_seed_keeps_its_fiches_end_to_end(monkeypatch, tmp_path):
+    """The seed was protected from the deletion list but still lost its fiches."""
+    en_dir, fr_dir = _patch_dirs(monkeypatch, tmp_path)
+    _write_pair(en_dir, fr_dir)
+    seed = REPO["full_name"]
+    monkeypatch.setattr(pipeline, "_load_state", lambda: {"last_run": "t0", "repos": {seed: "t1"}})
+    saved = {}
+    monkeypatch.setattr(pipeline, "_save_state", lambda repos, skipped=None: saved.update(repos))
+    monkeypatch.setattr(pipeline, "_write_diff_report", lambda **k: tmp_path)
+    monkeypatch.setattr(pipeline, "load_config", lambda: {
+        "sources": {"seeds_gitee": [seed]}, "domains": {}, "anti_domains": []})
+    monkeypatch.setattr(pipeline.fetcher, "fetch_repo", lambda o, r: None)
+    monkeypatch.setattr(pipeline.analyzer, "filter_repos", lambda *a, **k: [])
+    pipeline.run_pipeline()
+    assert saved == {seed: "t1"}
+    assert pipeline._both_fiches_exist(seed)

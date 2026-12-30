@@ -105,3 +105,13 @@ def test_list_repos_404_still_returns_empty(mock_session, mock_sleep):
     """404 = compte réellement absent : liste vide légitime, pas d'exception."""
     mock_session.get.return_value = FakeResponse(404)
     assert fetcher.list_all_repos_by_owner("gone-owner") == []
+
+
+@patch.object(fetcher, "_session")
+def test_fetch_readme_404_is_absent_but_5xx_is_unavailable(mock_session):
+    import pytest
+    mock_session.get.return_value = FakeResponse(404)
+    assert fetcher.fetch_readme("owner", "repo") is None
+    mock_session.get.return_value = FakeResponse(502)
+    with pytest.raises(fetcher.ReadmeUnavailableError):
+        fetcher.fetch_readme("owner", "repo")

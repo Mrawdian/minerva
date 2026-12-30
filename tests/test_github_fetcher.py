@@ -180,3 +180,11 @@ def test_configure_authenticated_sets_header_and_rate():
     assert gf.MAX_REQUESTS_PER_HOUR == 55
     assert gf.DELAY_BETWEEN_REQUESTS_S == 1.0
     assert "Authorization" not in gf._session.headers
+
+
+@patch.object(gf, "_session")
+def test_fetch_readme_network_error_is_not_an_absent_readme(mock_session):
+    import requests
+    mock_session.get.side_effect = requests.ConnectionError("down")
+    with pytest.raises(gf.ReadmeUnavailableError):
+        gf.fetch_readme("owner", "repo")
