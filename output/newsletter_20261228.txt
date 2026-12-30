@@ -1,60 +1,55 @@
-Subject: Minerva — Open Source China Intelligence — 2026-12-28
+Subject: Minerva, run of 2026-12-28: 3 new fiches, 20 updated, 0 removed. 77 fiches in the corpus.
 
-========================================================================
-  MINERVA NEWSLETTER — 2026-12-28
-  Open source China intelligence: embedded / IoT / robotics / edge-AI
-========================================================================
-
-Last pipeline run: 2026-12-28T15:51:12+00:00
+MINERVA, run of 2026-12-28
+3 new fiches, 20 updated, 0 removed. 77 fiches in the corpus.
 
 ------------------------------------------------------------------------
-TOP 5 FINDINGS (by relevance score)
+NEW
 ------------------------------------------------------------------------
 
-1. [100/100] rtthread/rt-thread  (★5600)
-   Provide a scalable, open-source RTOS for resource-constrained MCUs (3 KB Flash, 1.2 KB RAM minimum) through to multi-core 64-bit ARM and RISC-V systems, with unified kernel architecture and standardi…
-   https://gitee.com/rtthread/rt-thread
+kendryte/nncase
+  Tool, Edge AI
+  Compile deep learning models into optimized code for Canaan's KPU neural accelerators (K210, K510, K230), abstracting the accelerator-specific instruction set and memory constraints from the model developer.
+  Western equivalent: TensorFlow Lite (Google), ONNX Runtime (Microsoft), Apache TVM (Apache Software Foundation)
+  https://github.com/kendryte/nncase
 
-2. [ 89/100] EspressifSystems/esp-idf  (★908)
-   Provides a unified SDK and build system for firmware development on Espressif ESP32 and ESP32-S2/S3/C-series SoCs, abstracting hardware complexity and offering standardized APIs for Wi-Fi, Bluetooth,…
-   https://gitee.com/EspressifSystems/esp-idf
+unitreerobotics/unitree_dex5s_pen_spin
+  Application, Robotics
+  Train a dexterous robot hand (Unitree Dex5s) to perform dynamic pen spinning via reinforcement learning using a differentiable world model (SuperMimic), bridging simulation prediction and real-world deployment with contact-aware policy optimization.
+  Western equivalent: Isaac Gym (NVIDIA), Mobile ALOHA (Stanford) — robotic learning frameworks that combine simulation, world models, and real-world transfer via vision-based perception
+  https://github.com/unitreerobotics/unitree_dex5s_pen_spin
 
-3. [ 88/100] paddlepaddle/paddle-lite  (★171)
-   Deploy deep-learning inference models trained in PaddlePaddle to mobile, embedded, and edge devices with minimal footprint and latency. Supports multiple hardware accelerators (ARM CPU, NPU, XPU, QNN…
-   https://gitee.com/paddlepaddle/paddle-lite
-
-4. [ 87/100] EspressifSystems/ESP8266_RTOS_SDK  (★101)
-   Provides an RTOS-based SDK and toolchain to develop firmware for the ESP8266 (single-core Xtensa L106 Wi-Fi SoC). The repository is now in maintenance mode; v3.x releases adopt esp-idf-style structur…
-   https://gitee.com/EspressifSystems/ESP8266_RTOS_SDK
-
-5. [ 82/100] Tencent/ncnn  (★308)
-   Deploy deep learning models efficiently on mobile, embedded, and desktop devices without third-party runtime dependencies. Provides fast CPU and Vulkan GPU inference with model conversion from PyTorc…
-   https://gitee.com/Tencent/ncnn
+unitreerobotics/unitree_dex5s_vision_teleop
+  Application, Robotics
+  Enable real-time monocular vision-based teleoperation of the Unitree Dex5-S dexterous hand, mapping bare-hand RGB keypoints to robot joint angles without depth sensors or data gloves. The system includes adaptive fingertip retargeting tuned for the hand's kinematics and a web-based monitoring console.
+  Western equivalent: Mobile ALOHA, LeRobot (Hugging Face)
+  https://github.com/unitreerobotics/unitree_dex5s_vision_teleop
 
 ------------------------------------------------------------------------
-KEY STATS
+UPDATED (the repository was pushed to since the previous run)
 ------------------------------------------------------------------------
 
-  Active fiches         : 77
-  Monitored accounts    : 11
-  Edge AI repos         : 17
-  Big tech repos (8 orgs): 5
-
-  Distribution by domain:
-    - Robotics                 34  (44.2%)
-    - Embedded                 17  (22.1%)
-    - Edge AI                  17  (22.1%)
-    - IoT                       9  (11.7%)
-
-  Distribution by type:
-    - Framework                47  (61.0%)
-    - Library                   8  (10.4%)
-    - Board Support Package     7  (9.1%)
-    - Tool                      6  (7.8%)
-    - Application               4  (5.2%)
-    - Driver                    3  (3.9%)
+- EspressifSystems/esp-adf  https://gitee.com/EspressifSystems/esp-adf
+- EspressifSystems/esp-at  https://gitee.com/EspressifSystems/esp-at
+- EspressifSystems/esp-dev-kits  https://gitee.com/EspressifSystems/esp-dev-kits
+- EspressifSystems/esp-idf  https://gitee.com/EspressifSystems/esp-idf
+- EspressifSystems/esp-iot-bridge  https://gitee.com/EspressifSystems/esp-iot-bridge
+- EspressifSystems/esp-iot-solution  https://gitee.com/EspressifSystems/esp-iot-solution
+- Tencent/ncnn  https://gitee.com/Tencent/ncnn
+- alibaba/MNN  https://gitee.com/alibaba/MNN
+- bouffalolab/bouffalo_sdk  https://github.com/bouffalolab/bouffalo_sdk
+- bouffalolab/bouffalo_sdk-drivers  https://github.com/bouffalolab/bouffalo_sdk-drivers
+- kendryte/k230_rtos_sdk  https://github.com/kendryte/k230_rtos_sdk
+- openLuat/LuatOS  https://gitee.com/openLuat/LuatOS
+- sophgo/LLM-TPU  https://github.com/sophgo/LLM-TPU
+- sophgo/bootloader-arm64  https://github.com/sophgo/bootloader-arm64
+- sophgo/libsophon  https://github.com/sophgo/libsophon
+- sophgo/osdrv  https://github.com/sophgo/osdrv
+- sophgo/ramdisk  https://github.com/sophgo/ramdisk
+- unitreerobotics/uni_calib  https://github.com/unitreerobotics/uni_calib
+- unitreerobotics/unitree_ros  https://github.com/unitreerobotics/unitree_ros
+- unitreerobotics/unitree_sdk2  https://github.com/unitreerobotics/unitree_sdk2
 
 ------------------------------------------------------------------------
-See the interactive dashboard: output/dashboard.html
-Rich version                 : output/newsletter_20261228.html
-------------------------------------------------------------------------
+Fiches are written by an LLM from public READMEs; most are not checked.
+Dashboard: https://mrawdian.github.io/minerva/dashboard.html

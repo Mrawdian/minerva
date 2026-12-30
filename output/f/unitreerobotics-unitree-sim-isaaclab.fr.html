@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">71<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_sim_isaaclab</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Fournir un environnement de simulation pour robots humanoïdes et mobiles Unitree (G1, H2-D, R1-A7-D, etc.) construit sur NVIDIA Isaac Lab, permettant la collecte de données, la téléopération, la validation de modèles et l&#x27;entraînement d&#x27;agents avec la même interface de communication DDS que les robots physiques.</p>
       <h2>Comment ça marche</h2>
       <p>Couche de simulation basée sur Python enrobant Isaac Lab 3.0 et Isaac Sim 6.2 ; prend en charge plusieurs morphologies de robots Unitree (bases sur roues, humanoïdes, effecteurs terminaux : Dex1, Dex3, LinkerHand) via conversion URDF vers USD ; communique via CycloneDDS (domaine 1) en utilisant le même protocole de message que le SDK du robot physique (unitree_sdk2) ; intègre PyTorch (2.11.0, CUDA 13.0) pour l&#x27;inférence et l&#x27;entraînement ; supporte la téléopération via le module xr_teleoperate ; poids fournis pour la validation en simulation uniquement.</p>
+      
       <h2>Spécificité chinoise</h2>
       <p>Unitree Robotics (Hangzhou) développe des robots humanoïdes et quadrupèdes (G1, H1, Go2, B2) et des mains dextres (Dex1, Dex3) qui communiquent via DDS ; ce simulateur étend leur écosystème open-source unitree_sdk2, en maintenant la compatibilité de protocole pour que le code entraîné en simulation puisse être transféré vers le matériel physique.</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -227,7 +233,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_sim_isaaclab%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_sim_isaaclab">La signaler (issue GitHub)</a></p>
   </div>
 </div>

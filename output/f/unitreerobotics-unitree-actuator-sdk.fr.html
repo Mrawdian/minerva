@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">62<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆<span class="off">◇</span></span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Framework · Expérimental</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_actuator_sdk</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Fournir un SDK C++ et Python pour commander les actionneurs Unitree (moteurs GO-M8010-6, A1, B1) via une communication série, en abstrayant les paramètres de contrôle moteur (rigidité, amortissement, couple) et en gérant la conversion de coordonnées du côté rotor vers le côté sortie.</p>
       <h2>Comment ça marche</h2>
       <p>Le SDK est une fine couche de communication série écrite en C++ et Python qui encapsule les structures de commande/données moteur. Les utilisateurs instancient un port série, remplissent une struct de commande avec le type de moteur, les gains PID (kp, kd), la position/vitesse/couple désirée, et appellent sendRecv() pour interroger l&#x27;état du moteur. La bibliothèque gère la distinction entre les paramètres de contrôle du côté rotor et du côté sortie et fournit des formules de conversion ; le type de moteur détermine le ratio de réduction et le mode de contrôle (FOC). Compilation avec CMake (gcc ≥5.4 pour x86, ≥7.5 pour ARM).</p>
+      
       <h2>Spécificité chinoise</h2>
       <p>Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes et humanoïdes (Go1, Go2, A1, B1, B2, H1, G1) et leurs actionneurs intégrés ; ce SDK est l&#x27;interface de contrôle de la gamme de moteurs propriétaires d&#x27;Unitree utilisée sur l&#x27;ensemble de la plateforme robotique.</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -227,7 +233,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_actuator_sdk%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_actuator_sdk">La signaler (issue GitHub)</a></p>
   </div>
 </div>

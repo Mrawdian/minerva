@@ -84,6 +84,18 @@ def _acquire_rate_permit() -> None:
         _request_timestamps.append(now)
 
 
+class ReadmeUnavailableError(Exception):
+    """The README could not be fetched (network, WAF, rate limit, 5xx).
+
+    Not the same thing as a repo without README (404): the orchestrator must
+    retry the repo on the next run instead of judging it on a missing document.
+    """
+
+    def __init__(self, full_name: str, status: int | None):
+        self.status = status
+        super().__init__(f"README de {full_name} injoignable (HTTP {status})")
+
+
 def _get(url: str, params: dict | None = None) -> tuple[int | None, requests.Response | None]:
     """GET with rate limit, single retry on 403 WAF.
 
@@ -137,10 +149,16 @@ def fetch_repo(owner: str, repo: str) -> dict | None:
 
 
 def _fetch_raw(owner: str, repo: str, branch: str, filename: str) -> str | None:
-    """Fetches the raw content of a file from /{owner}/{repo}/raw/{branch}/{filename}."""
+    """Fetches the raw content of a file from /{owner}/{repo}/raw/{branch}/{filename}.
+
+    Returns None if the file does not exist (404) or is almost empty; raises
+    ReadmeUnavailableError if we could not find out.
+    """
     url = f"{RAW_BASE}/{owner}/{repo}/raw/{branch}/{filename}"
-    _status, r = _get(url)
+    status, r = _get(url)
     if r is None:
+        if status != 404:
+            raise ReadmeUnavailableError(f"{owner}/{repo}", status)
         return None
     content = r.text
     if len(content.strip()) < 20:

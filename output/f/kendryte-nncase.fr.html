@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kendryte/nncase — Minerva (FR)</title>
-<meta name="description" content="Compiler des modèles d&#x27;apprentissage profond en code optimisé pour les accélérateurs de réseaux de neurones KPU de Canaan (K210, K230), en abstraisant l&#x27;ensemble d&#x27;instructions spécifique à l&#x27;accélér…">
+<meta name="description" content="Compiler des modèles d&#x27;apprentissage profond en code optimisé pour les accélérateurs de réseaux de neurones KPU de Canaan (K210, K510, K230), en abstraisant l&#x27;ensemble d&#x27;instructions spécifique à l&#x27;a…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/kendryte-nncase.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/kendryte-nncase.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/kendryte-nncase.fr.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="kendryte/nncase — Minerva (FR)">
-<meta property="og:description" content="Compiler des modèles d&#x27;apprentissage profond en code optimisé pour les accélérateurs de réseaux de neurones KPU de Canaan (K210, K230), en abstraisant l&#x27;ensemble d&#x27;instructions spécifique à l&#x27;accélér…">
+<meta property="og:description" content="Compiler des modèles d&#x27;apprentissage profond en code optimisé pour les accélérateurs de réseaux de neurones KPU de Canaan (K210, K510, K230), en abstraisant l&#x27;ensemble d&#x27;instructions spécifique à l&#x27;a…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/kendryte-nncase.fr.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="kendryte/nncase — Minerva (FR)">
-<meta name="twitter:description" content="Compiler des modèles d&#x27;apprentissage profond en code optimisé pour les accélérateurs de réseaux de neurones KPU de Canaan (K210, K230), en abstraisant l&#x27;ensemble d&#x27;instructions spécifique à l&#x27;accélér…">
+<meta name="twitter:description" content="Compiler des modèles d&#x27;apprentissage profond en code optimisé pour les accélérateurs de réseaux de neurones KPU de Canaan (K210, K510, K230), en abstraisant l&#x27;ensemble d&#x27;instructions spécifique à l&#x27;a…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">81<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Tool · Stable</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>kendryte/nncase</h1>
@@ -199,9 +204,12 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problème résolu</h2>
-      <p class="lede">Compiler des modèles d&#x27;apprentissage profond en code optimisé pour les accélérateurs de réseaux de neurones KPU de Canaan (K210, K230), en abstraisant l&#x27;ensemble d&#x27;instructions spécifique à l&#x27;accélérateur et les contraintes de mémoire du développeur de modèles.</p>
+      <p class="lede">Compiler des modèles d&#x27;apprentissage profond en code optimisé pour les accélérateurs de réseaux de neurones KPU de Canaan (K210, K510, K230), en abstraisant l&#x27;ensemble d&#x27;instructions spécifique à l&#x27;accélérateur et les contraintes de mémoire du développeur de modèles.</p>
       <h2>Comment ça marche</h2>
-      <p>nncase est un compilateur de réseaux de neurones qui accepte des modèles entraînés (ONNX, TensorFlow, etc.), effectue l&#x27;optimisation de graphes et la quantification, et génère des binaires exécutables KPU. Il est écrit principalement en C++ avec des liaisons Python. Il supporte K210 (double cœur RV64 avec KPU) et K230 (cœurs T-Head C908 avec KPU). Le compilateur peut être installé via pip ou compilé à partir des sources en utilisant CMake. Une API Python et des exemples basés sur Jupyter sont fournis pour les flux de travail de compilation de modèles.</p>
+      <p>nncase est un compilateur de réseaux de neurones qui accepte des modèles entraînés (TFLite, Caffe, ONNX), effectue l&#x27;optimisation de graphes et la quantification, et génère des binaires exécutables KPU. Il est écrit surtout en C#, avec du C++ et une API Python. Il prend en charge le K230 (cœurs T-Head C908 avec KPU) ; les K210 et K510 relèvent de la branche 1.0. L&#x27;installation passe par pip : les parties K230 et K510 ne sont pas open source, donc compiler le dépôt ne donne pas de compilateur pour ces puces. Une API Python et des exemples basés sur Jupyter sont fournis pour les flux de travail de compilation de modèles.</p>
+      <h2>Limites et conditions</h2>
+      <ul class="limits"><li>Les parties K230 et K510 ne sont pas open source : compiler le dépôt ne donne pas de compilateur pour ces puces.<blockquote>At present, the source code related to k510 and K230 chips is not open source, so it is not possible to use nncase-K510 and nncase-kpu (K230) directly by compiling source code. <a href="https://github.com/kendryte/nncase/blob/690f9c8ca993f558dde923270a5e8f39e65c4edf/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Sous Windows, pip ne suffit pas pour le K230 : il faut télécharger le paquet à la main.<blockquote>2. Download nncase_kpu-2.x.x-py2.py3-none-win_amd64.whl in below link. <a href="https://github.com/kendryte/nncase/blob/690f9c8ca993f558dde923270a5e8f39e65c4edf/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Certains opérateurs de modèles ne sont pas pris en charge ; il faut les demander ou les écrire.<blockquote>If there are operators in your model that nncase does not yet support, you can request them in the issue or implement them yourself and submit the PR. <a href="https://github.com/kendryte/nncase/blob/690f9c8ca993f558dde923270a5e8f39e65c4edf/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li></ul>
+      <p class="limits-note">Essai, non exhaustif. Lu le 2026-12-30 dans <a href="https://github.com/kendryte/nncase/blob/690f9c8ca993f558dde923270a5e8f39e65c4edf/README.md" target="_blank" rel="noopener">README.md @ 690f9c8</a> ; chaque point en cite un passage.</p>
       <h2>Spécificité chinoise</h2>
       <p>nncase est maintenu par Canaan Inc. (嘉楠科技), qui conçoit les SoCs IA en périphérie K210 et K230. Le compilateur cible l&#x27;accélérateur KPU propriétaire de Canaan (intégré aux K210 et K230), ce qui en fait le chemin de déploiement de modèles natif pour ces puces de marque Kendryte utilisées dans les applications de vision par ordinateur et d&#x27;IA en périphérie chinoises.</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -227,7 +235,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20kendryte/nncase%20%E2%80%94%20&amp;fiche=kendryte/nncase">La signaler (issue GitHub)</a></p>
   </div>
 </div>

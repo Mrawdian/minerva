@@ -421,7 +421,11 @@ def _classify_only(score_info: dict, repo: dict, prev_pa: str | None,
         # Self-healing: a fiche stuck on the no-LLM fallback is re-enriched even
         # though the repo did not move (only when a key is configured — offline
         # runs keep their deliberate fallback fiches).
-        if _llm_available() and _fiche_is_fallback(full_name):
+        # Same for a fiche whose EN or FR file is missing. A frozen fiche is left
+        # alone: regenerating the pair would overwrite its hand-checked half.
+        if _llm_available() and (
+                _fiche_is_fallback(full_name)
+                or (not _both_fiches_exist(full_name) and full_name.lower() not in FROZEN)):
             return {"full_name": full_name, "status": "NEEDS_LLM",
                     "sub_status": "REENRICH",
                     "current_pa": prev_pa or current_pa, "prev_pa": prev_pa}
@@ -464,7 +468,12 @@ def _process_llm(score_info: dict, repo: dict, sub_status: str,
     try:
         readme = source_fetcher.fetch_readme(owner, repo_name, branch)
     except Exception as exc:
-        log.warning(f"Erreur README pour {full_name} : {exc}")
+        # Unreachable is not absent: judging the repo without its README would
+        # write a poorer fiche over a good one, or file the repo as "empty"
+        # until its next push. Keep what we have and retry next run.
+        log.warning(f"README injoignable, repo reporté au prochain run : {full_name} ({exc})")
+        return {"full_name": full_name, "status": "README_FAILED",
+                "current_pa": current_pa, "prev_pa": prev_pa}
 
     # Nothing to analyse: no README and no real description. A fiche written
     # from a repo name alone is guesswork ("Cannot be determined…") — skip it
@@ -544,6 +553,7 @@ def _generate_fiches(
     error_count = 0
     reenriched_count = 0
     llm_failed_count = 0
+    readme_failed_count = 0
 
     # ─── Phase 1: fast triage ────────────────────────────────────────────
     needs_llm: list[tuple[dict, dict, str, str, str | None]] = []
@@ -613,8 +623,11 @@ def _generate_fiches(
                 elif st == "REENRICH":
                     reenriched_count += 1
                     new_state_repos[res["full_name"]] = res["current_pa"]
-                elif st == "LLM_FAILED":
-                    llm_failed_count += 1
+                elif st in ("LLM_FAILED", "README_FAILED"):
+                    if st == "LLM_FAILED":
+                        llm_failed_count += 1
+                    else:
+                        readme_failed_count += 1
                     # Keep the previous pushed_at so the repo is retried next run
                     # (a NEW repo simply stays out of the state until it succeeds).
                     if res.get("prev_pa"):
@@ -649,8 +662,11 @@ def _generate_fiches(
         log.info(f"{reenriched_count} fiches ré-enrichies (étaient sur le fallback sans LLM)")
     if llm_failed_count:
         log.warning(f"{llm_failed_count} repos en échec d'enrichissement LLM (fiches existantes conservées, retry au prochain run)")
+    if readme_failed_count:
+        log.warning(f"{readme_failed_count} repos au README injoignable (fiches existantes conservées, retry au prochain run)")
 
     return {
+        "readme_failed_count": readme_failed_count,
         "reenriched_count": reenriched_count,
         "llm_failed_count": llm_failed_count,
         "fiches_count": fiches_count,
@@ -799,6 +815,28 @@ def _compute_deletions(prev_repos_state: dict, repos: dict,
     return deleted, protected
 
 
+def _carry_forward(prev_repos_state: dict, new_state_repos: dict, repos: dict,
+                   failed_owners: set[str], seed_names: set[str],
+                   excluded: set[str]) -> list[str]:
+    """Keeps in the state the repos we could not observe this run.
+
+    Mirror of _compute_deletions: whatever it protects from deletion must also
+    stay in the state, otherwise _prune_stale_fiches deletes its fiches. Repos
+    of an owner whose enumeration failed, and configured seeds whose individual
+    fetch failed. Updates new_state_repos in place, returns the carried names.
+    """
+    carried = []
+    for fn, prev_pa in prev_repos_state.items():
+        if fn in new_state_repos or fn.lower() in excluded:
+            continue
+        owner = fn.split("/", 1)[0].lower()
+        unreachable_seed = fn.lower() in seed_names and fn not in repos
+        if owner in failed_owners or unreachable_seed:
+            new_state_repos[fn] = prev_pa
+            carried.append(fn)
+    return carried
+
+
 def run_pipeline(token: str | None = None, dry_run: bool = False) -> dict:
     """Runs the complete pipeline with diff vs the previous run."""
     log.info("=== Minerva Pipeline démarré ===")
@@ -911,19 +949,11 @@ def run_pipeline(token: str | None = None, dry_run: bool = False) -> dict:
     if _llm_collapse(llm_ok, llm_failed):
         raise LLMEnrichmentError(llm_ok, llm_failed)
 
-    # Carry-forward: the repos of the failed owners (incomplete pagination) stay
-    # in state.json with their old pushed_at, otherwise they would be lost.
-    if failed_owners:
-        carried = 0
-        for fn, prev_pa in prev_repos_state.items():
-            if fn in stats["new_state_repos"]:
-                continue
-            owner = fn.split("/", 1)[0].lower()
-            if owner in failed_owners:
-                stats["new_state_repos"][fn] = prev_pa
-                carried += 1
-        if carried:
-            log.info(f"{carried} entrées state préservées (owners avec fetch incomplet)")
+    # Repos not observed this run stay in state.json with their old pushed_at.
+    carried = _carry_forward(prev_repos_state, stats["new_state_repos"], repos,
+                             failed_owners, seed_names, excluded)
+    if carried:
+        log.warning(f"{len(carried)} repos injoignables, fiches conservées : {', '.join(sorted(carried))}")
 
     if not dry_run:
         _prune_stale_fiches(set(stats["new_state_repos"]))
@@ -948,11 +978,13 @@ def run_pipeline(token: str | None = None, dry_run: bool = False) -> dict:
         f"{len(deleted_list)} supprimés, {stats['bootstrap_count']} bootstrappés, "
         f"{stats['skipped_empty']} skipped:empty_fiche, "
         f"{stats.get('reenriched_count', 0)} ré-enrichis, "
-        f"{stats.get('llm_failed_count', 0)} échecs LLM ==="
+        f"{stats.get('llm_failed_count', 0)} échecs LLM, "
+        f"{stats.get('readme_failed_count', 0)} README injoignables ==="
     )
     return {
         "reenriched": stats.get("reenriched_count", 0),
         "llm_failed": stats.get("llm_failed_count", 0),
+        "readme_failed": stats.get("readme_failed_count", 0),
         "total_repos": len(repos),
         "pertinents": len(scored),
         "new": stats["new_count"],

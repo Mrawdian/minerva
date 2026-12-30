@@ -4,19 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>kendryte/nncase — Minerva</title>
-<meta name="description" content="Compile deep learning models into optimized code for Canaan&#x27;s KPU neural accelerators (K210, K230), abstracting the accelerator-specific instruction set and memory constraints from the model develope…">
+<meta name="description" content="Compile deep learning models into optimized code for Canaan&#x27;s KPU neural accelerators (K210, K510, K230), abstracting the accelerator-specific instruction set and memory constraints from the model de…">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
 <link rel="canonical" href="https://mrawdian.github.io/minerva/f/kendryte-nncase.html"><link rel="alternate" hreflang="fr" href="https://mrawdian.github.io/minerva/f/kendryte-nncase.fr.html"><link rel="alternate" hreflang="en" href="https://mrawdian.github.io/minerva/f/kendryte-nncase.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="kendryte/nncase — Minerva">
-<meta property="og:description" content="Compile deep learning models into optimized code for Canaan&#x27;s KPU neural accelerators (K210, K230), abstracting the accelerator-specific instruction set and memory constraints from the model develope…">
+<meta property="og:description" content="Compile deep learning models into optimized code for Canaan&#x27;s KPU neural accelerators (K210, K510, K230), abstracting the accelerator-specific instruction set and memory constraints from the model de…">
 <meta property="og:url" content="https://mrawdian.github.io/minerva/f/kendryte-nncase.html">
 <meta property="og:image" content="https://mrawdian.github.io/minerva/og.png">
 <meta property="og:site_name" content="Minerva">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="kendryte/nncase — Minerva">
-<meta name="twitter:description" content="Compile deep learning models into optimized code for Canaan&#x27;s KPU neural accelerators (K210, K230), abstracting the accelerator-specific instruction set and memory constraints from the model develope…">
+<meta name="twitter:description" content="Compile deep learning models into optimized code for Canaan&#x27;s KPU neural accelerators (K210, K510, K230), abstracting the accelerator-specific instruction set and memory constraints from the model de…">
 <style>
 :root{
   --paper:#F5F6F4; --surface:#FFFFFF; --surface-2:#FAFBF9;
@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">81<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Completeness</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Status</span><span class="rval dom">not checked</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Tool · Stable</div>
   </div>
-  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = completeness: how well the fiche is filled in (length, metadata, recency), not whether it is right · <b>status</b> = whether the fiche was checked against the repository README — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>kendryte/nncase</h1>
@@ -199,9 +204,12 @@ aside .src:hover{background:var(--signal-2)}
   <div class="grid">
     <div class="main">
       <h2>Problem solved</h2>
-      <p class="lede">Compile deep learning models into optimized code for Canaan&#x27;s KPU neural accelerators (K210, K230), abstracting the accelerator-specific instruction set and memory constraints from the model developer.</p>
+      <p class="lede">Compile deep learning models into optimized code for Canaan&#x27;s KPU neural accelerators (K210, K510, K230), abstracting the accelerator-specific instruction set and memory constraints from the model developer.</p>
       <h2>How it works</h2>
-      <p>nncase is a neural network compiler that accepts trained models (ONNX, TensorFlow, etc.), performs graph optimization and quantization, and generates KPU-executable binaries. It is written primarily in C++ with Python bindings. It supports K210 (dual-core RV64 with KPU) and K230 (T-Head C908 cores with KPU). The compiler can be installed via pip or built from source using CMake. A Python API and Jupyter-based examples are provided for model compilation workflows.</p>
+      <p>nncase is a neural network compiler that accepts trained models (TFLite, Caffe, ONNX), performs graph optimization and quantization, and generates KPU-executable binaries. It is written mostly in C#, with C++ and a Python API. It supports K230 (T-Head C908 cores with KPU); K210 and K510 are covered by the 1.0 release branch. Installation is through pip: the K230 and K510 parts are not open source, so building the repository from source does not give a compiler for those chips. A Python API and Jupyter-based examples are provided for model compilation workflows.</p>
+      <h2>Limits &amp; conditions</h2>
+      <ul class="limits"><li>The K230 and K510 parts are not open source: compiling the repository does not give you a compiler for these chips.<blockquote>At present, the source code related to k510 and K230 chips is not open source, so it is not possible to use nncase-K510 and nncase-kpu (K230) directly by compiling source code. <a href="https://github.com/kendryte/nncase/blob/690f9c8ca993f558dde923270a5e8f39e65c4edf/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>On Windows, the K230 package is not installed by pip alone: its wheel has to be downloaded by hand.<blockquote>2. Download nncase_kpu-2.x.x-py2.py3-none-win_amd64.whl in below link. <a href="https://github.com/kendryte/nncase/blob/690f9c8ca993f558dde923270a5e8f39e65c4edf/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Some model operators are not supported; you have to request them or write them.<blockquote>If there are operators in your model that nncase does not yet support, you can request them in the issue or implement them yourself and submit the PR. <a href="https://github.com/kendryte/nncase/blob/690f9c8ca993f558dde923270a5e8f39e65c4edf/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li></ul>
+      <p class="limits-note">Pilot, not exhaustive. Read on 2026-12-30 in <a href="https://github.com/kendryte/nncase/blob/690f9c8ca993f558dde923270a5e8f39e65c4edf/README.md" target="_blank" rel="noopener">README.md @ 690f9c8</a>; each point quotes it.</p>
       <h2>Chinese specificity</h2>
       <p>nncase is maintained by Canaan Inc. (嘉楠科技), which designs the K210 and K230 edge-AI SoCs. The compiler targets Canaan&#x27;s proprietary KPU accelerator (embedded in both K210 and K230), making it the native model deployment path for these Kendryte-branded chips used in Chinese computer vision and AI edge applications.</p>
       <h2 class="key">Western equivalent</h2>
@@ -227,7 +235,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>
-    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p>This fiche was generated by an LLM from the repository's description and README, without review. If you know this project, say what is off.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20kendryte/nncase%20%E2%80%94%20&amp;fiche=kendryte/nncase">Report it (GitHub issue)</a></p>
   </div>
 </div>

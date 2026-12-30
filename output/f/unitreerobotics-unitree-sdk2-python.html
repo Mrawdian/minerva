@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">66<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Completeness</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Status</span><span class="rval dom">not checked</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
-  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = completeness: how well the fiche is filled in (length, metadata, recency), not whether it is right · <b>status</b> = whether the fiche was checked against the repository README — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_sdk2_python</h1>
@@ -201,11 +206,14 @@ aside .src:hover{background:var(--signal-2)}
       <h2>Problem solved</h2>
       <p class="lede">Provides Python bindings to Unitree SDK2, enabling high-level and low-level robot control (locomotion, joint torque commands, sensor readout) and wireless controller input over DDS (CycloneDDS) for Unitree quadrupeds and humanoids.</p>
       <h2>How it works</h2>
-      <p>Python 3.8+ wrapper around unitree_sdk2 using CycloneDDS 0.10.2 for inter-process communication. High-level API abstracts sport modes (stand, velocity control, trajectory following); low-level API exposes direct motor control (joint angle/torque setpoints with Kp/Kd gains) and IMU/state telemetry. Examples demonstrate pub/sub messaging, state polling, and gamepad input handling; users configure network interface (Ethernet) name as a CLI argument.</p>
+      <p>Python 3.8+ wrapper around unitree_sdk2 using CycloneDDS 0.10.2 for inter-process communication. High-level API abstracts sport modes (stand, velocity control, trajectory following); low-level API exposes direct motor control (joint angle/torque setpoints with Kp/Kd gains) and IMU/state telemetry. The high-level motion service (sport_mode) must be switched off from the app before low-level control, to avoid conflicting commands. Examples demonstrate pub/sub messaging, state polling, and gamepad input handling; users configure network interface (Ethernet) name as a CLI argument.</p>
+      <h2>Limits &amp; conditions</h2>
+      <ul class="limits"><li>Safety: turn off the high-level motion service from the app before any low-level motor control.<blockquote>First, use the app to turn off the high-level motion service (sport_mode) to prevent conflicting instructions. <a href="https://github.com/unitreerobotics/unitree_sdk2_python/blob/814556d15970dd2ecf1c9984e845ca02ab07e206/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>The low-level example moves the robot: it applies a continuous torque to a hind leg.<blockquote>the left hind leg calf joint will continuously output 1Nm of torque. <a href="https://github.com/unitreerobotics/unitree_sdk2_python/blob/814556d15970dd2ecf1c9984e845ca02ab07e206/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>One exact CycloneDDS version is required.<blockquote>cyclonedds == 0.10.2 <a href="https://github.com/unitreerobotics/unitree_sdk2_python/blob/814556d15970dd2ecf1c9984e845ca02ab07e206/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li></ul>
+      <p class="limits-note">Pilot, not exhaustive. Read on 2026-12-30 in <a href="https://github.com/unitreerobotics/unitree_sdk2_python/blob/814556d15970dd2ecf1c9984e845ca02ab07e206/README.md" target="_blank" rel="noopener">README.md @ 814556d</a>; each point quotes it.</p>
       <h2>Chinese specificity</h2>
-      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures quadrupeds (Go2, B2, A1, Go1, B1) and humanoids (H1, G1) that run on unitree_sdk2; this repository is the official Python interface for controlling these robots over Ethernet DDS.</p>
+      <p>Unitree Robotics (宇树科技, Hangzhou) manufactures the quadrupeds and humanoids this SDK drives (examples cover Go2, B2, A2, AS2, H1, H2, G1 and R1; the older Go1, A1 and B1 use a different SDK); this repository is the official Python interface for controlling these robots over Ethernet DDS.</p>
       <h2 class="key">Western equivalent</h2>
-      <div class="keyblock"><p style="margin:0">ROS 2 (Open Robotics), robot_control libraries, Spot SDK (Boston Dynamics)</p><div class="hint">← the bridge a directory never gives you</div></div>
+      <div class="keyblock"><p style="margin:0">Spot SDK (Boston Dynamics)</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
     <aside>
       <div class="r"><dt>Type</dt><dd>Framework</dd></div>
@@ -221,13 +229,13 @@ aside .src:hover{background:var(--signal-2)}
     <div class="rel-grid"><a class="rc" href="unitreerobotics-digital-servo.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
   <h4>unitreerobotics/digital_servo</h4><p>Provide reference implementations for controlling Unitree&#x27;s J288/S288 brushless joint servo actuators over a half-duplex TTL bus, with both PC-based (Python) and embedded (STM32) communication examples.</p></a>
 <a class="rc" href="unitreerobotics-unilidar-sdk2.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unilidar_sdk2</h4><p>Provide a unified interface to acquire point-cloud and IMU data from the Unitree L2 LiDAR, and to configure its operating parameters (field-of-view mode, ranging distance, scan frequency). The SDK includes native C++ bindings plus ROS1 and ROS2 integration packages.</p></a>
+  <h4>unitreerobotics/unilidar_sdk2</h4><p>Provide a unified interface to acquire point-cloud and IMU data from the Unitree L2 LiDAR, and to configure its work mode (standard or wide-angle field of view, 3D or 2D measurement, IMU on/off, Ethernet or serial link). The SDK is a C++ library plus ROS1 and ROS2 integration packages.</p></a>
 <a class="rc" href="unitreerobotics-unitree-sdk2.html"><div class="t"><span class="s tnum">score 66</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
   <h4>unitreerobotics/unitree_sdk2</h4><p>Provide a unified control and communication interface for Unitree&#x27;s current-generation quadruped and humanoid robots (Go2, B2, H1, G1) using DDS middleware, replacing the UDP-based legged_sdk used in older platforms.</p></a></div></section>
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>
-    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p>This fiche was generated by an LLM from the repository's description and README, without review. If you know this project, say what is off.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_sdk2_python%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_sdk2_python">Report it (GitHub issue)</a></p>
   </div>
 </div>

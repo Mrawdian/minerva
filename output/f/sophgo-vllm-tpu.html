@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">43<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Completeness</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Status</span><span class="rval dom">not checked</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Framework · Experimental</div>
   </div>
-  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = completeness: how well the fiche is filled in (length, metadata, recency), not whether it is right · <b>status</b> = whether the fiche was checked against the repository README — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>sophgo/vllm-tpu</h1>
@@ -201,7 +206,10 @@ aside .src:hover{background:var(--signal-2)}
       <h2>Problem solved</h2>
       <p class="lede">Port vLLM large-language-model inference framework to run on Sophgo&#x27;s SG2260 Tensor Processing Unit, enabling deployment of LLMs (Llama, Qwen, DeepSeek) with quantization and multi-chip support on Sophgo TPUs.</p>
       <h2>How it works</h2>
-      <p>Fork of vLLM v0.11.0 adapted to execute on Sophgo SG2260 TPU hardware. Supports both C-model (CPU) and device (TPU) inference modes via Torch-TPU wheel packages; handles model weight reordering for quantized variants (w4a16, FP8, BF16, FP16). Deployment via Docker containers with runtime mapping to tpuv7 driver/runtime stack; supports multi-chip topologies via CHIP_MAP environment variable configuration.</p>
+      <p>Fork of vLLM v0.11.0 adapted to execute on Sophgo SG2260 TPU hardware. Supports both C-model (CPU) and device (TPU) inference modes via Torch-TPU wheel packages; handles model weight reordering for quantized variants (w4a16, FP8, BF16, FP16). Deployment via Docker containers with runtime mapping to tpuv7 driver/runtime stack; supports multi-chip topologies via CHIP_MAP environment variable configuration. The README points to an FTP server at a private IP address (172.28.141.89) for the Docker image, the driver and the runtime, so the installation cannot be followed as written from outside Sophgo&#x27;s network.</p>
+      <h2>Limits &amp; conditions</h2>
+      <ul class="limits"><li>The Docker image, code and weights are on an FTP server at a private IP address: outside Sophgo&#x27;s network, you need another source.<blockquote>vLLM项目代码、docker镜像、主要模型权重/数据集等资源在 FTP 服务器上存放路径： ftp://172.28.141.89/LLMs/vLLM <a href="https://github.com/sophgo/vllm-tpu/blob/9b474f2480628e98e6b0a9b7faad41f35c17012d/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>Same for the driver and the runtime.<blockquote>驱动和运行时软件包在 FTP 服务器ftp://172.28.141.89/sg2260/tpuv7-runtime/ <a href="https://github.com/sophgo/vllm-tpu/blob/9b474f2480628e98e6b0a9b7faad41f35c17012d/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>After each vLLM update, delete the cached reordered weights of quantized models.<blockquote>因此在更新vLLM版本时应该删除重排的权重文件目录以便于重新生成。 <a href="https://github.com/sophgo/vllm-tpu/blob/9b474f2480628e98e6b0a9b7faad41f35c17012d/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>On this TPU, prefill and decode of a batch still run one after the other.<blockquote>当前TPU架构暂不支持指令级并行，导致batch内的Decode和Prefill仍需顺序处理。 <a href="https://github.com/sophgo/vllm-tpu/blob/9b474f2480628e98e6b0a9b7faad41f35c17012d/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li></ul>
+      <p class="limits-note">Pilot, not exhaustive. Read on 2026-12-30 in <a href="https://github.com/sophgo/vllm-tpu/blob/9b474f2480628e98e6b0a9b7faad41f35c17012d/README.md" target="_blank" rel="noopener">README.md @ 9b474f2</a>; each point quotes it.</p>
       <h2>Chinese specificity</h2>
       <p>Sophgo (算能科技), a Beijing-based fabless chip designer, produces the SG2260 Tensor Processing Unit; this repository targets Sophgo&#x27;s TPU-accelerated inference platform as the primary hardware target, integrating with Sophgo&#x27;s proprietary tpuv7 driver and runtime ecosystem.</p>
       <h2 class="key">Western equivalent</h2>
@@ -227,7 +235,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>
-    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p>This fiche was generated by an LLM from the repository's description and README, without review. If you know this project, say what is off.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20sophgo/vllm-tpu%20%E2%80%94%20&amp;fiche=sophgo/vllm-tpu">Report it (GitHub issue)</a></p>
   </div>
 </div>

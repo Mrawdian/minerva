@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-edge);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">48<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Completeness</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Status</span><span class="rval dom">not checked</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Edge AI</span></div>
     <div class="rmeta">Framework · Experimental</div>
   </div>
-  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = completeness: how well the fiche is filled in (length, metadata, recency), not whether it is right · <b>status</b> = whether the fiche was checked against the repository README — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>alibaba/MNNKit</h1>
@@ -201,9 +206,12 @@ aside .src:hover{background:var(--signal-2)}
       <h2>Problem solved</h2>
       <p class="lede">Provide pre-trained, production-ready AI models (face detection, hand gesture recognition, portrait segmentation) packaged as mobile SDKs for Android and iOS, eliminating the need for developers to train or optimize models themselves. Run inference on-device via the MNN engine without cloud dependency.</p>
       <h2>How it works</h2>
-      <p>MNNKit is a collection of task-specific SDKs (published as Android AAR libraries and iOS CocoaPods) built on top of MNN, Alibaba&#x27;s mobile inference engine. Each SDK wraps a trained deep-learning model and handles preprocessing (rotation correction via inAngle/outAngle parameters), inference, and coordinate transformation to screen coordinates. Implementations are in Java/Kotlin (Android) and Objective-C (iOS); dependencies include MNN runtime, Android/iOS native libraries, and standard build toolchains (Gradle, CocoaPods). No specific CPU architecture is cited; deployment targets are Android 8.0+ and iOS 8.0+.</p>
+      <p>MNNKit is a collection of task-specific SDKs (published as Android AAR libraries and iOS CocoaPods) built on top of MNN, Alibaba&#x27;s mobile inference engine. Each SDK wraps a trained deep-learning model and handles preprocessing (rotation correction via inAngle/outAngle parameters), inference, and coordinate transformation to screen coordinates. Implementations are in Java (Android) and Objective-C (iOS); dependencies include MNN runtime, Android/iOS native libraries, and standard build toolchains (Gradle, CocoaPods). No specific CPU architecture is cited; deployment targets are Android 4.1+ (API level 16) and iOS 8.0+. The SDKs are binaries under Alibaba&#x27;s own &quot;MNN Kit Terms of Service&quot;, which forbid reselling or redistributing them commercially, and they send usage statistics by default (an API call turns this off).</p>
+      <h2>Limits &amp; conditions</h2>
+      <ul class="limits"><li>Using the SDK means accepting Alibaba&#x27;s own terms of service, not an open-source licence.<blockquote>当您在软件中使用MNNKit相关SDK时，默认您已经阅读并同意协议《MNN Kit Terms of Service》 <a href="https://github.com/alibaba/MNNKit/blob/119722997d0e31afab29054659e666fb45fae819/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>These terms forbid reselling or redistributing the SDK commercially.<blockquote>Directly or indirectly sub-license, resell, or redistribute the “SDK” or “MNN Kit” for any commercial or profit-seeking purposes. <a href="https://github.com/alibaba/MNNKit/blob/119722997d0e31afab29054659e666fb45fae819/license" target="_blank" rel="noopener">license</a></blockquote></li><li>The SDK collects performance and stability data by default; an API call turns it off.<blockquote>默认情况下，MNNKit会收集SDK运行时的性能、稳定性等数据 <a href="https://github.com/alibaba/MNNKit/blob/119722997d0e31afab29054659e666fb45fae819/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li><li>On iOS, bitcode must be disabled in your app.<blockquote>目前MNNKit SDK均不支持bitcode，应用集成时候需关闭bitcode选项。 <a href="https://github.com/alibaba/MNNKit/blob/119722997d0e31afab29054659e666fb45fae819/README.md" target="_blank" rel="noopener">README.md</a></blockquote></li></ul>
+      <p class="limits-note">Pilot, not exhaustive. Read on 2026-12-30 in <a href="https://github.com/alibaba/MNNKit/blob/119722997d0e31afab29054659e666fb45fae819/README.md" target="_blank" rel="noopener">README.md @ 1197229</a>; each point quotes it.</p>
       <h2>Chinese specificity</h2>
-      <p>Alibaba (Hangzhou) develops MNN and MNNKit as part of its Taobao technology ecosystem, with models refined through large-scale production use in Alibaba&#x27;s mobile applications and major commerce events (e.g., Double Eleven sales). The SDKs are distributed via Aliyun Maven Central mirrors.</p>
+      <p>Alibaba (Hangzhou) develops MNN and MNNKit as part of its Taobao technology ecosystem, with models refined through large-scale production use in Alibaba&#x27;s mobile applications and major commerce events (e.g., Double Eleven sales). The SDKs are distributed via Maven Central, with an Aliyun mirror for users in China.</p>
       <h2 class="key">Western equivalent</h2>
       <div class="keyblock"><p style="margin:0">TensorFlow Lite (Google), MediaPipe, CoreML</p><div class="hint">← the bridge a directory never gives you</div></div>
     </div>
@@ -227,7 +235,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>
-    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p>This fiche was generated by an LLM from the repository's description and README, without review. If you know this project, say what is off.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20alibaba/MNNKit%20%E2%80%94%20&amp;fiche=alibaba/MNNKit">Report it (GitHub issue)</a></p>
   </div>
 </div>

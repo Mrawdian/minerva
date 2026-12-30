@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">68<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confidence</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Completeness</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Status</span><span class="rval dom">✓ checked</span></div>
     <div class="rblock"><span class="rlab">Domain</span><span class="rval dom">Robotics</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
-  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = confidence tier (data-quality: enrichment depth, metadata, recency) — method in docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = a coarse triage signal, 0–100 (semantic similarity to the embedded/IoT/robotics/edge-AI wedge + activity bonuses) — a sort key, not a measurement of the ecosystem · <b>◆ marks</b> = completeness: how well the fiche is filled in (length, metadata, recency), not whether it is right · <b>status</b> = whether the fiche was checked against the repository README — method in docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_ros2</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Enable ROS 2 developers to control Unitree quadruped (Go2, B2) and humanoid (H1) robots using standard ROS 2 messages and DDS middleware, without wrapping the proprietary SDK.</p>
       <h2>How it works</h2>
       <p>The repository provides ROS 2 message packages (unitree_go, unitree_hg, unitree_api) that map directly to Unitree&#x27;s CycloneDDS protocol. Unitree robots natively communicate via CycloneDDS, and since ROS 2 uses DDS as its underlying middleware, the robot accepts ROS 2 topic messages without intermediate translation. The code is written in C++ and requires CycloneDDS 0.10.2 (or newer for ROS 2 Humble), libyaml-cpp, and standard ROS 2 build tools (colcon). Tested on Ubuntu 20.04 (ROS 2 Foxy) and Ubuntu 22.04 (ROS 2 Humble).</p>
+      
       <h2>Chinese specificity</h2>
       <p>Unitree Robotics (宇树科技, Hangzhou) designs and manufactures quadruped (Go2, B2) and humanoid (H1) robots whose firmware natively implements CycloneDDS communication, allowing direct interoperability with ROS 2.</p>
       <h2 class="key">Western equivalent</h2>
@@ -219,7 +225,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <section class="related"><div class="lbl">Other fiches in Robotics</div>
     <div class="rel-grid"><a class="rc" href="unitreerobotics-unitree-mujoco.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
-  <h4>unitreerobotics/unitree_mujoco</h4><p>Provide a MuJoCo-based simulator that exposes the same DDS message interface as Unitree robots, allowing control programs written with unitree_sdk2, unitree_sdk2_python, or unitree_ros2 to run unchanged between simulation and real hardware without code modification.</p></a>
+  <h4>unitreerobotics/unitree_mujoco</h4><p>Provide a MuJoCo-based simulator that exposes the same DDS message interface as Unitree robots, allowing control programs written with unitree_sdk2, unitree_sdk2_python, or unitree_ros2 to be tested in simulation before running on the real robot.</p></a>
 <a class="rc" href="unitreerobotics-point-lio-unilidar.html"><div class="t"><span class="s tnum">score 68</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
   <h4>unitreerobotics/point_lio_unilidar</h4><p>Adapt the Point-LIO lidar-inertial odometry algorithm to work with Unitree&#x27;s L1 and L2 LiDAR sensors for low-speed mobile robots. Provides ROS integration and example launch files for real-time SLAM and mapping.</p></a>
 <a class="rc" href="unitreerobotics-unitree-ros.html"><div class="t"><span class="s tnum">score 70</span><span class="tag rob"><span class="d"></span>Robotics</span></div>
@@ -227,7 +233,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Something wrong in this fiche?</h3>
-    <p>This fiche was generated by an LLM from the repository's description and README, without human review. If you know this project, say what is off.</p>
+    <p>This fiche was written with an LLM, then checked against the repository's README. The project may have moved since. If you know it, say what is off.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_ros2%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_ros2">Report it (GitHub issue)</a></p>
   </div>
 </div>

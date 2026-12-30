@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">61<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">non vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Tool · Actif</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/uni_calib</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Rationalisez l&#x27;étalonnage multi-caméras (intrinsèque, extrinsèque, œil-main) pour les robots humanoïdes et quadrupèdes Unitree via un établi basé sur navigateur. Automatisez la détection de plateau, la guidance de mise au point en direct et le déploiement en un clic des résultats d&#x27;étalonnage vers le système embarqué du robot.</p>
       <h2>Comment ça marche</h2>
       <p>UNICALIB est un établi basé sur navigateur (interface TypeScript/JavaScript) qui capture les images des caméras du robot, exécute des algorithmes d&#x27;étalonnage basés sur OpenCV (intrinsèque : Pinhole FOV ≤120° et Fisheye Kannala-Brandt FOV &gt;120° ; extrinsèque : multi-caméras ; œil-main : modes eye-in-hand et eye-to-hand), et valide la géométrie du plateau (damier simple ou ChArUco) en temps réel. Il prend en charge la capture d&#x27;images en direct à partir de robots Unitree (G1_D, G1 29-DoF, G1+, R1-A7-D, H2-D) via leurs chaînes cinématiques définies dans les fichiers URDF ; les dossiers d&#x27;images personnalisés sont également acceptés. Les résultats (matrices d&#x27;étalonnage) sont copiés vers le robot via une intégration en un clic.</p>
+      
       <h2>Spécificité chinoise</h2>
       <p>Unitree Robotics (Hangzhou) fabrique des robots humanoïdes (G1, G1+, H1) et quadrupèdes (Go2, B2) ; cet outil est conçu spécifiquement pour étalonner les caméras intégrales aux robots Unitree et leurs bras modulaires (Z1) et mains dextres (Dex1, Dex3).</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -227,7 +233,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture. Si vous connaissez ce projet, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/uni_calib%20%E2%80%94%20&amp;fiche=unitreerobotics/uni_calib">La signaler (issue GitHub)</a></p>
   </div>
 </div>

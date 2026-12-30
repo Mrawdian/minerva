@@ -4,6 +4,25 @@
 Toutes les évolutions notables du projet Minerva sont consignées ici.
 Format inspiré de [Keep a Changelog](https://keepachangelog.com/).
 
+## [0.27.0] — 2026-12-30
+
+Corrections après un avis externe (ChatGPT). Chaque point a été reproduit dans le
+code ou relu dans le README d'origine avant d'être traité.
+
+### Corrigé
+- **Le nettoyage des README effaçait des phrases.** L'expression qui repère les blocs de code appariait la fin d'un bloc court avec le début du suivant et supprimait le texte entre les deux ; les blocs HTML et les sections de licence partaient avec leur contenu. Sur les 54 README GitHub du corpus, 36 perdaient au moins une phrase, dont l'avertissement de nncase sur ses parties K230/K510 non open source. Les blocs sont maintenant appariés ligne à ligne, les balises partent mais pas leur texte, seuls les paragraphes de licence types sont retirés, et la fenêtre passe de 3 500 à 16 000 caractères.
+- **Une seed injoignable perdait ses fiches** : protégée de la liste des suppressions, mais pas conservée dans l'état, donc ses fichiers EN et FR étaient effacés sans alerte.
+- **Un README injoignable était traité comme absent**, ce qui pouvait classer un dépôt « vide » jusqu'à son prochain push. Il est maintenant réessayé au run suivant et sa fiche est conservée.
+- Une fiche dont le fichier EN ou FR manque est régénérée même si le dépôt n'a pas bougé (sauf fiches gelées).
+- **Newsletter** : elle listait chaque semaine les fiches les mieux notées et annonçait « cette semaine » des nouveautés de juillet. Elle ne raconte plus que le dernier run (nouveautés, mises à jour, retraits), d'après `output/history.jsonl`, et refuse de partir d'un historique périmé.
+- **Fiches corrigées** d'après leur README : nncase, MNNKit, unilidar_sdk2, unitree_sdk2_python, digital_servo, unitree_mujoco, vllm-tpu, zigpy-blz, esp-drone ; un « équivalent occidental » absurde retiré de unitree_dex5s_vision_teleop. Les faits sont aussi dans `REPO_NOTES`, pour survivre à une régénération.
+
+### Modifié
+- **« Confiance » devient « Complétude ».** Le niveau mesure si la fiche est bien remplie, pas si elle est juste (73 sur 77 étaient à High). Un statut séparé dit si la fiche a été vérifiée sur le README (6 sur 77, les fiches gelées).
+
+### Ajouté
+- **Essai : « Limites et conditions »** sur 10 pages de fiches (EN + FR) : 33 points dans `config/limits.json`, chacun avec une citation exacte et un lien vers la source à un commit fixe. `scripts/check_limits.py` vérifie que chaque citation existe dans sa source.
+
 ## [0.26.1] — 2026-12-29
 
 ### Ajouté

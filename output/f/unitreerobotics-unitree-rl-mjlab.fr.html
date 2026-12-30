@@ -142,6 +142,10 @@ footer a{color:var(--ink-2)} footer a:hover{color:var(--signal)}
 .main h2{font-family:var(--mono);font-size:11.5px;text-transform:uppercase;letter-spacing:0.09em;color:var(--ink-3);margin:26px 0 8px;font-weight:650}
 .main h2:first-child{margin-top:0} .main h2.key{color:var(--signal-2)}
 .main p{font-size:16px;line-height:1.7;margin:0 0 4px;color:var(--ink)} .main p.lede{font-size:17px}
+.limits{margin:0;padding-left:20px} .limits li{font-size:15.5px;line-height:1.6;margin:0 0 12px}
+.limits blockquote{margin:4px 0 0;padding-left:10px;border-left:2px solid var(--line-2);font-size:13px;color:var(--ink-2);overflow-wrap:anywhere}
+.limits a,.limits-note a{color:var(--signal);font-family:var(--mono);font-size:11.5px}
+.main p.limits-note{font-size:12.5px;color:var(--ink-3)}
 .keyblock{background:var(--signal-soft);border-radius:var(--r-0);padding:14px 16px;margin:6px 0 4px}
 .keyblock .hint{font-family:var(--mono);font-size:11px;color:var(--signal);margin-top:8px}
 aside{align-self:start;border:1px solid var(--ink-4);border-radius:var(--r-0);background:var(--surface);overflow:hidden}
@@ -185,11 +189,12 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="readout" style="--dom-color:var(--d-rob);margin-top:16px">
     <div class="rblock"><span class="rlab">Score</span><span class="rval tnum">77<span class="unit">/100</span></span></div>
-    <div class="rblock"><span class="rlab">Confiance</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Complétude</span><span class="rval conf">◆◆◆</span></div>
+    <div class="rblock"><span class="rlab">Statut</span><span class="rval dom">✓ vérifiée</span></div>
     <div class="rblock"><span class="rlab">Domaine</span><span class="rval dom">Robotique</span></div>
     <div class="rmeta">Framework · Stable</div>
   </div>
-  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = niveau de confiance (qualité des données : profondeur d'enrichissement, métadonnées, récence) — méthode dans docs/SCORING.md</div>
+  <div class="rlegend"><b>score</b> = un signal de tri grossier, 0–100 (similarité sémantique au créneau embarqué/IoT/robotique/edge-AI + bonus d'activité) — une clé de tri, pas une mesure de l'écosystème · <b>marques ◆</b> = complétude : la fiche est-elle bien remplie (longueur, métadonnées, récence), pas est-elle juste · <b>statut</b> = la fiche a-t-elle été vérifiée sur le README du dépôt — méthode dans docs/SCORING.md</div>
 
   <header class="fhead">
     <h1>unitreerobotics/unitree_rl_mjlab</h1>
@@ -202,6 +207,7 @@ aside .src:hover{background:var(--signal-2)}
       <p class="lede">Entraîner des politiques d&#x27;apprentissage par renforcement pour robots bipèdes et humanoïdes Unitree en utilisant la simulation physique MuJoCo, puis déployer les politiques entraînées sur du matériel réel via transfert sim-to-real. Fournit des environnements spécifiques à des tâches (suivi de vélocité, imitation de mouvement) et un workflow de bout en bout depuis la simulation jusqu&#x27;à l&#x27;exécution en monde réel.</p>
       <h2>Comment ça marche</h2>
       <p>Construit sur mjlab, qui encapsule la simulation physique MuJoCo-Warp avec une API de style Isaac Lab pour la définition de tâches et l&#x27;entraînement. L&#x27;entraînement utilise RSL-RL (bibliothèque d&#x27;apprentissage par renforcement) avec PyTorch sur CPU/GPU, exécutant 4096+ environnements parallèles. Supporte 8 morphologies de robots Unitree : GO2, A2, AS2, G1, R1, H1_2, H2, H2X. Le workflow est Train (sim MuJoCo) → Play (rejoue de politique) → Sim2Real (déploiement sur robots réels via SDK Unitree). Python 3.10–3.13 ; MuJoCo 3.11, RSL-RL 5.4.2.</p>
+      
       <h2>Spécificité chinoise</h2>
       <p>Unitree Robotics (Hangzhou) fabrique des robots quadrupèdes et humanoïdes (série GO2, G1, H1, H2) pour lesquels ce dépôt fournit une infrastructure d&#x27;entraînement par apprentissage par renforcement. Les politiques entraînées ici sont déployées via la propre unitree_sdk2 d&#x27;Unitree (pile de communication basée sur DDS) sur des robots de production.</p>
       <h2 class="key">Équivalent occidental</h2>
@@ -227,7 +233,7 @@ aside .src:hover{background:var(--signal-2)}
 
   <div class="nlbox">
     <h3>Une erreur dans cette fiche ?</h3>
-    <p>Cette fiche a été générée par un LLM à partir de la description et du README du dépôt, sans relecture humaine. Si vous connaissez ce projet, dites ce qui cloche.</p>
+    <p>Cette fiche a été rédigée avec un LLM, puis vérifiée sur le README du dépôt. Le projet a pu évoluer depuis. Si vous le connaissez, dites ce qui cloche.</p>
     <p class="cta"><a class="btn btn-primary" href="https://github.com/Mrawdian/minerva/issues/new?template=fiche-feedback.yml&amp;title=%5Bfiche%5D%20unitreerobotics/unitree_rl_mjlab%20%E2%80%94%20&amp;fiche=unitreerobotics/unitree_rl_mjlab">La signaler (issue GitHub)</a></p>
   </div>
 </div>
