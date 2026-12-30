@@ -286,7 +286,7 @@ REPO_NOTES: dict[str, dict[str, str]] = {
         "equivalent": "None — it is Unitree's task package for Isaac Lab (NVIDIA)",
     },
     "unitreerobotics/unitree_mujoco": {
-        "notes": "It is a simulator built on MuJoCo (Google DeepMind) that exposes the same DDS interface as the real robots, so programs written with unitree_sdk2, unitree_sdk2_python or unitree_ros2 run against it unchanged. DDS / CycloneDDS is an open standard and open source: only the message definitions are Unitree's. DDS is the open standard; CycloneDDS is one open-source implementation of it. Do not state any CPU-architecture restriction.",
+        "notes": "It is a simulator built on MuJoCo (Google DeepMind) that exposes the same DDS interface as the real robots, so programs written with unitree_sdk2, unitree_sdk2_python or unitree_ros2 can be tested against it. It only supports LOW-LEVEL control (README: 'Current version only supports low-level development'), so do not write that any program runs unchanged; SportModeState stays readable in the simulator but not on the real robot once its built-in motion service is off. DDS / CycloneDDS is an open standard and open source: only the message definitions are Unitree's. DDS is the open standard; CycloneDDS is one open-source implementation of it. Do not state any CPU-architecture restriction.",
         "equivalent": "None — it is Unitree's DDS bridge for MuJoCo (Google DeepMind)",
     },
     "unitreerobotics/xr_teleoperate": {
@@ -304,6 +304,33 @@ REPO_NOTES: dict[str, dict[str, str]] = {
     "unitreerobotics/unitree_rl_mjlab": {
         "notes": "Supported robots are GO2, A2, AS2, G1, R1, H1_2, H2 and H2X. It is built on mjlab (the mujocolab project: an Isaac Lab-style API on MuJoCo-Warp). Isaac Gym is an NVIDIA product and is not used here. ETH Zurich's lab is the Robotic Systems Lab.",
         "equivalent": "None — it is Unitree's task package for mjlab",
+    },
+    "kendryte/nncase": {
+        "notes": "The repository is mostly C#, with C++ and a Python API. It reads TFLite, Caffe and ONNX models. K230 is supported by the main branch; K210 and K510 by the 1.0 release branch. The K230 and K510 parts are NOT open source: installation is by pip (nncase, nncase-kpu) and building from source does not give a compiler for these chips; say so.",
+    },
+    "alibaba/MNNKit": {
+        "notes": "Minimum versions are Android 4.1 (API level 16) and iOS 8.0. The Android code is Java, not Kotlin. The SDKs are binaries under Alibaba's 'MNN Kit Terms of Service', which forbid commercial resale or redistribution, and they collect usage statistics by default (can be disabled by an API call); say so.",
+    },
+    "unitreerobotics/unilidar_sdk2": {
+        "notes": "The Unitree L2 measures in 3D by default and can be switched to a 2D mode: it is not a '2D LiDAR'. The work mode sets standard (180°) or wide-angle (192°) field of view, 3D or 2D, IMU on/off, Ethernet or serial. The SDK has no ranging-distance or scan-frequency setting.",
+        "equivalent": "ouster-sdk (Ouster), sick_scan_xd (SICK)",
+    },
+    "unitreerobotics/unitree_sdk2_python": {
+        "notes": "Examples cover Go2, B2, A2, AS2, H1, H2, G1 and R1. Go1, A1 and B1 are NOT driven by this SDK. 'StandUpDown' means the robot stands up and lies down (in French: se lever / se coucher, 'station debout', never 'arrêt'). The high-level motion service (sport_mode) must be turned off from the app before low-level motor control, to prevent conflicting instructions; say so.",
+        "equivalent": "Spot SDK (Boston Dynamics)",
+    },
+    "unitreerobotics/digital_servo": {
+        "notes": "Bus IDs run from 0 to 15 and 15 is the broadcast address. The code is provided for non-commercial research, education and DIY; commercial mass production needs Unitree's formal authorization; say so.",
+    },
+    "sophgo/vllm-tpu": {
+        "notes": "The README points to an FTP server at a private IP address (172.28.141.89) for the Docker image, driver and runtime, so its installation steps cannot be followed as written from outside Sophgo's network; say so.",
+    },
+    "bouffalolab/zigpy-blz": {
+        "notes": "It is a zigpy radio library, i.e. the counterpart of bellows and zigpy-znp. The README lists BL702, BL706 and the ThirdReality Zigbee 3.0 USB dongle as supported hardware; the code also names BL704.",
+        "equivalent": "bellows (zigpy project, for Silicon Labs radios), zigpy-znp (zigpy project, for Texas Instruments radios)",
+    },
+    "EspressifSystems/esp-drone": {
+        "notes": "Espressif has offered only limited support since December 2022 (README, 'Support Policy'); say so. Height-hold and position-hold need extension boards.",
     },
 }
 
@@ -478,9 +505,14 @@ def _clean_text(text: str) -> str:
     )
 
 
-# Noise patterns to strip from the README before sending to the LLM.
-# The goal: maximize the density of technical signal within the allocated 3500-char
-# window. CI banners, shields.io badges, license blocks, HTML TOC, etc.
+# What the LLM gets to read of a README, in characters. The window used to be
+# 3500, which cut most READMEs before their safety notes and restrictions.
+README_MAX_CHARS = 16000
+
+# Noise patterns to strip from the README before sending to the LLM: badges, HTML
+# tags, licence boilerplate, TOC, long code. The rule is that the cleaning removes
+# decoration, never a sentence: a restriction the LLM does not see is a
+# restriction the fiche does not mention.
 
 _BADGE_LINE_RE = re.compile(
     r"""(?xm)
@@ -496,19 +528,35 @@ _BADGE_LINE_RE = re.compile(
     """
 )
 
-_HTML_BLOCK_RE = re.compile(
-    r"(?is)<(p|div|table|center|h[1-6]|ul|ol|li|a|blockquote|pre|tbody|tr|td|th)\b[^>]*>.*?</\1>",
-)
-_HTML_VOID_RE = re.compile(
-    r"(?is)<(?:img|br|hr|input|meta|link|source)\b[^>]*/?>",
+_HTML_COMMENT_RE = re.compile(r"(?s)<!--.*?-->")
+_HTML_CODE_RE = re.compile(r"(?is)<(style|script)\b[^>]*>.*?</\1>")
+_HTML_CELL_END_RE = re.compile(r"(?i)</t[dh]>\s*")
+_HTML_LINE_END_RE = re.compile(r"(?i)</(?:p|div|table|tr|center|h[1-6]|ul|ol|li|blockquote)>|<br\b[^>]*>")
+# Known tags only: `<CONTAINER_NAME>` in a command is not markup.
+_HTML_TAG_RE = re.compile(
+    r"(?i)</?(?:p|div|table|thead|tbody|tfoot|tr|td|th|center|h[1-6]|ul|ol|li|a|b|i|u|em|strong|"
+    r"span|font|sub|sup|kbd|small|blockquote|pre|code|details|summary|picture|source|video|"
+    r"img|br|hr|input|meta|link)(?:\s[^<>]*)?/?>",
 )
 
 _HORIZONTAL_RULE_RE = re.compile(r"(?m)^[ \t]*(?:\*\s*\*\s*\*+|-{3,}|_{3,})[ \t]*$")
 
-_LICENSE_BLOCK_RE = re.compile(
-    r"(?is)(?:^|\n)(?:#{1,3}[ \t]*)?"
-    r"(?:license|licence|copyright|许可证|版权)\b[^\n]*\n"
-    r"(?:.{0,2000}?)(?=\n#{1,3}\s|\Z)",
+# Paragraphs of standard licence text. Matched one paragraph at a time: a section
+# titled "License" may also hold the one condition that matters (e.g. "contact us
+# for commercial use"), and that one must stay.
+_LICENSE_BOILERPLATE_RE = re.compile(
+    r"""(?isx)^\s*(?:
+        (?:the\s+)?(?:mit|apache|bsd|gnu|gpl|lgpl|mpl)[^\n]{0,40}\blicen[sc]e\b[^\n]{0,20}$
+      | copyright\s*(?:\(c\)|©|\d{4})
+      | permission\s+is\s+hereby\s+granted
+      | the\s+above\s+copyright\s+notice
+      | the\s+software\s+is\s+provided\s+["“]?as\s+is
+      | this\s+software\s+is\s+provided\s+by\s+the\s+copyright
+      | redistributions?\s+(?:and\s+use\s+)?(?:in|of)\s+(?:source|binary)
+      | licensed\s+under\s+the\s+apache\s+license.{0,80}you\s+may\s+not\s+use\s+this\s+file
+      | you\s+may\s+obtain\s+a\s+copy\s+of\s+the\s+license
+      | unless\s+required\s+by\s+applicable\s+law
+    )""",
 )
 
 _TOC_HEADING_RE = re.compile(
@@ -517,44 +565,99 @@ _TOC_HEADING_RE = re.compile(
     r"(?:[\-\*\+\s\d\.\)\(]+\[[^\]]+\]\([^)]+\)[ \t]*\n)+",
 )
 
-_LONG_CODE_FENCE_RE = re.compile(r"(?s)```[^\n]*\n(.{300,}?)\n```")
+_FENCE_LINE_RE = re.compile(r"^[ \t]*(`{3,}|~{3,})(.*)$")
+_CODE_CUT_MARK = "... [bloc tronqué]"
+_CODE_KEEP_CHARS = 300
+_CODE_KEEP_LINES = 6
 
 _BLANK_LINES_RE = re.compile(r"\n{3,}")
 
 
-def _clean_readme_paragraphs(readme: str | None, max_chars: int = 3500) -> str | None:
-    """Cleans the README to maximize technical density before LLM injection.
+def _split_code_blocks(text: str) -> list[tuple[bool, list[str]]]:
+    """Splits a README into (is_code, lines) segments, fence lines included.
+
+    Fences are paired line by line. A regex over the whole text pairs the END of
+    one block with the START of the next as soon as a block is short, and then
+    treats the prose in between as code. An unclosed fence is left as prose:
+    better a little code in the prompt than a lost paragraph.
+    """
+    segments: list[tuple[bool, list[str]]] = []
+    prose: list[str] = []
+    lines = text.split("\n")
+    i = 0
+    while i < len(lines):
+        opening = _FENCE_LINE_RE.match(lines[i])
+        # "```foo```" on one line is inline code, not a block.
+        if opening and "`" not in opening.group(2):
+            fence = opening.group(1)
+            for j in range(i + 1, len(lines)):
+                closing = lines[j].strip()
+                if len(closing) >= len(fence) and not closing.strip(fence[0]):
+                    if prose:
+                        segments.append((False, prose))
+                        prose = []
+                    segments.append((True, lines[i:j + 1]))
+                    i = j + 1
+                    break
+            else:
+                prose.append(lines[i])
+                i += 1
+            continue
+        prose.append(lines[i])
+        i += 1
+    if prose:
+        segments.append((False, prose))
+    return segments
+
+
+def _shorten_code_block(lines: list[str]) -> str:
+    """Keeps the first lines of a long code block; short blocks are untouched."""
+    body = [ln for ln in lines[1:-1] if ln.strip() != _CODE_CUT_MARK]
+    already_cut = len(body) != len(lines) - 2
+    if len("\n".join(body)) < _CODE_KEEP_CHARS and not already_cut:
+        return "\n".join(lines)
+    kept = [ln[:_CODE_KEEP_CHARS] for ln in body[:_CODE_KEEP_LINES]]
+    if kept == body and not already_cut:
+        return "\n".join(lines)
+    return "\n".join([lines[0], *kept, _CODE_CUT_MARK, lines[-1]])
+
+
+def _clean_prose(text: str) -> str:
+    """Removes decoration from prose, keeping the text inside HTML tags."""
+    text = _BADGE_LINE_RE.sub("", text)
+    text = _HTML_COMMENT_RE.sub("", text)
+    text = _HTML_CODE_RE.sub("", text)
+    text = _HTML_CELL_END_RE.sub(" | ", text)
+    text = _HTML_LINE_END_RE.sub("\n", text)
+    text = _HTML_TAG_RE.sub("", text)
+    text = _BADGE_LINE_RE.sub("", text)  # badges that were wrapped in HTML
+    text = _HORIZONTAL_RULE_RE.sub("", text)
+    text = _TOC_HEADING_RE.sub("\n", text)
+    text = re.sub(r"(?m)[ \t]+$", "", text)
+    paragraphs = re.split(r"\n{2,}", text)
+    return "\n\n".join(p for p in paragraphs if not _LICENSE_BOILERPLATE_RE.match(p))
+
+
+def _clean_readme_paragraphs(readme: str | None, max_chars: int = README_MAX_CHARS) -> str | None:
+    """Cleans the README before LLM injection, without dropping any sentence.
 
     Steps (idempotent):
-      1. Remove lines that are 100% shields.io badges / CI status images.
-      2. Remove raw HTML blocks (often decoration: center tables, logos).
-      3. Remove markdown horizontal rules (---, ***).
-      4. Remove entire License / Copyright sections (of no interest to the LLM).
-      5. Remove TOCs ("Table of Contents" sections + their list of links).
-      6. Truncate code blocks over 300 chars (keep an excerpt).
-      7. Collapse multiple blank lines.
-      8. Truncate to max_chars, cutting cleanly at the end of a paragraph.
+      1. Pair the code fences; shorten code blocks over 300 chars (6 first lines).
+      2. In the prose only: remove badge lines, HTML tags (their text is kept:
+         many READMEs put their support tables in HTML), horizontal rules, TOCs.
+      3. Remove paragraphs of standard licence text, not the licence section.
+      4. Collapse multiple blank lines.
+      5. Truncate to max_chars, cutting cleanly at the end of a paragraph.
 
     The result is designed to fit into the Claude prompt. No network call.
     """
     if not readme:
         return readme
 
-    cleaned = readme
-
-    cleaned = _BADGE_LINE_RE.sub("", cleaned)
-    cleaned = _HTML_BLOCK_RE.sub("", cleaned)
-    cleaned = _HTML_VOID_RE.sub("", cleaned)
-    cleaned = _HORIZONTAL_RULE_RE.sub("", cleaned)
-    cleaned = _LICENSE_BLOCK_RE.sub("\n", cleaned)
-    cleaned = _TOC_HEADING_RE.sub("\n", cleaned)
-
-    def _truncate_code_block(m: re.Match) -> str:
-        body = m.group(1)
-        first_lines = "\n".join(body.split("\n")[:6])
-        return f"```\n{first_lines}\n... [bloc tronqué]\n```"
-
-    cleaned = _LONG_CODE_FENCE_RE.sub(_truncate_code_block, cleaned)
+    cleaned = "\n".join(
+        _shorten_code_block(lines) if is_code else _clean_prose("\n".join(lines))
+        for is_code, lines in _split_code_blocks(readme.replace("\r\n", "\n"))
+    )
     cleaned = _BLANK_LINES_RE.sub("\n\n", cleaned)
     cleaned = cleaned.strip()
 
@@ -875,7 +978,7 @@ def _call_claude_for_fiche(
     else:
         org_context = _get_org_specificite(repo_name) or ""
     owner = repo_name.split("/", 1)[0] if "/" in repo_name else repo_name
-    cleaned_readme = _clean_readme_paragraphs(readme, max_chars=3500)
+    cleaned_readme = _clean_readme_paragraphs(readme)
 
     if lang == "en":
         domaine_context = ""
@@ -899,7 +1002,7 @@ Main language: {language or "(not detected)"}
 DESCRIPTION (max 500 chars):
 {description[:500] if description else "(no description)"}
 
-README EXCERPT (cleaned: badges/license/TOC/long code blocks removed, max 3500 chars):
+README EXCERPT (cleaned: badges, licence boilerplate, TOC and long code blocks removed; may be truncated):
 {cleaned_readme if cleaned_readme else "(no README accessible)"}
 
 DIR STRUCTURE (extracted from the README):
@@ -925,7 +1028,7 @@ Generate a JSON object with EXACTLY these 7 keys (no others):
 
   "probleme_resolu": "1 to 2 technical sentences in English: WHICH specific problem this project solves. Not 'provide a solution' — be concrete. Good example: 'Replace Nordic's proprietary Bluetooth stack with an open-source nRF52-compatible implementation'. Bad example: 'Provide a modern BLE framework'.",
 
-  "comment_ca_marche": "3 to 4 sentences in English on the concrete architecture: main components, language(s), notable dependencies, supported hardware targets (name the CPU architecture when known: RISC-V, ARM Cortex-M/A, Xtensa). Cite only names that appear in the README or ORG FACTS; if a detail is not there, leave it out rather than guess.",
+  "comment_ca_marche": "3 to 4 sentences in English on the concrete architecture: main components, language(s), notable dependencies, supported hardware targets (name the CPU architecture when known: RISC-V, ARM Cortex-M/A, Xtensa). Cite only names that appear in the README or ORG FACTS; if a detail is not there, leave it out rather than guess. If the README states a restriction that changes what the reader can do with the project (part of the source not published, authorisation needed for commercial use, support ended, resources only reachable on the vendor's network, a safety step before driving hardware), state it in one of these sentences.",
 
   "specificite_chinoise": "1 to 2 sentences in English, POSITIVE facts only, on what ties this project to the Chinese ecosystem: who the vendor is and what it makes (from ORG FACTS), which Chinese chips/boards/standards/clouds the code targets (from the README). FORBIDDEN: negative statements and checklists ('no particular Chinese specificity', 'no integration with WeChat/Alipay', 'no ties to HiSilicon/Rockchip'), filler about 'enabling Chinese developers', and the words 'Hosted on'. If all you know is the vendor, describe the vendor in one sentence and stop.",
 
@@ -953,7 +1056,7 @@ Langage principal : {language or "(non détecté)"}
 DESCRIPTION (champ Gitee, max 500 chars) :
 {description[:500] if description else "(aucune description Gitee)"}
 
-EXTRAIT README (nettoyé : badges/license/TOC/blocs code longs supprimés, max 3500 chars) :
+EXTRAIT README (nettoyé : badges, texte type de licence, TOC et longs blocs de code supprimés ; peut être tronqué) :
 {cleaned_readme if cleaned_readme else "(aucun README accessible)"}
 
 STRUCTURE DIR (extraite du README) :

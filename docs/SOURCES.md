@@ -73,8 +73,8 @@ The pipeline deliberately drops noise and non-original content:
 
 ## LLM data handling
 
-Only a repository's public description and a **truncated, cleaned** README excerpt
-(badges/license/long code blocks stripped, ~3500 chars max) are sent to the
+Only a repository's public description and a **cleaned** README excerpt (badges,
+licence boilerplate and long code blocks stripped, 16,000 chars max) are sent to the
 Claude API to produce the summary fields. No customer or private data is involved.
 The prompt instructs the model to write *"to be confirmed"* rather than invent
 facts, and every fiche links to the source for verification — reducing the risk of

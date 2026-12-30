@@ -668,3 +668,78 @@ def test_repo_notes_reach_the_prompt_and_equivalent_is_curated(monkeypatch):
     assert "**Western equivalent:** spot_ros2" in fiche_en
     assert translator.get_repo_notes("UnitreeRobotics/Unitree_ROS2")["equivalent"] == "spot_ros2"
     assert translator.get_repo_notes("acme/unknown") == {}
+
+
+# ─── Le nettoyage n'efface jamais une phrase (0.27.0) ────────────────────────
+
+def test_clean_readme_keeps_prose_between_code_blocks():
+    """Régression kendryte/nncase : l'ancienne regex appariait la FIN d'un bloc court
+    avec le DÉBUT du suivant et effaçait l'avertissement entre les deux."""
+    long_code = "\n".join(f"cmake --build . --target step_{i}" for i in range(20))
+    readme = f"""# Compiler
+
+- Linux:
+
+    ```shell
+    pip install compiler
+    ```
+
+{"Some features. " * 30}
+
+**The source code related to the K230 chip is not open source.**
+
+```shell
+{long_code}
+```
+
+Closing sentence.
+"""
+    out = translator._clean_readme_paragraphs(readme)
+    assert "is not open source" in out
+    assert "pip install compiler" in out
+    assert "Closing sentence." in out
+    assert "step_0" in out and "step_19" not in out
+
+
+def test_clean_readme_unclosed_fence_loses_nothing():
+    readme = "Intro.\n\n```bash\nmake\n\nWarning: stop the robot first.\n" + "x " * 300
+    assert "stop the robot first" in translator._clean_readme_paragraphs(readme)
+
+
+def test_clean_readme_does_not_treat_code_as_html_or_badges():
+    readme = "Run:\n\n```\ndocker exec <CONTAINER_NAME> <a>\n---\n```\n\nThen use <PATH>.\n"
+    out = translator._clean_readme_paragraphs(readme)
+    assert "docker exec <CONTAINER_NAME> <a>\n---" in out
+    assert "<PATH>" in out
+
+
+def test_clean_readme_keeps_text_of_html_tables():
+    readme = "<table><tr><th>Chip</th><th>Status</th></tr><tr><td>K510</td><td>unsupported</td></tr></table>"
+    out = translator._clean_readme_paragraphs(readme)
+    assert "K510 | unsupported" in out and "<" not in out
+
+
+def test_clean_readme_keeps_licence_conditions_but_not_boilerplate():
+    readme = """# Servo
+
+## License
+
+MIT License
+
+Copyright (c) 2024 Vendor
+
+Permission is hereby granted, free of charge, to any person obtaining a copy.
+
+For commercial mass-production use, contact the vendor for formal authorization.
+"""
+    out = translator._clean_readme_paragraphs(readme)
+    assert "contact the vendor for formal authorization" in out
+    assert "hereby granted" not in out and "Copyright (c)" not in out
+
+
+def test_clean_readme_long_code_is_idempotent():
+    code = "\n".join("a_rather_long_line_of_code_number_%d" % i for i in range(30))
+    wide = "```\n" + "y" * 5000 + "\n```"
+    once = translator._clean_readme_paragraphs(f"Intro.\n\n```c\n{code}\n```\n\n{wide}\n\nEnd.")
+    assert translator._clean_readme_paragraphs(once) == once
+    assert len(once) < 1500 and "End." in once
